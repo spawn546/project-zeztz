@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estúdio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='3' fill='%23121315' stroke='%23e6e6e3' stroke-width='1.6'/%3E%3Cpath d='M12 6.5 17.5 12 12 17.5 6.5 12z' fill='%23ff8a3d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/estudio.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.webgpu.js",
+    "three/webgpu": "/node_modules/three/build/three.webgpu.js",
+    "three/tsl": "/node_modules/three/build/three.tsl.js",
+    "three/addons/": "/node_modules/three/examples/jsm/",
+    "three-mesh-bvh": "/node_modules/three-mesh-bvh/src/index.js",
+    "three-mesh-bvh/webgpu": "/node_modules/three-mesh-bvh/src/webgpu/index.js",
+    "three-mesh-bvh/": "/node_modules/three-mesh-bvh/",
+    "three/examples/jsm/": "/node_modules/three/examples/jsm/",
+    "three-bvh-csg": "/node_modules/three-bvh-csg/src/index.js",
+    "three-gpu-pathtracer": "/node_modules/three-gpu-pathtracer/src/index.js",
+    "three-gpu-pathtracer/webgpu": "/node_modules/three-gpu-pathtracer/src/webgpu/index.js",
+    "three-gpu-pathtracer/": "/node_modules/three-gpu-pathtracer/",
+    "oidn-webgpu": "/node_modules/oidn-webgpu/lib/main.js",
+    "@petamoriken/float16": "/node_modules/@petamoriken/float16/src/index.mjs"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <header class="topo">
+    <div class="marca"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" stroke="#e6e6e3" stroke-width="1.6"/><path d="M12 6.5 17.5 12 12 17.5 6.5 12z" fill="#ff8a3d"/></svg><span>Estúdio</span></div>
+    <nav class="trilha mono" id="trilha" aria-label="Local"></nav>
+    <nav class="areas" id="areas" aria-label="Áreas de trabalho"></nav>
+    <div class="topo-dir">
+      <div class="status-claude" id="status-claude" data-dica="Tickets abertos e o que Claude está fazendo"><span class="ponto"></span><span id="status-texto">conectando</span></div>
+      <div class="alternador" role="group" aria-label="Motor do preview">
+        <button id="motor-raster" data-dica="Preview rápido por rasterização">Raster</button>
+        <button id="motor-path" data-lado="esq" data-dica="Luz física por path tracing (WebGPU), refinando aos poucos">Path tracing</button>
+      </div>
+      <button class="cta" id="btn-render" data-lado="esq" data-dica="Manda o shot para a fila com o preset do shot">Renderizar shot</button>
+      <button class="tb" id="btn-ajuda" data-lado="esq" data-dica="Rever o tour da interface (F1)">Ajuda</button>
+    </div>
+  </header>
+  <div class="corpo">
+    <aside class="lateral esq" id="lateral-esq" aria-label="Painel esquerdo"></aside>
+    <main class="centro">
+      <div class="barra-ferramentas" id="barra-viewport"></div>
+      <div class="viewport" id="viewport">
+        <canvas id="tela"></canvas>
+        <div class="vp-info mono" id="vp-info"></div>
+        <div class="vp-sobreposicao" id="vp-sobreposicao"></div>
+      </div>
+      <section class="painel-baixo" id="painel-baixo" aria-label="Painel inferior"></section>
+    </main>
+    <aside class="lateral dir" id="lateral-dir" aria-label="Propriedades"></aside>
+  </div>
+</div>
+<div id="camada-dicas" aria-hidden="true"></div>
+<div id="camada-tour"></div>
+<div id="avisos" role="status" aria-live="polite"></div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

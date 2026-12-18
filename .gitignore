@@ -1,0 +1,5 @@
+target/
+web/node_modules/
+ferramentas/node_modules/
+projetos/*/saidas/
+projetos/*/.historico/

@@ -1,0 +1,30 @@
+{
+  "id": "hangar",
+  "tipo": "cenario",
+  "versao": 3,
+  "origem": "receita",
+  "descricao": "Hangar modular à noite: piso de concreto, colunas, viga, caixotes, barris e guindaste.",
+  "materiais": {
+    "concreto": { "cor": "#5d5f63", "rugosidade": 0.85, "metalico": 0 },
+    "parede": { "cor": "#3a3d44", "rugosidade": 0.9, "metalico": 0 },
+    "aco": { "cor": "#6e7177", "rugosidade": 0.4, "metalico": 0.9 },
+    "madeira": { "cor": "#8a6a46", "rugosidade": 0.75, "metalico": 0 },
+    "amarelo": { "cor": "#d9a521", "rugosidade": 0.45, "metalico": 0.3, "verniz": 0.4 },
+    "barril": { "cor": "#2f5f8c", "rugosidade": 0.5, "metalico": 0.6 }
+  },
+  "passos": [
+    { "nome": "piso", "tipo": "caixa", "tamanho": [16, 0.1, 16], "pos": [0, -0.05, 0], "material": "concreto" },
+    { "nome": "parede_fundo", "tipo": "caixa", "tamanho": [16, 6, 0.3], "pos": [0, 3, -8], "material": "parede" },
+    { "nome": "parede_lado", "tipo": "caixa", "tamanho": [0.3, 6, 16], "pos": [-8, 3, 0], "material": "parede" },
+    { "nome": "coluna", "tipo": "cilindro", "raio": 0.22, "altura": 6, "pos": [-6, 3, -7.4], "material": "aco" },
+    { "nome": "fileira de colunas", "tipo": "array", "alvo": "coluna", "quantidade": 5, "deslocamento": [3, 0, 0] },
+    { "nome": "viga", "tipo": "caixa", "tamanho": [16, 0.35, 0.35], "pos": [0, 5.6, -7.4], "material": "aco" },
+    { "nome": "caixote", "tipo": "caixa_arredondada", "tamanho": [0.9, 0.9, 0.9], "raio": 0.03, "pos": [-4, 0.45, -4], "material": "madeira" },
+    { "nome": "pilha de caixotes", "tipo": "array", "alvo": "caixote", "quantidade": 3, "deslocamento": [0.95, 0, 0.15] },
+    { "nome": "caixote_topo", "tipo": "caixa_arredondada", "tamanho": [0.9, 0.9, 0.9], "raio": 0.03, "pos": [-3.5, 1.35, -3.9], "rot": [0, 12, 0], "material": "madeira" },
+    { "nome": "barril", "tipo": "cilindro", "raio": 0.3, "altura": 0.9, "pos": [4, 0.45, 2], "material": "barril" },
+    { "nome": "fila de barris", "tipo": "array", "alvo": "barril", "quantidade": 4, "deslocamento": [0.68, 0, 0.05] },
+    { "nome": "guindaste", "tipo": "tubo", "pontos": [[5, 0, -6], [5, 4.6, -6], [4.8, 4.9, -6], [2.8, 4.9, -6]], "raio": 0.12, "material": "amarelo" },
+    { "nome": "gancho", "tipo": "torno", "pontos": [[0, 0], [0.12, 0.05], [0.14, 0.25], [0.04, 0.35], [0.02, 1.4]], "pos": [2.9, 3.4, -6], "material": "aco" }
+  ]
+}

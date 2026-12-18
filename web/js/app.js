@@ -1,0 +1,440 @@
+// Estúdio: orquestra projeto, viewport, áreas de trabalho, ajustes com desfazer, overrides,
+// tickets e a ponte de comandos do MCP (Claude opera o mesmo estúdio que você vê).
+import * as THREE from 'three';
+import { api, conectar } from './api.js';
+import { estado, definir, emitir, ouvir, clonar } from './estado.js';
+import { Cena, MODOS_VISUAIS, ISOLAMENTOS, definirCampoMaterial } from './motor/cena.js';
+import { Motor, blobParaBase64 } from './motor/render.js';
+import { h, limpar, aviso, iniciarDicas } from './ui/comum.js';
+import { abrirTour, primeiraVez } from './ui/tour.js';
+import { exportarGLB } from './motor/exportar.js';
+import { validarAsset } from './motor/validador.js';
+import { testarTodas } from './motor/rig.js';
+import * as Bandeja from './ui/bandeja.js';
+import Animacao from './ui/area-animacao.js';
+import Modelagem from './ui/area-modelagem.js';
+import Rig from './ui/area-rig.js';
+import Luz from './ui/area-luz.js';
+import Biblioteca from './ui/area-biblioteca.js';
+import Revisao from './ui/area-revisao.js';
+import Render from './ui/area-render.js';
+
+const AREAS = [Animacao, Modelagem, Rig, Luz, Biblioteca, Revisao, Render];
+const $ = (s) => document.querySelector(s);
+const escritos = new Map(); // caminho → texto que nós mesmos gravamos (ignora o eco do watcher)
+
+const cena = new Cena($('#tela'));
+const motor = new Motor(cena);
+let area = null;
+
+// ---------------- dados do projeto ----------------
+async function carregarProjeto() {
+  const p = await api.projeto();
+  estado.manifesto = p.manifesto || {};
+  estado.arquivos = p.arquivos || [];
+  estado.assets = {}; estado.rigs = {}; estado.luzes = {};
+  const lib = estado.arquivos.filter((a) => a.startsWith('biblioteca/') && a.endsWith('.json'));
+  await Promise.all(lib.map(async (a) => {
+    const ref = a.slice('biblioteca/'.length, -5);
+    const j = await api.ler(a).catch(() => null);
+    if (!j) return;
+    if (ref.startsWith('rigs/')) estado.rigs[j.id || ref.slice(5)] = j;
+    else if (ref.startsWith('luzes/')) estado.luzes[ref] = j;
+    else estado.assets[ref] = j;
+  }));
+  estado.shots = estado.arquivos.filter((a) => /^episodios\/[^/]+\/[^/]+\.json$/.test(a)).sort();
+  if (!estado.shotCaminho || !estado.shots.includes(estado.shotCaminho)) estado.shotCaminho = localStorage.getItem('estudio.shot') || estado.shots[0];
+  if (!estado.shots.includes(estado.shotCaminho)) estado.shotCaminho = estado.shots[0];
+  estado.tickets = await api.tickets().catch(() => []);
+}
+
+async function abrirShot(caminho) {
+  estado.shotCaminho = caminho;
+  localStorage.setItem('estudio.shot', caminho);
+  estado.shot = await api.ler(caminho);
+  montarCena();
+  atualizarTrilha();
+}
+
+function montarCena() {
+  const s = estado.shot;
+  if (!s) return;
+  s.overrides ||= [];
+  const rel = cena.carregarShot(s, estado);
+  estado.relatorioCena = rel;
+  rel.erros.forEach((e) => aviso(e, 'erro'));
+  const [ini, fim] = s.quadros || [0, 120];
+  estado.quadro = Math.min(Math.max(estado.quadro, ini), fim);
+  cena.irQuadro(estado.quadro);
+  if (!montarCena.feito) {
+    // começa olhando pelo mesmo ponto da câmera do shot, mas com a câmera de trabalho livre
+    cena.camera.position.fromArray(cena.cameraShotDados.pos); cena.controles.target.fromArray(cena.cameraShotDados.alvo);
+    cena.camera.position.lerp(cena.controles.target, -0.35); cena.controles.update();
+    montarCena.feito = true;
+  }
+  motor.mudou({ cena: true });
+  emitir('cena');
+}
+
+// ---------------- salvar com desfazer ----------------
+async function salvar(caminho, valor, descricao = 'ajuste', quem = 'você') {
+  const texto = JSON.stringify(valor, null, 2);
+  const antes = await api.ler(caminho).then((v) => JSON.stringify(v, null, 2)).catch(() => null);
+  if (antes === texto) return;
+  escritos.set(caminho, texto);
+  await api.escrever(caminho, texto);
+  estado.ajustes.push({ caminho, antes, depois: texto, descricao, quem, em: Date.now() });
+  estado.refazer = [];
+  emitir('ajustes');
+}
+
+async function desfazer() {
+  const a = estado.ajustes.pop(); if (!a) return aviso('Nada para desfazer');
+  if (a.antes != null) { escritos.set(a.caminho, a.antes); await api.escrever(a.caminho, a.antes); }
+  estado.refazer.push(a);
+  await aplicarArquivoExterno(a.caminho, a.antes);
+  aviso(`Desfeito: ${a.descricao}`); emitir('ajustes');
+}
+async function refazer() {
+  const a = estado.refazer.pop(); if (!a) return aviso('Nada para refazer');
+  escritos.set(a.caminho, a.depois); await api.escrever(a.caminho, a.depois);
+  estado.ajustes.push(a);
+  await aplicarArquivoExterno(a.caminho, a.depois);
+  aviso(`Refeito: ${a.descricao}`); emitir('ajustes');
+}
+
+/** Um arquivo mudou (por Claude, por desfazer ou por outro editor): atualiza só o que depende dele. */
+async function aplicarArquivoExterno(caminho, texto) {
+  if (!caminho.endsWith('.json')) return;
+  const v = texto != null ? JSON.parse(texto) : await api.ler(caminho).catch(() => null);
+  if (!v) return;
+  if (caminho === estado.shotCaminho) { estado.shot = v; montarCena(); }
+  else if (caminho.startsWith('biblioteca/')) {
+    const ref = caminho.slice(11, -5);
+    if (ref.startsWith('rigs/')) estado.rigs[v.id || ref.slice(5)] = v;
+    else if (ref.startsWith('luzes/')) estado.luzes[ref] = v;
+    else estado.assets[ref] = v;
+    montarCena();
+  } else if (caminho.startsWith('episodios/') && !estado.shots.includes(caminho)) estado.shots.push(caminho);
+  emitir('arquivo', caminho);
+}
+
+// ---------------- overrides (ajustes ao vivo que viram referência) ----------------
+function lerOverride(alvo, campo) { return estado.shot.overrides.find((o) => o.alvo === alvo && o.campo === campo); }
+
+/** Aplica ao vivo sem salvar (enquanto arrasta um slider). */
+function preverOverride(alvo, campo, valor) {
+  if (alvo.startsWith('luz:')) { cena.atualizarLuz(alvo.slice(4), campo, valor); motor.mudou({ luzes: true }); }
+  else if (alvo.startsWith('material:')) {
+    const [inst, mat] = alvo.slice(9).split('/');
+    const m = cena.instancias.get(inst)?.materiais?.[mat];
+    if (m) { definirCampoMaterial(m, campo, valor); cena.sujo = true; motor.mudou({ materiais: true }); }
+  }
+}
+
+async function definirOverride(alvo, campo, valor, original) {
+  const s = clonar(estado.shot);
+  s.overrides ||= [];
+  const i = s.overrides.findIndex((o) => o.alvo === alvo && o.campo === campo);
+  const o = { alvo, campo, valor, original: i >= 0 ? s.overrides[i].original : original, quem: 'você', em: Date.now() };
+  if (i >= 0) s.overrides[i] = o; else s.overrides.push(o);
+  preverOverride(alvo, campo, valor);
+  estado.shot = s;
+  await salvar(estado.shotCaminho, s, `${alvo} ${campo}`);
+  emitir('overrides');
+}
+
+async function reverterOverride(o) {
+  const s = clonar(estado.shot);
+  s.overrides = s.overrides.filter((x) => !(x.alvo === o.alvo && x.campo === o.campo));
+  estado.shot = s;
+  await salvar(estado.shotCaminho, s, `reverter ${o.alvo} ${o.campo}`);
+  montarCena(); emitir('overrides');
+}
+
+/** Promove o override para a biblioteca (rig de luz ou material do asset) e tira do shot. */
+async function promoverOverride(o) {
+  if (o.alvo.startsWith('luz:')) {
+    const ref = estado.shot.luz?.rig;
+    const rig = clonar(estado.luzes[ref]);
+    const l = rig.luzes.find((x) => x.nome === o.alvo.slice(4));
+    l[o.campo] = o.valor; rig.versao = (rig.versao || 1) + 1;
+    await salvar(`biblioteca/${ref}.json`, rig, `promover ${o.alvo} ${o.campo}`);
+    estado.luzes[ref] = rig;
+  } else if (o.alvo.startsWith('material:')) {
+    const [inst, mat] = o.alvo.slice(9).split('/');
+    const ref = estado.shot.assets.find((a) => a.nome === inst)?.ref;
+    const a = clonar(estado.assets[ref]);
+    a.materiais[mat][o.campo] = o.valor; a.versao = (a.versao || 1) + 1;
+    await salvar(`biblioteca/${ref}.json`, a, `promover ${o.alvo} ${o.campo}`);
+    estado.assets[ref] = a;
+  }
+  const s = clonar(estado.shot);
+  s.overrides = s.overrides.filter((x) => !(x.alvo === o.alvo && x.campo === o.campo));
+  estado.shot = s;
+  await salvar(estado.shotCaminho, s, 'override promovido');
+  montarCena(); emitir('overrides');
+  aviso('Promovido para a biblioteca: os próximos shots já usam esse valor');
+}
+
+// ---------------- quadro e reprodução ----------------
+function irQuadro(q) {
+  const [ini, fim] = estado.shot?.quadros || [0, 120];
+  q = Math.round(Math.min(fim, Math.max(ini, q)));
+  estado.quadro = q;
+  cena.shot = estado.shot;
+  cena.irQuadro(q);
+  if (motor.modo === 'path') motor.mudou({ transformacoes: true, camera: cena.usarCameraShot });
+  emitir('quadro', q);
+}
+
+let ultimoTique = 0, acumulado = 0;
+function tocar(on = !estado.tocando) { definir('tocando', on); ultimoTique = performance.now(); acumulado = 0; }
+
+function laco(t) {
+  requestAnimationFrame(laco);
+  if (estado.tocando && estado.shot) {
+    const fps = estado.manifesto.fps || 24;
+    acumulado += (t - ultimoTique) / 1000; ultimoTique = t;
+    const n = Math.floor(acumulado * fps);
+    if (n > 0) {
+      acumulado -= n / fps;
+      const [ini, fim] = estado.shot.quadros;
+      let q = estado.quadro + n; if (q > fim) q = ini;
+      irQuadro(q);
+    }
+  }
+  motor.passo();
+  emitir('tique');
+}
+
+// ---------------- interface fixa ----------------
+function atualizarTrilha() {
+  const s = estado.shot;
+  const partes = (estado.shotCaminho || '').replace('episodios/', '').replace('.json', '').split('/');
+  limpar($('#trilha'), h('span', estado.manifesto.nome || 'Projeto'), h('span', '/'),
+    h('select.campo.mono', { style: { height: '26px', fontSize: '12px' }, 'aria-label': 'Shot aberto', dica: 'Shot aberto. Troque aqui para abrir outro',
+      onchange: (e) => abrirShot(e.target.value) },
+      estado.shots.map((c) => h('option', { value: c, selected: c === estado.shotCaminho }, c.replace('episodios/', '').replace('.json', '')))),
+    s?.portao && h('span', { dica: 'Portão atual do shot (aprovação na Revisão)' }, '· portão ', h('b', { animatic: 'Animatic', layout: 'Layout', animacao: 'Animação', look: 'Look', final: 'Final' }[s.portao] || s.portao)));
+  void partes;
+}
+
+function montarAreas() {
+  limpar($('#areas'), AREAS.map((a) => h('button', { 'data-area': a.id, dica: a.dica, onclick: () => trocarArea(a.id) }, a.nome)));
+}
+
+function trocarArea(id) {
+  if (area?.id === id) return;
+  area?.inst?.desmontar?.();
+  const def = AREAS.find((a) => a.id === id) || AREAS[0];
+  document.querySelectorAll('#areas button').forEach((b) => b.setAttribute('aria-current', b.dataset.area === def.id ? 'page' : 'false'));
+  ['#lateral-esq', '#lateral-dir', '#painel-baixo'].forEach((s) => { limpar($(s)); $(s).classList.remove('oculto'); });
+  area = { id: def.id, inst: def.montar(ctx) };
+  estado.area = def.id;
+  localStorage.setItem('estudio.area', def.id);
+  if (!$('#painel-baixo').childElementCount) $('#painel-baixo').classList.add('oculto');
+  cena.redimensionar();
+}
+
+function montarBarraViewport() {
+  const b = $('#barra-viewport');
+  const modoT = (m, rot, dica) => h('button.tb', { 'data-transf': m, dica, 'aria-pressed': String(cena.transform.mode === m), onclick: () => { cena.transform.setMode(m); atualizarBarra(); } }, rot);
+  const vis = h('select.campo', { 'aria-label': 'Modo de visualização', dica: 'Como o viewport desenha a cena', onchange: (e) => { cena.definirModoVisual(e.target.value); motor.modo === 'path' && motor.mudou({ materiais: true }); } },
+    MODOS_VISUAIS.map((m) => h('option', { value: m.id }, m.nome)));
+  const iso = h('select.campo', { 'aria-label': 'Isolamento', dica: 'Mostra só parte da cena para testar luz, modelo ou animação', onchange: (e) => { cena.definirIsolamento(e.target.value); motor.mudou({ cena: true }); } },
+    ISOLAMENTOS.map((m) => h('option', { value: m.id }, m.nome)));
+  limpar(b,
+    modoT('translate', 'Mover', 'Move o objeto selecionado | G'), modoT('rotate', 'Girar', 'Gira o objeto ou osso selecionado | R'), modoT('scale', 'Escalar', 'Escala o objeto selecionado | S'),
+    h('span.sep'), vis, iso,
+    h('button.tb', { id: 'btn-camshot', dica: 'Olhar pela câmera do shot (o que vai para o render) | C', onclick: () => alternarCameraShot() }, 'Câmera do shot'),
+    h('button.tb', { dica: 'Enquadra a seleção, ou a cena toda | F', onclick: () => cena.enquadrar() }, 'Enquadrar'),
+    h('span.sep'),
+    h('button.tb', { 'aria-label': 'Desfazer', dica: 'Desfaz o último ajuste, seu ou de Claude | Ctrl+Z', onclick: desfazer }, '↶'),
+    h('button.tb', { 'aria-label': 'Refazer', dica: 'Refaz | Ctrl+Shift+Z', onclick: refazer }, '↷'),
+    h('span', { style: { flex: 1 } }),
+    h('button.tb', { id: 'btn-bandeja', dica: 'Pedir uma mudança a Claude sobre o ponto clicado: textura, forma, luz ou animação | T', onclick: () => Bandeja.alternar(ctx) }, 'Bandeja'));
+  atualizarBarra();
+  cena.aoMudarVisual = () => { vis.value = cena.modoVisual; iso.value = cena.isolar; };
+}
+
+function atualizarBarra() {
+  document.querySelectorAll('[data-transf]').forEach((x) => x.setAttribute('aria-pressed', String(cena.transform.mode === x.dataset.transf)));
+  $('#btn-camshot')?.setAttribute('aria-pressed', String(cena.usarCameraShot));
+  $('#motor-raster').setAttribute('aria-pressed', String(motor.modo === 'raster'));
+  $('#motor-path').setAttribute('aria-pressed', String(motor.modo === 'path'));
+  $('#btn-bandeja')?.setAttribute('aria-pressed', String(Bandeja.aberta()));
+}
+
+function alternarCameraShot(on = !cena.usarCameraShot) {
+  cena.usarCameraShot = on;
+  cena.transform.camera = cena.cameraAtiva;
+  cena.controles.enabled = !on;
+  cena.sujo = true;
+  motor.mudou({ camera: true });
+  atualizarBarra();
+}
+
+async function definirMotor(m) {
+  if (m === 'path' && !motor.pathDisponivel) return aviso('Path tracing precisa de WebGPU. Este navegador está em WebGL2; use o Chrome ou Edge atualizado.', 'erro');
+  try { await motor.definirModo(m); } catch (e) { aviso('Path tracing falhou: ' + e.message, 'erro'); console.error(e); }
+  atualizarBarra(); emitir('motor');
+}
+
+function atualizarInfo() {
+  const st = cena.estatisticas();
+  const fps = estado.manifesto.fps || 24;
+  const q = estado.quadro;
+  const tc = `${String(Math.floor(q / fps / 60)).padStart(2, '0')}:${String(Math.floor(q / fps) % 60).padStart(2, '0')}:${String(q % fps).padStart(2, '0')}`;
+  limpar($('#vp-info'),
+    h('span', `quadro ${q} · ${tc}`),
+    h('span', `${st.triangulos.toLocaleString('pt-BR')} tris`),
+    h('span', motor.modo === 'path' ? `path · ${motor.tracer?.complete ? 'pronto' : `${motor.amostras}/${motor.config.amostras}`}` : `raster · ${st.webgpu ? 'WebGPU' : 'WebGL2'}`),
+    cena.usarCameraShot && h('span', 'câmera do shot'));
+}
+
+function statusClaude() {
+  const abertos = estado.tickets.filter((t) => ['aberto', 'aplicando'].includes(t.status));
+  const aplicando = estado.tickets.find((t) => t.status === 'aplicando');
+  const aguardando = estado.tickets.filter((t) => t.status === 'aguardando').length;
+  $('#status-claude').classList.toggle('ativo', !!aplicando);
+  $('#status-texto').textContent = !estado.conectado ? 'servidor desconectado' : aplicando ? `Claude: ticket ${aplicando.id}` : aguardando ? `${aguardando} aguardando você` : abertos.length ? `${abertos.length} aberto(s)` : 'em dia';
+  $('#status-claude').dataset.dica = `${abertos.length} ticket(s) aberto(s), ${aguardando} aguardando sua aprovação. Clique para abrir a Revisão.`;
+}
+
+// ---------------- ponte de comandos (MCP → navegador) ----------------
+const COMANDOS = {
+  async estado_cena() {
+    const inst = [...cena.instancias.values()].map((i) => ({ nome: i.nome, ref: i.ref, versao: i.receita.versao, partes: [...i.partes.keys()], ossos: i.ossos ? [...i.ossos.keys()] : [], pos: i.raiz.position.toArray() }));
+    return { shot: estado.shotCaminho, quadro: estado.quadro, quadros: estado.shot?.quadros, area: estado.area, motor: motor.modo, modo_visual: cena.modoVisual, isolar: cena.isolar, selecao: cena.selecao, instancias: inst, luzes: [...cena.luzes.values()].map((l) => l.def), overrides: estado.shot?.overrides, estatisticas: cena.estatisticas(), erros: estado.relatorioCena?.erros, camera_trabalho: { pos: cena.camera.position.toArray(), alvo: cena.controles.target.toArray() } };
+  },
+  async capturar(a = {}) {
+    const antes = { q: estado.quadro, vis: cena.modoVisual, iso: cena.isolar, sel: cena.selecao };
+    if (a.quadro != null) irQuadro(a.quadro);
+    if (a.modo) cena.definirModoVisual(a.modo);
+    if (a.objeto) { const [inst, parte] = a.objeto.split('/'); cena.selecionar({ tipo: 'parte', instancia: inst, parte }); }
+    if (a.isolar) cena.definirIsolamento(a.isolar);
+    if (a.camera_trabalho?.pos) { cena.camera.position.fromArray(a.camera_trabalho.pos); if (a.camera_trabalho.alvo) cena.controles.target.fromArray(a.camera_trabalho.alvo); cena.controles.update(); }
+    if (a.enquadrar) cena.enquadrar();
+    const amostrasAntes = motor.config.amostras;
+    if (a.amostras) motor.config.amostras = a.amostras;
+    try {
+      const blob = await motor.capturar({ largura: a.largura || 1280, camera: a.camera || (cena.usarCameraShot ? 'shot' : 'trabalho'), motor: a.motor, ajudantes: !!a.ajudantes });
+      return { png: await blobParaBase64(blob), quadro: estado.quadro };
+    } finally {
+      motor.config.amostras = amostrasAntes;
+      if (a.restaurar !== false) { cena.definirModoVisual(antes.vis); cena.definirIsolamento(antes.iso); cena.selecionar(antes.sel); irQuadro(antes.q); }
+    }
+  },
+  async selecionar(a) { const [inst, parte] = (a.objeto || '').split('/'); cena.selecionar(a.luz ? { tipo: 'luz', nome: a.luz } : a.osso ? { tipo: 'osso', instancia: inst, osso: a.osso } : inst ? { tipo: 'parte', instancia: inst, parte } : null); return { ok: true }; },
+  async isolar(a) { cena.definirIsolamento(a.modo); return { ok: true }; },
+  async modo_visual(a) { cena.definirModoVisual(a.modo); return { ok: true }; },
+  async ir_quadro(a) { irQuadro(a.quadro); return { ok: true, quadro: estado.quadro }; },
+  async abrir(a) { await abrirShot(a.caminho); return { ok: true }; },
+  async area(a) { trocarArea(a.area); return { ok: true }; },
+  async motor(a) { await definirMotor(a.motor); if (a.config) motor.aplicarConfig(a.config); return { ok: true, motor: motor.modo }; },
+  async validar(a) {
+    const ref = a.asset; const r = estado.assets[ref];
+    if (!r) throw new Error('asset não existe: ' + ref);
+    return validarAsset(r, estado.manifesto, estado.rigs);
+  },
+  async testar_rig(a) {
+    const inst = cena.instancias.get(a.asset); if (!inst?.ossos) throw new Error('instância sem rig: ' + a.asset);
+    const r = testarTodas(inst.raiz, inst.ossos, inst.template);
+    cena.irQuadro(estado.quadro);
+    return r;
+  },
+  async renderizar_shot(a) { trocarArea('render'); return ctx.renderizarShot(a); },
+  async exportar_glb(a = {}) {
+    const bin = await exportarGLB(cena, estado.shot, { animacao: a.animacao !== false, fps: estado.manifesto.fps || 24 });
+    const nome = `${estado.shot.episodio || 'EP'}_${estado.shot.id}.glb`;
+    const r = await api.salvarBinario(nome, new Blob([bin]));
+    cena.irQuadro(estado.quadro);
+    return r;
+  },
+  async recarregar() { await carregarProjeto(); await abrirShot(estado.shotCaminho); return { ok: true }; },
+};
+
+async function tratarComando(m) {
+  let resposta;
+  try { resposta = await COMANDOS[m.nome]?.(m.args || {}) ?? { erro: `comando desconhecido: ${m.nome}. Conhecidos: ${Object.keys(COMANDOS).join(', ')}` }; }
+  catch (e) { resposta = { erro: e.message }; console.error(e); }
+  await api.responderComando(m.id, resposta).catch(() => {});
+}
+
+// ---------------- contexto passado às áreas ----------------
+const ctx = {
+  estado, cena, motor, api, ouvir, emitir, salvar, desfazer, refazer, irQuadro, tocar, abrirShot, montarCena,
+  definirOverride, preverOverride, reverterOverride, promoverOverride, lerOverride, definirMotor, alternarCameraShot, trocarArea,
+  atualizarBarra, recarregarProjeto: async () => { await carregarProjeto(); await abrirShot(estado.shotCaminho); },
+  async atualizarTickets() { estado.tickets = await api.tickets().catch(() => estado.tickets); statusClaude(); emitir('tickets'); },
+  renderizarShot: null, // definido pela área Render
+};
+
+// ---------------- teclado ----------------
+function teclado(e) {
+  if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+  const k = e.key.toLowerCase();
+  if (e.key === 'F1') { e.preventDefault(); abrirTour(estado.area); }
+  else if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? refazer() : desfazer(); }
+  else if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); refazer(); }
+  else if (e.ctrlKey || e.metaKey || e.altKey) return;
+  else if (k === ' ') { e.preventDefault(); tocar(); }
+  else if (k === 'arrowright') irQuadro(estado.quadro + (e.shiftKey ? 10 : 1));
+  else if (k === 'arrowleft') irQuadro(estado.quadro - (e.shiftKey ? 10 : 1));
+  else if (k === 'home') irQuadro(estado.shot?.quadros?.[0] ?? 0);
+  else if (k === 'end') irQuadro(estado.shot?.quadros?.[1] ?? 0);
+  else if (k === 'g') { cena.transform.setMode('translate'); atualizarBarra(); }
+  else if (k === 'r') { cena.transform.setMode('rotate'); atualizarBarra(); }
+  else if (k === 's') { cena.transform.setMode('scale'); atualizarBarra(); }
+  else if (k === 'f') cena.enquadrar();
+  else if (k === 'c') alternarCameraShot();
+  else if (k === 't') Bandeja.alternar(ctx);
+  else if (k === 'escape') { cena.selecionar(null); Bandeja.fechar(); }
+}
+
+// ---------------- início ----------------
+async function iniciar() {
+  iniciarDicas();
+  await cena.iniciar();
+  window.__estudio = { cena, motor, estado, ctx, THREE };
+  montarAreas();
+  montarBarraViewport();
+  cena.aoSelecionar = (sel, extra) => { estado.selecao = sel; estado.ultimoClique = extra; emitir('selecao', { sel, extra }); };
+  cena.aoMoverCamera = () => { if (motor.modo === 'path') motor.mudou({ camera: true }); };
+  cena.aoMudarLuz = () => { if (motor.modo === 'path') motor.mudou({ luzes: true }); };
+  cena.aoTransformar = (obj, modo) => {
+    const s = estado.selecao;
+    if (s?.tipo === 'luz') return definirOverride(`luz:${s.nome}`, 'pos', obj.position.toArray().map((v) => +v.toFixed(3)), cena.luzes.get(s.nome).base.pos);
+    emitir('transformou', { obj, modo });
+  };
+  motor.aoProgresso = () => {};
+  $('#motor-raster').onclick = () => definirMotor('raster');
+  $('#motor-path').onclick = () => definirMotor('path');
+  $('#btn-ajuda').onclick = () => abrirTour(estado.area);
+  $('#btn-render').onclick = () => { trocarArea('render'); ctx.renderizarShot?.({ caminho: estado.shotCaminho }); };
+  $('#status-claude').onclick = () => trocarArea('revisao');
+  $('#status-claude').style.cursor = 'pointer';
+  addEventListener('keydown', teclado);
+  ouvir('tique', () => { if (performance.now() - (atualizarInfo.t || 0) > 120) { atualizarInfo.t = performance.now(); atualizarInfo(); Bandeja.desenharPinos(ctx); } });
+
+  conectar(async (m) => {
+    if (m.tipo === 'arquivo') {
+      const texto = await api.ler(m.caminho).then((v) => JSON.stringify(v, null, 2)).catch(() => null);
+      if (texto != null && escritos.get(m.caminho) === texto) return; // eco da nossa própria escrita
+      if (!estado.arquivos.includes(m.caminho)) estado.arquivos.push(m.caminho);
+      await aplicarArquivoExterno(m.caminho, texto);
+      if (texto != null) aviso(`Atualizado por fora: ${m.caminho}`);
+    } else if (m.tipo === 'ticket') ctx.atualizarTickets();
+    else if (m.tipo === 'comando') tratarComando(m);
+  }, (on) => { estado.conectado = on; statusClaude(); });
+
+  await carregarProjeto();
+  await abrirShot(estado.shotCaminho);
+  trocarArea(new URLSearchParams(location.search).get('area') || localStorage.getItem('estudio.area') || 'animacao');
+  statusClaude();
+  requestAnimationFrame(laco);
+  if (primeiraVez() && !new URLSearchParams(location.search).has('semtour')) abrirTour('animacao', { intro: true });
+}
+
+iniciar().catch((e) => { console.error(e); aviso('Falha ao iniciar: ' + e.message, 'erro'); });

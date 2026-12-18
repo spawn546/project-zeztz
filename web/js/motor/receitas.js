@@ -1,0 +1,145 @@
+// Receitas procedurais: cada asset é uma lista ordenada de passos (formas, booleanas, espelho, array,
+// tubo, torno). A mesma receita sempre gera a mesma malha; é isso que mantém EP01 e EP02 iguais.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { Brush, Evaluator, SUBTRACTION, ADDITION, INTERSECTION } from 'three-bvh-csg';
+
+const rad = THREE.MathUtils.degToRad;
+const avaliador = new Evaluator();
+avaliador.attributes = ['position', 'normal', 'uv'];
+
+export const TIPOS_FORMA = ['caixa', 'caixa_arredondada', 'cilindro', 'esfera', 'capsula', 'tubo', 'torno', 'cone', 'toro'];
+export const TIPOS_MODIFICADOR = ['booleana', 'espelho', 'array'];
+
+/** Material PBR a partir da definição da receita. */
+export function criarMaterial(nome, d = {}) {
+  const m = new THREE.MeshPhysicalMaterial({
+    name: nome,
+    color: new THREE.Color(d.cor || '#808080'),
+    roughness: d.rugosidade ?? 0.5,
+    metalness: d.metalico ?? 0,
+    clearcoat: d.verniz ?? 0,
+    clearcoatRoughness: 0.15,
+  });
+  if (d.emissivo) { m.emissive = new THREE.Color(d.emissivo); m.emissiveIntensity = d.intensidade_emissiva ?? 1; }
+  if (d.transmissao) { m.transmission = d.transmissao; m.ior = d.ior ?? 1.45; m.thickness = d.espessura ?? 0.1; }
+  m.userData.def = d;
+  return m;
+}
+
+function geometria(p) {
+  const t = p.tamanho || [1, 1, 1];
+  switch (p.tipo) {
+    case 'caixa': return new THREE.BoxGeometry(t[0], t[1], t[2]);
+    case 'caixa_arredondada': {
+      const r = Math.min(p.raio ?? 0.05, Math.min(...t) / 2 - 1e-4);
+      return new RoundedBoxGeometry(t[0], t[1], t[2], p.segmentos ?? 4, r);
+    }
+    case 'cilindro': return new THREE.CylinderGeometry(p.raio_topo ?? p.raio ?? 0.5, p.raio ?? 0.5, p.altura ?? 1, p.segmentos ?? 32);
+    case 'cone': return new THREE.ConeGeometry(p.raio ?? 0.5, p.altura ?? 1, p.segmentos ?? 32);
+    case 'esfera': return new THREE.SphereGeometry(p.raio ?? 0.5, p.segmentos ?? 32, Math.round((p.segmentos ?? 32) * 0.75));
+    case 'capsula': return new THREE.CapsuleGeometry(p.raio ?? 0.1, p.comprimento ?? 0.3, 8, 24);
+    case 'toro': return new THREE.TorusGeometry(p.raio ?? 0.5, p.espessura ?? 0.1, 16, 48);
+    case 'tubo': {
+      const curva = new THREE.CatmullRomCurve3(p.pontos.map((v) => new THREE.Vector3(...v)), false, 'catmullrom', 0.3);
+      return new THREE.TubeGeometry(curva, p.segmentos ?? Math.max(24, p.pontos.length * 16), p.raio ?? 0.05, 12, false);
+    }
+    case 'torno': return new THREE.LatheGeometry(p.pontos.map(([x, y]) => new THREE.Vector2(x, y)), p.segmentos ?? 32);
+    default: throw new Error(`tipo de forma desconhecido: ${p.tipo}`);
+  }
+}
+
+function aplicarTransformacao(obj, p) {
+  if (p.pos) obj.position.set(...p.pos);
+  if (p.rot) obj.rotation.set(rad(p.rot[0]), rad(p.rot[1]), rad(p.rot[2]));
+  if (p.escala) Array.isArray(p.escala) ? obj.scale.set(...p.escala) : obj.scale.setScalar(p.escala);
+}
+
+function malha(p, materiais) {
+  const g = geometria(p);
+  const mat = materiais[p.material] || materiais.__padrao;
+  const m = new THREE.Mesh(g, mat);
+  m.name = p.nome;
+  aplicarTransformacao(m, p);
+  m.castShadow = true; m.receiveShadow = true;
+  m.userData = { passo: p.nome, material: p.material, osso: p.osso || null, tipo: p.tipo };
+  return m;
+}
+
+const OPERACOES = { subtrair: SUBTRACTION, somar: ADDITION, intersectar: INTERSECTION };
+
+function booleana(passo, partes, materiais) {
+  const alvo = partes.get(passo.alvo);
+  if (!alvo) throw new Error(`booleana: alvo "${passo.alvo}" não existe antes deste passo`);
+  const forma = malha({ nome: '__corte', ...passo.forma }, materiais);
+  forma.updateMatrixWorld(); alvo.updateMatrixWorld();
+  const a = new Brush(alvo.geometry, alvo.material); a.position.copy(alvo.position); a.rotation.copy(alvo.rotation); a.scale.copy(alvo.scale); a.updateMatrixWorld();
+  const b = new Brush(forma.geometry, alvo.material); b.position.copy(forma.position); b.rotation.copy(forma.rotation); b.scale.copy(forma.scale); b.updateMatrixWorld();
+  // o resultado sai no espaço local do primeiro pincel (o alvo), então a malha fica no lugar
+  const r = avaliador.evaluate(a, b, OPERACOES[passo.operacao] ?? SUBTRACTION);
+  r.geometry.clearGroups();
+  alvo.geometry.dispose();
+  alvo.geometry = r.geometry;
+  alvo.userData.booleanas = (alvo.userData.booleanas || 0) + 1;
+}
+
+function trocarNome(nome, [de, para]) { return nome.includes(de) ? nome.replace(de, para) : nome + '_espelho'; }
+
+function espelho(passo, partes, grupo) {
+  const eixo = { x: 0, y: 1, z: 2 }[passo.eixo || 'x'];
+  for (const n of passo.alvos) {
+    const o = partes.get(n);
+    if (!o) throw new Error(`espelho: "${n}" não existe`);
+    const c = o.clone();
+    c.geometry = o.geometry.clone();
+    c.name = passo.trocar ? trocarNome(o.name, passo.trocar) : o.name + '_espelho';
+    c.userData = { ...o.userData, passo: c.name, osso: o.userData.osso && passo.trocar ? trocarNome(o.userData.osso, passo.trocar) : o.userData.osso, origem: passo.nome };
+    const p = c.position.toArray(); p[eixo] = -p[eixo]; c.position.fromArray(p);
+    if (eixo === 0) { c.rotation.y = -c.rotation.y; c.rotation.z = -c.rotation.z; }
+    partes.set(c.name, c); grupo.add(c);
+  }
+}
+
+function array(passo, partes, grupo) {
+  const o = partes.get(passo.alvo);
+  if (!o) throw new Error(`array: "${passo.alvo}" não existe`);
+  const d = new THREE.Vector3(...(passo.deslocamento || [1, 0, 0]));
+  for (let i = 1; i < (passo.quantidade ?? 2); i++) {
+    const c = o.clone();
+    c.name = `${o.name}_${i + 1}`;
+    c.position.addScaledVector(d, i);
+    if (passo.giro) c.rotation.y += rad(passo.giro * i);
+    c.userData = { ...o.userData, passo: c.name, origem: passo.nome };
+    partes.set(c.name, c); grupo.add(c);
+  }
+}
+
+/**
+ * Constrói o asset. Devolve { grupo, partes, erros, stats }.
+ * `ate` limita a execução até o passo N (para ver o estado de um passo intermediário).
+ */
+export function construir(receita, { ate = Infinity, ligados } = {}) {
+  const grupo = new THREE.Group();
+  grupo.name = receita.id;
+  grupo.userData = { asset: receita.id, tipo: receita.tipo, versao: receita.versao };
+  const materiais = { __padrao: criarMaterial('padrão', { cor: '#9a9ca3', rugosidade: 0.6 }) };
+  for (const [n, d] of Object.entries(receita.materiais || {})) materiais[n] = criarMaterial(n, d);
+  const partes = new Map();
+  const erros = [];
+  (receita.passos || []).forEach((p, i) => {
+    if (i >= ate) return;
+    if (p.desligado || (ligados && ligados[i] === false)) return;
+    try {
+      if (p.tipo === 'booleana') booleana(p, partes, materiais);
+      else if (p.tipo === 'espelho') espelho(p, partes, grupo);
+      else if (p.tipo === 'array') array(p, partes, grupo);
+      else { const m = malha(p, materiais); partes.set(p.nome, m); grupo.add(m); }
+    } catch (e) { erros.push({ passo: i, nome: p.nome, erro: e.message }); }
+  });
+  let tris = 0;
+  grupo.traverse((o) => { if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+  return { grupo, partes, materiais, erros, stats: { triangulos: Math.round(tris), partes: partes.size } };
+}
+
+export { mergeVertices };

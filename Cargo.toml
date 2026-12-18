@@ -1,0 +1,24 @@
+[package]
+name = "estudio"
+version = "0.1.0"
+edition = "2021"
+description = "Estúdio 3D: servidor local, CLI e MCP para animação em three.js operada por IA"
+
+[[bin]]
+name = "estudio"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.8", features = ["ws", "multipart"] }
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["fs", "cors"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+notify = "8"
+futures-util = "0.3"
+base64 = "0.22"
+ureq = { version = "3", features = ["json"] }
+anyhow = "1"
+
+[profile.release]
+opt-level = 3

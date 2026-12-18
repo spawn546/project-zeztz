@@ -1,0 +1,164 @@
+// Motores de imagem: raster (sempre disponível) e path tracing opcional (WebGPU), com qualidade
+// configurável. Também captura quadros em PNG para tickets, MCP e a fila de render.
+import * as THREE from 'three';
+
+export const CONFIG_PATH = [
+  { id: 'amostras', nome: 'Amostras por pixel', min: 1, max: 4096, passo: 1, dica: 'Raios por pixel antes de parar. Mais amostras, menos ruído e mais tempo' },
+  { id: 'rebatidas', nome: 'Rebatidas', min: 1, max: 32, passo: 1, dica: 'Quantas vezes a luz quica. Interiores pedem mais; 3 a 5 já dão luz indireta' },
+  { id: 'vidro', nome: 'Rebatidas em vidro', min: 0, max: 64, passo: 1, dica: 'Passagens por superfícies transparentes e recortes, contadas à parte' },
+  { id: 'escala', nome: 'Resolução do path', min: 0.25, max: 1, passo: 0.05, dica: 'Fração da resolução da tela. 0,5 converge 4x mais rápido' },
+  { id: 'clamp', nome: 'Limite de fireflies', min: 0, max: 100, passo: 1, dica: 'Corta pixels estourados de luz indireta. 0 desliga' },
+  { id: 'tempo_max_s', nome: 'Parar por tempo (s)', min: 0, max: 900, passo: 1, dica: 'Para o quadro neste tempo mesmo sem chegar nas amostras. 0 desliga' },
+];
+
+export class Motor {
+  constructor(cena) {
+    this.cena = cena;
+    this.modo = 'raster';
+    this.config = { amostras: 128, rebatidas: 5, vidro: 8, escala: 0.75, clamp: 10, tempo_max_s: 20, denoise: true };
+    this.tracer = null;
+    this.carregando = null;
+    this.amostras = 0;
+    this.inicio = 0;
+    this.aoProgresso = () => {};
+  }
+
+  get pathDisponivel() { return this.cena.webgpu; }
+
+  async garantirTracer() {
+    if (this.tracer) return this.tracer;
+    if (!this.pathDisponivel) throw new Error('path tracing precisa de WebGPU; este navegador caiu para WebGL2');
+    if (!this.carregando) this.carregando = (async () => {
+      const { WebGPUPathTracer } = await import('/node_modules/three-gpu-pathtracer/src/webgpu/WebGPUPathTracer.js');
+      const t = new WebGPUPathTracer(this.cena.renderer);
+      t.renderDelay = 0; t.fadeDuration = 0; t.minSamples = 1;
+      this.tracer = t;
+      if (this.config.denoise) await this.ligarDenoise(true).catch((e) => console.warn('denoise indisponível', e));
+      return t;
+    })();
+    return this.carregando;
+  }
+
+  async ligarDenoise(on) {
+    this.config.denoise = on;
+    if (!this.tracer) return;
+    if (!on) { this.tracer.setDenoiser(null); return; }
+    const [{ OIDNDenoiser }, oidn] = await Promise.all([
+      import('/node_modules/three-gpu-pathtracer/src/webgpu/denoise/OIDNDenoiser.js'),
+      import('oidn-webgpu'),
+    ]);
+    this.tracer.setDenoiser(new OIDNDenoiser({ initUNetFromURL: oidn.initUNetFromURL, auxWeightsUrl: '/pesos/rt_hdr_alb_nrm_small.tza' }));
+  }
+
+  aplicarConfig(c = {}) {
+    Object.assign(this.config, c);
+    const t = this.tracer; if (!t) return;
+    t.maxSamples = this.config.amostras;
+    t.maxBounces = this.config.rebatidas;
+    t.maxTransparentBounces = this.config.vidro;
+    t.renderScale = this.config.escala;
+    t.clampIndirect = this.config.clamp || 0;
+    t.reset(); this.reiniciarContagem();
+  }
+
+  reiniciarContagem() { this.amostras = 0; this.inicio = performance.now(); }
+
+  async definirModo(m) {
+    if (m === 'path') {
+      await this.garantirTracer();
+      this.aplicarConfig();
+      await this.tracer.setScene(this.cena.cena, this.cena.cameraAtiva);
+      this.reiniciarContagem();
+    }
+    this.modo = m;
+    this.cena.sujo = true;
+  }
+
+  /** Avisa o tracer do que mudou (chamado pela app). */
+  async mudou(o = {}) {
+    const t = this.tracer; if (!t || this.modo !== 'path') return;
+    if (o.cena) await t.setScene(this.cena.cena, this.cena.cameraAtiva);
+    if (o.transformacoes) t.updateTransforms();
+    if (o.materiais) t.updateMaterials();
+    if (o.luzes) t.updateLights();
+    if (o.ambiente) t.updateEnvironment();
+    if (o.camera) { t.setCamera(this.cena.cameraAtiva); t.updateCamera(); }
+    this.reiniciarContagem();
+  }
+
+  passo() {
+    const c = this.cena;
+    if (this.modo === 'path' && this.tracer) {
+      const lim = this.config.tempo_max_s;
+      const passou = (performance.now() - this.inicio) / 1000;
+      this.tracer.pause = !!(lim && passou > lim);
+      const pronto = this.tracer.complete || this.tracer.pause;
+      this.tracer.renderSample();
+      if (!pronto) this.amostras = Math.min(this.amostras + 1, this.config.amostras);
+      this.aoProgresso({ amostras: this.amostras, alvo: this.config.amostras, segundos: passou, completo: this.tracer.complete || this.tracer.pause });
+      return;
+    }
+    if (c.sujo || c.controles.autoRotate || c.controles.enableDamping) {
+      c.controles.update();
+      c.desenharRaster(true);
+      c.sujo = false;
+    }
+  }
+
+  /**
+   * Renderiza um quadro final em PNG (sem ajudantes) na resolução pedida.
+   * No path tracing, acumula até as amostras ou o tempo do preset.
+   */
+  async capturar({ largura = 1280, altura, camera = 'shot', ajudantes = false, motor } = {}) {
+    const c = this.cena;
+    const usar = motor || this.modo;
+    const antes = { shot: c.usarCameraShot, w: c.canvas.width, h: c.canvas.height, pr: c.renderer.getPixelRatio() };
+    c.usarCameraShot = camera === 'shot';
+    const cam = c.cameraAtiva;
+    const asp = cam === c.cameraShot ? 16 / 9 : c.canvas.clientWidth / c.canvas.clientHeight;
+    altura = altura || Math.round(largura / asp);
+    c.capturando = true;
+    c.renderer.setPixelRatio(1);
+    c.renderer.setSize(largura, altura, false);
+    const aspAntes = cam.aspect; cam.aspect = largura / altura; cam.updateProjectionMatrix();
+    let blob;
+    try {
+      if (usar === 'path' && this.pathDisponivel) {
+        await this.garantirTracer();
+        this.aplicarConfig();
+        await this.tracer.setScene(c.cena, cam);
+        this.tracer.renderScale = 1;
+        const lim = (this.config.tempo_max_s || 600) * 1000, t0 = performance.now();
+        while (!this.tracer.complete && performance.now() - t0 < lim) {
+          this.tracer.renderSample();
+          await new Promise((r) => requestAnimationFrame(r));
+        }
+        this.tracer.renderSample();
+        blob = await paraBlob(c.canvas);
+      } else {
+        c.desenharRaster(ajudantes);
+        blob = await paraBlob(c.canvas);
+      }
+    } finally {
+      cam.aspect = aspAntes; cam.updateProjectionMatrix();
+      c.renderer.setPixelRatio(antes.pr);
+      c.capturando = false;
+      c.usarCameraShot = antes.shot;
+      c.redimensionar();
+      if (this.tracer && this.modo === 'path') { this.aplicarConfig(); await this.tracer.setScene(c.cena, c.cameraAtiva); }
+      c.sujo = true;
+    }
+    return blob;
+  }
+}
+
+/** toBlob tira a cópia do canvas na hora da chamada, antes do navegador apresentar o quadro. */
+function paraBlob(canvas) {
+  return new Promise((ok, falha) => canvas.toBlob((b) => (b ? ok(b) : falha(new Error('canvas vazio'))), 'image/png'));
+}
+
+export async function blobParaBase64(blob) {
+  const buf = new Uint8Array(await blob.arrayBuffer());
+  let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return btoa(s);
+}

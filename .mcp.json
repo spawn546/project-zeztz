@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "estudio": {
+      "command": "D:/Estudio-3D/target/release/estudio.exe",
+      "args": ["mcp"]
+    }
+  }
+}

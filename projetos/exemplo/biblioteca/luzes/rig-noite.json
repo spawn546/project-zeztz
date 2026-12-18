@@ -1,0 +1,13 @@
+{
+  "id": "rig-noite",
+  "tipo": "rig_luz",
+  "versao": 1,
+  "descricao": "Noite de hangar: key quente de spot, fill frio de área, rim de recorte e céu escuro.",
+  "ambiente": { "ceu": "#2b3240", "horizonte": "#1a1c22", "chao": "#0e0f11", "intensidade": 0.35 },
+  "luzes": [
+    { "nome": "Key", "tipo": "spot", "pos": [-3, 4.5, 4], "alvo": [0, 1, 0], "intensidade": 160, "cor": "#ffd6a8", "angulo": 34, "suavidade": 0.5, "raio": 0.35, "sombra": true },
+    { "nome": "Fill", "tipo": "area", "pos": [4, 2.5, 3], "alvo": [0, 1, 0], "largura": 2, "altura": 1, "intensidade": 5, "cor": "#a8c8ff" },
+    { "nome": "Rim", "tipo": "spot", "pos": [1, 4.2, -4], "alvo": [0, 1.2, 0], "intensidade": 220, "cor": "#ffffff", "angulo": 24, "suavidade": 0.3, "raio": 0.15, "sombra": true },
+    { "nome": "Luminária", "tipo": "ponto", "pos": [-5, 5, -6], "intensidade": 30, "cor": "#ffbf7a", "alcance": 12 }
+  ]
+}
