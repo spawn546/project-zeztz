@@ -348,6 +348,8 @@ function statusClaude() {
   const aplicando = estado.tickets.find((t) => t.status === 'aplicando');
   const aguardando = estado.tickets.filter((t) => t.status === 'aguardando').length;
   $('#status-claude').classList.toggle('ativo', !!aplicando);
+  $('#status-claude').classList.toggle('off', !estado.conectado);
+  $('#status-claude').setAttribute('role', estado.conectado ? '' : 'alert');
   $('#status-texto').textContent = !estado.conectado ? 'servidor desconectado' : aplicando ? `Claude: ticket ${aplicando.id}` : aguardando ? `${aguardando} aguardando você` : abertos.length ? `${abertos.length} aberto(s)` : 'em dia';
   $('#status-claude').dataset.dica = `${abertos.length} ticket(s) aberto(s), ${aguardando} aguardando sua aprovação. Clique para abrir a Revisão.`;
 }
@@ -463,8 +465,13 @@ const ctx = {
 
 // ---------------- teclado ----------------
 function teclado(e) {
-  if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (e.target.closest('input, textarea, select, [contenteditable], [role=menu], #camada-tour')) return;
   const k = e.key.toLowerCase();
+  // com foco num botão, Espaço e Enter ativam o botão e Delete não apaga a seleção às cegas
+  if (e.target.closest('button, a, [role=button], [role=menuitem], [role=separator]') && [' ', 'enter', 'delete'].includes(k)) return;
+  // durante o render só valem Esc e F1: o resto mexeria no quadro e na cena que estão sendo capturados
+  if (estado.renderRodando && !['escape', 'f1'].includes(k)) return;
+  if (e.key === '?' ) { e.preventDefault(); abrirAtalhos(); return; }
   if (e.key === 'F1') { e.preventDefault(); abrirTour(estado.area); }
   else if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? refazer() : desfazer(); }
   else if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); refazer(); }
@@ -514,9 +521,9 @@ async function iniciar() {
   $('#motor-raster').onclick = () => definirMotor('raster');
   $('#motor-path').onclick = () => definirMotor('path');
   $('#btn-ajuda').onclick = () => abrirTour(estado.area);
-  $('#btn-render').onclick = () => { trocarArea('render'); ctx.renderizarShot?.({ caminho: estado.shotCaminho }); };
+  // o CTA do topo leva à área Render (com o shot aberto marcado); o disparo é lá, vendo resolução e formatos
+  $('#btn-render').onclick = () => { trocarArea('render'); document.querySelector('#lateral-dir .cta')?.focus(); };
   $('#status-claude').onclick = () => trocarArea('revisao');
-  $('#status-claude').style.cursor = 'pointer';
   addEventListener('keydown', teclado);
   ouvir('quadro', () => { if (cena.pilotando) cena.sincronizarPiloto(); });
   ouvir('tique', () => { if (performance.now() - (atualizarInfo.t || 0) > 120) { atualizarInfo.t = performance.now(); atualizarInfo(); Bandeja.desenharPinos(ctx); } });
@@ -536,6 +543,7 @@ async function iniciar() {
   await carregarCatalogoTexturas();
   await carregarAlturas();
   await carregarProjeto();
+  if (!estado.shots.length) { estadoVazio(); return; }
   await abrirShot(estado.shotCaminho);
   trocarArea(new URLSearchParams(location.search).get('area') || localStorage.getItem('estudio.area') || 'animacao');
   statusClaude();
@@ -543,4 +551,30 @@ async function iniciar() {
   if (primeiraVez() && !new URLSearchParams(location.search).has('semtour')) abrirTour('animacao', { intro: true });
 }
 
-iniciar().catch((e) => { console.error(e); aviso('Falha ao iniciar: ' + e.message, 'erro'); });
+/** Projeto sem shots: em vez de painéis em branco, explica o próximo passo. */
+function estadoVazio() {
+  const pedido = 'Crie o primeiro shot deste projeto: um episódio EP01 com um cenário, um personagem e uma câmera.';
+  $('#vp-sobreposicao').replaceChildren(h('div.vazio-centro',
+    h('h2', 'Este projeto ainda não tem shots'),
+    h('p', 'Um shot é uma tomada: cenário, personagens, luz, câmera e animação. Peça o primeiro a Claude, que monta tudo a partir de receitas.'),
+    h('div.linha', { style: { justifyContent: 'center' } },
+      h('button.cta', { onclick: async () => { await navigator.clipboard?.writeText(pedido).catch(() => {}); aviso('Pedido copiado: cole na conversa com Claude', 'ok'); } }, 'Copiar pedido para Claude'),
+      h('button.tb', { onclick: () => location.reload() }, 'Recarregar'))));
+  statusClaude();
+}
+
+/** Lista de atalhos (tecla ?). */
+function abrirAtalhos() {
+  const camada = $('#camada-tour');
+  if (camada.querySelector('.atalhos')) { camada.replaceChildren(); return; }
+  const L = [['Espaço', 'tocar / pausar'], ['← →', 'quadro anterior / seguinte (Shift: 10)'], ['Home / End', 'início / fim do shot'], ['G R S', 'mover, girar, escalar'], ['F', 'enquadrar a seleção'], ['C', 'câmera do shot'], ['V', 'voar (WASD, Q/E desce e sobe)'], ['K', 'inserir key'], ['Shift+A', 'adicionar à cena'], ['T', 'pedir a Claude (bandeja)'], ['Delete', 'excluir a seleção'], ['Ctrl+Z / Ctrl+Y', 'desfazer / refazer'], ['F1', 'tour da área'], ['?', 'esta lista']];
+  const fechar = () => { camada.replaceChildren(); removeEventListener('keydown', esc, true); };
+  const esc = (e) => { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); e.stopPropagation(); fechar(); } };
+  addEventListener('keydown', esc, true);
+  camada.replaceChildren(h('div.fundo', { onclick: (e) => { if (e.target === e.currentTarget) fechar(); } }, h('div.cartao-tour.atalhos', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Atalhos de teclado', style: { position: 'static' } },
+    h('h2', 'Atalhos'), h('dl', L.map(([k, d]) => [h('dt', h('kbd', k)), h('dd', d)])),
+    h('div.linha', { style: { justifyContent: 'flex-end' } }, h('button.tb', { onclick: fechar }, 'Fechar')))));
+  camada.querySelector('button').focus();
+}
+
+iniciar().catch((e) => { console.error(e); const el = aviso('Falha ao iniciar: ' + e.message, 'erro', { fixo: true, acao: { rotulo: 'Tentar de novo', fazer: () => location.reload() } }); });

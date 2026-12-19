@@ -316,13 +316,31 @@ export function marcha(p, q, inst, instancias) {
     }
   }
 
-  // --- braços: balanço oposto às pernas (bípedes), cotovelo dobrado na corrida
-  const amp = mist('bracos') * mov;
+  // --- braços: balanço oposto às pernas (bípedes), cotovelo dobrado na corrida.
+  // Vida: amplitude varia de passada em passada (ruído lento), antebraço e mão chegam atrasados
+  // (follow-through) e, cansado, o braço abre e perde o ritmo.
+  const tS = q / ctx.fps;
+  const ruido = (k) => Math.sin(tS * 1.31 + k) * 0.6 + Math.sin(tS * 2.73 + k * 2.1) * 0.4;
+  const cans = p.cansaco ?? 0;
+  const amp = mist('bracos') * mov * (1 + 0.14 * ruido(0.5) + 0.2 * cans);
   for (const br of C.bracos) {
     const lado = Math.sign(br.repC.x) || 1;
     br.A.rotation.x += rad(amp) * Math.cos(fase) * lado;
-    br.A.rotation.z += rad(6) * lado * mov;
-    br.B.rotation.x += -rad(mist('cotovelo', 10)) * mov - rad(amp * 0.4) * Math.max(0, Math.sin(fase) * lado);
+    br.A.rotation.z += rad(6 + 9 * cans + 3 * ruido(lado)) * lado * mov;
+    br.B.rotation.x += -rad(mist('cotovelo', 10) * (1 - 0.15 * cans)) * mov - rad(amp * 0.4) * Math.max(0, Math.sin(fase) * lado);
+    br.B.rotation.x += rad(amp * 0.22) * Math.cos(fase - 0.9) * lado * mov; // antebraço atrasado
+    if (br.C) { br.C.rotation.x += rad(14) * Math.cos(fase - 1.6) * lado * mov; br.C.rotation.z += rad(8) * Math.sin(fase - 1.2) * mov; }
+  }
+
+  // --- respiração: peito e ombros sobem no inspirar; mais rápida e funda com o cansaço e parado
+  if (C.bracos.length && p.respirar !== false) {
+    const f = 0.32 + 0.7 * cans + 0.25 * mov;
+    const prof = (0.6 + 1.6 * cans) * (1 - 0.45 * mov);
+    const r = Math.sin(tS * Math.PI * 2 * f);
+    const peito = C.coluna[C.coluna.length - 1];
+    if (peito && peito !== R) peito.rotation.x -= rad(2.4 * prof) * r;
+    for (const br of C.bracos) { const lado = Math.sign(br.repC.x) || 1; const omb = br.A.parent; if (omb && omb !== peito) omb.rotation.z += rad(2.2 * prof) * r * lado; }
+    C.pescoco.forEach((o) => { o.rotation.x += rad(1.4 * prof) * r; });
   }
 
   // --- pernas: IK até o contato travado no chão
@@ -363,8 +381,23 @@ export function marcha(p, q, inst, instancias) {
     const cabPos = C.cabeca.getWorldPosition(new THREE.Vector3());
     const dir = ponto ? ponto.sub(cabPos).normalize() : new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
     let yawC = Math.atan2(dir.x, dir.z), pitC = Math.asin(clamp(-dir.y, -1, 1));
+    // olhadas: janelas [de, ate, alvo] em que a cabeça vira para outro alvo (olhar para trás)
+    for (const [o0, o1, alvoO, pesoO] of p.olhares || []) {
+      if (q < o0 || q > o1) continue;
+      const wO = suave(Math.min(1, (q - o0) / 7, (o1 - q) / 7)) * (pesoO ?? 1);
+      let pO = null;
+      if (Array.isArray(alvoO)) pO = new THREE.Vector3(...alvoO);
+      else if (instancias?.get(alvoO)) { const o = instancias.get(alvoO); pO = o.raiz.getWorldPosition(new THREE.Vector3()); pO.y += (o.receita?.altura || 1) * 0.7; }
+      if (!pO) continue;
+      const dO = pO.sub(cabPos).normalize();
+      let yO = Math.atan2(dO.x, dO.z); let dy = yO - yawC; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+      yawC += dy * wO; pitC += (Math.asin(clamp(-dO.y, -1, 1)) - pitC) * wO;
+    }
     let dyc = yawC - yaw; dyc = Math.atan2(Math.sin(dyc), Math.cos(dyc));
-    yawC = yaw + clamp(dyc, -rad(70), rad(70));
+    // o que passa de 70° o tronco gira (olhar por cima do ombro)
+    const excesso = Math.sign(dyc) * clamp(Math.abs(dyc) - rad(55), 0, rad(50));
+    if (excesso) { const cs = C.coluna.filter((o) => o !== R); cs.forEach((o) => { o.rotation.y += excesso / cs.length; }); raiz.updateMatrixWorld(true); }
+    yawC = yaw + clamp(dyc, -rad(70) - Math.abs(excesso), rad(70) + Math.abs(excesso));
     pitC = clamp(pitC + rad(mist('cabeca')), -rad(40), rad(40));
     const qCab = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitC, yawC, 0, 'YXZ'));
     orientarMundo(C.cabeca, qCab, p.estabilizar_cabeca ?? 0.75);

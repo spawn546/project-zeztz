@@ -79,5 +79,10 @@
       "aa": "TRAA",
       "volumetria": 0
     }
+  },
+  "audio_episodio": {
+    "arquivo": "audio/trilha_v3.wav",
+    "inicio_s": 0,
+    "volume": 0.5
   }
 }

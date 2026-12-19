@@ -234,6 +234,9 @@ export class Cena {
   get cameraAtiva() { return this.usarCameraShot ? this.cameraShot : this.camera; }
 
   limpar() {
+    // guarda as instâncias do shot que sai: o próximo shot com os mesmos assets as reaproveita
+    // (reconstruir e recompilar os materiais custa minutos por troca de shot no render)
+    this._pool = this.shot && !(this.shot.overrides || []).length ? new Map([...this.instancias.values()].filter((i) => i._chave).map((i) => [i._chave, i])) : null;
     const previa = this.previa;
     this.previa = null;
     if (previa?.esqueleto) this.ajudantes.remove(previa.esqueleto);
@@ -253,10 +256,22 @@ export class Cena {
       // usa a cópia congelada da versão travada no shot, se existir
       const receita = (a.versao != null && versoes[a.ref]?.[a.versao]) || assets[a.ref];
       if (!receita) { relatorio.erros.push(`asset ${a.ref} não encontrado`); continue; }
+      const chave = !(shot.overrides || []).length ? [a.nome, a.ref, a.versao ?? '', JSON.stringify(a.escala ?? null)].join('|') : null;
+      const reuso = chave && this._pool?.get(chave);
+      if (reuso && reuso.receita === receita) {
+        reuso.base = { pos: a.pos || [0, 0, 0], rot: a.rot || [0, 0, 0] };
+        reuso.raiz.position.fromArray(reuso.base.pos); reuso.raiz.rotation.set(...reuso.base.rot.map(rad));
+        this.cena.add(reuso.raiz);
+        if (reuso.esqueleto) this.ajudantes.add(reuso.esqueleto);
+        if (reuso.juntas) this.ajudantes.add(reuso.juntas);
+        relatorio.assets[a.nome] = reuso.stats;
+        this.instancias.set(a.nome, reuso);
+        continue;
+      }
       const { grupo, partes, erros, stats, materiais } = construir(receita);
       grupo.name = a.nome;
       grupo.userData = { ...grupo.userData, instancia: a.nome, ref: a.ref };
-      const inst = { nome: a.nome, ref: a.ref, raiz: grupo, partes, materiais, receita, base: { pos: a.pos || [0, 0, 0], rot: a.rot || [0, 0, 0] } };
+      const inst = { nome: a.nome, ref: a.ref, raiz: grupo, partes, materiais, receita, stats, _chave: chave, base: { pos: a.pos || [0, 0, 0], rot: a.rot || [0, 0, 0] } };
       if (receita.rig?.template && rigs[receita.rig.template]) {
         const v = this.aplicarRig(inst, rigs[receita.rig.template]);
         if (v.semOsso.length) relatorio.erros.push(`${a.nome}: peças sem osso ${v.semOsso.join(', ')}`);
@@ -269,6 +284,7 @@ export class Cena {
       this.cena.add(grupo);
       this.instancias.set(a.nome, inst);
     }
+    this._pool = null;
     this.prepararChao();
     // chuva no shot: todos os materiais ganham umidade (poças só no cenário) e os personagens recebem respingos
     this._umidade = new Map();

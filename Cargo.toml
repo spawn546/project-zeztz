@@ -2,7 +2,7 @@
 name = "estudio"
 version = "0.1.0"
 edition = "2021"
-description = "Estúdio 3D: servidor local, CLI e MCP para animação em three.js operada por IA"
+description = "Project Zeztz: servidor local, CLI e MCP para animação em three.js operada por IA"
 
 [[bin]]
 name = "estudio"
@@ -11,7 +11,8 @@ path = "src/main.rs"
 [dependencies]
 axum = { version = "0.8", features = ["ws", "multipart"] }
 tokio = { version = "1", features = ["full"] }
-tower-http = { version = "0.6", features = ["fs", "cors"] }
+tower-http = { version = "0.6", features = ["fs", "cors", "set-header"] }
+tower = { version = "0.5", features = ["util"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 notify = "8"

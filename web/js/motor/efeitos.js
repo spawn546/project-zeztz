@@ -171,7 +171,9 @@ function criarFeixe() {
   const flareImpacto = flare.clone(); flareImpacto.material = flare.material;
   for (const o of [nucleo, halo, flare, flareImpacto]) { o.frustumCulled = false; o.renderOrder = 8; o.userData.atmosfera = true; }
   const luzOrigem = new THREE.PointLight(0x7ff6ff, 0, 18, 2), luzImpacto = new THREE.PointLight(0x7ff6ff, 0, 25, 2);
-  const grupo = new THREE.Group(); grupo.add(nucleo, halo, flare, flareImpacto, luzOrigem, luzImpacto); grupo.userData.atmosfera = true;
+  // as luzes ficam FORA do grupo e sempre visíveis (intensidade 0 quando inativas): ligar/desligar
+  // luz muda a contagem de luzes da cena e força a recompilação de todos os materiais
+  const grupo = new THREE.Group(); grupo.add(nucleo, halo, flare, flareImpacto); grupo.userData.atmosfera = true;
   return { grupo, nucleo, halo, flare, flareImpacto, luzOrigem, luzImpacto, forca, cor };
 }
 
@@ -183,7 +185,7 @@ export function criarEfeitos(cena) {
   const fumaca = sistemaParticulas(160, { tipo: 'fumaca', aditivo: false, cor: '#9aa3ab' });
   const feixe = criarFeixe();
   const relampagoLuz = new THREE.DirectionalLight(0xc8d8ff, 0); relampagoLuz.position.set(-40, 120, -60);
-  grupo.add(faiscas.malha, faiscasFeixe.malha, fumaca.malha, feixe.grupo, relampagoLuz, relampagoLuz.target);
+  grupo.add(faiscas.malha, faiscasFeixe.malha, fumaca.malha, feixe.grupo, feixe.luzOrigem, feixe.luzImpacto, relampagoLuz, relampagoLuz.target);
   cena.cena.add(grupo);
   let ambienteBase = 1;
 
@@ -220,9 +222,9 @@ export function criarEfeitos(cena) {
   function atualizarFeixe(lista, q, instancias, cam) {
     const f = feixe; let ativo = null;
     for (const e of lista) if (q >= (e.de ?? 0) - (e.carga ?? 0) && q <= (e.ate ?? 0) + 6) { ativo = e; break; }
-    if (!ativo) { f.grupo.visible = false; f.forca.value = 0; return null; }
+    if (!ativo) { f.grupo.visible = false; f.forca.value = 0; f.luzOrigem.intensity = 0; f.luzImpacto.intensity = 0; return null; }
     const a = pontoDe(ativo.origem, instancias, ativo.deslocamento_origem), b = pontoDe(ativo.destino, instancias, ativo.deslocamento_destino);
-    if (!a || !b) { f.grupo.visible = false; return null; }
+    if (!a || !b) { f.grupo.visible = false; f.luzOrigem.intensity = 0; f.luzImpacto.intensity = 0; return null; }
     f.grupo.visible = true; f.cor.value.set(ativo.cor || '#7ff6ff');
     f.luzOrigem.color.set(ativo.cor || '#7ff6ff'); f.luzImpacto.color.set(ativo.cor || '#7ff6ff');
     const de = ativo.de ?? 0, ate = ativo.ate ?? de + 12, carga = ativo.carga ?? 0;
@@ -254,7 +256,6 @@ export function criarEfeitos(cena) {
       const r = relampagoEm(shot?.ambiente?.raios, q);
       U.relampago.value = r;
       relampagoLuz.intensity = r * (shot?.ambiente?.forca_relampago ?? 2.5);
-      relampagoLuz.visible = r > 0.001;
       if ('environmentIntensity' in cena.cena) cena.cena.environmentIntensity = ambienteBase * (1 + r * 1.5);
       const efs = shot?.efeitos || [];
       const fx = atualizarFeixe(efs.filter((e) => e.tipo === 'feixe'), q, instancias, cam);
@@ -264,7 +265,6 @@ export function criarEfeitos(cena) {
       emitir(faiscas, lf, q, fps, instancias);
       emitir(faiscasFeixe, lfx, q, fps, instancias);
       emitir(fumaca, efs.filter((e) => e.tipo === 'fumaca'), q, fps, instancias);
-      grupo.visible = true;
     },
   };
 }

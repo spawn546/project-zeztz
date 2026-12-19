@@ -23,6 +23,7 @@ use std::{
 };
 use tokio::sync::{broadcast, oneshot};
 use tower_http::services::{ServeDir, ServeFile};
+use tower_http::set_header::SetResponseHeaderLayer;
 
 pub struct Estado {
     pub raiz: PathBuf,
@@ -57,7 +58,11 @@ pub async fn servir(porta: u16, projeto: &str) -> Result<()> {
     vigiar(estado.clone())?;
 
     let web = raiz.join("web");
-    let estatico = ServeDir::new(&web).fallback(ServeFile::new(web.join("index.html")));
+    // no-cache: o navegador revalida JS/CSS a cada carga (ETag/Last-Modified), então código novo
+    // aparece num reload comum, sem precisar de recarga forçada
+    let estatico = tower::ServiceBuilder::new()
+        .layer(SetResponseHeaderLayer::overriding(axum::http::header::CACHE_CONTROL, axum::http::HeaderValue::from_static("no-cache")))
+        .service(ServeDir::new(&web).fallback(ServeFile::new(web.join("index.html"))));
     let app = Router::new()
         .route("/api/saude", get(saude))
         .route("/api/projeto", get(projeto_info))
@@ -81,7 +86,7 @@ pub async fn servir(porta: u16, projeto: &str) -> Result<()> {
 
     let end = format!("127.0.0.1:{porta}");
     let ouvinte = tokio::net::TcpListener::bind(&end).await?;
-    println!("Estúdio em http://{end}  ·  projeto {}  ·  ffmpeg {}", projeto.display(), estado.ffmpeg.display());
+    println!("Project Zeztz em http://{end}  ·  projeto {}  ·  ffmpeg {}", projeto.display(), estado.ffmpeg.display());
     axum::serve(ouvinte, app).await?;
     Ok(())
 }

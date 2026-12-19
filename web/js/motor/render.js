@@ -193,9 +193,18 @@ export class Motor {
         this.tracer.renderSample();
         blob = await paraBlob(c.canvas);
       } else {
-        c.desenharRaster(ajudantes);
-        if (c.posLigado) { await new Promise((r) => requestAnimationFrame(r)); c.desenharRaster(ajudantes); }
-        blob = await paraBlob(c.canvas);
+        // o 1º quadro depois de abrir um shot compila pipelines e o toBlob desse quadro pode se perder:
+        // espera a GPU, redesenha e tenta de novo
+        for (let tent = 1; ; tent++) {
+          c.desenharRaster(ajudantes);
+          if (c.posLigado) { await new Promise((r) => requestAnimationFrame(r)); c.desenharRaster(ajudantes); }
+          try { blob = await paraBlob(c.canvas); break; } catch (err) {
+            console.warn('[captura] tentativa', tent, err.message);
+            if (tent >= 4) throw err;
+            const gpu = c.renderer.backend?.device?.queue.onSubmittedWorkDone?.();
+            await Promise.race([gpu, new Promise((r) => setTimeout(r, 5000))]);
+          }
+        }
       }
     } finally {
       cam.aspect = aspAntes; cam.updateProjectionMatrix();
@@ -212,9 +221,13 @@ export class Motor {
 }
 
 /** toBlob tira a cópia do canvas na hora da chamada, antes do navegador apresentar o quadro. */
-function paraBlob(canvas) {
-  return new Promise((ok, falha) => canvas.toBlob((b) => (b ? ok(b) : falha(new Error('canvas vazio'))), 'image/png'));
+function paraBlob(canvas, limite = 8000) {
+  return new Promise((ok, falha) => {
+    const t = setTimeout(() => falha(new Error('toBlob sem resposta')), limite);
+    canvas.toBlob((b) => { clearTimeout(t); b ? ok(b) : falha(new Error('canvas vazio')); }, 'image/png');
+  });
 }
+
 
 export async function blobParaBase64(blob) {
   const buf = new Uint8Array(await blob.arrayBuffer());

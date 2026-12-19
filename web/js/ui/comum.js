@@ -64,14 +64,23 @@ export function secao(titulo, extra, ...corpo) {
   return h('section.sec', h('div.cab', h('h2', titulo), extra), ...corpo);
 }
 
-export function aviso(msg, tipo = '') {
+export function aviso(msg, tipo = '', { fixo = false, acao } = {}) {
   const pilha = document.getElementById('avisos');
   // mesmo texto seguido não repete; no máximo 4 na tela
-  if (pilha.lastElementChild?.textContent === String(msg)) return;
+  if (pilha.lastElementChild?.firstChild?.textContent === String(msg)) return;
   while (pilha.childElementCount >= 4) pilha.firstElementChild.remove();
-  const el = h('div.aviso-item' + (tipo ? '.' + tipo : ''), msg);
+  const fechar = () => el.remove();
+  const el = h('div.aviso-item' + (tipo ? '.' + tipo : ''), { role: tipo === 'erro' ? 'alert' : 'status' },
+    h('span', String(msg)),
+    acao && h('button.tb.peq', { onclick: () => { acao.fazer(); fechar(); } }, acao.rotulo),
+    h('button.aviso-x', { 'aria-label': 'Fechar aviso', onclick: fechar }, '×'));
   pilha.append(el);
-  setTimeout(() => el.remove(), tipo === 'erro' ? 9000 : 4000);
+  if (fixo) return el;
+  // pausa enquanto o mouse está em cima, para dar tempo de ler
+  let resta = tipo === 'erro' ? 9000 : 4500, t0 = Date.now(), timer = setTimeout(fechar, resta);
+  el.onmouseenter = () => { clearTimeout(timer); resta -= Date.now() - t0; };
+  el.onmouseleave = () => { t0 = Date.now(); timer = setTimeout(fechar, Math.max(1500, resta)); };
+  return el;
 }
 
 // ---------- dicas (tooltip próprio, numa camada fixa: nunca é cortado por overflow) ----------

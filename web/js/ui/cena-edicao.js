@@ -99,11 +99,11 @@ export function menuAdicionar(ctx, botao) {
   const existente = document.getElementById('menu-adicionar');
   if (existente) { existente.remove(); return; }
   const r = botao.getBoundingClientRect();
-  const fechar = () => { menu.remove(); removeEventListener('pointerdown', fora, true); };
-  const fora = (e) => { if (!menu.contains(e.target) && e.target !== botao) fechar(); };
-  const item = (rot, dica, fn, icone) => h('button.item-menu', { dica, onclick: () => { fechar(); fn(); } }, icone && h('span.icone-menu', { html: icone }), rot);
+  const fechar = (devolver = true) => { menu.remove(); removeEventListener('pointerdown', fora, true); if (devolver) botao?.focus(); };
+  const fora = (e) => { if (!menu.contains(e.target) && e.target !== botao) fechar(false); };
+  const item = (rot, dica, fn, icone) => h('button.item-menu', { role: 'menuitem', tabindex: '-1', dica, onclick: () => { fechar(false); fn(); } }, icone && h('span.icone-menu', { html: icone }), rot);
   const lib = Object.entries(ctx.estado.assets).filter(([, a]) => a.tipo !== 'personagem' || true);
-  const menu = h('div.menu#menu-adicionar', { role: 'menu', style: { left: r.left + 'px', top: r.bottom + 6 + 'px' } },
+  const menu = h('div.menu#menu-adicionar', { role: 'menu', 'aria-label': 'Adicionar à cena', style: { left: r.left + 'px', top: r.bottom + 6 + 'px' } },
     h('div.menu-grupo', 'Luz'),
     h('div.menu-grade', LUZES.map((l) => item(l.nome, l.dica, () => adicionarLuz(ctx, l.tipo), ICONES[l.tipo]))),
     h('div.menu-grupo', 'Forma rápida'),
@@ -113,6 +113,19 @@ export function menuAdicionar(ctx, botao) {
   document.body.append(menu);
   const m = menu.getBoundingClientRect();
   if (m.right > innerWidth - 8) menu.style.left = innerWidth - m.width - 8 + 'px';
+  // teclado: foco entra no menu, setas navegam, Esc fecha e devolve o foco ao botão
+  const itens = [...menu.querySelectorAll('[role=menuitem]')];
+  const focar = (i) => itens[(i + itens.length) % itens.length]?.focus();
+  menu.addEventListener('keydown', (e) => {
+    const i = itens.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); focar(i + 1); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); focar(i - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); focar(0); }
+    else if (e.key === 'End') { e.preventDefault(); focar(-1); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fechar(); }
+    else if (e.key === 'Tab') fechar(false);
+  });
+  focar(0);
   setTimeout(() => addEventListener('pointerdown', fora, true));
 }
 

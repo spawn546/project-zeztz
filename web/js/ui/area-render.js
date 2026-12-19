@@ -16,7 +16,12 @@ export default {
     const marcados = new Set([estado.shotCaminho]);
     const fila = ctx.estado.filaRender ||= [];
     const log = ctx.estado.logRender ||= [];
-    let shotsInfo = {}, rodando = !!estado.renderRodando, cancelar = false;
+    let shotsInfo = {}, rodando = !!estado.renderRodando;
+    // cancelar mora no estado: sobrevive a sair e voltar da área enquanto o loop antigo continua
+    const relSaida = (p) => { const r = p.replace(/\\/g, '/'); const i = r.lastIndexOf('saidas/'); return i >= 0 ? r.slice(i) : r; };
+    const cancelado = () => !!estado.cancelarRender;
+    const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+    const dur = (ms) => { const s = Math.round(ms / 1000); return s >= 3600 ? `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}` : s >= 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}` : `${s} s`; };
     const salvarCfg = () => localStorage.setItem('estudio.render', JSON.stringify(cfg));
     const escrever = (msg) => { log.push(`${new Date().toLocaleTimeString('pt-BR')} ${msg}`); if (log.length > 300) log.shift(); desenharBaixo(); };
 
@@ -71,22 +76,23 @@ export default {
             h('input', { type: 'checkbox', checked: cfg.glb, onchange: (e) => { cfg.glb = e.target.checked; salvarCfg(); } }), 'Arquivo da animação (GLB)')),
         secaoAudio(),
         secao('Renderizar', null,
-          h('button.cta', { disabled: rodando || !marcados.size, dica: 'Um vídeo por shot marcado, na pasta saidas do projeto', onclick: () => rodarFila(false) }, `Renderizar ${marcados.size} shot(s)`),
+          h('button.cta', { disabled: rodando || !marcados.size, dica: 'Um vídeo por shot marcado, na pasta saidas do projeto', onclick: () => rodarFila(false) }, rodando ? 'Renderizando…' : `Renderizar ${plural(marcados.size, 'shot', 'shots')}`),
           h('button.tb', { disabled: rodando || marcados.size < 2, dica: 'Junta os shots marcados, em ordem, num vídeo só', onclick: () => rodarFila(true) }, 'Montar episódio'),
-          rodando && h('button.tb', { onclick: () => { cancelar = true; } }, 'Cancelar')));
+          rodando && h('button.tb.perigo', { disabled: cancelado(), dica: 'Para no fim do quadro atual; os quadros já feitos ficam na pasta do job', onclick: () => { estado.cancelarRender = true; desenhar(); } }, cancelado() ? 'Cancelando…' : 'Cancelar render')));
       desenharBaixo();
     }
 
     function desenharBaixo() {
+      if (estado.area !== 'render') return; // o loop continua em segundo plano sem pisar na timeline das outras áreas
       limpar(baixo,
         h('div', { style: { display: 'flex', flex: 1, minHeight: 0 } },
           h('div', { style: { flex: 1.3, overflowY: 'auto', borderRight: '1px solid var(--borda)' } },
             h('table.tabela', h('thead', h('tr', ['Job', 'Motor', 'Quadros', 'Progresso', 'Saída'].map((x) => h('th', x)))),
               h('tbody', !fila.length ? h('tr', h('td', { colSpan: 5, style: { color: 'var(--fraco)' } }, 'Fila vazia.'))
                 : fila.slice().reverse().map((j) => h('tr',
-                  h('td.mono', j.nome), h('td', j.motor), h('td.mono', `${j.feitos}/${j.total}`),
-                  h('td', h('div.linha', h('div.barra-prog', { style: { flex: 1 } }, h('div', { style: { width: `${(j.feitos / j.total) * 100}%`, background: j.erro ? 'var(--ruim)' : '' } })), h('span.mono', { style: { fontSize: '11px', width: '38px' } }, `${Math.round((j.feitos / j.total) * 100)}%`))),
-                  h('td.mono', { style: { fontSize: '11px', color: j.erro ? 'var(--ruim)' : 'var(--texto2)' } }, j.erro || (j.saidas || []).map((s) => s.arquivo.split(/[\\/]/).pop()).join(', ') || j.status)))))),
+                  h('td.mono', j.nome), h('td', j.motor), h('td.mono', `${j.feitos}/${j.total}`, j.eta && h('div', { style: { fontSize: '10.5px', color: 'var(--fraco)' } }, j.eta)),
+                  h('td', h('div.linha', h('div.barra-prog' + (j.status === 'codificando' ? '.indeterminada' : ''), { style: { flex: 1 } }, h('div', { style: { width: `${(j.feitos / j.total) * 100}%`, background: j.erro ? 'var(--ruim)' : '' } })), h('span.mono', { style: { fontSize: '11px', width: '38px' } }, `${Math.round((j.feitos / j.total) * 100)}%`))),
+                  h('td.mono', { style: { fontSize: '11px', color: j.erro ? 'var(--ruim)' : 'var(--texto2)' } }, j.erro || (j.saidas?.length ? j.saidas.map((s) => h('a', { href: `/api/arquivo?caminho=${encodeURIComponent(relSaida(s.arquivo))}`, target: '_blank', style: { color: 'var(--sel)', marginRight: '8px' } }, s.arquivo.split(/[\\/]/).pop())) : j.status === 'codificando' ? 'codificando vídeo…' : j.status))))))),
           h('div', { style: { flex: 1, overflowY: 'auto', padding: '8px 12px', fontFamily: 'var(--mono)', fontSize: '11px', color: 'var(--texto2)', lineHeight: 1.6 } },
             log.length ? log.slice(-80).map((l) => h('div', l)) : h('div', { style: { color: 'var(--fraco)' } }, 'Log do render aparece aqui.'))));
       const l = baixo.querySelector('div > div:last-child'); if (l) l.scrollTop = l.scrollHeight;
@@ -109,11 +115,17 @@ export default {
       const qAntes = estado.quadro;
       let n = inicioN;
       for (let q = ini; q <= fim; q += passo) {
-        if (cancelar) throw new Error('cancelado');
+        if (cancelado()) throw new Error('cancelado por você');
         ctx.irQuadro(q);
+        const tc = performance.now();
         const blob = await motor.capturar({ largura: w, camera: 'shot', motor: m });
+        const te = performance.now();
         await api.enviarQuadro(nome, n++, blob);
+        console.debug('[render]', s.id, q, 'captura', Math.round(te - tc), 'envio', Math.round(performance.now() - te));
         item.feitos++;
+        const porQ = (performance.now() - t0) / item.feitos;
+        item.eta = `${dur(performance.now() - t0)} · ${(porQ / 1000).toFixed(1)} s/quadro · faltam ~${dur(porQ * (item.total - item.feitos))}`;
+        document.title = `${Math.round((item.feitos / item.total) * 100)}% · ${s.id} · Project Zeztz`;
         if (item.feitos % 12 === 0 || item.feitos === item.total) { escrever(`${s.id}: ${item.feitos}/${item.total} · ${((performance.now() - t0) / item.feitos / 1000).toFixed(2)} s/quadro`); }
         else desenharBaixo();
       }
@@ -136,8 +148,16 @@ export default {
     }
 
     async function rodarFila(montar) {
-      if (rodando) return; rodando = estado.renderRodando = true; cancelar = false; desenhar();
+      if (rodando) { aviso('Já existe um render em andamento', 'erro'); return []; }
+      rodando = estado.renderRodando = true; estado.cancelarRender = false; desenhar();
+      const segurar = (e) => { e.preventDefault(); e.returnValue = ''; };
+      addEventListener('beforeunload', segurar);
+      document.body.classList.add('renderizando');
+      const tituloAntes = 'Project Zeztz';
       const caminhoAntes = estado.shotCaminho;
+      // a câmera do shot fica ligada o job inteiro: alternar viewport/shot a cada quadro liga e
+      // desliga o pós-processo e recompila o pipeline (dezenas de segundos por quadro)
+      const camAntes = ctx.cena.usarCameraShot; ctx.cena.usarCameraShot = true;
       const resultados = [];
       try {
         const ordem = estado.shots.filter((c) => marcados.has(c));
@@ -153,12 +173,16 @@ export default {
           resultados.push(await finalizar(item, `${s.episodio}_${s.id}`, cfg.passo, sons));
           if (cfg.glb) { const bin = await exportarGLB(ctx.cena, s, { fps: estado.manifesto.fps || 24 }); const g = await api.salvarBinario(`${s.episodio}_${s.id}.glb`, new Blob([bin])); ctx.irQuadro(estado.quadro); escrever(`GLB: ${g.arquivo}`); }
         }
-        aviso('Render concluído: arquivos na pasta saidas do projeto');
+        aviso('Render concluído: arquivos na pasta saidas do projeto', 'ok', { fixo: true });
+        try { if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification('Project Zeztz', { body: 'Render concluído' }); } catch {}
       } catch (e) {
         escrever('erro: ' + e.message); aviso('Render parou: ' + e.message, 'erro');
         const ult = fila[fila.length - 1]; if (ult && ult.status !== 'pronto') ult.erro = e.message;
       } finally {
-        rodando = estado.renderRodando = false;
+        ctx.cena.usarCameraShot = camAntes;
+        rodando = estado.renderRodando = false; estado.cancelarRender = false;
+        removeEventListener('beforeunload', segurar);
+        document.body.classList.remove('renderizando'); document.title = tituloAntes;
         if (estado.shotCaminho !== caminhoAntes) await ctx.abrirShot(caminhoAntes);
         desenhar();
       }
@@ -167,12 +191,13 @@ export default {
 
     ctx.renderizarShot = async (a = {}) => {
       if (a.caminho) { marcados.clear(); marcados.add(a.caminho); }
+      if (a.caminhos) { marcados.clear(); a.caminhos.forEach((c) => marcados.add(c)); }
       if (a.formatos) cfg.formatos = a.formatos;
       if (a.passo) cfg.passo = a.passo;
       if (a.resolucao != null) cfg.res = RESOLUCOES.findIndex((r) => r[2] === a.resolucao || r[0] === a.resolucao) >= 0 ? RESOLUCOES.findIndex((r) => r[2] === a.resolucao || r[0] === a.resolucao) : cfg.res;
       desenhar();
       const r = await rodarFila(!!a.montar);
-      return { ok: true, saidas: r.flatMap((x) => x.saidas || []), log: log.slice(-10) };
+      return { ok: true, saidas: (r || []).flatMap((x) => x.saidas || []), log: log.slice(-10) };
     };
 
     const offs = [ctx.ouvir('arquivo', lerShots)];

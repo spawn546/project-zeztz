@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estúdio</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='3' fill='%23121315' stroke='%23e6e6e3' stroke-width='1.6'/%3E%3Cpath d='M12 6.5 17.5 12 12 17.5 6.5 12z' fill='%23ff8a3d'/%3E%3C/svg%3E">
+<title>Project Zeztz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M11%204.6%208.2%201.4M13%204.6l2.8-3.2%22%20stroke%3D%22%23b9c1cc%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%203.2c4.4%200%207.6%202.9%207.6%207.2v2.9c0%203.4-2.2%206.2-5%207.7H9.4c-2.8-1.5-5-4.3-5-7.7v-2.9c0-4.3%203.2-7.2%207.6-7.2z%22%20fill%3D%22%23121417%22%20stroke%3D%22%23b9c1cc%22%20stroke-width%3D%221.1%22%2F%3E%3Cpath%20d%3D%22M11.3%208.9%205.5%208.3c-.4%202.7.7%205.1%203.2%206.4l2.6-1.7z%22%20fill%3D%22%23e5173a%22%2F%3E%3Cpath%20d%3D%22M12.7%208.9l5.8-.6c.4%202.7-.7%205.1-3.2%206.4l-2.6-1.7z%22%20fill%3D%22%23e5173a%22%2F%3E%3Cpath%20d%3D%22M6.4%209.6l3.6.4M7%2011.6l3%20.6M14%2010l3.6-.4M14%2012.2l3-.6%22%20stroke%3D%22%23ff8a9b%22%20stroke-width%3D%22.5%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M12%203.6v5.6%22%20stroke%3D%22%23b9c1cc%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M10.2%2017.4h3.6M10.7%2018.9h2.6%22%20stroke%3D%22%237d8693%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="/css/estudio.css">
 <script type="importmap">
 {
@@ -30,18 +30,18 @@
 <body>
 <div id="app">
   <header class="topo">
-    <div class="marca"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" stroke="#e6e6e3" stroke-width="1.6"/><path d="M12 6.5 17.5 12 12 17.5 6.5 12z" fill="#ff8a3d"/></svg><span>Estúdio</span></div>
+    <div class="marca" data-dica="Project Zeztz: estúdio 3D operado por IA, código aberto"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 4.6 8.2 1.4M13 4.6l2.8-3.2" stroke="#b9c1cc" stroke-width="1.1" stroke-linecap="round"/><path d="M12 3.2c4.4 0 7.6 2.9 7.6 7.2v2.9c0 3.4-2.2 6.2-5 7.7H9.4c-2.8-1.5-5-4.3-5-7.7v-2.9c0-4.3 3.2-7.2 7.6-7.2z" fill="#121417" stroke="#b9c1cc" stroke-width="1.1"/><path d="M11.3 8.9 5.5 8.3c-.4 2.7.7 5.1 3.2 6.4l2.6-1.7z" fill="#e5173a"/><path d="M12.7 8.9l5.8-.6c.4 2.7-.7 5.1-3.2 6.4l-2.6-1.7z" fill="#e5173a"/><path d="M6.4 9.6l3.6.4M7 11.6l3 .6M14 10l3.6-.4M14 12.2l3-.6" stroke="#ff8a9b" stroke-width=".5" opacity=".8"/><path d="M12 3.6v5.6" stroke="#b9c1cc" stroke-width=".9"/><path d="M10.2 17.4h3.6M10.7 18.9h2.6" stroke="#7d8693" stroke-width=".9" stroke-linecap="round"/></svg><span>Project <b>Zeztz</b></span></div>
     <nav class="trilha mono" id="trilha" aria-label="Local"></nav>
     <nav class="areas" id="areas" aria-label="Áreas de trabalho"></nav>
     <div class="topo-dir">
       <span class="salvo" id="salvo" data-dica="Tudo que você ajusta é salvo no projeto na hora. Ctrl+Z desfaz"></span>
       <div class="tam-fonte" id="tam-fonte" role="group" aria-label="Tamanho do texto dos painéis" data-dica="Tamanho do texto dos painéis"><button data-fonte="12" aria-label="Texto pequeno">A</button><button data-fonte="13" aria-label="Texto normal">A</button><button data-fonte="15" aria-label="Texto grande">A</button></div>
-      <div class="status-claude" id="status-claude" data-dica="Tickets abertos e o que Claude está fazendo"><span class="ponto"></span><span id="status-texto">conectando</span></div>
-      <div class="alternador" role="group" aria-label="Motor do preview">
+      <button class="status-claude" id="status-claude" data-dica="Tickets abertos e o que Claude está fazendo"><span class="ponto"></span><span id="status-texto">conectando</span></button>
+      <div class="alternador" role="group" aria-label="Motor do preview" data-dica="Só muda o que você vê agora. O motor do render final fica na área Luz"><span class="alt-rotulo">Preview</span>
         <button id="motor-raster" data-dica="Preview rápido por rasterização">Raster</button>
         <button id="motor-path" data-lado="esq" data-dica="Luz física por path tracing (WebGPU), refinando aos poucos">Path tracing</button>
       </div>
-      <button class="cta" id="btn-render" data-lado="esq" data-dica="Manda o shot para a fila com o preset do shot">Renderizar shot</button>
+      <button class="cta" id="btn-render" data-lado="esq" data-dica="Abre a área Render com este shot marcado: escolha resolução e formatos e renderize">Renderizar</button>
       <button class="tb" id="btn-ajuda" data-lado="esq" data-dica="Rever o tour da interface (F1)">Ajuda</button>
     </div>
   </header>
@@ -50,7 +50,7 @@
     <main class="centro">
       <div class="barra-ferramentas" id="barra-viewport"></div>
       <div class="viewport" id="viewport">
-        <canvas id="tela"></canvas>
+        <canvas id="tela" role="img" aria-label="Viewport 3D do shot"></canvas>
         <div class="vp-info mono" id="vp-info"></div>
         <div class="vp-sobreposicao" id="vp-sobreposicao"></div>
       </div>

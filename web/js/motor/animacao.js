@@ -121,6 +121,34 @@ Object.assign(PROCEDURAIS, {
   /** IK de braço até um ponto ou objeto. */
   alcancar,
 
+  /**
+   * Prender: a instância (alvo) passa a seguir um osso de outra (em: "inst.osso") a partir de `de`.
+   * deslocamento em metros no espaço do osso; mirar: "inst" | "inst.osso" | [x,y,z] aponta o +Z do
+   * objeto para lá (arma). Antes de `de` o objeto fica onde a base o pôs.
+   */
+  prender(p, q, alvo, instancias) {
+    if (q < (p.de ?? 0) || (p.ate != null && q > p.ate)) return;
+    const [n, os] = (p.em || '').split('.');
+    const dono = instancias?.get(n); if (!dono) return;
+    const osso = os ? dono.ossos?.get(os) : dono.raiz; if (!osso) return;
+    dono.raiz.updateMatrixWorld(true);
+    const pos = osso.localToWorld(new THREE.Vector3(...(p.deslocamento || [0, 0, 0])));
+    const r = alvo.raiz;
+    r.position.copy(pos);
+    let mira = null;
+    if (Array.isArray(p.mirar)) mira = new THREE.Vector3(...p.mirar);
+    else if (typeof p.mirar === 'string') {
+      const [mn, mo] = p.mirar.split('.'); const mi = instancias.get(mn);
+      const mobj = mi && (mo ? mi.ossos?.get(mo) : mi.raiz);
+      if (mobj) { mi.raiz.updateMatrixWorld(true); mira = mobj.getWorldPosition(new THREE.Vector3()); }
+    }
+    if (mira) {
+      const m = new THREE.Matrix4().lookAt(mira, pos, new THREE.Vector3(0, 1, 0));
+      r.quaternion.setFromRotationMatrix(m);
+    } else r.quaternion.copy(osso.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map(rad))));
+    r.updateMatrixWorld(true);
+  },
+
   /** Corrida: ciclo curto, passada e braços maiores, tronco inclinado, fase aérea. */
   correr(p, q, alvo) {
     const peso = rampa(q, p.de, p.ate, p.entrada || 6);
@@ -196,6 +224,7 @@ Object.assign(PROCEDURAIS, {
 export const PADROES_PROCEDURAL = {
   marcha: { caminho: [[0, 0], [0, 10]], velocidade: [[0, 0], [12, 1.5]], andaduras: [[0, 'passo']], transicao: 10 },
   alcancar: { cadeia: 'braco_dir', ponto: [0.3, 1.2, 0.4], entrada: 8 },
+  prender: { em: 'runner.mao_dir', deslocamento: [0, 0, 0], mirar: null },
   andar: { ciclo: 24, passada: 28, balanco: 18, quique: 0.02 },
   correr: { ciclo: 14, passada: 45, balanco: 40, inclinacao: 12, quique: 0.05 },
   pular: { altura: 0.4, agachar: 0.35 },

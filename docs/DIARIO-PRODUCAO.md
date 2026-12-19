@@ -44,3 +44,15 @@ Peças finas de metal (pilar, corrimão) subdividiam até o teto porque o crité
 
 ## 29. Personagens v1 muito abaixo da referência
 Placas planas posicionadas à mão não assentavam no corpo (flutuavam ou sumiam dentro do loft) e o mesmo erro se repetiu várias vezes. **Mudança estrutural:** primitiva `casca` (recorte da superfície do próprio loft com espessura, chanfro, cantos cortados e facetas), além de `placa` (contorno extrudado com chanfro e curvatura), `loft` (seções superelípticas ao longo de spline) e `feixe` (fibras musculares em fuso). O tigre v2 usa a mesma superfície para o núcleo muscular e para a armadura, então o encaixe é exato.
+
+## 30. Olhos do tigre enterrados na própria cabeça
+O canto da superelipse jogava os olhos para o topo e o focinho e a primeira ruga os cobriam (confirmado com Box3). **Lição:** peça de rosto se posiciona pela superfície e se valida por oclusão a partir da câmera, não só por coordenada. **Melhoria sugerida:** checagem automática "peça visível de frente/3-4" no validador.
+
+## 31. Navegação travava perto dos objetos
+O zoom do OrbitControls é proporcional à distância até o alvo da órbita, não até o que está sob o cursor; perto do tigre com o alvo longe, cada passo pulava metros, e o voo começava rápido demais. **Correção:** navegacao.js com profundidade real (raycast nas malhas + marcha analítica no terreno, que tem 1,3 M de triângulos e custava 200 ms por raio).
+
+## 32. Render a 17 s por quadro: recompilação de todos os materiais
+Ligar/desligar luzes (`visible`) muda a contagem de luzes e recompila todos os pipelines; o relâmpago e o feixe faziam isso a cada quadro. Também alternar câmera do viewport ↔ câmera do shot em cada captura liga e desliga o pós-processo. **Correção:** luzes de efeito sempre presentes com intensidade 0; câmera do shot fixa durante o job. **Restante:** `canvas.toBlob` em PNG custa ~1 s a 720p. **Melhoria sugerida:** ler os pixels pela GPU e mandar RGBA cru para o servidor codificar (Rust/ffmpeg via pipe).
+
+## 33. Desaceleração que nunca chega a zero
+Rampa de velocidade em função da distância (v → 0 quando s → alvo) é um paradoxo de Zenão: o tigre nunca chegava ao ponto do rugido. **Correção:** velocidade mínima na aproximação. **Lição:** simular sempre com piso de velocidade.

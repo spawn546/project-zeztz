@@ -1,4 +1,4 @@
-//! Estúdio 3D: servidor local, CLI e servidor MCP.
+//! Project Zeztz: servidor local, CLI e servidor MCP do estúdio 3D.
 //!
 //! Uso:
 //!   estudio servir [--porta 7878] [--projeto projetos/exemplo]

@@ -103,20 +103,20 @@ export function criarTimeline(ctx, raiz) {
     g.clearRect(0, 0, W, H);
     const E = escala();
     // régua
-    g.fillStyle = '#16171a'; g.fillRect(0, 0, W, REGUA);
+    g.fillStyle = '#121417'; g.fillRect(0, 0, W, REGUA);
     g.font = '11px "Geist Mono", monospace'; g.textBaseline = 'middle';
     const passo = Math.max(1, Math.ceil((E.fim - E.ini) / (W / 60) / 12) * 12);
     for (let q = E.ini; q <= E.fim; q += passo / 2) {
       const x = E.x(q), grande = (q - E.ini) % passo === 0;
-      g.strokeStyle = grande ? '#3a3d44' : '#26282c'; g.beginPath(); g.moveTo(x, grande ? 12 : 18); g.lineTo(x, H); g.stroke();
-      if (grande) { g.fillStyle = '#9a9ca3'; g.fillText(String(q), x + 3, 8); }
+      g.strokeStyle = grande ? '#4a515c' : '#30353d'; g.beginPath(); g.moveTo(x, grande ? 12 : 18); g.lineTo(x, H); g.stroke();
+      if (grande) { g.fillStyle = '#9a9ca3'; const fpsR = estado.manifesto?.fps || 24; g.fillText(`${q}  ${(q / fpsR).toFixed(1)}s`, x + 3, 8); }
     }
     for (const m of s.marcadores || []) { const x = E.x(m.q); g.fillStyle = '#9ac7ff'; g.beginPath(); g.moveTo(x - 4, 14); g.lineTo(x + 4, 14); g.lineTo(x, 22); g.fill(); }
     if (modo === 'dope') {
       ls.forEach((l, k) => {
         const y = REGUA + k * LINHA + LINHA / 2;
-        if (k === trilhaSel) { g.fillStyle = '#15283c'; g.fillRect(0, y - LINHA / 2, W, LINHA); }
-        g.strokeStyle = '#1f2024'; g.beginPath(); g.moveTo(0, y + LINHA / 2); g.lineTo(W, y + LINHA / 2); g.stroke();
+        if (k === trilhaSel) { g.fillStyle = '#0e2a1e'; g.fillRect(0, y - LINHA / 2, W, LINHA); }
+        g.strokeStyle = '#23272d'; g.beginPath(); g.moveTo(0, y + LINHA / 2); g.lineTo(W, y + LINHA / 2); g.stroke();
         const apagado = (l.tipo === 'trilha' ? l.t.mudo : l.p.mudo) || s.camadas?.[l.camada]?.mudo;
         g.globalAlpha = apagado ? 0.3 : 1;
         if (l.tipo === 'proc') {
@@ -128,7 +128,7 @@ export function criarTimeline(ctx, raiz) {
           for (let i = 0; i + 1 < keys.length; i++) { g.strokeStyle = COR_CAMADA[l.camada] + '55'; g.beginPath(); g.moveTo(E.x(keys[i].q), y); g.lineTo(E.x(keys[i + 1].q), y); g.stroke(); }
           keys.forEach((kk, ki) => {
             const x = E.x(kk.q), sel = keySel && keySel.linha === k && keySel.key === ki;
-            g.fillStyle = sel ? '#5aa9ff' : COR_CAMADA[l.camada];
+            g.fillStyle = sel ? '#ffffff' : COR_CAMADA[l.camada];
             g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + 6, y); g.lineTo(x, y + 6); g.lineTo(x - 6, y); g.closePath(); g.fill();
             if (l.t.travada) { g.strokeStyle = '#0c0d0f'; g.stroke(); }
           });
@@ -138,8 +138,8 @@ export function criarTimeline(ctx, raiz) {
     } else desenharCurvas(g, ls[trilhaSel], E, W, H);
     // cabeça de leitura
     const xq = E.x(estado.quadro);
-    g.strokeStyle = '#5aa9ff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(xq, 0); g.lineTo(xq, H); g.stroke(); g.lineWidth = 1;
-    g.fillStyle = '#5aa9ff'; g.fillRect(xq - 14, 2, 28, 16); g.fillStyle = '#06121f'; g.textAlign = 'center'; g.fillText(String(estado.quadro), xq, 10); g.textAlign = 'left';
+    g.strokeStyle = '#ff3355'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(xq, 0); g.lineTo(xq, H); g.stroke(); g.lineWidth = 1;
+    g.fillStyle = '#ff3355'; g.fillRect(xq - 17, 2, 34, 16); g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.fillText(String(estado.quadro), xq, 10); g.textAlign = 'left';
   }
 
   let faixa = null;
@@ -153,13 +153,13 @@ export function criarTimeline(ctx, raiz) {
     const pad = (mx - mn) * 0.12; mn -= pad; mx += pad;
     const y = (v) => REGUA + 8 + (1 - (v - mn) / (mx - mn)) * (H - REGUA - 16);
     faixa = { mn, mx, y, yinv: (py) => mn + (1 - (py - REGUA - 8) / (H - REGUA - 16)) * (mx - mn) };
-    g.strokeStyle = '#26282c'; g.beginPath(); g.moveTo(0, y(0)); g.lineTo(W, y(0)); g.stroke();
+    g.strokeStyle = '#3a4049'; g.beginPath(); g.moveTo(0, y(0)); g.lineTo(W, y(0)); g.stroke();
     const cores = ['#ff8f8f', '#9ac7a0', '#9ac7ff'];
     for (let c = 0; c < n; c++) {
       g.strokeStyle = cores[c]; g.beginPath();
       for (let q = E.ini; q <= E.fim; q++) { const v = [].concat(avaliarTrilha(keys, q))[c]; q === E.ini ? g.moveTo(E.x(q), y(v)) : g.lineTo(E.x(q), y(v)); }
       g.stroke();
-      keys.forEach((k, ki) => { const v = [].concat(k.v)[c]; g.fillStyle = keySel?.key === ki && keySel.comp === c ? '#5aa9ff' : cores[c]; g.fillRect(E.x(k.q) - 4, y(v) - 4, 8, 8); });
+      keys.forEach((k, ki) => { const v = [].concat(k.v)[c]; g.fillStyle = keySel?.key === ki && keySel.comp === c ? '#ffffff' : cores[c]; g.fillRect(E.x(k.q) - 4, y(v) - 4, 8, 8); });
     }
     g.fillStyle = '#9a9ca3'; g.fillText(`${l.nome} · x vermelho, y verde, z azul · ${mx.toFixed(2)} a ${mn.toFixed(2)}`, 16, REGUA + 12);
   }

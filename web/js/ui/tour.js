@@ -49,7 +49,7 @@ export function abrirTour(area = 'animacao', { intro = false } = {}) {
   const fechar = () => { fecharTour(); localStorage.setItem('estudio.tour', '1'); };
   const tecla = (e) => {
     if (e.key === 'Escape') fechar();
-    else if (e.key === 'ArrowRight' || e.key === 'Enter') ir(i + 1);
+    else if (e.key === 'ArrowRight' || (e.key === 'Enter' && !e.target.closest('button'))) ir(i + 1);
     else if (e.key === 'ArrowLeft') ir(i - 1);
   };
   document.addEventListener('keydown', tecla);
@@ -59,8 +59,8 @@ export function abrirTour(area = 'animacao', { intro = false } = {}) {
     i = Math.max(intro ? -1 : 0, n);
     if (i === -1) {
       camada.replaceChildren(h('div.fundo', h('div.cartao-tour', { style: { position: 'static' }, role: 'dialog', 'aria-label': 'Boas-vindas' },
-        h('span', { html: '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" stroke="#e6e6e3" stroke-width="1.6" fill="none"/><path d="M12 6.5 17.5 12 12 17.5 6.5 12z" fill="#ff8a3d"/></svg>' }),
-        h('h2', 'Bem-vindo ao Estúdio'),
+        h('span', { html: "<svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M11 4.6 8.2 1.4M13 4.6l2.8-3.2\" stroke=\"#b9c1cc\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><path d=\"M12 3.2c4.4 0 7.6 2.9 7.6 7.2v2.9c0 3.4-2.2 6.2-5 7.7H9.4c-2.8-1.5-5-4.3-5-7.7v-2.9c0-4.3 3.2-7.2 7.6-7.2z\" fill=\"#121417\" stroke=\"#b9c1cc\" stroke-width=\"1.1\"/><path d=\"M11.3 8.9 5.5 8.3c-.4 2.7.7 5.1 3.2 6.4l2.6-1.7z\" fill=\"#e5173a\"/><path d=\"M12.7 8.9l5.8-.6c.4 2.7-.7 5.1-3.2 6.4l-2.6-1.7z\" fill=\"#e5173a\"/><path d=\"M6.4 9.6l3.6.4M7 11.6l3 .6M14 10l3.6-.4M14 12.2l3-.6\" stroke=\"#ff8a9b\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M12 3.6v5.6\" stroke=\"#b9c1cc\" stroke-width=\".9\"/><path d=\"M10.2 17.4h3.6M10.7 18.9h2.6\" stroke=\"#7d8693\" stroke-width=\".9\" stroke-linecap=\"round\"/></svg>" }),
+        h('h2', 'Bem-vindo ao Project Zeztz'),
         h('p', 'Aqui você e Claude fazem animação 3D do zero em three.js: modelos por receita, rig, animação por camadas, luz raster ou path tracing e render para vídeo.'),
         h('p', 'O tour leva 1 minuto. Passe o mouse em qualquer botão para ver o que ele faz.'),
         h('div.linha', { style: { justifyContent: 'flex-end', marginTop: '6px' } },
