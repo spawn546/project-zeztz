@@ -19,7 +19,7 @@ export const api = {
   tickets: () => fetch('/api/tickets').then(resp),
   criarTicket: (t) => fetch('/api/tickets', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(t) }).then(resp),
   atualizarTicket: (id, m) => fetch(`/api/tickets/${id}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(m) }).then(resp),
-  salvarBinario: (caminho, blob) => fetch('/api/binario?caminho=' + encodeURIComponent(caminho), { method: 'POST', body: blob }).then(resp),
+  salvarBinario: (caminho, blob, pasta) => fetch('/api/binario?caminho=' + encodeURIComponent(caminho) + (pasta ? '&pasta=' + encodeURIComponent(pasta) : ''), { method: 'POST', body: blob }).then(resp),
   enviarQuadro: (job, n, blob) => fetch(`/api/render/${job}/quadro/${n}`, { method: 'POST', body: blob }).then(resp),
   finalizarRender: (job, opcoes) => fetch(`/api/render/${job}/finalizar`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(opcoes) }).then(resp),
   responderComando: (id, v) => fetch(`/api/comando/${id}/resposta`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(v) }).then(resp),

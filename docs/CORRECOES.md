@@ -79,3 +79,9 @@
 - [feito, base] Física com Rapier (`motor/fisica.js`, WASM local): corpos rígidos com colisor automático, cenário como colisor fixo, explosões, simulação gravada em keys por quadro e sons de impacto por material e força; seção Física nas propriedades e comando MCP `simular_fisica`. Pendentes: ragdoll e fratura.
 - [feito] 2026-12-19: "trabalhe um espelho para você conseguir ver a interface sem acessar o Chrome, porque no futuro quero integrar outros modelos e nem todos rodam igual a você."
   Feito: `web/js/espelho.js` (árvore de controles em texto com referências, estado, imagem da tela inteira com marcas, ações clicar/digitar/escolher/marcar/rolar/arrastar/tecla/passar com diferença do que mudou), ferramentas MCP `estudio_espelho` e `estudio_interagir`, e HTTP puro `GET /api/espelho`, `GET /api/espelho.png`, `POST /api/espelho`. Testado só com curl, sem o Chrome. Guia em docs/ESPELHO.md.
+- [em andamento] 2026-12-19: novos objetivos do usuário:
+  1. Tela de boas-vindas no Project Zeztz, só para mostrar e abrir os projetos.
+  2. Escolher a pasta na hora de exportar no Render.
+  3. Gerador de modelo 3D local integrado (Hunyuan3D 2mini + UniRig): a geração roda dentro do app, com o resultado isolado num visualizador que gira em todos os ângulos.
+  4. Monitor de desempenho dentro do app: lista o que está roubando processamento e permite fechar antes de rodar os modelos locais.
+  5. Novo showcase "RED PROTOCOL" (roteiro de 19 shots, 4 min, 9:16, 30 fps; referências em Área de Trabalho/RED PROTOCOL), com o gato frajola_rigged.blend como easter egg. Árbitro muito crítico olhando o preview, com comparativos e análise quadro a quadro dos trechos de risco. Chamar o usuário a cada 1 minuto de animação pronta e quando os modelos 3D locais estiverem prontos.

@@ -105,6 +105,8 @@ const PROPS = ['display', 'position', 'top', 'left', 'right', 'bottom', 'width',
   'grid-template-rows', 'grid-column', 'grid-row', 'z-index', 'transform', 'visibility', 'clip-path', 'outline', 'vertical-align', 'object-fit', 'inset', 'aspect-ratio'];
 
 async function imagemTela({ escala = 1, marcar = true, viewportPng = null } = {}) {
+  const extras = new Map();
+  for (const [sel, f] of Object.entries(window.__capturasEspelho || {})) { const el = document.querySelector(sel); if (el) { try { extras.set(el, await f()); } catch { /* sem captura */ } } }
   const W = innerWidth, H = innerHeight;
   // 1) clone com estilos calculados embutidos (o SVG não enxerga as folhas de estilo da página)
   const orig = [document.body, ...document.body.querySelectorAll('*')];
@@ -123,12 +125,18 @@ async function imagemTela({ escala = 1, marcar = true, viewportPng = null } = {}
     if (o.tagName === 'CANVAS') {
       let src = '';
       // o viewport entra depois, desenhado por cima: uma imagem grande dentro do SVG impede a decodificação
-      try { src = o.id === 'tela' ? '' : o.toDataURL('image/png'); } catch { /* canvas sem leitura */ }
+      try { src = o.id === 'tela' ? '' : extras.get(o) || o.toDataURL('image/png'); } catch { /* canvas sem leitura */ }
       const img = document.createElement('img'); img.setAttribute('src', src); img.setAttribute('style', c.getAttribute('style'));
       c.replaceWith(img);
     }
     if (o.scrollTop || o.scrollLeft) c.setAttribute('data-rolagem', `${o.scrollTop},${o.scrollLeft}`);
   }
+  // rolagem: o SVG não guarda scrollTop, então os filhos da região rolada sobem pelo mesmo tanto
+  clone.querySelectorAll('[data-rolagem]').forEach((c) => {
+    const [t, l] = c.getAttribute('data-rolagem').split(',').map(Number);
+    for (const f of c.children) f.setAttribute('style', (f.getAttribute('style') || '') + `;transform:translate(${-l}px,${-t}px)`);
+    c.removeAttribute('data-rolagem');
+  });
   const xml = new XMLSerializer().serializeToString(clone).replace(/^<body/, '<div').replace(/<\/body>\s*$/, '</div>');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;height:${H}px;overflow:hidden;background:${getComputedStyle(document.body).backgroundColor}">${xml}</div></foreignObject></svg>`;
   const img = new Image();
@@ -138,7 +146,9 @@ async function imagemTela({ escala = 1, marcar = true, viewportPng = null } = {}
   const g = cv.getContext('2d'); g.scale(escala, escala); g.drawImage(img, 0, 0);
   // 2) o viewport 3D por cima, no lugar exato (o SVG às vezes perde imagens grandes)
   const vp = document.querySelector('canvas[aria-label^="Viewport"]');
-  if (vp && viewportPng) { const r = vp.getBoundingClientRect(); const vi = new Image(); vi.src = viewportPng; await vi.decode(); g.drawImage(vi, r.left, r.top, r.width, r.height); }
+  // o viewport só entra se estiver visível de fato (uma área pode cobri-lo com a própria tela)
+  const cobre = (() => { if (!vp) return true; const r = vp.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t && t !== vp && !t.closest?.('.vp-sobreposicao'); })();
+  if (vp && viewportPng && !cobre) { const r = vp.getBoundingClientRect(); const vi = new Image(); vi.src = viewportPng; await vi.decode(); g.drawImage(vi, r.left, r.top, r.width, r.height); }
   // 3) marcas: caixa e número de cada referência (para apontar com interagir)
   if (marcar) {
     g.font = 'bold 10px monospace'; g.textBaseline = 'top';
@@ -213,7 +223,7 @@ export async function interagir(a = {}) {
       if (el.checked !== quer) el.click();
       break;
     }
-    case 'rolar': { (el || document.scrollingElement).scrollBy({ top: a.valor ?? 300 }); break; }
+    case 'rolar': { let c = el; while (c && c !== document.body && !(c.scrollHeight > c.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(c).overflowY))) c = c.parentElement; (c && c !== document.body ? c : document.scrollingElement).scrollBy({ top: a.valor ?? 300 }); break; }
     case 'arrastar': {
       // arrastar no viewport ou numa timeline: de (x,y) até (x2,y2), coordenadas relativas
       const p = (fx, fy) => [r.left + fx * r.width, r.top + fy * r.height];

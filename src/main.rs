@@ -9,6 +9,7 @@
 mod caminhos;
 mod mcp;
 mod servidor;
+mod sistema;
 
 use anyhow::{bail, Result};
 

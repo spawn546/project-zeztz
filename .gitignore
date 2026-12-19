@@ -10,3 +10,4 @@ sons/_baixados/
 # texturas baixadas (refazer com: node ferramentas/baixar-texturas.mjs)
 texturas/ambientcg/
 texturas/_zip/
+motores/

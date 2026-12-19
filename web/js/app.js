@@ -7,6 +7,7 @@ import { Cena, MODOS_VISUAIS, ISOLAMENTOS, definirCampoMaterial } from './motor/
 import { Motor, blobParaBase64 } from './motor/render.js';
 import { h, limpar, aviso, iniciarDicas } from './ui/comum.js';
 import { abrirTour, primeiraVez } from './ui/tour.js';
+import { abrirBoasVindas, deveMostrarBoasVindas } from './ui/boas-vindas.js';
 import { exportarGLB } from './motor/exportar.js';
 import { validarAsset } from './motor/validador.js';
 import { medirEstalos } from './motor/movimento.js';
@@ -24,13 +25,16 @@ import Biblioteca from './ui/area-biblioteca.js';
 import Revisao from './ui/area-revisao.js';
 import { analisarSons, sugerirSons } from './motor/sons.js';
 import Render from './ui/area-render.js';
+import Gerador from './ui/area-gerador.js';
 import { criarVoo } from './ui/voo.js';
 import { instalarNavegacao } from './motor/navegacao.js';
 import { carregarCatalogoTexturas } from './motor/texturas.js';
-import { definirBiblioteca } from './motor/receitas.js';
+import { definirBiblioteca, precarregarGLBs, arquivosImportados } from './motor/receitas.js';
 import { carregarAlturas } from './motor/relevo.js';
 
-const AREAS = [Animacao, Modelagem, Rig, Luz, Biblioteca, Revisao, Render];
+const AREAS = [Animacao, Modelagem, Rig, Luz, Biblioteca, Gerador, Revisao, Render];
+// quem mais quer ouvir as mensagens do servidor (ex.: progresso do gerador 3D)
+const ouvintesServidor = new Set();
 const $ = (s) => document.querySelector(s);
 // caminho → últimos textos que nós mesmos gravamos (ignora o eco do watcher). Vários, não só o último:
 // com gravações rápidas (ajuste e desfazer em seguida) o eco da primeira chega depois da segunda.
@@ -63,6 +67,7 @@ async function carregarProjeto() {
     else estado.assets[ref] = j;
   }));
   definirBiblioteca(estado.assets);
+  await precarregarGLBs(arquivosImportados(estado.assets));
   estado.shots = estado.arquivos.filter((a) => /^episodios\/[^/]+\/[^/]+\.json$/.test(a)).sort();
   if (!estado.shotCaminho || !estado.shots.includes(estado.shotCaminho)) estado.shotCaminho = localStorage.getItem('estudio.shot') || estado.shots[0];
   if (!estado.shots.includes(estado.shotCaminho)) estado.shotCaminho = estado.shots[0];
@@ -342,6 +347,7 @@ function trocarArea(id) {
   ['#lateral-esq', '#lateral-dir', '#painel-baixo'].forEach((s) => { limpar($(s)); $(s).classList.remove('oculto'); });
   area = { id: def.id, inst: def.montar(ctx) };
   estado.area = def.id;
+  document.body.dataset.area = def.id;
   localStorage.setItem('estudio.area', def.id);
   if (!$('#painel-baixo').childElementCount) $('#painel-baixo').classList.add('oculto');
   cena.redimensionar();
@@ -560,6 +566,7 @@ async function tratarComando(m) {
 
 // ---------------- contexto passado às áreas ----------------
 const ctx = {
+  ouvirServidor: (f) => { ouvintesServidor.add(f); return () => ouvintesServidor.delete(f); },
   estado, cena, motor, api, ouvir, emitir, salvar, desfazer, refazer, irQuadro, tocar, abrirShot, montarCena, irSequencia, pontoDaSequencia,
   definirOverride, preverOverride, reverterOverride, promoverOverride, lerOverride, definirMotor, alternarCameraShot, trocarArea,
   atualizarBarra, gravarCamera, catalogoSons, recarregarProjeto: async () => { await carregarProjeto(); await abrirShot(estado.shotCaminho); },
@@ -633,6 +640,7 @@ async function iniciar() {
   ouvir('tique', () => { if (performance.now() - (atualizarInfo.t || 0) > 120) { atualizarInfo.t = performance.now(); atualizarInfo(); Bandeja.desenharPinos(ctx); } });
 
   conectar(async (m) => {
+    ouvintesServidor.forEach((f) => { try { f(m); } catch (e) { console.error(e); } });
     if (m.tipo === 'arquivo') {
       if (!/\.[a-z0-9]+$/i.test(m.caminho) || m.caminho.startsWith('tickets/')) return; // pasta, ou ticket (tem popup próprio)
       const texto = await api.ler(m.caminho).then((v) => JSON.stringify(v, null, 2)).catch(() => null);
@@ -642,8 +650,13 @@ async function iniciar() {
       if (texto != null) aviso(`Atualizado por fora: ${m.caminho}`);
     } else if (m.tipo === 'ticket') ctx.atualizarTickets();
     else if (m.tipo === 'comando') tratarComando(m);
+    else if (m.tipo === 'projeto' && estado.iniciado && !estado.renderRodando) location.reload(); // trocado por fora (MCP ou outra aba)
   }, (on) => { estado.conectado = on; statusClaude(); });
 
+  // boas-vindas antes de carregar a cena: trocar de projeto aqui é de graça
+  if (deveMostrarBoasVindas()) { carga.esconder?.(); await abrirBoasVindas({ antesDeCarregar: true }); }
+  sessionStorage.setItem('zeztz.sessao', '1');
+  document.querySelector('.marca').onclick = async () => { const r = await abrirBoasVindas(); if (r.trocou) location.reload(); };
   const boot = performance.now(), etapas = [];
   const etapa = async (nome, rotulo, f) => {
     carga.passo(rotulo); await quadro();
@@ -661,6 +674,7 @@ async function iniciar() {
   statusClaude();
   requestAnimationFrame(laco);
   carga.fim();
+  estado.iniciado = true;
   window.__boot = { total: Math.round(performance.now() - boot), ...Object.fromEntries(etapas) };
   console.info('[boot]', JSON.stringify(window.__boot));
   if (primeiraVez() && !new URLSearchParams(location.search).has('semtour')) abrirTour('animacao', { intro: true });

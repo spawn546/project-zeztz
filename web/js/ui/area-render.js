@@ -115,12 +115,20 @@ export default {
           h('label.lbl', 'Formatos'),
           h('div.linha', { style: { flexWrap: 'wrap' } }, [['mp4', 'MP4 H.264', 'Para enviar e publicar'], ['webm', 'WebM VP9', 'Para web'], ['prores', 'ProRes 422 HQ', 'Para edição e cor']].map(([f, n, d]) => h('label.linha', { dica: d, style: { fontSize: '12px' } },
             h('input', { type: 'checkbox', checked: cfg.formatos.includes(f), onchange: (e) => { cfg.formatos = e.target.checked ? [...cfg.formatos, f] : cfg.formatos.filter((x) => x !== f); salvarCfg(); } }), n))),
+          h('label.lbl', 'Pasta de destino'),
+          h('div.linha', { style: { gap: '6px' } },
+            h('span.etiqueta.mono', { style: { flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', direction: 'rtl', textAlign: 'left' }, dica: cfg.pasta || 'Pasta saidas dentro do projeto' }, cfg.pasta || 'saidas do projeto'),
+            h('button.tb.peq', { dica: 'Escolher em qual pasta do computador os vídeos e o GLB são salvos', onclick: async () => {
+              const r = await fetch('/api/sistema/escolher-pasta?titulo=' + encodeURIComponent('Onde salvar o render') + (cfg.pasta ? '&inicial=' + encodeURIComponent(cfg.pasta) : '')).then((x) => x.json()).catch(() => ({}));
+              if (r.pasta) { cfg.pasta = r.pasta; salvarCfg(); desenhar(); }
+            } }, 'Escolher…'),
+            cfg.pasta && h('button.tb.peq', { 'aria-label': 'Voltar para a pasta saidas do projeto', dica: 'Voltar para a pasta saidas do projeto', onclick: () => { delete cfg.pasta; salvarCfg(); desenhar(); } }, '×')),
           h('label.linha', { dica: 'Exporta também a cena com a animação em GLB, para abrir em qualquer visualizador', style: { fontSize: '12px' } },
             h('input', { type: 'checkbox', checked: cfg.glb, onchange: (e) => { cfg.glb = e.target.checked; salvarCfg(); } }), 'Arquivo da animação (GLB)')),
         secaoAudio(),
         secaoVfx(),
         secao('Renderizar', null,
-          h('button.cta', { disabled: rodando || !marcados.size, dica: 'Um vídeo por shot marcado, na pasta saidas do projeto', onclick: () => rodarFila(false) }, rodando ? 'Renderizando…' : `Renderizar ${plural(marcados.size, 'shot', 'shots')}`),
+          h('button.cta', { disabled: rodando || !marcados.size, dica: 'Um vídeo por shot marcado, na pasta de destino', onclick: () => rodarFila(false) }, rodando ? 'Renderizando…' : `Renderizar ${plural(marcados.size, 'shot', 'shots')}`),
           h('button.tb', { disabled: rodando || marcados.size < 2, dica: 'Junta os shots marcados, em ordem, num vídeo só', onclick: () => rodarFila(true) }, 'Montar episódio'),
           rodando && h('button.tb.perigo', { disabled: cancelado(), dica: 'Para no fim do quadro atual; os quadros já feitos ficam na pasta do job', onclick: () => { estado.cancelarRender = true; desenhar(); } }, cancelado() ? 'Cancelando…' : 'Cancelar render')));
       desenharBaixo();
@@ -184,7 +192,7 @@ export default {
       item.status = 'codificando'; desenharBaixo();
       const fps = Math.round((estado.manifesto.fps || 24) / passo);
       const au = nome.includes("_montagem_") ? estado.manifesto.audio_episodio : estado.shot?.audio;
-      const r = await api.finalizarRender(item.nome, { fps, formatos: cfg.formatos.length ? cfg.formatos : ['mp4'], nome, sons, ...(au?.arquivo ? { audio: au.arquivo, audio_inicio: au.inicio_s || 0, audio_volume: au.volume ?? 1 } : {}) });
+      const r = await api.finalizarRender(item.nome, { fps, formatos: cfg.formatos.length ? cfg.formatos : ['mp4'], nome, sons, ...(cfg.pasta ? { pasta: cfg.pasta } : {}), ...(au?.arquivo ? { audio: au.arquivo, audio_inicio: au.inicio_s || 0, audio_volume: au.volume ?? 1 } : {}) });
       if (sons.length) escrever(`som: ${sons.length} eventos mixados`);
       if (au?.arquivo) escrever(`áudio: ${au.arquivo}`);
       item.saidas = r.saidas; item.status = 'pronto';
@@ -216,9 +224,9 @@ export default {
           const { item, sons } = await renderizarShot({ caminho: c });
           const s = estado.shot;
           resultados.push(await finalizar(item, `${s.episodio}_${s.id}`, cfg.passo, sons));
-          if (cfg.glb) { const bin = await exportarGLB(ctx.cena, s, { fps: estado.manifesto.fps || 24 }); const g = await api.salvarBinario(`${s.episodio}_${s.id}.glb`, new Blob([bin])); ctx.irQuadro(estado.quadro); escrever(`GLB: ${g.arquivo}`); }
+          if (cfg.glb) { const bin = await exportarGLB(ctx.cena, s, { fps: estado.manifesto.fps || 24 }); const g = await api.salvarBinario(`${s.episodio}_${s.id}.glb`, new Blob([bin]), cfg.pasta); ctx.irQuadro(estado.quadro); escrever(`GLB: ${g.arquivo}`); }
         }
-        aviso('Render concluído: arquivos na pasta saidas do projeto', 'ok', { fixo: true });
+        aviso('Render concluído: arquivos em ' + (cfg.pasta || 'saidas do projeto'), 'ok', { fixo: true });
         try { if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification('Project Zeztz', { body: 'Render concluído' }); } catch {}
       } catch (e) {
         escrever('erro: ' + e.message); aviso('Render parou: ' + e.message, 'erro');
@@ -240,6 +248,7 @@ export default {
       if (a.caminhos) { marcados.clear(); a.caminhos.forEach((c) => marcados.add(c)); }
       if (a.formatos) cfg.formatos = a.formatos;
       if (a.passo) cfg.passo = a.passo;
+      if (a.pasta !== undefined) cfg.pasta = a.pasta || undefined;
       if (a.resolucao != null) cfg.res = RESOLUCOES.findIndex((r) => r[2] === a.resolucao || r[0] === a.resolucao) >= 0 ? RESOLUCOES.findIndex((r) => r[2] === a.resolucao || r[0] === a.resolucao) : cfg.res;
       desenhar();
       const r = await rodarFila(!!a.montar);

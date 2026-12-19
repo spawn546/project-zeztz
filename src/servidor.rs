@@ -27,7 +27,11 @@ use tower_http::set_header::SetResponseHeaderLayer;
 
 pub struct Estado {
     pub raiz: PathBuf,
-    pub projeto: PathBuf,
+    /// projeto aberto; troca pela tela de boas-vindas (POST /api/projetos/abrir)
+    pub projeto: std::sync::RwLock<PathBuf>,
+    pub vigia: Mutex<Option<notify::RecommendedWatcher>>,
+    pub gerador: crate::sistema::Gerador,
+    pub monitor: Mutex<crate::sistema::Monitor>,
     pub ffmpeg: PathBuf,
     pub eventos: broadcast::Sender<String>,
     pub pendentes: Mutex<HashMap<u64, oneshot::Sender<Value>>>,
@@ -48,11 +52,16 @@ async fn tem_nvenc(e: &Estado) -> bool {
     }).await
 }
 
-type E = Arc<Estado>;
+impl Estado {
+    /// pasta do projeto aberto agora
+    pub fn proj(&self) -> PathBuf { self.projeto.read().unwrap().clone() }
+}
+
+pub type E = Arc<Estado>;
 
 fn agora_ms() -> u128 { SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0) }
 
-fn erro(c: StatusCode, m: impl Into<String>) -> Response { (c, Json(json!({ "erro": m.into() }))).into_response() }
+pub fn erro(c: StatusCode, m: impl Into<String>) -> Response { (c, Json(json!({ "erro": m.into() }))).into_response() }
 
 pub async fn servir(porta: u16, projeto: &str) -> Result<()> {
     let raiz = caminhos::raiz();
@@ -62,7 +71,10 @@ pub async fn servir(porta: u16, projeto: &str) -> Result<()> {
     let estado = Arc::new(Estado {
         ffmpeg: caminhos::ffmpeg(&raiz),
         raiz: raiz.clone(),
-        projeto: projeto.clone(),
+        projeto: std::sync::RwLock::new(projeto.clone()),
+        vigia: Mutex::new(None),
+        gerador: Default::default(),
+        monitor: Mutex::new(Default::default()),
         eventos: tx,
         pendentes: Mutex::new(HashMap::new()),
         seq: AtomicU64::new(1),
@@ -96,6 +108,17 @@ pub async fn servir(porta: u16, projeto: &str) -> Result<()> {
         .route("/api/espelho", get(espelho_json).post(interagir_http))
         .route("/api/espelho.png", get(espelho_png))
         .route("/api/comando/{id}/resposta", post(resposta_comando))
+        .route("/api/projetos", get(crate::sistema::listar_projetos))
+        .route("/api/projetos/abrir", post(crate::sistema::abrir_projeto))
+        .route("/api/projetos/novo", post(crate::sistema::novo_projeto))
+        .route("/api/projetos/capa", get(crate::sistema::capa_projeto))
+        .route("/api/sistema/escolher-pasta", get(crate::sistema::escolher_pasta))
+        .route("/api/sistema/desempenho", get(crate::sistema::desempenho))
+        .route("/api/sistema/encerrar", post(crate::sistema::encerrar))
+        .route("/api/gerador", get(crate::sistema::gerador_estado).post(crate::sistema::gerar))
+        .route("/api/gerador/cancelar", post(crate::sistema::cancelar))
+        .route("/api/gerador/modelos", get(crate::sistema::gerados))
+        .route("/api/gerador/converter", post(crate::sistema::converter))
         .route("/ws", get(ws))
         .fallback_service(estatico)
         .layer(DefaultBodyLimit::max(512 * 1024 * 1024))
@@ -109,8 +132,8 @@ pub async fn servir(porta: u16, projeto: &str) -> Result<()> {
 }
 
 /// Observa a pasta do projeto e avisa os navegadores (recarga ao vivo quando Claude edita um arquivo).
-fn vigiar(e: E) -> Result<()> {
-    let base = e.projeto.clone();
+pub fn vigiar(e: E) -> Result<()> {
+    let base = e.proj();
     let tx = e.eventos.clone();
     let mut w = notify::recommended_watcher(move |r: notify::Result<notify::Event>| {
         if let Ok(ev) = r {
@@ -123,14 +146,15 @@ fn vigiar(e: E) -> Result<()> {
             }
         }
     })?;
-    w.watch(&e.projeto, RecursiveMode::Recursive)?;
-    std::mem::forget(w); // vive enquanto o servidor viver
+    w.watch(&e.proj(), RecursiveMode::Recursive)?;
+    // troca o vigia do projeto anterior (o antigo para ao ser solto)
+    *e.vigia.lock().unwrap() = Some(w);
     Ok(())
 }
 
 async fn saude(State(e): State<E>) -> Json<Value> {
     let nucleos = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
-    Json(json!({ "ok": true, "navegadores": e.navegadores.load(Ordering::SeqCst), "projeto": e.projeto.display().to_string(), "ffmpeg": e.ffmpeg.exists() || e.ffmpeg == Path::new("ffmpeg"),
+    Json(json!({ "ok": true, "navegadores": e.navegadores.load(Ordering::SeqCst), "projeto": e.proj().display().to_string(), "ffmpeg": e.ffmpeg.exists() || e.ffmpeg == Path::new("ffmpeg"),
         "aceleracao": { "nvenc": e.nvenc.get().copied(), "nucleos": nucleos } }))
 }
 
@@ -147,9 +171,9 @@ fn listar(base: &Path, pasta: &Path, saida: &mut Vec<String>) {
 }
 
 async fn projeto_info(State(e): State<E>) -> Response {
-    let manifesto: Value = std::fs::read_to_string(e.projeto.join("projeto.json")).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(json!({}));
+    let manifesto: Value = std::fs::read_to_string(e.proj().join("projeto.json")).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(json!({}));
     let mut arquivos = vec![];
-    listar(&e.projeto, &e.projeto, &mut arquivos);
+    listar(&e.proj(), &e.proj(), &mut arquivos);
     arquivos.sort();
     Json(json!({ "manifesto": manifesto, "arquivos": arquivos })).into_response()
 }
@@ -158,7 +182,7 @@ async fn projeto_info(State(e): State<E>) -> Response {
 struct Cam { caminho: String }
 
 async fn ler_arquivo(State(e): State<E>, Query(q): Query<Cam>) -> Response {
-    let Some(p) = dentro(&e.projeto, &q.caminho) else { return erro(StatusCode::BAD_REQUEST, "caminho inválido") };
+    let Some(p) = dentro(&e.proj(), &q.caminho) else { return erro(StatusCode::BAD_REQUEST, "caminho inválido") };
     match tokio::fs::read(&p).await {
         Ok(b) => {
             let ext = q.caminho.rsplit('.').next().unwrap_or("").to_ascii_lowercase();
@@ -171,12 +195,12 @@ async fn ler_arquivo(State(e): State<E>, Query(q): Query<Cam>) -> Response {
 
 /// Grava um arquivo do projeto guardando a versão anterior em .historico (desfazer e comparação).
 async fn escrever_arquivo(State(e): State<E>, Query(q): Query<Cam>, corpo: Bytes) -> Response {
-    let Some(p) = dentro(&e.projeto, &q.caminho) else { return erro(StatusCode::BAD_REQUEST, "caminho inválido") };
+    let Some(p) = dentro(&e.proj(), &q.caminho) else { return erro(StatusCode::BAD_REQUEST, "caminho inválido") };
     if q.caminho.ends_with(".json") && serde_json::from_slice::<Value>(&corpo).is_err() {
         return erro(StatusCode::BAD_REQUEST, "JSON inválido");
     }
     if p.exists() {
-        if let Some(h) = dentro(&e.projeto, &format!(".historico/{}.{}", q.caminho, agora_ms())) {
+        if let Some(h) = dentro(&e.proj(), &format!(".historico/{}.{}", q.caminho, agora_ms())) {
             if let Some(pai) = h.parent() { let _ = tokio::fs::create_dir_all(pai).await; }
             let _ = tokio::fs::copy(&p, &h).await;
         }
@@ -189,7 +213,7 @@ async fn escrever_arquivo(State(e): State<E>, Query(q): Query<Cam>, corpo: Bytes
 }
 
 async fn historico(State(e): State<E>, Query(q): Query<Cam>) -> Response {
-    let Some(p) = dentro(&e.projeto, &format!(".historico/{}", q.caminho)) else { return erro(StatusCode::BAD_REQUEST, "caminho inválido") };
+    let Some(p) = dentro(&e.proj(), &format!(".historico/{}", q.caminho)) else { return erro(StatusCode::BAD_REQUEST, "caminho inválido") };
     let (Some(pasta), Some(nome)) = (p.parent(), p.file_name()) else { return Json(json!([])).into_response() };
     let prefixo = format!("{}.", nome.to_string_lossy());
     let mut v: Vec<Value> = vec![];
@@ -203,7 +227,7 @@ async fn historico(State(e): State<E>, Query(q): Query<Cam>) -> Response {
     Json(json!(v)).into_response()
 }
 
-fn pasta_tickets(e: &Estado) -> PathBuf { e.projeto.join("tickets") }
+fn pasta_tickets(e: &Estado) -> PathBuf { e.proj().join("tickets") }
 
 fn ler_tickets(e: &Estado) -> Vec<Value> {
     let mut v = vec![];
@@ -260,9 +284,13 @@ async fn captura_ticket(State(e): State<E>, Rota(id): Rota<u64>) -> Response {
     }
 }
 
-/// Exports binários (GLB, pacote) vão para saidas/.
-async fn salvar_binario(State(e): State<E>, Query(q): Query<Cam>, corpo: Bytes) -> Response {
-    let Some(p) = dentro(&e.projeto.join("saidas"), &q.caminho) else { return erro(StatusCode::BAD_REQUEST, "caminho inválido") };
+/// Exports binários (GLB, pacote) vão para saidas/ ou para a pasta escolhida no Render.
+#[derive(Deserialize)]
+struct CamPasta { caminho: String, pasta: Option<String> }
+
+async fn salvar_binario(State(e): State<E>, Query(q): Query<CamPasta>, corpo: Bytes) -> Response {
+    let base = q.pasta.as_deref().map(PathBuf::from).filter(|p| p.is_absolute()).unwrap_or_else(|| e.proj().join("saidas"));
+    let Some(p) = dentro(&base, &q.caminho) else { return erro(StatusCode::BAD_REQUEST, "caminho inválido") };
     if let Some(pai) = p.parent() { let _ = tokio::fs::create_dir_all(pai).await; }
     match tokio::fs::write(&p, &corpo).await {
         Ok(_) => Json(json!({ "ok": true, "arquivo": p.display().to_string(), "bytes": corpo.len() })).into_response(),
@@ -274,7 +302,7 @@ fn nome_seguro(s: &str) -> bool { !s.is_empty() && s.chars().all(|c| c.is_ascii_
 
 async fn render_quadro(State(e): State<E>, Rota((job, n)): Rota<(String, u32)>, corpo: Bytes) -> Response {
     if !nome_seguro(&job) { return erro(StatusCode::BAD_REQUEST, "job inválido") }
-    let pasta = e.projeto.join("saidas/render").join(&job);
+    let pasta = e.proj().join("saidas/render").join(&job);
     let _ = tokio::fs::create_dir_all(&pasta).await;
     match tokio::fs::write(pasta.join(format!("q_{n:05}.png")), &corpo).await {
         Ok(_) => Json(json!({ "ok": true, "quadro": n })).into_response(),
@@ -288,6 +316,8 @@ struct Finalizar {
     audio: Option<String>, audio_inicio: Option<f64>, audio_volume: Option<f64>,
     /// eventos sonoros da biblioteca da aplicação (sons/), já em segundos desde o início do vídeo
     #[serde(default)] sons: Vec<SomEvento>,
+    /// pasta escolhida pelo usuário para os arquivos finais (absoluta); sem ela, saidas/ do projeto
+    pasta: Option<String>,
 }
 
 #[derive(Deserialize, Clone)]
@@ -313,7 +343,7 @@ fn montar_mix(e: &Estado, f: &Finalizar, dur: f64) -> Option<(Vec<String>, Strin
     let mut saidas: Vec<String> = vec![];
     let mut k = 1; // entrada 0 é o vídeo
     let fmt = "aformat=sample_rates=44100:channel_layouts=stereo";
-    if let Some(a) = f.audio.as_ref().and_then(|a| dentro(&e.projeto, a)).filter(|p| p.exists()) {
+    if let Some(a) = f.audio.as_ref().and_then(|a| dentro(&e.proj(), a)).filter(|p| p.exists()) {
         if let Some(ini) = f.audio_inicio.filter(|x| *x > 0.0) { args.extend(["-ss".into(), format!("{ini:.3}")]); }
         args.extend(["-i".into(), a.display().to_string()]);
         filtro += &format!("[{k}:a]{fmt},volume={:.3}[trilha];", f.audio_volume.unwrap_or(1.0));
@@ -363,13 +393,17 @@ fn montar_mix(e: &Estado, f: &Finalizar, dur: f64) -> Option<(Vec<String>, Strin
 /// Junta os PNGs do job com FFmpeg nos formatos pedidos (mp4, webm, prores), com a mixagem de som.
 async fn render_finalizar(State(e): State<E>, Rota(job): Rota<String>, Json(f): Json<Finalizar>) -> Response {
     if !nome_seguro(&job) { return erro(StatusCode::BAD_REQUEST, "job inválido") }
-    let pasta = e.projeto.join("saidas/render").join(&job);
+    let pasta = e.proj().join("saidas/render").join(&job);
     let fpsn = f.fps.unwrap_or(24).max(1);
     let fps = fpsn.to_string();
     let nome = f.nome.clone().filter(|n| nome_seguro(n)).unwrap_or_else(|| job.clone());
     let quadros = std::fs::read_dir(&pasta).map(|d| d.filter_map(|x| x.ok()).filter(|x| x.file_name().to_string_lossy().ends_with(".png")).count()).unwrap_or(0);
     let dur = quadros as f64 / fpsn as f64;
     let mix = montar_mix(&e, &f, dur);
+    let pasta_final = match f.pasta.as_deref().map(str::trim).filter(|p| !p.is_empty()) {
+        Some(p) => { let p = PathBuf::from(p); if !p.is_absolute() { return erro(StatusCode::BAD_REQUEST, "pasta de destino precisa ser absoluta"); } if let Err(x) = std::fs::create_dir_all(&p) { return erro(StatusCode::BAD_REQUEST, format!("não criou a pasta de destino: {x}")); } p }
+        None => e.proj().join("saidas"),
+    };
     let script = pasta.join("mix.txt");
     if let Some((_, filtro)) = &mix { if let Err(x) = std::fs::write(&script, filtro) { return erro(StatusCode::INTERNAL_SERVER_ERROR, format!("não gravou a mixagem: {x}")); } }
     // MP4: NVENC na placa NVIDIA quando existe (QP 17 fixo: mesma qualidade e tamanho do x264 CRF 16
@@ -387,7 +421,7 @@ async fn render_finalizar(State(e): State<E>, Rota(job): Rota<String>, Json(f): 
             "prores" => ("mov", ["-c:v", "prores_ks", "-profile:v", "3", "-threads", "0", "-pix_fmt", "yuv422p10le"].iter().map(|s| s.to_string()).collect()),
             _ => continue,
         };
-        let destino = e.projeto.join("saidas").join(format!("{nome}.{ext}"));
+        let destino = pasta_final.join(format!("{nome}.{ext}"));
         let mut cmd = tokio::process::Command::new(&e.ffmpeg);
         cmd.arg("-y").arg("-framerate").arg(&fps).arg("-i").arg(pasta.join("q_%05d.png"));
         if let Some((entradas, _)) = &mix {

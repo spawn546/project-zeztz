@@ -8,17 +8,55 @@ import { terreno, montanhas, rocha, espalhar, espalharArvores, emBlocos } from '
 import { aplicarRelevo } from './relevo.js';
 import { placa, loft, feixe, casca } from './modelagem.js';
 import { materialTexturizado, materialTerreno } from './texturas.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const rad = THREE.MathUtils.degToRad;
 const avaliador = new Evaluator();
 avaliador.attributes = ['position', 'normal', 'uv'];
 
-export const TIPOS_FORMA = ['caixa', 'caixa_arredondada', 'cilindro', 'esfera', 'capsula', 'tubo', 'torno', 'cone', 'toro', 'terreno', 'montanhas', 'rocha', 'placa', 'loft', 'feixe', 'casca'];
+export const TIPOS_FORMA = ['importar', 'caixa', 'caixa_arredondada', 'cilindro', 'esfera', 'capsula', 'tubo', 'torno', 'cone', 'toro', 'terreno', 'montanhas', 'rocha', 'placa', 'loft', 'feixe', 'casca'];
 export const TIPOS_MODIFICADOR = ['booleana', 'espelho', 'array', 'espalhar', 'incluir'];
 /** Receitas da biblioteca do projeto, para o passo "incluir" (kits modulares). */
 let BIBLIOTECA = {};
 export function definirBiblioteca(b) { BIBLIOTECA = b || {}; }
 const COM_CORES = new Set(['terreno', 'montanhas', 'rocha']);
+
+/**
+ * Malhas importadas (GLB do gerador 3D ou convertidas pelo Blender). A construção das receitas é
+ * síncrona, então os GLBs são lidos antes (precarregarGLBs) e ficam neste cache: caminho → malhas.
+ */
+const GLBS = new Map();
+export async function precarregarGLBs(caminhos, url = (c) => '/api/arquivo?caminho=' + encodeURIComponent(c)) {
+  const carregador = new GLTFLoader();
+  await Promise.all([...new Set(caminhos)].filter((c) => !GLBS.has(c)).map(async (c) => {
+    try {
+      const g = await carregador.loadAsync(url(c));
+      const malhas = [];
+      g.scene.updateMatrixWorld(true);
+      g.scene.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh) { const geo = o.geometry.clone().applyMatrix4(o.matrixWorld); malhas.push({ nome: o.name, geo, cores: !!geo.attributes.color, material: o.material }); } });
+      GLBS.set(c, malhas);
+    } catch (e) { console.warn('GLB não carregou', c, e); GLBS.set(c, []); }
+  }));
+}
+export function arquivosImportados(receitas) { return Object.values(receitas || {}).flatMap((r) => (r?.passos || []).filter((p) => p.tipo === 'importar' && p.arquivo).map((p) => p.arquivo)); }
+
+function importar(p, materiais, grupo, partes) {
+  const malhas = GLBS.get(p.arquivo);
+  if (!malhas) throw new Error(`importar: ${p.arquivo} não foi pré-carregado`);
+  if (!malhas.length) throw new Error(`importar: ${p.arquivo} sem malhas`);
+  const g = new THREE.Group(); g.name = p.nome; aplicarTransformacao(g, p);
+  g.userData = { passo: p.nome, tipo: 'importar', material: p.material, osso: p.osso || null };
+  for (const m of malhas) {
+    let mat;
+    if (p.material && materiais[p.material]) { mat = materiais[p.material]; if (m.cores && p.usar_cores !== false) { mat = mat.clone(); mat.vertexColors = true; } }
+    else if (m.cores && p.usar_cores !== false) { mat = criarMaterial('importado', { cor: '#ffffff', rugosidade: p.rugosidade ?? 0.55, metalico: p.metalico ?? 0 }); mat.vertexColors = true; }
+    else mat = m.material?.isMaterial ? m.material : materiais.__padrao;
+    const me = new THREE.Mesh(m.geo, mat); me.name = `${p.nome}/${m.nome || 'malha'}`; me.castShadow = true; me.receiveShadow = true;
+    me.userData = { passo: p.nome, material: p.material, osso: p.osso || null, tipo: 'importar' };
+    g.add(me);
+  }
+  partes.set(p.nome, g); grupo.add(g);
+}
 
 /** Material PBR a partir da definição da receita. */
 export function criarMaterial(nome, d = {}) {
@@ -171,6 +209,7 @@ export function construir(receita, { ate = Infinity, ligados, profundidade = 0 }
       if (p.tipo === 'booleana') booleana(p, partes, materiais);
       else if (p.tipo === 'espelho') espelho(p, partes, grupo);
       else if (p.tipo === 'array') array(p, partes, grupo);
+      else if (p.tipo === 'importar') importar(p, materiais, grupo, partes);
       else if (p.tipo === 'incluir') {
         // { ref: "props/barreira", pos, rot, escala } ou { ref, copias: [{ pos, rot, escala }, ...] }
         const sub = BIBLIOTECA[p.ref];

@@ -1,0 +1,16 @@
+{
+  "eixo_cima": "Y",
+  "episodios": [
+    "EP01"
+  ],
+  "exposicao": 1,
+  "fps": 30,
+  "nome": "RED PROTOCOL",
+  "resolucao": [
+    1080,
+    1920
+  ],
+  "tonemapping": "AgX",
+  "unidades": "metros",
+  "versao_estudio": "0.1.0"
+}
