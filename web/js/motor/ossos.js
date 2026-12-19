@@ -34,7 +34,7 @@ const _q0 = new THREE.Quaternion(), _q1 = new THREE.Quaternion(), _q2 = new THRE
  * Põe a cabeça do osso C no alvo dobrando A e B, com a junta do meio apontando para o polo.
  * Lei dos cossenos no plano (A, alvo, polo); calculado no mundo e convertido para local.
  */
-export function ik2(A, B, C, alvo, polo, peso = 1) {
+export function ik2(A, B, C, alvo, polo, peso = 1, eixo = null) {
   if (!A || !B || !C || peso <= 0) return;
   A.parent.updateWorldMatrix(true, false); A.updateWorldMatrix(false, true);
   A.getWorldPosition(_a); B.getWorldPosition(_b); C.getWorldPosition(_c);
@@ -49,6 +49,9 @@ export function ik2(A, B, C, alvo, polo, peso = 1) {
   const ba_bc_1 = Math.acos(clamp((lat * lat - lab * lab - lcb * lcb) / (-2 * lab * lcb), -1, 1));
   const d = new THREE.Vector3().subVectors(polo, _a);
   const eixo0 = new THREE.Vector3().crossVectors(_ac, d);
+  // eixo de dobra fixo (dobradiça): o polo vira só o sentido. Sem isso, quando a perna passa
+  // pela direção do polo no balanço o plano de dobra vira e o membro dá uma volta num quadro.
+  if (eixo) { eixo0.copy(eixo).addScaledVector(_ac, -eixo.dot(_ac)); if (eixo0.lengthSq() < 1e-6) eixo0.crossVectors(_ac, d); }
   if (eixo0.lengthSq() < 1e-10) eixo0.crossVectors(_ac, _ab);
   eixo0.normalize();
   const eixo1 = new THREE.Vector3().crossVectors(_ac, _at);
@@ -118,12 +121,13 @@ function poloMundo(perna, escala = 1) {
 // passada e alturas em unidades da altura do personagem (receita.altura).
 export const ANDADURAS = {
   parado: { beta: 1, fases: {}, passada: 1, altura_passo: 0, bob: 0 },
-  passo: { beta: 0.62, fases: { fe: 0, td: 0.25, fd: 0.5, te: 0.75 }, passada: 1.25, altura_passo: 0.1, bob: 0.012, sway: 3 },
-  espreita: { beta: 0.74, fases: { fe: 0, td: 0.25, fd: 0.5, te: 0.75 }, passada: 0.8, altura_passo: 0.09, bob: 0.006, abaixar: 0.16, sway: 2, cabeca: -12 },
-  trote: { beta: 0.45, fases: { fe: 0, td: 0, fd: 0.5, te: 0.5 }, passada: 1.8, altura_passo: 0.14, bob: 0.02, sway: 2 },
-  galope: { beta: 0.3, fases: { te: 0, td: 0.1, fe: 0.48, fd: 0.58 }, passada: 3.0, altura_passo: 0.2, bob: 0.045, balanco: 6, flexao: 10, inclinar_curva: 0.6 },
-  andar: { beta: 0.6, fases: { e: 0, d: 0.5 }, passada: 0.8, altura_passo: 0.07, bob: 0.018, bracos: 18, quadril_giro: 5 },
-  correr: { beta: 0.36, fases: { e: 0, d: 0.5 }, passada: 1.35, altura_passo: 0.16, bob: 0.04, bracos: 38, cotovelo: 75, inclinacao: 11, quadril_giro: 9, inclinar_curva: 0.4 },
+  // cadencia: ciclos por segundo no máximo; acima disso a passada cresce com a velocidade (como um animal de verdade)
+  passo: { beta: 0.62, cadencia: 1.6, fases: { fe: 0, td: 0.25, fd: 0.5, te: 0.75 }, passada: 1.25, altura_passo: 0.1, bob: 0.012, sway: 3 },
+  espreita: { beta: 0.74, cadencia: 1.3, fases: { fe: 0, td: 0.25, fd: 0.5, te: 0.75 }, passada: 0.8, altura_passo: 0.09, bob: 0.006, abaixar: 0.16, sway: 2, cabeca: -12 },
+  trote: { beta: 0.45, cadencia: 2.4, fases: { fe: 0, td: 0, fd: 0.5, te: 0.5 }, passada: 1.8, altura_passo: 0.14, bob: 0.02, sway: 2 },
+  galope: { beta: 0.3, cadencia: 2.5, fases: { te: 0, td: 0.1, fe: 0.48, fd: 0.58 }, passada: 3.0, altura_passo: 0.2, bob: 0.045, balanco: 6, flexao: 10, inclinar_curva: 0.6 },
+  andar: { beta: 0.6, cadencia: 2, fases: { e: 0, d: 0.5 }, passada: 0.8, altura_passo: 0.07, bob: 0.018, bracos: 18, quadril_giro: 5 },
+  correr: { beta: 0.36, cadencia: 2.9, fases: { e: 0, d: 0.5 }, passada: 1.35, altura_passo: 0.16, bob: 0.04, bracos: 38, cotovelo: 75, inclinacao: 11, quadril_giro: 9, inclinar_curva: 0.4 },
 };
 
 /** Valor de chaves [[q, v], ...] no quadro q (linear; strings em degrau). */
@@ -189,6 +193,41 @@ function distancias(p) {
 }
 const distEm = (p, q) => { const s = distancias(p); const i = clamp(Math.floor(q), 0, s.length - 2); const f = q - Math.floor(q); return s[i] + (s[i + 1] - s[i]) * clamp(f, 0, 1); };
 
+/**
+ * Fase do ciclo (em ciclos) à distância s para uma andadura. A passada é max(passada·H, v/cadência):
+ * fixa nas velocidades normais e crescendo quando a velocidade passaria da cadência máxima.
+ * Integrada quadro a quadro e cacheada; inversa por bisseção para achar onde cada pata pousa.
+ */
+function fasesDe(p, g, H) {
+  const ch = chaveDe(p) + '|' + g.passada + '|' + g.cadencia + '|' + H;
+  let F = p._fases; if (!F || F.chave !== chaveDe(p)) { F = { chave: chaveDe(p) }; oculto(p, '_fases', F); }
+  if (F[ch]) return F[ch];
+  const S = distancias(p), n = S.length, ph = new Float64Array(n);
+  const L0 = g.passada * H;
+  for (let q = 1; q < n; q++) { const ds = S[q] - S[q - 1]; const L = g.cadencia ? Math.max(L0, (ds * ctx.fps) / g.cadencia) : L0; ph[q] = ph[q - 1] + ds / L; }
+  return (F[ch] = { S, ph, L0 });
+}
+function passadaEm(T, s) {
+  const { S, ph, L0 } = T, n = S.length;
+  let lo = 0, hi = n - 1; if (s <= S[0] || s >= S[n - 1]) return L0;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; (S[m] <= s ? (lo = m) : (hi = m)); }
+  const df = ph[hi] - ph[lo]; return df > 1e-9 ? (S[hi] - S[lo]) / df : L0;
+}
+function faseEm(T, s) {
+  const { S, ph, L0 } = T, n = S.length;
+  if (s <= S[0]) return ph[0] + (s - S[0]) / L0;
+  if (s >= S[n - 1]) return ph[n - 1] + (s - S[n - 1]) / L0;
+  let lo = 0, hi = n - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; (S[m] <= s ? (lo = m) : (hi = m)); }
+  const d = S[hi] - S[lo]; return d > 1e-9 ? ph[lo] + (ph[hi] - ph[lo]) * (s - S[lo]) / d : ph[lo];
+}
+function distDaFase(T, f) {
+  const { S, ph, L0 } = T, n = S.length;
+  if (f <= ph[0]) return S[0] + (f - ph[0]) * L0;
+  if (f >= ph[n - 1]) return S[n - 1] + (f - ph[n - 1]) * L0;
+  let lo = 0, hi = n - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; (ph[m] <= f ? (lo = m) : (hi = m)); }
+  const d = ph[hi] - ph[lo]; return d > 1e-12 ? S[lo] + (S[hi] - S[lo]) * (f - ph[lo]) / d : S[lo];
+}
+
 /** Pose do corpo no caminho: ponto e direção à distância s. */
 function poseNoCaminho(p, s) {
   const { curva, L } = curvaDe(p);
@@ -210,21 +249,29 @@ function pataEm(p, perna, g, s, H, mancar) {
   const fase0 = g.fases[marcha] ?? 0;
   const ferida = mancar && mancar.cadeia === perna.nome;
   const I = ferida ? mancar.intensidade ?? 0.5 : 0;
-  const beta = g.beta >= 1 ? 1 : clamp(g.beta * (1 - 0.38 * I) * (mancar && !ferida ? 1 + 0.18 * (mancar.intensidade ?? 0.5) : 1), 0.12, 0.95);
-  const L = g.passada * H;
+  let beta = g.beta >= 1 ? 1 : clamp(g.beta * (1 - 0.38 * I) * (mancar && !ferida ? 1 + 0.18 * (mancar.intensidade ?? 0.5) : 1), 0.12, 0.95);
+  const TF = fasesDe(p, g, H);
+  // passada esticada pela velocidade encurta o apoio na mesma proporção: a pata no chão percorre
+  // sempre ~beta·passada·H sob o corpo, o que a perna alcança
+  const esticou = clamp(TF.L0 / Math.max(TF.L0, passadaEm(TF, s)), 0.55, 1);
+  if (beta < 1) beta = clamp(beta * esticou, 0.12, 0.95);
   const pouso = (k) => {
-    const sp = (k + fase0 + beta / 2) * L;
+    const sp = distDaFase(TF, k + fase0 + beta / 2);
     const { pos, yaw } = poseNoCaminho(p, sp);
     const [dx, dz] = giraY(perna.repContato.x, perna.repContato.z, yaw);
     const x = pos.x + dx, z = pos.z + dz;
     return new THREE.Vector3(x, ctx.solo(x, z), z);
   };
   if (beta >= 1) { const { pos, yaw } = poseNoCaminho(p, s); const [dx, dz] = giraY(perna.repContato.x, perna.repContato.z, yaw); const x = pos.x + dx, z = pos.z + dz; return { pos: new THREE.Vector3(x, ctx.solo(x, z), z), voo: 0, apoio: 1, u: 0, beta }; }
-  const t = s / L - fase0;
+  const t = faseEm(TF, s) - fase0;
   const k = Math.floor(t), u = t - k;
   if (u < beta) return { pos: pouso(k), voo: 0, apoio: 1, u: u / beta, beta };
   const w = (u - beta) / (1 - beta);
-  const pos = pouso(k).lerp(pouso(k + 1), suave(w));
+  // Avanço da pata no voo: só 'suave' no mundo faz a pata recuar em relação ao corpo no começo
+  // e no fim do voo (o corpo anda (1-beta)L enquanto ela anda L). Com parte linear >= 1-beta
+  // ela sempre avança em relação ao corpo; no galope a 24 q/s isso era o membro indo e voltando.
+  const lin = clamp(1.1 - beta, 0.3, 1);
+  const pos = pouso(k).lerp(pouso(k + 1), lin * w + (1 - lin) * suave(w));
   pos.y += Math.sin(Math.PI * w) * g.altura_passo * H * (1 - 0.55 * I);
   return { pos, voo: Math.sin(Math.PI * w), apoio: 0, u: w, beta };
 }
@@ -294,8 +341,7 @@ export function marcha(p, q, inst, instancias) {
   raiz.updateMatrixWorld(true);
 
   // fase global (para balanços do corpo), pela passada da andadura dominante
-  const Lg = (w < 0.5 ? ga.passada : gb.passada) * H;
-  const fase = (s / Lg) * Math.PI * 2;
+  const fase = faseEm(fasesDe(p, w < 0.5 ? ga : gb, H), s) * Math.PI * 2;
   const R = C.raiz;
   const yawAnt = poseNoCaminho(p, distEm(p, q - 1)).yaw;
   let dYaw = yaw - yawAnt; dYaw = Math.atan2(Math.sin(dYaw), Math.cos(dYaw));
@@ -373,7 +419,9 @@ export function marcha(p, q, inst, instancias) {
       const [dx, dz] = giraY(perna.repC.x - perna.repContato.x, perna.repC.z - perna.repContato.z, yaw);
       alvo.x += dx; alvo.z += dz; alvo.y += perna.repC.y - perna.repContato.y + perna.repContato.y;
     } else alvo.y += perna.repContato.y;
-    ik2(perna.A, perna.B, perna.C, alvo, poloMundo(perna, H), 1);
+    const pl = perna.polo || [0, 0, 1];
+    const dob = new THREE.Vector3(-pl[2], 0, pl[0]).applyQuaternion(qYaw); // (-Y) × polo, no corpo
+    ik2(perna.A, perna.B, perna.C, alvo, poloMundo(perna, H), 1, dob.lengthSq() > 1e-6 ? dob.normalize() : null);
     // pé reto no chão no apoio; ponta dobra no voo
     const dobra = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), rad(perna.dobra_voo ?? 25) * r.voo);
     if (perna.PE) {

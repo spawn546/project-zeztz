@@ -98,7 +98,7 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
   ];
   const procedurais = [
     { tipo: 'marcha', alvo: 'tigre', de: 0, ate: N, caminho: CAMINHO_TIGRE, velocidade: simT.chaves,
-      andaduras: [[0, 'espreita'], [qGalope + 6, 'galope'], [quadroEm(simT, sPortT - 3), 'espreita'], [qRugido - 4, 'parado'], [qAtaque, 'galope'], [qImpacto + 3, 'espreita']],
+      andaduras: [[0, 'espreita'], [qGalope + 1, 'galope'], [quadroEm(simT, sPortT - 3), 'espreita'], [qRugido - 4, 'parado'], [qAtaque, 'galope'], [qImpacto + 3, 'espreita']],
       transicao: 10, olhar: 'runner', secundario: 1.2,
       boca: [[0, 4], [qGalope - 20, 4], [qGalope - 6, 30], [qGalope + 10, 10], [qRugido, 8], [qRugido + 8, 58], [qRugido + 50, 52], [qRugido + 60, 14], [qAtaque + 10, 34], [qImpacto, 46], [qImpacto + 8, 62], [qImpacto + 30, 20]] },
     { tipo: 'marcha', alvo: 'runner', de: 0, ate: N, caminho: CAMINHO_RUNNER, velocidade: simR.chaves,
