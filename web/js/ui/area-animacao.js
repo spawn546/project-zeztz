@@ -6,6 +6,7 @@ import { criarTimeline } from './timeline.js';
 import { clonar } from '../estado.js';
 import { controlesIK, cadeiaIK, IK_PREFIXO, avaliarTrilha } from '../motor/animacao.js';
 import { cadeiasDe } from '../motor/ossos.js';
+import { simularFisica, aplicarFisica } from '../motor/fisica.js';
 
 export function outliner(ctx, raiz, { mostrarPartes = true, mostrarOssos = true } = {}) {
   const { estado, cena } = ctx;
@@ -89,6 +90,7 @@ export function propriedades(ctx, raiz) {
       campoSlider({ rotulo: 'Rugosidade', valor: valor('rugosidade', 0.5), dica: '0 espelho, 1 fosco', aoMudar: (v) => ctx.preverOverride(alvoMat, 'rugosidade', v), aoSoltar: (v) => ctx.definirOverride(alvoMat, 'rugosidade', v, orig('rugosidade')) }),
       campoSlider({ rotulo: 'Metálico', valor: valor('metalico', 0), dica: '0 dielétrico (plástico, tinta), 1 metal puro', aoMudar: (v) => ctx.preverOverride(alvoMat, 'metalico', v), aoSoltar: (v) => ctx.definirOverride(alvoMat, 'metalico', v, orig('metalico')) }),
       campoSlider({ rotulo: 'Verniz', valor: valor('verniz', 0), dica: 'Camada de verniz brilhante por cima', aoMudar: (v) => ctx.preverOverride(alvoMat, 'verniz', v), aoSoltar: (v) => ctx.definirOverride(alvoMat, 'verniz', v, orig('verniz')) })),
+    !inst.ossos && secaoFisica(ctx, inst, () => propriedades(ctx, raiz)),
     parte && secao('Origem', null, h('span.etiqueta', { style: { color: 'var(--texto2)' } }, `passo "${parte.userData.passo}" · ${parte.userData.tipo || ''}${parte.userData.osso ? ' · osso ' + parte.userData.osso : ''}`),
       h('button.tb', { dica: 'Abre a receita do modelo neste passo', onclick: () => { estado.passoModelagem = { ref: inst.ref, passo: parte.userData.origem || parte.userData.passo }; ctx.trocarArea('modelagem'); } }, 'Abrir na Modelagem')));
 }
@@ -118,6 +120,47 @@ export function propriedadesLuz(ctx, raiz, nome) {
         d.tipo !== 'ponto' && h('button.tb', { dica: 'Girar o gizmo no viewport aponta a luz | R', onclick: () => { ctx.cena.transform.setMode('rotate'); ctx.atualizarBarra(); } }, 'Girar'),
         h('button.tb', { dica: l.extra ? 'Apaga esta luz do shot | Delete' : 'Tira esta luz deste shot (continua no rig de luz) | Delete', onclick: () => excluirSelecao(ctx) }, 'Excluir')),
       l.extra && h('p.lbl', { style: { margin: '4px 0 0', lineHeight: 1.5 } }, 'Luz criada neste shot.')));
+}
+
+// ------------------------------------------------------------------ física
+/** Liga a instância como corpo físico do shot e simula/grava as keys. */
+function secaoFisica(ctx, inst, redesenhar) {
+  const { estado } = ctx; const F = estado.shot.fisica || {};
+  const c = (F.corpos || []).find((x) => x.alvo === inst.nome);
+  const mudar = async (fn, desc) => {
+    const n = clonar(estado.shot); n.fisica = clonar(n.fisica || {}); n.fisica.corpos ||= [];
+    fn(n.fisica, n); if (!n.fisica.corpos.length && !n.fisica.explosoes?.length) delete n.fisica;
+    estado.shot = n; await ctx.salvar(estado.shotCaminho, n, desc); redesenhar();
+  };
+  const campo = (rot, k, padrao, min, max, passo, dica) => campoSlider({ rotulo: rot, valor: c[k] ?? padrao, min, max, passo, dica,
+    aoSoltar: (v) => mudar((f) => { f.corpos.find((x) => x.alvo === inst.nome)[k] = v; }, `física ${inst.nome} ${k}`) });
+  return secao('Física', c ? h('span.etiqueta', { style: { color: 'var(--ok)' } }, 'corpo') : null,
+    h('div.linha', h('span.rot', { dica: 'A instância cai, quica e bate no cenário. A simulação é gravada em keys (trilhas pos e rot), então o render bate com o preview' }, 'Corpo físico'),
+      h('input', { type: 'checkbox', checked: !!c, 'aria-label': 'Corpo físico', onchange: (e) => mudar((f) => { f.corpos = f.corpos.filter((x) => x.alvo !== inst.nome); if (e.target.checked) f.corpos.push({ alvo: inst.nome, forma: 'auto', massa: 5, quique: 0.2, atrito: 0.6 }); }, e.target.checked ? `física em ${inst.nome}` : `tira física de ${inst.nome}`) })),
+    c && [
+      h('label.lbl', 'Forma do colisor'),
+      h('select.campo', { 'aria-label': 'Forma do colisor', dica: 'auto: casco convexo para peças compactas, caixa para as compridas', onchange: (e) => mudar((f) => { f.corpos.find((x) => x.alvo === inst.nome).forma = e.target.value; }, 'forma do colisor') },
+        ['auto', 'caixa', 'esfera', 'casco'].map((v) => h('option', { value: v, selected: (c.forma || 'auto') === v }, v))),
+      campo('Massa', 'massa', 5, 0.1, 500, 0.1, 'Quilos'),
+      campo('Quique', 'quique', 0.2, 0, 1, 0.01, '0 não quica, 1 quica sem perder energia'),
+      campo('Atrito', 'atrito', 0.6, 0, 1.5, 0.01, 'Quanto escorrega no chão'),
+      h('div.linha', { style: { gap: '6px', flexWrap: 'wrap', marginTop: '4px' } },
+        h('button.tb', { dica: 'Simula do início ao fim do shot e grava keys de posição e rotação de todos os corpos (troca as keys geradas antes), mais os sons de impacto', onclick: (e) => simularEGravar(ctx, e.currentTarget) }, 'Simular e gravar'),
+        h('button.tb', { dica: 'Explosão no quadro atual, no centro deste objeto, empurrando os corpos próximos', onclick: () => mudar((f) => { inst.raiz.updateMatrixWorld(true); const m = inst.raiz.matrixWorld.elements; (f.explosoes ||= []).push({ q: estado.quadro, pos: [m[12], m[13] - 0.3, m[14]].map((x) => +x.toFixed(2)), forca: 12, raio: 4 }); }, `explosão q${estado.quadro}`) }, 'Explosão aqui')),
+      F.explosoes?.length && h('span.etiqueta', { style: { color: 'var(--texto2)' } }, `explosões: ${F.explosoes.map((x) => 'q' + x.q).join(', ')}`),
+    ]);
+}
+export async function simularEGravar(ctx, botao) {
+  const { estado, cena } = ctx; const qAntes = estado.quadro;
+  if (botao) { botao.disabled = true; botao.textContent = 'Simulando…'; }
+  try {
+    const r = await simularFisica(cena, estado.shot, { fps: estado.manifesto.fps || 24, aoProgresso: (f) => { if (botao) botao.textContent = `Simulando… ${Math.round(f * 100)}%`; } });
+    const n = aplicarFisica(clonar(estado.shot), r);
+    estado.shot = n; ctx.irQuadro(qAntes);
+    await ctx.salvar(estado.shotCaminho, n, `simulação física (${r.relatorio.corpos.length} corpos)`);
+    aviso(`Física gravada: ${r.relatorio.corpos.length} corpos, ${r.relatorio.impactos} sons de impacto, ${r.relatorio.ms} ms`, 'ok');
+    return r.relatorio;
+  } catch (e) { aviso('Simulação falhou: ' + e.message, 'erro'); throw e; } finally { if (botao) { botao.disabled = false; botao.textContent = 'Simular e gravar'; } }
 }
 
 // ------------------------------------------------------------------ controles de IK

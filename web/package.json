@@ -1,1 +1,1 @@
-{"name":"estudio-web","private":true,"type":"module","dependencies":{"oidn-webgpu":"^0.7.1","three":"^0.187.0","three-bvh-csg":"^0.0.19","three-gpu-pathtracer":"^0.0.31","three-mesh-bvh":"^0.10.1"}}
+{"name":"estudio-web","private":true,"type":"module","dependencies":{"@dimforge/rapier3d-compat":"^0.19.3","oidn-webgpu":"^0.7.1","three":"^0.187.0","three-bvh-csg":"^0.0.19","three-gpu-pathtracer":"^0.0.31","three-mesh-bvh":"^0.10.1"}}

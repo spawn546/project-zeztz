@@ -23,7 +23,7 @@ A ordem é a prioridade de implementação. O status é atualizado conforme o sh
 | 16 | Rosto humano realista fraco | Escultura facial e blend shapes | pendente; contornado com capacete |
 | 17 | Biblioteca sem sons orgânicos (rosnado, respiração, trovão, chuva) | Busca no Freesound (CC0) e geração local no Assistente (Stable Audio) | em andamento (showcase) |
 | 18 | Música só por arquivo | Geração de trilha pelo Assistente (ACE-Step) e mixagem de várias trilhas por shot | em andamento (showcase) |
-| 19 | Sem física | **Motor de física** com Rapier (Rust/WASM, local): colisores das receitas, fratura, explosões, ragdoll pelo esqueleto, simulação gravada em keyframes, impactos viram eventos de som | pendente (próximo grande módulo) |
+| 19 | Sem física | **Motor de física** com Rapier (Rust/WASM, local): colisores das receitas, fratura, explosões, ragdoll pelo esqueleto, simulação gravada em keyframes, impactos viram eventos de som | base feita 2026-12-19: Rapier WASM, corpos rígidos, colisores do cenário, explosões, simulação gravada em keys, sons de impacto; faltam ragdoll e fratura |
 | 20 | Path tracing não testado a fundo; sem névoa volumétrica nele | Teste completo e volumetria | pendente (adiado a pedido) |
 | 21 | Ajudantes somem com profundidade de campo ligada (limite do WebGPU) | Compor ajudantes num passe próprio | feito 2026-12-19: passe de ajudantes dentro do pipeline de pós, composto depois da graduação e do VFX (sem grade) |
 | 22 | SDF e marching cubes na modelagem | Formas orgânicas fundidas (músculos, rochas) | pendente |

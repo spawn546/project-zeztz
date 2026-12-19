@@ -117,3 +117,6 @@ Para prender uma mão ou um pé num ponto, use trilhas com alvo `"<instância>.i
 - `prop: "polo"`, keys `[x,y,z]` no mundo: para onde aponta o cotovelo ou o joelho. Sem ela, vale o polo do template.
 - `prop: "peso"`, keys de 0 a 1: troca FK/IK (0 = só a animação dos ossos). Sem ela, 1.
 O IK roda depois de base, procedurais e correções; a ponta mantém a orientação que tinha. Na interface: outliner, itens "IK ..." de cada personagem; arraste a alça no viewport e solte para gravar a key. Limites de junta vêm de `limites_juntas` no template de rig e aparecem nas propriedades do osso.
+
+## Física (Rapier)
+`shot.fisica = { corpos: [{ alvo, forma: auto|caixa|esfera|casco, massa, quique, atrito, vel: [x,y,z], giro: [x,y,z] }], explosoes: [{ q, pos, forca (m/s), raio }], gravidade, inicio, fim, subpassos, chao, sons }`. Depois rode `estudio_comando simular_fisica {}`: simula e GRAVA keys de pos e rot por quadro (trilhas `gerado: "fisica"`, trocadas a cada simulação) e eventos de som de impacto escolhidos pelo material (metal, madeira, macio, placa) e pela força. Colisores fixos: todas as instâncias sem esqueleto que não são corpos. Ragdoll e fratura ainda não existem. Na interface: propriedades da instância, seção Física.

@@ -492,6 +492,11 @@ const COMANDOS = {
     if (a.ver !== undefined) alternarCameraShot(!!a.ver);
     return { camera: n.camera, profundidade: cena.parametrosDof(n.camera) };
   },
+  /** Simula a física do shot (shot.fisica) e grava keys e sons de impacto. */
+  async simular_fisica() {
+    const { simularEGravar } = await import('./ui/area-animacao.js');
+    return simularEGravar(ctx);
+  },
   /** Acha estalos (trancos) na animação: ossos e câmera que mudam de giro de repente. */
   async medir_estalos(a = {}) {
     const qAntes = estado.quadro;
