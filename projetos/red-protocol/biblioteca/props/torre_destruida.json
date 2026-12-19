@@ -1,0 +1,163 @@
+{
+ "id": "torre_destruida",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Torre antiga de 22 m com o topo arrancado e blocos caídos",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Concrete034",
+   "repeticao_m": 3,
+   "cor": "#d9d3c6",
+   "rugosidade": 1
+  },
+  "pedra_escura": {
+   "textura": "Rock030",
+   "repeticao_m": 2.5,
+   "cor": "#8f8a82",
+   "rugosidade": 1
+  },
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "vermelho_fraco": {
+   "cor": "#300808",
+   "emissivo": "#ff3322",
+   "intensidade_emissiva": 1.2,
+   "rugosidade": 0.4
+  }
+ },
+ "passos": [
+  {
+   "nome": "base",
+   "tipo": "cilindro",
+   "raio_topo": 5,
+   "raio_base": 5.6,
+   "altura": 3,
+   "segmentos": 12,
+   "pos": [
+    0,
+    1.5,
+    0
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "corpo",
+   "tipo": "cilindro",
+   "raio_topo": 4,
+   "raio_base": 4.8,
+   "altura": 16,
+   "segmentos": 12,
+   "pos": [
+    0,
+    11,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "quebra_1",
+   "tipo": "rocha",
+   "raio": 3.6,
+   "achatar": 0.5,
+   "rugosidade": 0.6,
+   "semente": 4,
+   "pos": [
+    0.6,
+    19.6,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "faixa",
+   "tipo": "cilindro",
+   "raio": 4.55,
+   "altura": 1.2,
+   "segmentos": 12,
+   "pos": [
+    0,
+    8,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "faixa_luz",
+   "tipo": "cilindro",
+   "raio": 4.6,
+   "altura": 0.12,
+   "segmentos": 12,
+   "pos": [
+    0,
+    8,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "bloco_1",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    3,
+    2,
+    2.4
+   ],
+   "raio": 0.1,
+   "pos": [
+    6.5,
+    1,
+    3
+   ],
+   "rot": [
+    8,
+    30,
+    14
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "bloco_2",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    2.4,
+    1.6,
+    2
+   ],
+   "raio": 0.1,
+   "pos": [
+    4.5,
+    0.8,
+    -5.5
+   ],
+   "rot": [
+    0,
+    -20,
+    -10
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "bloco_3",
+   "tipo": "rocha",
+   "raio": 1.6,
+   "achatar": 0.6,
+   "semente": 13,
+   "pos": [
+    -6,
+    0.6,
+    2.5
+   ],
+   "material": "pedra_escura"
+  }
+ ]
+}

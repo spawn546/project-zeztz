@@ -1,0 +1,106 @@
+{
+ "id": "coluna",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Coluna de pedra antiga com base, capitel e anel tecnológico vermelho",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Concrete034",
+   "repeticao_m": 3,
+   "cor": "#d9d3c6",
+   "rugosidade": 1
+  },
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "vermelho": {
+   "cor": "#2a0606",
+   "emissivo": "#ff2a1f",
+   "intensidade_emissiva": 3.2,
+   "rugosidade": 0.3
+  }
+ },
+ "passos": [
+  {
+   "nome": "base",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.9,
+    0.6,
+    1.9
+   ],
+   "raio": 0.06,
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "fuste",
+   "tipo": "cilindro",
+   "raio_topo": 0.62,
+   "raio_base": 0.72,
+   "altura": 8.4,
+   "segmentos": 20,
+   "pos": [
+    0,
+    4.8,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "capitel",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.8,
+    0.55,
+    1.8
+   ],
+   "raio": 0.06,
+   "pos": [
+    0,
+    9.27,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "anel",
+   "tipo": "cilindro",
+   "raio": 0.76,
+   "altura": 0.5,
+   "segmentos": 24,
+   "pos": [
+    0,
+    2.4,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "anel_luz",
+   "tipo": "cilindro",
+   "raio": 0.78,
+   "altura": 0.08,
+   "segmentos": 24,
+   "pos": [
+    0,
+    2.4,
+    0
+   ],
+   "material": "vermelho"
+  }
+ ]
+}

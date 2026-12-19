@@ -103,3 +103,4 @@
 - [em andamento] 2026-12-19: refazer os drones (traseira e textura ruins). Segunda vez da mesma falha, então mudou a abordagem: o que nenhuma vista cobre recebe o tom limpo da peça, sem copiar pixel, e os recortes pequenos são ampliados.
 - [feito] 2026-12-19: buscar vídeos de referência de movimento, com filmagem real de fuzil disparando para os trechos de body cam (lista em referencias/movimento/VIDEOS.md; baixar só com aprovação).
 - [anotado] 2026-12-19: ver a interface pelo Espelho do app (/api/espelho), não pelas ferramentas do Chrome.
+- [feito] 2026-12-19: anotar tudo o que é feito à mão para buscar soluções depois: docs/MANUAL-PARA-AUTOMATIZAR.md (lista viva, atualizar a cada passo manual repetido).

@@ -7,7 +7,7 @@
 //     cores: { grama, seca, terra, neve, rocha }, neve: 0..1 }
 //   { tipo: "montanhas", raio: [350, 650], altura: 180, picos: 9, semente, neve: 0.55 }
 //   { tipo: "rocha", raio: 1, achatar: 0.6, rugosidade: 0.35, semente, neve: 0.4 }
-//   { tipo: "espalhar", forma: "grama"|"rocha"|"pedrinha", terreno: "<nome do passo terreno>",
+//   { tipo: "espalhar", forma: "grama"|"flor"|"rocha"|"pedrinha"|"arvore" (especie: "folhosa", cores_folha, esparsas, distancia_min), terreno: "<nome do passo terreno>",
 //     area: { centro: [x,z], raio } | { tamanho: [w,d] }, quantidade, escala: [min,max], semente,
 //     excluir: [zonas como em planos], cores: ["#..", "#.."], ruido: 0..1 (agrupa em manchas) }
 import * as THREE from 'three';
@@ -245,6 +245,35 @@ export function tufoGrama(semente = 1, laminas = 7, altura = 0.55) {
   return mergeGeometries(partes);
 }
 
+/** Flor pequena: haste fina e corola em cartões cruzados. uv.y = 1 marca a corola (a cor da instância vale nela). */
+export function tufoFlor(semente = 1, altura = 0.35) {
+  const rnd = aleatorio(semente), h = altura * (0.7 + rnd() * 0.5);
+  const haste = new THREE.CylinderGeometry(0.004, 0.006, h, 4, 1); haste.translate(0, h / 2, 0);
+  { const u = haste.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, 0.5, 0.3 * (haste.attributes.position.getY(i) / h)); }
+  const partes = [haste.toNonIndexed()];
+  for (const r of [0, Math.PI / 2, Math.PI / 4]) {
+    const g = new THREE.CircleGeometry(0.035 + rnd() * 0.02, 6); g.rotateX(-Math.PI / 2 + 0.5); g.rotateY(r); g.translate(0, h, 0);
+    const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, 0.5, 1);
+    partes.push(g.toNonIndexed());
+  }
+  return mergeGeometries(partes);
+}
+let matFlor = null;
+export function materialFlor() {
+  if (matFlor) return matFlor;
+  const m = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide, roughness: 0.8, metalness: 0 });
+  m.positionNode = Fn(() => {
+    const p = positionLocal, t = p.y.mul(2.5).min(1);
+    const balanco = sin(U.tempo.mul(2.0).add(p.x.mul(0.5))).mul(0.3).add(0.7);
+    return p.add(vec3(U.vento.x, float(0), U.vento.y).mul(t.mul(t).mul(0.12).mul(balanco)));
+  })();
+  // haste escurecida (a cor da instância é a da flor), corola com a cor cheia
+  m.colorNode = vec3(mix(float(0.12), float(1.0), uv().y.greaterThan(0.9).select(float(1), float(0))));
+  m.userData.corPath = '#b04a5a';
+  matFlor = m;
+  return m;
+}
+
 let matGrama = null;
 /** Material da grama: base escura, ponta clara, balanço pelo vento do shot (U.vento, U.tempo). */
 export function materialGrama() {
@@ -299,6 +328,7 @@ export function espalhar(p, terrenoDef, materialPadrao) {
   const forma = p.forma || 'grama';
   let geo, mat;
   if (forma === 'grama') { geo = tufoGrama(p.semente ?? 7, p.laminas ?? 7, p.altura ?? 0.5); mat = materialGrama(); }
+  else if (forma === 'flor') { geo = tufoFlor(p.semente ?? 7, p.altura ?? 0.35); mat = materialFlor(); }
   else { geo = rocha({ raio: 1, semente: p.semente ?? 3, detalhe: forma === 'pedrinha' ? 1 : 3, rugosidade: 0.4, achatar: 0.55, neve: p.neve ?? 0.3 }); mat = materialPadrao; }
   const n = p.quantidade ?? 1000;
   const im = new THREE.InstancedMesh(geo, mat, n);
@@ -315,8 +345,8 @@ export function espalhar(p, terrenoDef, materialPadrao) {
     if (p.ruido) { const m = fbm(x * 0.06 + 3, 1.1, z * 0.06, 3) * 0.5 + 0.5; if (rnd() > suave(p.ruido - 0.2, p.ruido + 0.25, m)) continue; }
     const y = terrenoDef ? alturaTerreno(terrenoDef, x, z) : 0;
     const esc = emin + (emax - emin) * rnd();
-    e.set(forma === 'grama' ? (rnd() - 0.5) * 0.2 : rnd() * 0.5, rnd() * Math.PI * 2, forma === 'grama' ? (rnd() - 0.5) * 0.2 : rnd() * 0.3);
-    q.setFromEuler(e); s.set(esc, esc * (forma === 'grama' ? 0.8 + rnd() * 0.5 : 0.7 + rnd() * 0.4), esc); t.set(x, y - (forma === 'grama' ? 0 : esc * 0.15), z);
+    e.set(forma === 'grama' || forma === 'flor' ? (rnd() - 0.5) * 0.2 : rnd() * 0.5, rnd() * Math.PI * 2, forma === 'grama' || forma === 'flor' ? (rnd() - 0.5) * 0.2 : rnd() * 0.3);
+    q.setFromEuler(e); s.set(esc, esc * (forma === 'grama' ? 0.8 + rnd() * 0.5 : 0.7 + rnd() * 0.4), esc); t.set(x, y - (forma === 'grama' || forma === 'flor' ? 0 : esc * 0.15), z);
     im.setMatrixAt(k, m4.compose(t, q, s));
     c.copy(cores[0]).lerp(cores[Math.min(1, cores.length - 1)], rnd()).multiplyScalar(0.85 + rnd() * 0.3);
     im.setColorAt(k, c);
@@ -325,7 +355,7 @@ export function espalhar(p, terrenoDef, materialPadrao) {
   im.count = k;
   im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
   im.computeBoundingSphere?.();
-  im.castShadow = forma !== 'grama'; im.receiveShadow = true;
+  im.castShadow = forma !== 'grama' && forma !== 'flor'; im.receiveShadow = true;
   return im;
 }
 
@@ -399,6 +429,71 @@ export function arvoreConifera(semente = 1, altura = 12) {
   return { tronco, copa, altura: H };
 }
 
+
+/** Árvore folhosa: tronco que se divide em galhos, copa em cachos de cartões cruzados. */
+export function arvoreFolhosa(semente = 1, altura = 9) {
+  const rnd = aleatorio(semente * 11 + 5), H = altura * (0.85 + rnd() * 0.3);
+  const r0 = 0.14 + H * 0.02, fuste = H * (0.38 + rnd() * 0.1);
+  const tubos = [], cartoes = [];
+  const segmento = (a, b, ra, rb) => {
+    const d = b.clone().sub(a), L = d.length();
+    const g = new THREE.CylinderGeometry(rb, ra, L, 7, 1); g.translate(0, L / 2, 0);
+    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); g.translate(a.x, a.y, a.z);
+    tubos.push(g);
+  };
+  const topo = new THREE.Vector3((rnd() - 0.5) * 0.3, fuste, (rnd() - 0.5) * 0.3);
+  segmento(new THREE.Vector3(0, -0.2, 0), topo, r0, r0 * 0.75);
+  const cachos = [];
+  const galho = (de, dir, comp, raio, nivel) => {
+    const ate = de.clone().addScaledVector(dir, comp);
+    segmento(de, ate, raio, raio * 0.6);
+    if (nivel >= 2) { cachos.push(ate); return; }
+    const n = 2 + Math.floor(rnd() * 2);
+    for (let i = 0; i < n; i++) {
+      const nd = dir.clone().add(new THREE.Vector3((rnd() - 0.5) * 1.3, 0.35 + rnd() * 0.4, (rnd() - 0.5) * 1.3)).normalize();
+      galho(ate, nd, comp * (0.6 + rnd() * 0.2), raio * 0.6, nivel + 1);
+    }
+  };
+  const principais = 3 + Math.floor(rnd() * 2), gir = rnd() * 6.28;
+  for (let i = 0; i < principais; i++) {
+    const a = gir + (i / principais) * Math.PI * 2;
+    galho(topo, new THREE.Vector3(Math.cos(a) * 0.7, 0.75, Math.sin(a) * 0.7).normalize(), H * 0.26, r0 * 0.6, 0);
+  }
+  const base = new THREE.PlaneGeometry(1, 1);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3();
+  for (const c of cachos) {
+    const tam = H * (0.2 + rnd() * 0.08);
+    for (let k = 0; k < 3; k++) {
+      e.set((rnd() - 0.5) * 0.6, (k / 3) * Math.PI + rnd() * 0.3, (rnd() - 0.5) * 0.6); q.setFromEuler(e);
+      sc.set(tam, tam * 0.85, 1);
+      const g = base.clone(); g.applyMatrix4(m4.compose(c.clone().add(new THREE.Vector3(0, tam * 0.15, 0)), q, sc)); cartoes.push(g);
+    }
+    // cartão deitado por cima: a copa não fica oca vista de cima (câmera aérea)
+    const g = base.clone(); g.applyMatrix4(m4.compose(c.clone().add(new THREE.Vector3(0, tam * 0.3, 0)), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2), sc.set(tam, tam, 1))); cartoes.push(g);
+  }
+  const copa = mergeGeometries(cartoes);
+  const ps = copa.attributes.position, nn = copa.attributes.normal, cy = fuste + H * 0.3;
+  for (let i = 0; i < ps.count; i++) { const v = new THREE.Vector3(ps.getX(i), (ps.getY(i) - cy) * 0.8, ps.getZ(i)).normalize(); nn.setXYZ(i, v.x, v.y + 0.25, v.z); }
+  return { tronco: mergeGeometries(tubos.map((g) => g.toNonIndexed())), copa, altura: H };
+}
+
+const texFolhas = new Map();
+function texturaFolhas(cores) {
+  const chave = cores.join(); if (texFolhas.has(chave)) return texFolhas.get(chave);
+  const W = 256, cv = document.createElement('canvas'); cv.width = cv.height = W;
+  const g = cv.getContext('2d'), rnd = aleatorio(31);
+  for (let i = 0; i < 520; i++) {
+    const a = rnd() * 6.28, r = Math.sqrt(rnd()) * W * 0.44, x = W / 2 + Math.cos(a) * r, y = W / 2 + Math.sin(a) * r * 0.9;
+    g.save(); g.translate(x, y); g.rotate(rnd() * 6.28); g.fillStyle = cores[Math.floor(rnd() * cores.length)]; g.globalAlpha = 0.9;
+    g.beginPath(); g.ellipse(0, 0, 3 + rnd() * 4, 1.6 + rnd() * 2, 0, 0, 7); g.fill(); g.restore();
+  }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  texFolhas.set(chave, t); return t;
+}
+export function materialFolhas(cores = ['#7a1f1c', '#9c2a22', '#b8432c', '#5e1a1d', '#c4572f']) {
+  return new THREE.MeshStandardMaterial({ name: 'folhas', map: texturaFolhas(cores), alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.85, metalness: 0 });
+}
+
 let matCopa = null;
 export function materialCopa() {
   return (matCopa ||= new THREE.MeshStandardMaterial({ name: 'agulhas', map: texturaAgulhas(), alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.88, metalness: 0 }));
@@ -407,7 +502,9 @@ export function materialCopa() {
 /** Espalha coníferas: devolve um Group com InstancedMesh de tronco e copa por variante. */
 export function espalharArvores(p, terrenoDef, materialTronco) {
   const rnd = aleatorio(p.semente ?? 41);
-  const variantes = Array.from({ length: p.variantes ?? 3 }, (_, i) => arvoreConifera((p.semente ?? 41) + i * 13, p.altura ?? 12));
+  const folhosa = p.especie === 'folhosa';
+  const variantes = Array.from({ length: p.variantes ?? 3 }, (_, i) => (folhosa ? arvoreFolhosa : arvoreConifera)((p.semente ?? 41) + i * 13, p.altura ?? (folhosa ? 9 : 12)));
+  const matFolha = folhosa ? materialFolhas(p.cores_folha) : materialCopa();
   const lugares = [];
   let tent = 0; const n = p.quantidade ?? 60;
   while (lugares.length < n && tent < n * 40) {
@@ -417,8 +514,8 @@ export function espalharArvores(p, terrenoDef, materialTronco) {
     else { const [w, d] = p.area?.tamanho || [100, 100]; x = (p.area?.centro?.[0] ?? 0) + (rnd() - 0.5) * w; z = (p.area?.centro?.[1] ?? 0) + (rnd() - 0.5) * d; }
     if ((p.excluir || []).some((zn) => distZona(zn, x, z) < 0)) continue;
     // aglomera em bosques: só aceita onde o ruído de bosque é alto
-    const b = fbm(x * 0.025 + 7, 3.3, z * 0.025 - 2, 3) * 0.5 + 0.5; if (rnd() > suave(0.42, 0.62, b)) continue;
-    if (lugares.some((l) => Math.hypot(l[0] - x, l[1] - z) < 2.2)) continue;
+    if (!p.esparsas) { const b = fbm(x * 0.025 + 7, 3.3, z * 0.025 - 2, 3) * 0.5 + 0.5; if (rnd() > suave(0.42, 0.62, b)) continue; }
+    if (lugares.some((l) => Math.hypot(l[0] - x, l[1] - z) < (p.distancia_min ?? 2.2))) continue;
     lugares.push([x, z]);
   }
   const grupo = new THREE.Group(); grupo.name = p.nome; grupo.userData = { passo: p.nome, tipo: 'espalhar', fundo: true };
@@ -427,7 +524,7 @@ export function espalharArvores(p, terrenoDef, materialTronco) {
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), t = new THREE.Vector3();
   variantes.forEach((v, i) => {
     const L = porVar[i]; if (!L.length) return;
-    const tr = new THREE.InstancedMesh(v.tronco, materialTronco, L.length), cp = new THREE.InstancedMesh(v.copa, materialCopa(), L.length);
+    const tr = new THREE.InstancedMesh(v.tronco, materialTronco, L.length), cp = new THREE.InstancedMesh(v.copa, matFolha, L.length);
     L.forEach(([x, z], k) => {
       const y = terrenoDef ? alturaTerreno(terrenoDef, x, z) : 0;
       const esc = (p.escala?.[0] ?? 0.7) + ((p.escala?.[1] ?? 1.25) - (p.escala?.[0] ?? 0.7)) * rnd();

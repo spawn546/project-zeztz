@@ -1,0 +1,75 @@
+{
+  "nome": "drone-sentinel",
+  "glb": "drone-sentinel.glb",
+  "entrada": "entrada.png",
+  "entrada_sem_fundo": "entrada-sem-fundo.png",
+  "motor": "Hunyuan3D-2mv turbo (FlashVDM)",
+  "faces": 70000,
+  "vertices": 35000,
+  "caixa": [
+    [
+      -0.3736019475368314,
+      0.0,
+      -0.29713329525177773
+    ],
+    [
+      0.3736019475368314,
+      1.0,
+      0.29713329525177773
+    ]
+  ],
+  "parametros": {
+    "passos": 10,
+    "octree": 384,
+    "semente": 1234,
+    "faces_max": 70000,
+    "partes": 4
+  },
+  "vram_pico_mb": 5688,
+  "duracao_s": 152.4,
+  "criado": 1797716839,
+  "eixos": {
+    "frente": "+Z",
+    "direita": "-X",
+    "costas": "-Z",
+    "esquerda": "+X"
+  },
+  "iou_silhueta": {
+    "frente": 0.75,
+    "direita": 0.699,
+    "costas": 0.761,
+    "esquerda": "espelhada"
+  },
+  "vistas": [
+    "frente",
+    "direita",
+    "costas",
+    "esquerda"
+  ],
+  "cobertura": 0.643,
+  "textura": "2048x2048",
+  "texels_com_vista": 0.57,
+  "texels_confiaveis": 0.368,
+  "partes": [
+    {
+      "nome": "parte_0",
+      "cor": "#231a21",
+      "faces": 23474
+    },
+    {
+      "nome": "parte_1",
+      "cor": "#513845",
+      "faces": 19054
+    },
+    {
+      "nome": "parte_2",
+      "cor": "#896270",
+      "faces": 15058
+    },
+    {
+      "nome": "parte_3",
+      "cor": "#b0a2ab",
+      "faces": 12414
+    }
+  ]
+}

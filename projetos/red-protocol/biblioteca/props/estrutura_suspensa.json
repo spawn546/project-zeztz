@@ -1,0 +1,133 @@
+{
+ "id": "estrutura_suspensa",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Módulo suspenso por cabos com luz azul embaixo",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "ceramica": {
+   "textura": "Metal016",
+   "repeticao_m": 2,
+   "cor": "#e8e4dc",
+   "metalico": 0.1,
+   "rugosidade": 0.5
+  },
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "azul": {
+   "cor": "#06101e",
+   "emissivo": "#3d7bff",
+   "intensidade_emissiva": 2.6,
+   "rugosidade": 0.3
+  },
+  "cabo": {
+   "textura": "Rubber004",
+   "repeticao_m": 1,
+   "cor": "#1c1c1e",
+   "rugosidade": 0.8
+  }
+ },
+ "passos": [
+  {
+   "nome": "casco",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    2.4,
+    0.8,
+    1.6
+   ],
+   "raio": 0.2,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "material": "ceramica"
+  },
+  {
+   "nome": "faixa",
+   "tipo": "caixa",
+   "tamanho": [
+    2.42,
+    0.18,
+    1.62
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "luz",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.04,
+    0.9
+   ],
+   "pos": [
+    0,
+    -0.42,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "cabo_1",
+   "tipo": "tubo",
+   "pontos": [
+    [
+     -1,
+     0.4,
+     0
+    ],
+    [
+     -1.3,
+     4,
+     0
+    ],
+    [
+     -1.6,
+     9,
+     0
+    ]
+   ],
+   "raio": 0.025,
+   "material": "cabo"
+  },
+  {
+   "nome": "cabo_2",
+   "tipo": "tubo",
+   "pontos": [
+    [
+     1,
+     0.4,
+     0
+    ],
+    [
+     1.3,
+     4,
+     0
+    ],
+    [
+     1.6,
+     9,
+     0
+    ]
+   ],
+   "raio": 0.025,
+   "material": "cabo"
+  }
+ ]
+}

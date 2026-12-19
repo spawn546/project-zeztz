@@ -1,0 +1,83 @@
+{
+ "id": "coluna_quebrada",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Coluna partida ao meio, fragmento caído ao lado",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Concrete034",
+   "repeticao_m": 3,
+   "cor": "#d9d3c6",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "base",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.9,
+    0.6,
+    1.9
+   ],
+   "raio": 0.06,
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "toco",
+   "tipo": "cilindro",
+   "raio_topo": 0.66,
+   "raio_base": 0.72,
+   "altura": 3.6,
+   "segmentos": 20,
+   "pos": [
+    0,
+    2.4,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "quebra",
+   "tipo": "rocha",
+   "raio": 0.68,
+   "achatar": 0.35,
+   "rugosidade": 0.5,
+   "semente": 11,
+   "pos": [
+    0,
+    4.2,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "fragmento",
+   "tipo": "cilindro",
+   "raio": 0.64,
+   "altura": 3.2,
+   "segmentos": 20,
+   "pos": [
+    2.2,
+    0.62,
+    0.9
+   ],
+   "rot": [
+    0,
+    25,
+    88
+   ],
+   "material": "pedra"
+  }
+ ]
+}

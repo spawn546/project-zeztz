@@ -1,0 +1,107 @@
+{
+ "id": "arco",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Arco monumental de pedra, 9 m de vão",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Concrete034",
+   "repeticao_m": 3,
+   "cor": "#d9d3c6",
+   "rugosidade": 1
+  },
+  "vermelho_fraco": {
+   "cor": "#300808",
+   "emissivo": "#ff3322",
+   "intensidade_emissiva": 1.2,
+   "rugosidade": 0.4
+  }
+ },
+ "passos": [
+  {
+   "nome": "pilar_e",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.6,
+    7,
+    1.6
+   ],
+   "raio": 0.05,
+   "pos": [
+    -5.3,
+    3.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_d",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.6,
+    7,
+    1.6
+   ],
+   "raio": 0.05,
+   "pos": [
+    5.3,
+    3.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "volta",
+   "tipo": "toro",
+   "raio": 5.3,
+   "espessura": 0.8,
+   "arco": 180,
+   "pos": [
+    0,
+    7,
+    0
+   ],
+   "escala": [
+    1,
+    1,
+    1.8
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "luz",
+   "tipo": "caixa",
+   "tamanho": [
+    0.12,
+    3,
+    0.05
+   ],
+   "pos": [
+    -4.48,
+    3.5,
+    0.81
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "luz2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.12,
+    3,
+    0.05
+   ],
+   "pos": [
+    4.48,
+    3.5,
+    0.81
+   ],
+   "material": "vermelho_fraco"
+  }
+ ]
+}

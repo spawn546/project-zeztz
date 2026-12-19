@@ -1,0 +1,406 @@
+{
+ "id": "plataforma_elevada",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Plataforma de observação a 6 m, estrutura de metal, escada e guarda-corpo, torre de luz",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#8a8e94",
+   "metalico": 0.8,
+   "rugosidade": 0.45
+  },
+  "ceramica": {
+   "textura": "Metal016",
+   "repeticao_m": 2,
+   "cor": "#e8e4dc",
+   "metalico": 0.1,
+   "rugosidade": 0.5
+  },
+  "vermelho": {
+   "cor": "#2a0606",
+   "emissivo": "#ff2a1f",
+   "intensidade_emissiva": 3.2,
+   "rugosidade": 0.3
+  },
+  "azul": {
+   "cor": "#06101e",
+   "emissivo": "#3d7bff",
+   "intensidade_emissiva": 2.6,
+   "rugosidade": 0.3
+  }
+ },
+ "passos": [
+  {
+   "nome": "pilar_0",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    6,
+    0.6
+   ],
+   "pos": [
+    -5,
+    3,
+    -4
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "pilar_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    6,
+    0.6
+   ],
+   "pos": [
+    5,
+    3,
+    -4
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "pilar_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    6,
+    0.6
+   ],
+   "pos": [
+    -5,
+    3,
+    4
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "pilar_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    6,
+    0.6
+   ],
+   "pos": [
+    5,
+    3,
+    4
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "piso",
+   "tipo": "caixa",
+   "tamanho": [
+    11,
+    0.4,
+    9
+   ],
+   "pos": [
+    0,
+    6.2,
+    0
+   ],
+   "material": "ceramica"
+  },
+  {
+   "nome": "borda_luz",
+   "tipo": "caixa",
+   "tamanho": [
+    11.05,
+    0.08,
+    9.05
+   ],
+   "pos": [
+    0,
+    6,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "degrau_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.18,
+    0.5
+   ],
+   "pos": [
+    -6.8,
+    0.25,
+    -3.6
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.18,
+    0.5
+   ],
+   "pos": [
+    -6.8,
+    0.75,
+    -3
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.18,
+    0.5
+   ],
+   "pos": [
+    -6.8,
+    1.25,
+    -2.4
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_3",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.18,
+    0.5
+   ],
+   "pos": [
+    -6.8,
+    1.75,
+    -1.8
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_4",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.18,
+    0.5
+   ],
+   "pos": [
+    -6.8,
+    2.25,
+    -1.2
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_5",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.18,
+    0.5
+   ],
+   "pos": [
+    -6.8,
+    2.75,
+    -0.6
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_6",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.18,
+    0.5
+   ],
+   "pos": [
+    -6.8,
+    3.25,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_7",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.18,
+    0.5
+   ],
+   "pos": [
+    -6.8,
+    3.75,
+    0.6
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_8",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.18,
+    0.5
+   ],
+   "pos": [
+    -6.8,
+    4.25,
+    1.2
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_9",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.18,
+    0.5
+   ],
+   "pos": [
+    -6.8,
+    4.75,
+    1.8
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_10",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.18,
+    0.5
+   ],
+   "pos": [
+    -6.8,
+    5.25,
+    2.4
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_11",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.18,
+    0.5
+   ],
+   "pos": [
+    -6.8,
+    5.75,
+    3
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "guarda_n",
+   "tipo": "caixa",
+   "tamanho": [
+    11,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    0,
+    7.4,
+    -4.45
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "guarda_s",
+   "tipo": "caixa",
+   "tamanho": [
+    11,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    0,
+    7.4,
+    4.45
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "guarda_l",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.06,
+    9
+   ],
+   "pos": [
+    5.45,
+    7.4,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "mastro",
+   "tipo": "cilindro",
+   "raio": 0.18,
+   "altura": 9,
+   "pos": [
+    4,
+    10.9,
+    3
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "holofote",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1,
+    0.6,
+    0.6
+   ],
+   "raio": 0.08,
+   "pos": [
+    4,
+    15.5,
+    3
+   ],
+   "material": "ceramica"
+  },
+  {
+   "nome": "holofote_luz",
+   "tipo": "caixa",
+   "tamanho": [
+    0.8,
+    0.4,
+    0.05
+   ],
+   "pos": [
+    4,
+    15.5,
+    2.68
+   ],
+   "material": "azul"
+  }
+ ]
+}

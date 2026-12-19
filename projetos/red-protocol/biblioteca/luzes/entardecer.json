@@ -1,0 +1,10 @@
+{
+  "id": "entardecer",
+  "versao": 1,
+  "descricao": "Entardecer (roteiro 3.1/3.2): sol baixo e laranja a oeste, céu roxo e azul enchendo as sombras, contraluz rosado.",
+  "ambiente": { "ceu": "#6a5a8a", "horizonte": "#e0875a", "chao": "#2a2426", "intensidade": 0.55 },
+  "luzes": [
+    { "nome": "Sol baixo", "tipo": "direcional", "pos": [-70, 11, -30], "alvo": [0, 0, 0], "cor": "#ff9a5a", "intensidade": 3.2, "sombra": true },
+    { "nome": "Céu roxo (preenchimento)", "tipo": "area", "pos": [30, 22, 25], "alvo": [0, 1, 0], "cor": "#7d6ab8", "intensidade": 0.9, "largura": 40, "altura": 40 }
+  ]
+}

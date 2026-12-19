@@ -1,0 +1,91 @@
+{
+ "id": "terminal",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Terminal abandonado com tela violeta",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "violeta": {
+   "cor": "#0e0618",
+   "emissivo": "#8a4dff",
+   "intensidade_emissiva": 2.2,
+   "rugosidade": 0.3
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#8a8e94",
+   "metalico": 0.8,
+   "rugosidade": 0.45
+  }
+ },
+ "passos": [
+  {
+   "nome": "corpo",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.2,
+    1.4,
+    0.7
+   ],
+   "raio": 0.06,
+   "pos": [
+    0,
+    0.7,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "tela",
+   "tipo": "caixa",
+   "tamanho": [
+    0.9,
+    0.55,
+    0.04
+   ],
+   "pos": [
+    0,
+    1.15,
+    0.33
+   ],
+   "rot": [
+    -12,
+    0,
+    0
+   ],
+   "material": "violeta"
+  },
+  {
+   "nome": "pe",
+   "tipo": "caixa",
+   "tamanho": [
+    1.4,
+    0.12,
+    0.9
+   ],
+   "pos": [
+    0,
+    0.06,
+    0
+   ],
+   "material": "metal"
+  }
+ ]
+}

@@ -1,0 +1,323 @@
+{
+ "id": "portal",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Portal circular monumental: anel de pedra de 26 m, anel tecnológico interno com luz vermelha e azul",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Concrete034",
+   "repeticao_m": 3,
+   "cor": "#d9d3c6",
+   "rugosidade": 1
+  },
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "vermelho": {
+   "cor": "#2a0606",
+   "emissivo": "#ff2a1f",
+   "intensidade_emissiva": 3.2,
+   "rugosidade": 0.3
+  },
+  "azul": {
+   "cor": "#06101e",
+   "emissivo": "#3d7bff",
+   "intensidade_emissiva": 2.6,
+   "rugosidade": 0.3
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#8a8e94",
+   "metalico": 0.8,
+   "rugosidade": 0.45
+  }
+ },
+ "passos": [
+  {
+   "nome": "anel_pedra",
+   "tipo": "toro",
+   "raio": 12.5,
+   "espessura": 1.5,
+   "pos": [
+    0,
+    14,
+    0
+   ],
+   "escala": [
+    1,
+    1,
+    1.6
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "anel_tec",
+   "tipo": "toro",
+   "raio": 11.1,
+   "espessura": 0.45,
+   "pos": [
+    0,
+    14,
+    0
+   ],
+   "escala": [
+    1,
+    1,
+    2.4
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "luz_vermelha",
+   "tipo": "toro",
+   "raio": 10.7,
+   "espessura": 0.09,
+   "pos": [
+    0,
+    14,
+    0.25
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "luz_azul",
+   "tipo": "toro",
+   "raio": 10.7,
+   "espessura": 0.06,
+   "pos": [
+    0,
+    14,
+    -0.25
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "base",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    12,
+    2.2,
+    6
+   ],
+   "raio": 0.1,
+   "pos": [
+    0,
+    1.1,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escora_e",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    3,
+    9,
+    4
+   ],
+   "raio": 0.1,
+   "pos": [
+    -11.5,
+    4.5,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escora_d",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    3,
+    9,
+    4
+   ],
+   "raio": 0.1,
+   "pos": [
+    11.5,
+    4.5,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "trava_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.8,
+    2.6
+   ],
+   "pos": [
+    12.5,
+    14,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "trava_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.8,
+    2.6
+   ],
+   "pos": [
+    8.839,
+    22.839,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "trava_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.8,
+    2.6
+   ],
+   "pos": [
+    0,
+    26.5,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "trava_3",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.8,
+    2.6
+   ],
+   "pos": [
+    -8.839,
+    22.839,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    135
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "trava_4",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.8,
+    2.6
+   ],
+   "pos": [
+    -12.5,
+    14,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "trava_5",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.8,
+    2.6
+   ],
+   "pos": [
+    -8.839,
+    5.161,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    225
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "trava_6",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.8,
+    2.6
+   ],
+   "pos": [
+    0,
+    1.5,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    270
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "trava_7",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.8,
+    2.6
+   ],
+   "pos": [
+    8.839,
+    5.161,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    315
+   ],
+   "material": "metal"
+  }
+ ]
+}

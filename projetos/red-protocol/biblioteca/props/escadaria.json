@@ -1,0 +1,117 @@
+{
+ "id": "escadaria",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Escadaria larga de pedra, 6 degraus",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Concrete034",
+   "repeticao_m": 3,
+   "cor": "#d9d3c6",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "degrau_0",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    8,
+    0.3,
+    5.4
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    0.15,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "degrau_1",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    8,
+    0.3,
+    4.5
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    0.45,
+    -0.45
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "degrau_2",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    8,
+    0.3,
+    3.6
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    0.75,
+    -0.9
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "degrau_3",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    8,
+    0.3,
+    2.7
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    1.05,
+    -1.35
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "degrau_4",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    8,
+    0.3,
+    1.8
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    1.35,
+    -1.8
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "degrau_5",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    8,
+    0.3,
+    0.9
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    1.65,
+    -2.25
+   ],
+   "material": "pedra"
+  }
+ ]
+}

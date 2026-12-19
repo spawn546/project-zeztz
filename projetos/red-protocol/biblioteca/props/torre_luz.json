@@ -1,0 +1,136 @@
+{
+ "id": "torre_luz",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Torre de iluminação fina com emissores vermelhos",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "vermelho": {
+   "cor": "#2a0606",
+   "emissivo": "#ff2a1f",
+   "intensidade_emissiva": 3.2,
+   "rugosidade": 0.3
+  },
+  "cabo": {
+   "textura": "Rubber004",
+   "repeticao_m": 1,
+   "cor": "#1c1c1e",
+   "rugosidade": 0.8
+  }
+ },
+ "passos": [
+  {
+   "nome": "mastro",
+   "tipo": "cilindro",
+   "raio_topo": 0.12,
+   "raio_base": 0.22,
+   "altura": 12,
+   "pos": [
+    0,
+    6,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "cabeca",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.9,
+    1.6,
+    0.5
+   ],
+   "raio": 0.06,
+   "pos": [
+    0,
+    12.2,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "emissor_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    0,
+    12.6,
+    0.27
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "emissor_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    0,
+    12.2,
+    0.27
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "emissor_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    0,
+    11.8,
+    0.27
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "cabo",
+   "tipo": "tubo",
+   "pontos": [
+    [
+     0.15,
+     10,
+     0
+    ],
+    [
+     0.8,
+     4,
+     0.4
+    ],
+    [
+     1.6,
+     0.05,
+     1.2
+    ],
+    [
+     3.5,
+     0.05,
+     1.8
+    ]
+   ],
+   "raio": 0.04,
+   "material": "cabo"
+  }
+ ]
+}

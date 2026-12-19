@@ -3,7 +3,7 @@
 // o mesmo quadro sempre sai igual no viewport e no render.
 //
 // shot.ambiente:
-//   ceu:   { tipo: "tempestade", zenite, horizonte, nuvem_clara, nuvem_escura, cobertura 0..1, escala, velocidade, direcao [x,z],
+//   ceu:   { tipo: "tempestade", zenite, horizonte, meio (faixa rosa/roxa do entardecer), halo_sol 0..2, cor_halo, nuvem_clara, nuvem_escura, cobertura 0..1, escala, velocidade, direcao [x,z],
 //            volumetricas: base/topo (m), densidade, absorcao, luz_sol, sol [x,y,z] }
 //   chuva: número 0..1 ou { keys: [{ q, v }] } (intensidade ao longo do shot), vento_chuva [x,z]
 //   vento: { forca, direcao [x,z] } (grama e chuva)
@@ -28,6 +28,8 @@ export function criarUniforms() {
     quadro: uniform(0),
     zenite: uniform(new THREE.Color('#5b626b')),
     horizonte: uniform(new THREE.Color('#8d949b')),
+    // entardecer: faixa do meio (rosa/roxo) entre horizonte e zênite, e halo em volta do sol
+    meio: uniform(new THREE.Color('#8d949b')), usaMeio: uniform(0), halo: uniform(new THREE.Color('#ffb070')), haloForca: uniform(0),
     nuvemClara: uniform(new THREE.Color('#9aa1a8')),
     nuvemEscura: uniform(new THREE.Color('#3c4148')),
     cobertura: uniform(0.75),
@@ -121,7 +123,11 @@ export function criarCeu(U, passos = 40) {
   mat.colorNode = Fn(() => {
     const dir = normalize(positionLocal).toVar();
     const y = dir.y;
-    const ceu = mix(U.horizonte, U.zenite, smoothstep(0.0, 0.55, y)).add(vec3(0.75, 0.8, 0.95).mul(U.relampago).mul(0.35));
+    const duas = mix(U.horizonte, U.zenite, smoothstep(0.0, 0.55, y));
+    const tres = mix(mix(U.horizonte, U.meio, smoothstep(0.0, 0.16, y)), U.zenite, smoothstep(0.12, 0.62, y));
+    const sd = normalize(U.solDir);
+    const halo = U.halo.mul(pow(max(dot(dir, sd), 0), 6).mul(0.6).add(pow(max(dot(dir, sd), 0), 64).mul(1.6))).mul(U.haloForca);
+    const ceu = mix(duas, tres, U.usaMeio).add(halo).add(vec3(0.75, 0.8, 0.95).mul(U.relampago).mul(0.35));
     const cor = vec3(ceu).toVar();
     If(U.nuvensNoCeu.greaterThan(0.5), () => {
       // jitter pela direção quantizada (≈ por pixel): o mesmo material roda no path tracer (compute)
@@ -194,6 +200,8 @@ export function valorNoQuadro(def, q, padrao = 0) {
 export function aplicarAmbiente(U, amb = {}) {
   const c = amb.ceu || {};
   U.zenite.value.set(c.zenite || '#5b626b'); U.horizonte.value.set(c.horizonte || '#8d949b');
+  U.usaMeio.value = c.meio ? 1 : 0; if (c.meio) U.meio.value.set(c.meio);
+  U.haloForca.value = c.halo_sol ?? 0; if (c.cor_halo) U.halo.value.set(c.cor_halo);
   U.nuvemClara.value.set(c.nuvem_clara || '#9aa1a8'); U.nuvemEscura.value.set(c.nuvem_escura || '#3c4148');
   U.cobertura.value = c.cobertura ?? 0.6; U.escalaNuvem.value = c.escala ?? 1;
   const dir = c.direcao || [0.94, 0.33], v = c.velocidade ?? 0.037;

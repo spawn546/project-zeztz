@@ -1,0 +1,200 @@
+{
+ "id": "pedestal",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Pedestal de pedra com coroa tecnológica onde repousa o Red Core",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Concrete034",
+   "repeticao_m": 3,
+   "cor": "#d9d3c6",
+   "rugosidade": 1
+  },
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "vermelho": {
+   "cor": "#2a0606",
+   "emissivo": "#ff2a1f",
+   "intensidade_emissiva": 3.2,
+   "rugosidade": 0.3
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#8a8e94",
+   "metalico": 0.8,
+   "rugosidade": 0.45
+  }
+ },
+ "passos": [
+  {
+   "nome": "corpo",
+   "tipo": "torno",
+   "pontos": [
+    [
+     0,
+     0
+    ],
+    [
+     1.6,
+     0
+    ],
+    [
+     1.6,
+     0.3
+    ],
+    [
+     1.15,
+     0.45
+    ],
+    [
+     0.8,
+     0.6
+    ],
+    [
+     0.7,
+     1.1
+    ],
+    [
+     0.95,
+     1.25
+    ],
+    [
+     0.95,
+     1.35
+    ],
+    [
+     0,
+     1.35
+    ]
+   ],
+   "segmentos": 48,
+   "pos": [
+    0,
+    0.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "coroa",
+   "tipo": "cilindro",
+   "raio": 0.9,
+   "altura": 0.12,
+   "segmentos": 48,
+   "pos": [
+    0,
+    1.91,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "coroa_luz",
+   "tipo": "toro",
+   "raio": 0.85,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    1.98,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "garra_0",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.5,
+    0.16
+   ],
+   "pos": [
+    0.498,
+    2.15,
+    0.492
+   ],
+   "rot": [
+    0,
+    -45,
+    14
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "garra_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.5,
+    0.16
+   ],
+   "pos": [
+    -0.492,
+    2.15,
+    0.498
+   ],
+   "rot": [
+    0,
+    -135,
+    -14
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "garra_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.5,
+    0.16
+   ],
+   "pos": [
+    -0.498,
+    2.15,
+    -0.492
+   ],
+   "rot": [
+    0,
+    -225,
+    -14
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "garra_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.5,
+    0.16
+   ],
+   "pos": [
+    0.492,
+    2.15,
+    -0.498
+   ],
+   "rot": [
+    0,
+    -315,
+    14
+   ],
+   "material": "metal"
+  }
+ ]
+}

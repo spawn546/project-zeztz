@@ -1,11 +1,31 @@
 {
   "assets": [
     {
+      "nome": "arena",
+      "ref": "cenarios/arena",
+      "versao": 1,
+      "pos": [
+        0,
+        -1.281,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
       "nome": "operator",
       "ref": "personagens/haze-operator",
       "pos": [
         0,
+        0.5,
+        8
+      ],
+      "rot": [
         0,
+        180,
         0
       ]
     }
@@ -15,9 +35,95 @@
   },
   "episodio": "EP01",
   "id": "SH010",
-  "trilhas": [],
+  "trilhas": [
+    {
+      "alvo": "camera",
+      "prop": "pos",
+      "camada": "base",
+      "keys": [
+        {
+          "q": 0,
+          "v": [
+            10,
+            48,
+            98
+          ],
+          "i": "linear"
+        }
+      ]
+    },
+    {
+      "alvo": "camera",
+      "prop": "alvo",
+      "camada": "base",
+      "keys": [
+        {
+          "q": 0,
+          "v": [
+            -6,
+            0,
+            -12
+          ],
+          "i": "linear"
+        }
+      ]
+    }
+  ],
   "quadros": [
     0,
     149
-  ]
+  ],
+  "luz": {
+    "rig": "luzes/entardecer",
+    "modo": "realtime"
+  },
+  "ambiente": {
+    "ceu": {
+      "tipo": "tempestade",
+      "zenite": "#1b2350",
+      "meio": "#b0507a",
+      "horizonte": "#ff9a52",
+      "halo_sol": 1.2,
+      "cor_halo": "#ffb070",
+      "nuvem_clara": "#f2a07a",
+      "nuvem_escura": "#4a3550",
+      "cobertura": 0.32,
+      "escala": 1,
+      "velocidade": 0.02,
+      "base": 600,
+      "topo": 1800,
+      "densidade": 0.01,
+      "absorcao": 0.8,
+      "luz_sol": 1,
+      "sol": [
+        -0.85,
+        0.13,
+        -0.36
+      ]
+    },
+    "vento": {
+      "forca": 0.45,
+      "direcao": [
+        0.9,
+        0.35
+      ]
+    },
+    "nevoa": {
+      "densidade": 0.0012,
+      "cor": "#c08a8a"
+    }
+  },
+  "pos": {
+    "bloom": 0.45,
+    "contraste": 1.06,
+    "saturacao": 1,
+    "temperatura": 0.1,
+    "vinheta": 0.3,
+    "grao": 0.03
+  },
+  "render": {
+    "motor": "raster",
+    "preset": "Rascunho"
+  },
+  "overrides": []
 }

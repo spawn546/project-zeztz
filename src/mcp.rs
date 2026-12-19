@@ -79,7 +79,7 @@ fn ferramentas() -> Value {
             "marcar": { "type": "boolean", "description": "Marca as referências na imagem (padrão true)." },
             "escala": { "type": "number", "description": "Escala da imagem (padrão 1)." }
         }), &[]) },
-        { "name": "estudio_interagir", "description": "Age na interface por uma referência do último estudio_espelho e devolve o que apareceu e sumiu, o estado e a árvore nova. Ações: clicar (em tela/canvas use x e y de 0 a 1), duplo, digitar {valor, enter}, escolher {valor: texto ou valor da opção}, marcar {valor: true/false}, rolar {valor: px}, arrastar {x, y, x2, y2}, tecla {tecla: 'ctrl+z', sem ref vai para a página}, passar (mostra a dica).", "inputSchema": obj(json!({
+        { "name": "estudio_interagir", "description": "Age na interface por uma referência do último estudio_espelho e devolve o que apareceu e sumiu, o estado e a árvore nova. Ações: clicar (em tela/canvas use x e y de 0 a 1), duplo, digitar {valor, enter}, escolher {valor: texto ou valor da opção}, marcar {valor: true/false}, rolar {valor: px}, arrastar {x, y, x2, y2}, tecla {tecla: 'ctrl+z', sem ref vai para a página}, passar (mostra a dica), recarregar (recarrega a página depois de mudar o código).", "inputSchema": obj(json!({
             "ref": { "type": "string" }, "acao": { "type": "string" }, "valor": {}, "tecla": { "type": "string" },
             "x": { "type": "number" }, "y": { "type": "number" }, "x2": { "type": "number" }, "y2": { "type": "number" },
             "enter": { "type": "boolean" }, "esperar_ms": { "type": "integer" }, "arvore": { "type": "boolean", "description": "false: não devolve a árvore inteira, só as mudanças." }

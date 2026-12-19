@@ -170,7 +170,9 @@ export async function espelho(a = {}, { capturarViewport } = {}) {
   const r = { estado: estadoUI(), arvore: t.texto, referencias: t.total, geracao: t.geracao };
   if (a.imagem !== false) {
     let vp = null;
-    try { vp = await capturarViewport?.(); } catch { /* sem viewport */ }
+    // viewport pesado (compilando shaders, cena grande) não pode segurar a resposta inteira
+    try { vp = await Promise.race([capturarViewport?.(), new Promise((_, n) => setTimeout(() => n(new Error('viewport demorou mais de 45 s')), 45000))]); }
+    catch (e) { r.aviso_viewport = e.message; }
     if (vp && !vp.startsWith('data:')) vp = 'data:image/png;base64,' + vp;
     try { r.png = await imagemTela({ escala: a.escala || 1, marcar: a.marcar !== false, viewportPng: vp }); }
     catch (e) { r.aviso_imagem = 'imagem da interface falhou: ' + e.message; if (vp) r.png = vp; }
@@ -189,7 +191,9 @@ export async function interagir(a = {}) {
   const antes = arvore().texto;
   const el = a.ref ? refs.get(a.ref) || document.querySelector(`[data-espelho="${a.ref}"]`) : null;
   const acao = a.acao || (a.tecla ? 'tecla' : 'clicar');
-  if (acao !== 'tecla' && !el) throw new Error(`referência ${a.ref} não existe mais: peça o espelho de novo`);
+  // recarregar a página (código do motor mudou): responde antes e recarrega logo depois
+  if (acao === 'recarregar') { setTimeout(() => location.reload(), 150); return { acao, ok: true, aviso: 'recarregando; peça o espelho de novo em ~45 s' }; }
+  if (acao !== 'tecla' && acao !== 'recarregar' && !el) throw new Error(`referência ${a.ref} não existe mais: peça o espelho de novo`);
   if (el?.disabled) throw new Error(`${a.ref} está desligado`);
   const r = el?.getBoundingClientRect();
   switch (acao) {

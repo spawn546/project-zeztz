@@ -1,0 +1,76 @@
+{
+ "id": "red_core",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Red Core: cristal vermelho irregular, translúcido e emissivo",
+ "som": {
+  "corpo": "objeto",
+  "material": "vidro"
+ },
+ "materiais": {
+  "gema": {
+   "cor": "#5a0000",
+   "emissivo": "#ff1a10",
+   "intensidade_emissiva": 4,
+   "transmissao": 0.35,
+   "espessura": 0.4,
+   "ior": 1.6,
+   "rugosidade": 0.08
+  }
+ },
+ "passos": [
+  {
+   "nome": "cristal",
+   "tipo": "rocha",
+   "raio": 0.32,
+   "achatar": 1.6,
+   "rugosidade": 0.25,
+   "semente": 21,
+   "pos": [
+    0,
+    0.45,
+    0
+   ],
+   "material": "gema"
+  },
+  {
+   "nome": "lasca_1",
+   "tipo": "rocha",
+   "raio": 0.12,
+   "achatar": 1.8,
+   "rugosidade": 0.2,
+   "semente": 5,
+   "pos": [
+    0.18,
+    0.28,
+    0.05
+   ],
+   "rot": [
+    0,
+    0,
+    -25
+   ],
+   "material": "gema"
+  },
+  {
+   "nome": "lasca_2",
+   "tipo": "rocha",
+   "raio": 0.1,
+   "achatar": 1.8,
+   "rugosidade": 0.2,
+   "semente": 8,
+   "pos": [
+    -0.16,
+    0.26,
+    -0.08
+   ],
+   "rot": [
+    10,
+    0,
+    30
+   ],
+   "material": "gema"
+  }
+ ]
+}

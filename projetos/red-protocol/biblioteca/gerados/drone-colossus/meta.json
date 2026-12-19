@@ -1,0 +1,72 @@
+{
+  "nome": "drone-colossus",
+  "glb": "drone-colossus.glb",
+  "entrada": "entrada.png",
+  "entrada_sem_fundo": "entrada-sem-fundo.png",
+  "motor": "Hunyuan3D-2mv turbo (FlashVDM)",
+  "faces": 90000,
+  "vertices": 44992,
+  "caixa": [
+    [
+      -0.5021028788583756,
+      0.0,
+      -0.26312702753228545
+    ],
+    [
+      0.5021028788583756,
+      1.0,
+      0.26312702753228545
+    ]
+  ],
+  "parametros": {
+    "passos": 10,
+    "octree": 384,
+    "semente": 1234,
+    "faces_max": 90000,
+    "partes": 4
+  },
+  "vram_pico_mb": 5877,
+  "duracao_s": 139.4,
+  "criado": 1797716982,
+  "eixos": {
+    "frente": "+Z",
+    "direita": "-X",
+    "esquerda": "+X"
+  },
+  "iou_silhueta": {
+    "frente": 0.838,
+    "direita": 0.722,
+    "esquerda": "espelhada"
+  },
+  "vistas": [
+    "frente",
+    "direita",
+    "esquerda"
+  ],
+  "cobertura": 0.452,
+  "textura": "2048x2048",
+  "texels_com_vista": 0.366,
+  "texels_confiaveis": 0.243,
+  "partes": [
+    {
+      "nome": "parte_0",
+      "cor": "#2d222a",
+      "faces": 34314
+    },
+    {
+      "nome": "parte_1",
+      "cor": "#6b5c69",
+      "faces": 27402
+    },
+    {
+      "nome": "parte_2",
+      "cor": "#978894",
+      "faces": 24584
+    },
+    {
+      "nome": "parte_3",
+      "cor": "#b02a35",
+      "faces": 3700
+    }
+  ]
+}

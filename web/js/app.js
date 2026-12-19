@@ -502,7 +502,7 @@ const COMANDOS = {
   async espelho(a = {}) {
     const { espelho } = await import('./espelho.js');
     const vp = document.getElementById('tela').getBoundingClientRect();
-    return espelho(a, { capturarViewport: async () => blobParaBase64(await motor.capturar({ largura: Math.max(320, Math.round(vp.width)), camera: cena.usarCameraShot ? 'shot' : 'trabalho', ajudantes: true })) });
+    return espelho(a, { capturarViewport: async () => blobParaBase64(await motor.capturar({ largura: Math.max(240, Math.round(Math.min(vp.width, cena.usarCameraShot ? vp.height * (cena.proporcao || 1) : vp.width) * (a.escala || 1))), camera: cena.usarCameraShot ? 'shot' : 'trabalho', ajudantes: true })) });
   },
   /** Age numa referência do espelho: clicar, digitar, escolher, marcar, rolar, arrastar, tecla, passar. */
   async interagir(a = {}) { const { interagir } = await import('./espelho.js'); return interagir(a); },

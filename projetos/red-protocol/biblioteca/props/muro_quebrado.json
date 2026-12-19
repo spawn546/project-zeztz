@@ -1,0 +1,104 @@
+{
+ "id": "muro_quebrado",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Trecho de muro antigo com topo irregular",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Concrete034",
+   "repeticao_m": 3,
+   "cor": "#d9d3c6",
+   "rugosidade": 1
+  },
+  "pedra_escura": {
+   "textura": "Rock030",
+   "repeticao_m": 2.5,
+   "cor": "#8f8a82",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "muro_a",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    5,
+    4.2,
+    1.1
+   ],
+   "raio": 0.05,
+   "pos": [
+    -2.5,
+    2.1,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "muro_b",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    3,
+    2.6,
+    1.1
+   ],
+   "raio": 0.05,
+   "pos": [
+    1.5,
+    1.3,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    3
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "lasca",
+   "tipo": "rocha",
+   "raio": 0.9,
+   "achatar": 0.6,
+   "rugosidade": 0.5,
+   "semente": 7,
+   "pos": [
+    0.3,
+    2.9,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "entulho_1",
+   "tipo": "rocha",
+   "raio": 0.7,
+   "achatar": 0.6,
+   "semente": 3,
+   "pos": [
+    3.4,
+    0.25,
+    1.1
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "entulho_2",
+   "tipo": "rocha",
+   "raio": 0.45,
+   "achatar": 0.6,
+   "semente": 9,
+   "pos": [
+    2.6,
+    0.15,
+    -1.2
+   ],
+   "material": "pedra"
+  }
+ ]
+}

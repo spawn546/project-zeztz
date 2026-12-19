@@ -7,6 +7,7 @@ import { Brush, Evaluator, SUBTRACTION, ADDITION, INTERSECTION } from 'three-bvh
 import { terreno, montanhas, rocha, espalhar, espalharArvores, emBlocos } from './natureza.js';
 import { aplicarRelevo } from './relevo.js';
 import { placa, loft, feixe, casca } from './modelagem.js';
+import { lago } from './agua.js';
 import { materialTexturizado, materialTerreno } from './texturas.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -100,7 +101,7 @@ function geometria(p, suave) {
     case 'cone': return new THREE.ConeGeometry(p.raio ?? 0.5, p.altura ?? 1, p.segmentos ?? 32);
     case 'esfera': return new THREE.SphereGeometry(p.raio ?? 0.5, p.segmentos ?? 32, Math.round((p.segmentos ?? 32) * 0.75));
     case 'capsula': return new THREE.CapsuleGeometry(p.raio ?? 0.1, p.comprimento ?? 0.3, 8, 24, aneis(p.comprimento ?? 0.3));
-    case 'toro': return new THREE.TorusGeometry(p.raio ?? 0.5, p.espessura ?? 0.1, 16, 48);
+    case 'toro': return new THREE.TorusGeometry(p.raio ?? 0.5, p.espessura ?? 0.1, 16, p.arco ? Math.max(12, Math.round(48 * p.arco / 360)) : 48, THREE.MathUtils.degToRad(p.arco ?? 360));
     case 'tubo': {
       const curva = new THREE.CatmullRomCurve3(p.pontos.map((v) => new THREE.Vector3(...v)), false, 'catmullrom', 0.3);
       return new THREE.TubeGeometry(curva, p.segmentos ?? Math.max(24, p.pontos.length * 16), p.raio ?? 0.05, 12, false);
@@ -233,10 +234,11 @@ export function construir(receita, { ate = Infinity, ligados, profundidade = 0 }
         });
         partes.set(p.nome, sg); grupo.add(sg);
       }
+      else if (p.tipo === 'lago') { const m = lago(p); partes.set(p.nome, m); grupo.add(m); }
       else if (p.tipo === 'espalhar') {
         const tdef = receita.passos.find((x) => x.tipo === 'terreno' && (!p.terreno || x.nome === p.terreno));
         const mr = (materiais[p.material] || criarMaterial('rocha', { cor: '#ffffff', rugosidade: 0.9 })).clone(); mr.vertexColors = true;
-        const im = p.forma === 'arvore' ? espalharArvores(p, tdef, criarMaterial('casca', { textura: p.textura_tronco || 'Bark014', repeticao_m: 1.2, cor: '#9a8f86' })) : emBlocos(espalhar(p, tdef, mr), p.forma === 'grama' || !p.forma ? 12 : 20, p.forma === 'grama' || !p.forma ? 75 : p.forma === 'pedrinha' ? 60 : 0); im.name = p.nome; im.userData = { passo: p.nome, tipo: 'espalhar', material: p.material };
+        const im = p.forma === 'arvore' ? espalharArvores(p, tdef, criarMaterial('casca', { textura: p.textura_tronco || 'Bark014', repeticao_m: 1.2, cor: '#9a8f86' })) : emBlocos(espalhar(p, tdef, mr), p.forma === 'grama' || p.forma === 'flor' || !p.forma ? 12 : 20, p.forma === 'grama' || p.forma === 'flor' || !p.forma ? 75 : p.forma === 'pedrinha' ? 60 : 0); im.name = p.nome; im.userData = { passo: p.nome, tipo: 'espalhar', material: p.material };
         if (p.pos) im.position.set(...p.pos);
         partes.set(p.nome, im); grupo.add(im);
       }

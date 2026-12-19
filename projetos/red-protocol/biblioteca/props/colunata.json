@@ -1,0 +1,260 @@
+{
+ "id": "colunata",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Colunata tecnológica: duas fileiras de colunas, vigas de grafite com painéis luminosos",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Concrete034",
+   "repeticao_m": 3,
+   "cor": "#d9d3c6",
+   "rugosidade": 1
+  },
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "vermelho": {
+   "cor": "#2a0606",
+   "emissivo": "#ff2a1f",
+   "intensidade_emissiva": 3.2,
+   "rugosidade": 0.3
+  },
+  "azul": {
+   "cor": "#06101e",
+   "emissivo": "#3d7bff",
+   "intensidade_emissiva": 2.6,
+   "rugosidade": 0.3
+  }
+ },
+ "passos": [
+  {
+   "nome": "col_o_0",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    -4,
+    0,
+    -12
+   ]
+  },
+  {
+   "nome": "col_l_0",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    4,
+    0,
+    -12
+   ]
+  },
+  {
+   "nome": "col_o_1",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    -4,
+    0,
+    -6
+   ]
+  },
+  {
+   "nome": "col_l_1",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    4,
+    0,
+    -6
+   ]
+  },
+  {
+   "nome": "col_o_2",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    -4,
+    0,
+    0
+   ]
+  },
+  {
+   "nome": "col_l_2",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    4,
+    0,
+    0
+   ]
+  },
+  {
+   "nome": "col_o_3",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    -4,
+    0,
+    6
+   ]
+  },
+  {
+   "nome": "col_l_3",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    4,
+    0,
+    6
+   ]
+  },
+  {
+   "nome": "col_o_4",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    -4,
+    0,
+    12
+   ]
+  },
+  {
+   "nome": "col_l_4",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    4,
+    0,
+    12
+   ]
+  },
+  {
+   "nome": "viga_o",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.9,
+    26
+   ],
+   "pos": [
+    -4,
+    10,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "viga_l",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.9,
+    26
+   ],
+   "pos": [
+    4,
+    10,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "travessa_0",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
+    0.5,
+    0.6
+   ],
+   "pos": [
+    0,
+    10.2,
+    -9
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "travessa_1",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
+    0.5,
+    0.6
+   ],
+   "pos": [
+    0,
+    10.2,
+    -3
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "travessa_2",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
+    0.5,
+    0.6
+   ],
+   "pos": [
+    0,
+    10.2,
+    3
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "travessa_3",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
+    0.5,
+    0.6
+   ],
+   "pos": [
+    0,
+    10.2,
+    9
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "painel_o",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.35,
+    24
+   ],
+   "pos": [
+    -3.37,
+    9.8,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "painel_l",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.35,
+    24
+   ],
+   "pos": [
+    3.37,
+    9.8,
+    0
+   ],
+   "material": "azul"
+  }
+ ]
+}

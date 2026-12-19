@@ -3,31 +3,70 @@
   "glb": "drone-scout.glb",
   "entrada": "entrada.png",
   "entrada_sem_fundo": "entrada-sem-fundo.png",
-  "motor": "Hunyuan3D-2mini turbo (FlashVDM)",
-  "faces": 40000,
-  "vertices": 20002,
+  "motor": "Hunyuan3D-2mv turbo (FlashVDM)",
+  "faces": 60000,
+  "vertices": 30000,
   "caixa": [
     [
-      -0.5063756391422299,
+      -0.5488771673800872,
       0.0,
-      -0.31781558593445575
+      -0.21777816820659732
     ],
     [
-      0.5063756391422299,
+      0.5488771673800872,
       1.0,
-      0.31781558593445575
+      0.21777816820659732
     ]
   ],
   "parametros": {
-    "passos": 8,
-    "octree": 256,
+    "passos": 10,
+    "octree": 384,
     "semente": 1234,
-    "faces_max": 40000
+    "faces_max": 60000,
+    "partes": 4
   },
-  "vram_pico_mb": 4469,
-  "duracao_s": 76.5,
-  "criado": 1797711894,
-  "eixo_frente": "+Z",
-  "espelho": false,
-  "iou_silhueta": 0.653
+  "vram_pico_mb": 5657,
+  "duracao_s": 113.6,
+  "criado": 1797716685,
+  "eixos": {
+    "frente": "+Z",
+    "direita": "-X",
+    "esquerda": "+X"
+  },
+  "iou_silhueta": {
+    "frente": 0.787,
+    "direita": 0.526,
+    "esquerda": "espelhada"
+  },
+  "vistas": [
+    "frente",
+    "direita",
+    "esquerda"
+  ],
+  "cobertura": 0.536,
+  "textura": "2048x2048",
+  "texels_com_vista": 0.538,
+  "texels_confiaveis": 0.28,
+  "partes": [
+    {
+      "nome": "parte_0",
+      "cor": "#2f1e29",
+      "faces": 24791
+    },
+    {
+      "nome": "parte_1",
+      "cor": "#72606f",
+      "faces": 16463
+    },
+    {
+      "nome": "parte_2",
+      "cor": "#bcacb8",
+      "faces": 12230
+    },
+    {
+      "nome": "parte_3",
+      "cor": "#bb3042",
+      "faces": 6516
+    }
+  ]
 }

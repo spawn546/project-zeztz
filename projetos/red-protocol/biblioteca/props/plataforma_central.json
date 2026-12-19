@@ -1,0 +1,220 @@
+{
+ "id": "plataforma_central",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Plataforma circular de 36 m com degraus, piso de pedra e anéis de luz vermelha embutidos",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "piso": {
+   "textura": "Concrete048",
+   "repeticao_m": 4,
+   "cor": "#b9b4aa",
+   "rugosidade": 0.95
+  },
+  "pedra": {
+   "textura": "Concrete034",
+   "repeticao_m": 3,
+   "cor": "#d9d3c6",
+   "rugosidade": 1
+  },
+  "vermelho_fraco": {
+   "cor": "#300808",
+   "emissivo": "#ff3322",
+   "intensidade_emissiva": 1.2,
+   "rugosidade": 0.4
+  },
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  }
+ },
+ "passos": [
+  {
+   "nome": "degrau_1",
+   "tipo": "cilindro",
+   "raio": 18.6,
+   "altura": 0.25,
+   "segmentos": 96,
+   "pos": [
+    0,
+    0.125,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "degrau_2",
+   "tipo": "cilindro",
+   "raio": 18,
+   "altura": 0.5,
+   "segmentos": 96,
+   "pos": [
+    0,
+    0.25,
+    0
+   ],
+   "material": "piso"
+  },
+  {
+   "nome": "anel_luz_1",
+   "tipo": "toro",
+   "raio": 15.5,
+   "espessura": 0.06,
+   "pos": [
+    0,
+    0.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "anel_luz_2",
+   "tipo": "toro",
+   "raio": 7,
+   "espessura": 0.05,
+   "pos": [
+    0,
+    0.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "raio_0",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.02,
+    8
+   ],
+   "pos": [
+    10.824,
+    0.51,
+    2.879
+   ],
+   "rot": [
+    0,
+    75,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "raio_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.02,
+    8
+   ],
+   "pos": [
+    2.918,
+    0.51,
+    10.813
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "raio_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.02,
+    8
+   ],
+   "pos": [
+    -7.905,
+    0.51,
+    7.934
+   ],
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "raio_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.02,
+    8
+   ],
+   "pos": [
+    -10.824,
+    0.51,
+    -2.879
+   ],
+   "rot": [
+    0,
+    -105,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "raio_4",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.02,
+    8
+   ],
+   "pos": [
+    -2.918,
+    0.51,
+    -10.813
+   ],
+   "rot": [
+    0,
+    -165,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "raio_5",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.02,
+    8
+   ],
+   "pos": [
+    7.905,
+    0.51,
+    -7.934
+   ],
+   "rot": [
+    0,
+    -225,
+    0
+   ],
+   "material": "vermelho_fraco"
+  }
+ ]
+}

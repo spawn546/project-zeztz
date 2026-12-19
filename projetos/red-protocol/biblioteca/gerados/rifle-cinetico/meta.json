@@ -1,0 +1,64 @@
+{
+  "nome": "rifle-cinetico",
+  "glb": "rifle-cinetico.glb",
+  "entrada": "entrada.png",
+  "entrada_sem_fundo": "entrada-sem-fundo.png",
+  "motor": "Hunyuan3D-2mv turbo (FlashVDM)",
+  "faces": 80000,
+  "vertices": 39966,
+  "caixa": [
+    [
+      -1.2856776149182036,
+      0.0,
+      -0.12818249054874545
+    ],
+    [
+      1.2856776149182036,
+      1.0,
+      0.12818249054874545
+    ]
+  ],
+  "parametros": {
+    "passos": 10,
+    "octree": 384,
+    "semente": 1234,
+    "faces_max": 80000,
+    "partes": 3
+  },
+  "vram_pico_mb": 5621,
+  "duracao_s": 130.2,
+  "criado": 1797716567,
+  "eixos": {
+    "frente": "+Z",
+    "costas": "-Z"
+  },
+  "iou_silhueta": {
+    "frente": 0.82,
+    "costas": 0.786
+  },
+  "vistas": [
+    "frente",
+    "costas"
+  ],
+  "cobertura": 0.528,
+  "textura": "2048x2048",
+  "texels_com_vista": 0.618,
+  "texels_confiaveis": 0.559,
+  "partes": [
+    {
+      "nome": "parte_0",
+      "cor": "#4a4c4d",
+      "faces": 39649
+    },
+    {
+      "nome": "parte_1",
+      "cor": "#262829",
+      "faces": 26292
+    },
+    {
+      "nome": "parte_2",
+      "cor": "#7e7f80",
+      "faces": 14059
+    }
+  ]
+}
