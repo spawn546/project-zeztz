@@ -13,6 +13,7 @@ import {
   Fn, texture, positionGeometry, normalGeometry, normalLocal, positionWorld, normalWorld, abs, pow, vec2, vec3, vec4, float,
   mix, normalize, transformNormalToView, dot, step, fract, materialColor, materialRoughness, materialMetalness, attribute, mx_noise_float, clamp,
 } from 'three/tsl';
+import { ruido2 } from './ruido.js';
 
 export let catalogoTexturas = {};
 export async function carregarCatalogoTexturas() {
@@ -52,7 +53,7 @@ function triNormal(t, p, n, w, forca) {
   return normalize(nx.mul(w.x).add(ny.mul(w.y)).add(nz.mul(w.z)));
 }
 /** Variação de baixa frequência para quebrar a repetição do ladrilho. */
-const variacao = (p) => mx_noise_float(p.mul(0.045)).mul(0.5).add(0.5).mul(0.3).add(0.85);
+const variacao = (p) => ruido2(p.xz.add(p.yy.mul(0.5)), 0.045, 'a').mul(0.5).add(0.5).mul(0.3).add(0.85);
 
 /** Cria um MeshPhysicalNodeMaterial texturizado ou null se a textura não estiver no catálogo. */
 export function materialTexturizado(nome, d) {

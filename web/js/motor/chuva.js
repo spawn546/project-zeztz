@@ -7,10 +7,11 @@
 // Tudo é função do quadro (tempo do shot), igual no viewport e no render.
 import * as THREE from 'three';
 import {
-  Fn, uniform, float, vec2, vec3, vec4, positionWorld, normalWorld, materialColor, materialRoughness, mix, smoothstep, clamp,
+  Fn, uniform, float, vec2, vec3, vec4, positionWorld, normalWorld, materialColor, materialRoughness, materialClearcoat, mix, smoothstep, clamp,
   hash, floor, fract, length, exp, sin, cos, normalize, transformNormalToView, mx_noise_float, max, abs, uv, attribute,
   cameraPosition, positionLocal, normalView, instanceIndex,
 } from 'three/tsl';
+import { ruido2 } from './ruido.js';
 import { U, luzesChuva } from './atmosfera.js';
 
 
@@ -44,17 +45,19 @@ export function molhar(m, { cenario = false } = {}) {
   m.userData.molhado = true;
   const baseCor = m.colorNode || materialColor;
   const baseRug = m.roughnessNode || materialRoughness;
-  const poroso = clamp(float(m.roughness ?? 0.6).mul(1.3).sub(0.15), 0.25, 1);
+  // propriedades do material como uniform (materialRoughness, materialClearcoat), nunca float(valor):
+  // constante no grafo vira um programa de shader por material (443 programas no showcase)
+  const poroso = clamp(materialRoughness.mul(1.3).sub(0.15), 0.25, 1);
   const cima = smoothstep(-0.1, 0.85, normalWorld.y);
   const w = U.molhado.mul(mix(float(0.55), float(1), cima));
   // filetes: ruído esticado na vertical correndo para baixo com o tempo, só nas faces em pé
   const pw = positionWorld;
-  const fio = mx_noise_float(vec3(pw.x.mul(9), pw.y.mul(1.1).add(U.tempo.mul(1.4)), pw.z.mul(9))).mul(0.5).add(0.5);
+  const fio = ruido2(vec2(pw.x.add(pw.z).mul(9), pw.y.mul(1.1).add(U.tempo.mul(1.4))), 1, 'r').mul(0.5).add(0.5);
   const filete = smoothstep(0.62, 0.8, fio).mul(float(1).sub(cima)).mul(U.molhado);
   let poca = float(0);
   if (cenario) {
-    const n = mx_noise_float(vec3(pw.x.mul(0.33), 0, pw.z.mul(0.33))).mul(0.5).add(0.5)
-      .add(mx_noise_float(vec3(pw.x.mul(1.7), 3.1, pw.z.mul(1.7))).mul(0.12));
+    const n = ruido2(pw.xz, 0.33, 'g').mul(0.5).add(0.5)
+      .add(ruido2(pw.xz, 1.7, 'r', [0.37, 0.71]).mul(0.12));
     const plano = smoothstep(0.93, 0.985, normalWorld.y);
     poca = smoothstep(0.6, 0.66, n.sub(float(1).sub(U.molhado).mul(0.25))).mul(plano).mul(smoothstep(0.3, 0.8, U.molhado));
   }
@@ -62,7 +65,7 @@ export function molhar(m, { cenario = false } = {}) {
   m.colorNode = baseCor.mul(float(1).sub(clamp(escurece, 0, 0.75)));
   m.roughnessNode = clamp(mix(baseRug, float(0.14), clamp(w.mul(0.8).add(filete.mul(0.5)), 0, 0.92)), 0.02, 1).mul(float(1).sub(poca)).add(poca.mul(0.03));
   if ('clearcoatNode' in m) {
-    m.clearcoatNode = max(float(m.clearcoat || 0), clamp(w.mul(0.7).add(filete).add(poca), 0, 1));
+    m.clearcoatNode = max(materialClearcoat, clamp(w.mul(0.7).add(filete).add(poca), 0, 1));
     m.clearcoatRoughnessNode = mix(float(0.12), float(0.02), poca);
   }
   if (cenario) {

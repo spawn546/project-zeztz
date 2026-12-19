@@ -14,7 +14,8 @@ import * as THREE from 'three';
 import { amostraAltura, temAltura } from './relevo.js';
 import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Fn, vec3, float, positionLocal, uv, sin, mix, mx_noise_float } from 'three/tsl';
+import { Fn, vec2, vec3, float, positionLocal, uv, sin, mix } from 'three/tsl';
+import { ruido2 } from './ruido.js';
 import { U } from './atmosfera.js';
 
 const perlin = new ImprovedNoise();
@@ -253,7 +254,7 @@ export function materialGrama() {
     const p = positionLocal;
     const t = uv().y;
     const fase = p.x.mul(0.37).add(p.z.mul(0.29));
-    const rajada = mx_noise_float(vec3(p.x.mul(0.08).sub(U.tempo.mul(0.9)), p.z.mul(0.08), U.tempo.mul(0.2))).mul(0.5).add(0.5);
+    const rajada = ruido2(vec2(p.x.mul(0.08).sub(U.tempo.mul(0.9)), p.z.mul(0.08).add(U.tempo.mul(0.2))), 1, 'b').mul(0.5).add(0.5);
     const balanco = sin(U.tempo.mul(2.3).add(fase)).mul(0.35).add(0.65).mul(rajada.mul(0.8).add(0.4));
     const dobra = t.mul(t).mul(0.28).mul(balanco);
     return p.add(vec3(U.vento.x, float(0), U.vento.y).mul(dobra)).sub(vec3(0, dobra.mul(0.25), 0));
