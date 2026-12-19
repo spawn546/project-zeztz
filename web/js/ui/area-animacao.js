@@ -4,12 +4,14 @@ import { h, limpar, secao, campoSlider, campoVetor, campoCor, aviso } from './co
 import { apontarPara, excluirSelecao } from './cena-edicao.js';
 import { criarTimeline } from './timeline.js';
 import { clonar } from '../estado.js';
+import { controlesIK, cadeiaIK, IK_PREFIXO, avaliarTrilha } from '../motor/animacao.js';
+import { cadeiasDe } from '../motor/ossos.js';
 
 export function outliner(ctx, raiz, { mostrarPartes = true, mostrarOssos = true } = {}) {
   const { estado, cena } = ctx;
   const abertos = outliner.abertos ||= new Set([...cena.instancias.keys()].filter((n) => cena.instancias.get(n).receita.tipo === 'personagem'));
   const sel = estado.selecao;
-  const eSel = (s) => sel && sel.tipo === s.tipo && sel.instancia === s.instancia && sel.parte === s.parte && sel.osso === s.osso && sel.nome === s.nome;
+  const eSel = (s) => sel && sel.tipo === s.tipo && sel.instancia === s.instancia && sel.parte === s.parte && sel.osso === s.osso && sel.nome === s.nome && sel.cadeia === s.cadeia && !!sel.polo === !!s.polo;
   const no = (s, rotulo, tipo, nivel, extra) => h('button.no' + (eSel(s) ? '.sel' : ''), { style: { paddingLeft: 6 + nivel * 14 + 'px' }, onclick: () => cena.selecionar(s), dica: extra?.dica }, extra?.antes, h('span', rotulo), h('span.tipo', tipo));
   const itens = [];
   for (const inst of cena.instancias.values()) {
@@ -19,6 +21,10 @@ export function outliner(ctx, raiz, { mostrarPartes = true, mostrarOssos = true 
       h('button.olho', { 'aria-label': aberto ? 'Recolher' : 'Expandir', dica: aberto ? 'Recolher' : 'Mostrar peças e ossos', onclick: () => { aberto ? abertos.delete(inst.nome) : abertos.add(inst.nome); outliner(ctx, raiz, { mostrarPartes, mostrarOssos }); } }, aberto ? '▾' : '▸'),
       h('div', { style: { flex: 1, minWidth: 0 } }, no(s, inst.nome, `${inst.receita.tipo} v${inst.receita.versao}`, 0, { dica: `${inst.ref} · versão travada no shot` }))));
     if (!aberto) continue;
+    if (mostrarOssos && inst.ossos) {
+      const C = cadeiasDe(inst); const ativos = new Set(controlesIK(estado.shot || {}).filter((c) => c.inst === inst.nome).map((c) => c.cadeia));
+      for (const ch of [...C.pernas, ...C.bracos]) itens.push(no({ tipo: 'ik', instancia: inst.nome, cadeia: ch.nome }, 'IK ' + ch.nome.replace('_', ' '), ativos.has(ch.nome) ? 'IK ativo' : 'alça', 1, { dica: 'Alça de IK: arraste a ponta (mão ou pé) e o membro segue; a direção do joelho ou cotovelo tem alça própria' }));
+    }
     if (mostrarOssos && inst.ossos) for (const b of inst.ossos.keys()) itens.push(no({ tipo: 'osso', instancia: inst.nome, osso: b }, b, 'osso', 2));
     if (mostrarPartes) for (const p of inst.partes.keys()) itens.push(no({ tipo: 'parte', instancia: inst.nome, parte: p }, p, 'peça', 2));
   }
@@ -55,12 +61,14 @@ export function propriedades(ctx, raiz) {
         h('button.tb', { dica: 'Grava posição e alvo atuais da câmera de trabalho como key da câmera do shot', onclick: () => keyCameraDaVista(ctx) }, 'Key da câmera a partir da vista')));
   }
   if (s.tipo === 'luz') return propriedadesLuz(ctx, raiz, s.nome);
+  if (s.tipo === 'ik') return propriedadesIK(ctx, raiz, s);
   const inst = cena.instancias.get(s.instancia);
   if (!inst) return limpar(raiz);
   if (s.tipo === 'osso') {
-    const b = inst.ossos.get(s.osso);
+    const b = inst.ossos.get(s.osso); const lim = inst.template?.limites_juntas?.[s.osso];
     return limpar(raiz, secao(`Osso ${s.osso}`, h('span.etiqueta', inst.nome),
       h('div.grade3', h('span.lbl', 'Rotação °'), ...[b.rotation.x, b.rotation.y, b.rotation.z].map((v) => h('span.val', { style: { display: 'flex', alignItems: 'center' } }, r2d(v)))),
+      lim && h('div.linha', { style: { flexWrap: 'wrap', gap: '6px' }, dica: 'Limites de rotação do template de rig: a avaliação prende o osso aqui, mesmo que uma key peça mais' }, h('span.lbl', 'Limites'), ...['x', 'y', 'z'].filter((e) => lim[e]).map((e) => h('span.etiqueta', `${e} ${lim[e][0]}° a ${lim[e][1]}°`))),
       h('p.lbl', { style: { margin: 0, lineHeight: 1.5 } }, 'Gire com o gizmo (R) e grave com Inserir key: na camada Correções a key guarda só a diferença, sem estragar a animação base.')));
   }
   const parte = s.parte && inst.raiz.getObjectByName(s.parte);
@@ -112,6 +120,47 @@ export function propriedadesLuz(ctx, raiz, nome) {
       l.extra && h('p.lbl', { style: { margin: '4px 0 0', lineHeight: 1.5 } }, 'Luz criada neste shot.')));
 }
 
+// ------------------------------------------------------------------ controles de IK
+const nomeIK = (s) => `${s.instancia}.${IK_PREFIXO}${s.cadeia}`;
+/** Grava uma key numa trilha do controle de IK (alvo, polo ou peso) no quadro atual. */
+export async function keyIK(ctx, s, prop, v, descricao) {
+  const { estado } = ctx; const n = clonar(estado.shot); const q = estado.quadro; const alvo = nomeIK(s);
+  let t = n.trilhas.find((x) => x.alvo === alvo && x.prop === prop);
+  if (t?.travada) return aviso('Trilha travada: destrave (L) para editar', 'erro');
+  if (!t) { t = { alvo, prop, camada: 'base', keys: [] }; n.trilhas.push(t); }
+  const val = Array.isArray(v) ? v.map((x) => +x.toFixed(3)) : +(+v).toFixed(3);
+  const i = t.keys.findIndex((k) => k.q === q); const k = { q, v: val, i: 'suave' };
+  i >= 0 ? (t.keys[i] = k) : t.keys.push(k); t.keys.sort((a, b) => a.q - b.q);
+  estado.shot = n; ctx.irQuadro(q);
+  await ctx.salvar(estado.shotCaminho, n, descricao || `IK ${s.cadeia} ${prop} q${q}`);
+}
+
+export function propriedadesIK(ctx, raiz, s) {
+  const { estado, cena } = ctx;
+  const inst = cena.instancias.get(s.instancia), ch = cadeiaIK(inst, s.cadeia);
+  if (!ch) return limpar(raiz, secao('IK', null, h('p.lbl', 'Cadeia não encontrada no rig.')));
+  const c = controlesIK(estado.shot).find((x) => x.inst === s.instancia && x.cadeia === s.cadeia);
+  const perna = cadeiasDe(inst).pernas.includes(ch), junta = perna ? 'joelho' : 'cotovelo', ponta = perna ? 'pé' : 'mão', aPonta = perna ? 'o pé' : 'a mão';
+  const q = estado.quadro;
+  const pesoAgora = c?.peso ? (c.peso.keys.length ? +(+avaliarTrilha(c.peso.keys, q)).toFixed(2) : 1) : (c?.alvo ? 1 : 0);
+  const nk = (t) => t?.keys.length || 0;
+  const sel = (polo) => cena.selecionar({ ...s, polo: polo || undefined });
+  limpar(raiz, secao(`IK ${s.cadeia.replace('_', ' ')}`, h('span.etiqueta', { style: { color: c?.alvo ? 'var(--ok)' : 'var(--texto2)' } }, c?.alvo ? 'ativo' : 'sem keys'),
+    h('div.alternador', { role: 'group', 'aria-label': 'Alça selecionada' },
+      h('button', { 'aria-pressed': String(!s.polo), dica: `Arraste no viewport para pôr ${aPonta} onde quiser | G`, onclick: () => sel(false) }, `Ponta (${ponta})`),
+      h('button', { 'aria-pressed': String(!!s.polo), dica: `Arraste para escolher para onde o ${junta} aponta`, onclick: () => sel(true) }, `Direção do ${junta}`)),
+    h('p.lbl', { style: { margin: 0, lineHeight: 1.5 } }, `Arraste a alça no viewport: soltar grava uma key no quadro ${q}. ${aPonta[0].toUpperCase() + aPonta.slice(1)} mantém a orientação; o ${junta} dobra para o lado da bolinha azul.`),
+    campoSlider({ rotulo: 'FK ↔ IK', valor: pesoAgora, min: 0, max: 1, passo: 0.05, dica: '0: o membro segue só a animação dos ossos (FK). 1: a alça manda (IK). Grava key no quadro atual, então dá para trocar no meio do shot',
+      aoSoltar: (v) => keyIK(ctx, s, 'peso', v, `IK ${s.cadeia} FK/IK ${v} q${q}`) }),
+    h('div.linha', { style: { gap: '6px', flexWrap: 'wrap' } },
+      h('button.tb', { dica: 'Grava as duas alças onde estão agora, neste quadro (segura o membro parado daqui em diante)', onclick: async () => { await keyIK(ctx, s, 'alvo', cena.alcaIK.position.toArray()); await keyIK(ctx, s, 'polo', cena.alcaPolo.position.toArray()); } }, 'Key das alças'),
+      c && h('button.tb', { dica: 'Apaga todas as trilhas deste controle de IK (o membro volta à animação dos ossos)', onclick: async () => {
+        const n = clonar(estado.shot); const alvo = nomeIK(s); n.trilhas = n.trilhas.filter((t) => t.alvo !== alvo);
+        estado.shot = n; ctx.irQuadro(q); await ctx.salvar(estado.shotCaminho, n, `apaga IK ${s.cadeia}`); propriedadesIK(ctx, raiz, s);
+      } }, 'Apagar controle')),
+    h('span.etiqueta', { style: { color: 'var(--texto2)' } }, `keys: ponta ${nk(c?.alvo)} · ${junta} ${nk(c?.polo)} · FK/IK ${nk(c?.peso)}`)));
+}
+
 async function keyCameraDaVista(ctx) {
   const { estado, cena } = ctx; const n = clonar(estado.shot); const q = estado.quadro;
   const put = (prop, v) => {
@@ -140,10 +189,11 @@ export default {
     const offs = [
       ctx.ouvir('selecao', () => { outliner(ctx, arvore); propriedades(ctx, props); }),
       ctx.ouvir('cena', tudo), ctx.ouvir('overrides', () => listaOverrides(ctx, ovs)),
-      ctx.ouvir('quadro', () => { if (ctx.estado.selecao?.tipo === 'osso') propriedades(ctx, props); }),
+      ctx.ouvir('quadro', () => { if (['osso', 'ik'].includes(ctx.estado.selecao?.tipo)) propriedades(ctx, props); }),
       ctx.ouvir('transformou', async ({ obj }) => {
         const s = ctx.estado.selecao; if (!s) return;
         if (s.tipo === 'osso') return tl.inserirKey(s, 'correcoes');
+        if (s.tipo === 'ik') { await keyIK(ctx, s, s.polo ? 'polo' : 'alvo', obj.position.toArray()); return propriedades(ctx, props); }
         const temTrilha = ctx.estado.shot.trilhas.some((t) => t.alvo === s.instancia && t.prop === 'pos');
         if (temTrilha) return tl.inserirKey({ tipo: 'parte', instancia: s.instancia }, 'base');
         const n = clonar(ctx.estado.shot); const a = n.assets.find((x) => x.nome === s.instancia);

@@ -110,3 +110,10 @@ Só use quando o usuário pedir um visual de câmera ou de filme. Fica em `shot.
 
 ## Movimento (estalos)
 Depois de mexer em animação, rode `estudio_comando medir_estalos {}` (ou `{de, ate, limite}`). Ele passa por todos os quadros do shot e lista onde um osso ou a câmera muda de giro de repente (mais de 25 graus por quadro nos ossos, 8 na câmera): IK que vira, pé que recua, passada brusca. Use `piores_quadros` para ir direto ao problema com estudio_capturar. Galope e corrida muito rápidos têm estalos naturais nas pernas; corrija os que aparecem isolados ou em ossos que deviam estar parados. Na interface fica em Revisão, seção Movimento.
+
+## Controles de IK (alças do animador)
+Para prender uma mão ou um pé num ponto, use trilhas com alvo `"<instância>.ik:<cadeia>"` (cadeias do template: perna_esq, braco_dir, fe, td...), camada base:
+- `prop: "alvo"`, keys `[x,y,z]` no mundo: onde fica a ponta (pulso, tornozelo).
+- `prop: "polo"`, keys `[x,y,z]` no mundo: para onde aponta o cotovelo ou o joelho. Sem ela, vale o polo do template.
+- `prop: "peso"`, keys de 0 a 1: troca FK/IK (0 = só a animação dos ossos). Sem ela, 1.
+O IK roda depois de base, procedurais e correções; a ponta mantém a orientação que tinha. Na interface: outliner, itens "IK ..." de cada personagem; arraste a alça no viewport e solte para gravar a key. Limites de junta vêm de `limites_juntas` no template de rig e aparecem nas propriedades do osso.

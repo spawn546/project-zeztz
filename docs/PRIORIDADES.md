@@ -12,7 +12,7 @@ A ordem é a prioridade de implementação. O status é atualizado conforme o sh
 | 5 | Sem quadrúpede e sem marchas de animal | Marchas por papel: espreitar, andar, trote, galope, bote, para qualquer número de pernas | em andamento (showcase) |
 | 6 | Sem movimento secundário | Molas em cauda, cabos, antenas e mochilas | em andamento (showcase) |
 | 7 | Sem andar machucado | Manco assimétrico, mão no flanco, respiração, tropeço | em andamento (showcase) |
-| 8 | Controles de animador básicos | Alças de IK com direção de joelho e cotovelo, troca FK/IK, limites de rotação por junta | pendente |
+| 8 | Controles de animador básicos | Alças de IK com direção de joelho e cotovelo, troca FK/IK, limites de rotação por junta | feito 2026-12-19: trilhas `inst.ik:cadeia` (alvo, polo, peso), alças no viewport com prévia ao vivo, IK com vetor de polo livre (`ikPolo`), limites visíveis no osso |
 | 9 | IK só de pernas | IK de braços e segurar objeto | feito para a arma: `empunhar` (objeto no referencial do corpo) + mãos por IK; falta grip declarado no asset |
 | 10 | Formato fixo 16:9 | Proporção do projeto (vertical 9:16, quadrado etc.) na câmera, moldura e render | em andamento (showcase) |
 | 11 | Céu liso | Nuvens volumétricas por raymarching no céu (camada 3D, sombra do sol, vento); falta: mais passos no render final para tirar o grão e nuvem iluminando a cena (sombra das nuvens no chão) | feito (refinar) |

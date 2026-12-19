@@ -9,8 +9,8 @@ import { construir } from './receitas.js';
 import { pass, uniform } from 'three/tsl';
 import { dof } from 'three/addons/tsl/display/DepthOfFieldNode.js';
 import { montarRig, volumesRepouso, pesoDoOsso } from './rig.js';
-import { avaliarShot } from './animacao.js';
-import { definirContexto } from './ossos.js';
+import { avaliarShot, controlesIK, cadeiaIK, avaliarTrilha } from './animacao.js';
+import { definirContexto, poloMundo, ikPolo, orientarMundo } from './ossos.js';
 import { alturaTerreno } from './natureza.js';
 import { criarUniformsVfx, aplicarVfx, atualizarVfx } from './vfx.js';
 import { U, criarCeu, criarChuva, aplicarAmbiente, valorNoQuadro, criarPipeline, criarUniformsPos, aplicarPos } from './atmosfera.js';
@@ -162,6 +162,14 @@ export class Cena {
     this.cameraGizmo = new THREE.PerspectiveCamera(40, 16 / 9, 0.05, 0.6);
     this.gizmoCam = new THREE.CameraHelper(this.cameraGizmo); this.ajudantes.add(this.gizmoCam);
 
+    // alças de IK do animador: ponta da cadeia (losango) e direção do joelho ou cotovelo (bolinha)
+    const matAlca = (cor) => new THREE.MeshBasicMaterial({ color: cor, depthTest: false, transparent: true, opacity: 0.9 });
+    this.alcaIK = new THREE.Mesh(new THREE.OctahedronGeometry(0.06), matAlca(0xffb020)); this.alcaIK.renderOrder = 999; this.alcaIK.visible = false; this.alcaIK.name = 'alça IK';
+    this.alcaPolo = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), matAlca(0x9ac7ff)); this.alcaPolo.renderOrder = 999; this.alcaPolo.visible = false; this.alcaPolo.name = 'polo IK';
+    this.linhaPolo = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineDashedMaterial({ color: 0x9ac7ff, dashSize: 0.04, gapSize: 0.03, depthTest: false }));
+    this.linhaPolo.renderOrder = 998; this.linhaPolo.visible = false;
+    this.ajudantes.add(this.alcaIK, this.alcaPolo, this.linhaPolo);
+
     this.transform = new TransformControls(this.camera, this.canvas);
     this.transform.setSize(0.8);
     this.transform.addEventListener('dragging-changed', (e) => {
@@ -172,6 +180,7 @@ export class Cena {
     });
     this.transform.addEventListener('change', () => {
       const o = this.transform.object;
+      if ((o === this.alcaIK || o === this.alcaPolo) && this.transform.dragging) { this.previaIK(); return; }
       const l = o?.userData.luz && this.luzes.get(o.userData.luz);
       if (l && this.transform.dragging) {
         l.luz.position.copy(o.position);
@@ -637,6 +646,7 @@ export class Cena {
   /** Avalia a animação no quadro e posiciona a câmera do shot. */
   irQuadro(q) {
     if (!this.shot) return;
+    this.quadroAtual = q;
     avaliarShot(this.shot, q, this.instancias, this.cameraShotDados);
     U.tempo.value = q / (this.fps || 24); U.quadro.value = q;
     U.chuva.value = valorNoQuadro(this.shot.ambiente?.chuva, q, 0);
@@ -655,8 +665,46 @@ export class Cena {
     this.cameraGizmo.position.copy(this.cameraShot.position); this.cameraGizmo.quaternion.copy(this.cameraShot.quaternion);
     this.cameraGizmo.fov = this.cameraShot.fov; this.cameraGizmo.updateProjectionMatrix(); this.cameraGizmo.updateMatrixWorld();
     this.gizmoCam.update();
+    this.posicionarAlcas();
     this.atualizarCaixaSel();
     this.atualizarJuntas();
+    this.sujo = true;
+  }
+
+  /** Põe as alças da cadeia de IK selecionada onde a animação as deixa neste quadro (menos durante o arrasto). */
+  posicionarAlcas() {
+    const s = this.selecao, vis = s?.tipo === 'ik';
+    this.alcaIK.visible = this.alcaPolo.visible = this.linhaPolo.visible = vis;
+    if (!vis) return;
+    const inst = this.instancias.get(s.instancia), ch = cadeiaIK(inst, s.cadeia);
+    if (!ch) { this.alcaIK.visible = this.alcaPolo.visible = this.linhaPolo.visible = false; return; }
+    const arrastando = this.transform.dragging ? this.transform.object : null;
+    const c = controlesIK(this.shot).find((x) => x.inst === s.instancia && x.cadeia === s.cadeia);
+    const q = this.quadroAtual ?? 0;
+    inst.raiz.updateMatrixWorld(true);
+    if (arrastando !== this.alcaIK) {
+      const v = c?.alvo ? avaliarTrilha(c.alvo.keys, q) : null;
+      v ? this.alcaIK.position.fromArray(v) : ch.C.getWorldPosition(this.alcaIK.position);
+    }
+    if (arrastando !== this.alcaPolo) {
+      const v = c?.polo ? avaliarTrilha(c.polo.keys, q) : null;
+      v ? this.alcaPolo.position.fromArray(v) : this.alcaPolo.position.copy(poloMundo(ch, inst.receita?.altura || 1));
+    }
+    const joelho = ch.B.getWorldPosition(new THREE.Vector3());
+    this.linhaPolo.geometry.setFromPoints([joelho, this.alcaPolo.position.clone()]); this.linhaPolo.computeLineDistances();
+  }
+
+  /** Durante o arrasto de uma alça: a cadeia segue a alça ao vivo (a key só é gravada ao soltar). */
+  previaIK() {
+    const s = this.selecao; if (s?.tipo !== 'ik') return;
+    this.irQuadro(this.quadroAtual ?? 0);
+    const inst = this.instancias.get(s.instancia), ch = cadeiaIK(inst, s.cadeia); if (!ch) return;
+    inst.raiz.updateMatrixWorld(true);
+    const qp = ch.C.getWorldQuaternion(new THREE.Quaternion());
+    ikPolo(ch.A, ch.B, ch.C, this.alcaIK.position.clone(), this.alcaPolo.position.clone(), 1);
+    orientarMundo(ch.C, qp, 1);
+    const joelho = ch.B.getWorldPosition(new THREE.Vector3());
+    this.linhaPolo.geometry.setFromPoints([joelho, this.alcaPolo.position.clone()]); this.linhaPolo.computeLineDistances();
     this.sujo = true;
   }
 
@@ -744,6 +792,7 @@ export class Cena {
     this.selecao = sel;
     this.transform.detach();
     if (sel?.tipo === 'luz') this.transform.attach(this.luzes.get(sel.nome).gizmo);
+    else if (sel?.tipo === 'ik') { this.posicionarAlcas(); this.transform.attach(sel.polo ? this.alcaPolo : this.alcaIK); this.transform.setMode('translate'); }
     else if (sel?.tipo === 'osso') { const b = this.instancias.get(sel.instancia)?.ossos?.get(sel.osso); if (b) { this.transform.attach(b); if (!this.editandoOssos) this.transform.setMode('rotate'); } }
     else if (sel?.instancia) this.transform.attach(this.instancias.get(sel.instancia).raiz);
     this.atualizarCaixaSel();
@@ -756,6 +805,7 @@ export class Cena {
   objetoSelecionado() {
     const s = this.selecao; if (!s) return null;
     if (s.tipo === 'luz') return this.luzes.get(s.nome)?.gizmo;
+    if (s.tipo === 'ik') return s.polo ? this.alcaPolo : this.alcaIK;
     const inst = this.instancias.get(s.instancia); if (!inst) return null;
     if (s.tipo === 'osso') return inst.ossos?.get(s.osso);
     return (s.parte && inst.raiz.getObjectByName(s.parte)) || inst.raiz;

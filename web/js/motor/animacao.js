@@ -1,7 +1,7 @@
 // Avaliação determinística do shot no quadro q: camadas Base → Procedural → Correções.
 // Mesmo quadro, mesmo resultado: o render final e o preview sempre batem.
 import * as THREE from 'three';
-import { marcha, alcancar, aplicarLimites, novaAvaliacao, mundoDe } from './ossos.js';
+import { marcha, alcancar, aplicarLimites, novaAvaliacao, mundoDe, cadeiasDe, ikPolo, poloMundo, orientarMundo } from './ossos.js';
 
 const suaveP = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 
@@ -354,7 +354,44 @@ export function avaliarShot(shot, q, instancias, camera) {
   }
   // 4) correções (somam rotação nos ossos)
   if (!mudo('correcoes')) for (const t of shot.trilhas || []) if (t.camada === 'correcoes' && valida(t)) aplicar(t);
+  // 5) controles de IK do animador (alças): por cima de tudo, para a mão ou o pé ficar onde foi posto
+  aplicarControlesIK(shot, q, instancias, valida);
   for (const inst of instancias.values()) if (inst.ossos) aplicarLimites(inst);
+}
+
+// ------------------------------------------------------------------ controles de IK (alças)
+// Trilhas com alvo "inst.ik:cadeia" (camada base) e prop:
+//   alvo  [x,y,z] no mundo: onde fica a ponta da cadeia (tornozelo, pulso)
+//   polo  [x,y,z] no mundo: para onde aponta o joelho ou o cotovelo (sem ela, o polo do template)
+//   peso  0..1: troca FK/IK (0 = só a animação por ossos, 1 = a alça manda); sem ela, 1
+// A ponta mantém a orientação que tinha antes do IK (o pé não gira junto com a perna).
+export const IK_PREFIXO = 'ik:';
+export function controlesIK(shot) {
+  const m = new Map();
+  for (const t of shot.trilhas || []) {
+    const i = t.alvo?.indexOf('.' + IK_PREFIXO); if (i < 0 || i == null) continue;
+    const chave = t.alvo; const c = m.get(chave) || { chave, inst: t.alvo.slice(0, i), cadeia: t.alvo.slice(i + 1 + IK_PREFIXO.length) };
+    c[t.prop] = t; m.set(chave, c);
+  }
+  return [...m.values()];
+}
+/** Cadeia (perna ou braço) de uma instância pelo nome. */
+export function cadeiaIK(inst, nome) { if (!inst?.ossos) return null; const C = cadeiasDe(inst); return [...C.pernas, ...C.bracos].find((c) => c.nome === nome) || null; }
+const _qPonta = new THREE.Quaternion();
+function aplicarControlesIK(shot, q, instancias, valida = () => true) {
+  for (const c of controlesIK(shot)) {
+    if (!c.alvo || c.alvo.mudo || !valida(c.alvo)) continue;
+    const inst = instancias.get(c.inst); const ch = cadeiaIK(inst, c.cadeia); if (!ch) continue;
+    const v = avaliarTrilha(c.alvo.keys, q); if (!v) continue;
+    const peso = c.peso && !c.peso.mudo ? Math.min(1, Math.max(0, avaliarTrilha(c.peso.keys, q) ?? 1)) : 1;
+    if (peso <= 0) continue;
+    inst.raiz.updateMatrixWorld(true);
+    const pv = c.polo && !c.polo.mudo ? avaliarTrilha(c.polo.keys, q) : null;
+    const polo = pv ? new THREE.Vector3(...pv) : poloMundo(ch, inst.receita?.altura || 1);
+    const ponta = ch.C; ponta.getWorldQuaternion(_qPonta);
+    ikPolo(ch.A, ch.B, ch.C, new THREE.Vector3(...v), polo, peso);
+    orientarMundo(ponta, _qPonta.clone(), peso);
+  }
 }
 
 /** Insere ou substitui uma key num quadro. */

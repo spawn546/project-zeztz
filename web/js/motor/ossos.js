@@ -70,6 +70,32 @@ export function ik2(A, B, C, alvo, polo, peso = 1, eixo = null) {
   A.updateWorldMatrix(false, true);
 }
 
+/**
+ * IK com vetor de polo livre (alças do animador): resolve no plano atual do membro (exato) e depois
+ * gira a cadeia em torno do eixo ombro→alvo até a junta do meio apontar para o polo.
+ * ik2 com polo fora do plano erra o alvo (o eixo de dobra deixa de ser a normal do triângulo).
+ */
+export function ikPolo(A, B, C, alvo, polo, peso = 1) {
+  if (!A || !B || !C || peso <= 0) return;
+  A.parent.updateWorldMatrix(true, false); A.updateWorldMatrix(false, true);
+  const a = A.getWorldPosition(new THREE.Vector3()), b = B.getWorldPosition(new THREE.Vector3()), c = C.getWorldPosition(new THREE.Vector3());
+  const ac = c.clone().sub(a), ab = b.clone().sub(a);
+  let n = new THREE.Vector3().crossVectors(ac, ab);
+  if (n.lengthSq() < 1e-8) n.crossVectors(ac, polo.clone().sub(a));
+  ik2(A, B, C, alvo, polo, peso, n.lengthSq() > 1e-10 ? n.normalize() : null);
+  // giro em torno de ombro→ponta: a junta do meio vai para o lado do polo
+  A.updateWorldMatrix(false, true);
+  const a2 = A.getWorldPosition(new THREE.Vector3()), b2 = B.getWorldPosition(new THREE.Vector3()), c2 = C.getWorldPosition(new THREE.Vector3());
+  const eixo = c2.sub(a2); if (eixo.lengthSq() < 1e-10) return; eixo.normalize();
+  const vb = b2.sub(a2); vb.addScaledVector(eixo, -vb.dot(eixo));
+  const vp = polo.clone().sub(a2); vp.addScaledVector(eixo, -vp.dot(eixo));
+  if (vb.lengthSq() < 1e-10 || vp.lengthSq() < 1e-10) return;
+  vb.normalize(); vp.normalize();
+  const ang = Math.atan2(new THREE.Vector3().crossVectors(vb, vp).dot(eixo), clamp(vb.dot(vp), -1, 1));
+  const giro = new THREE.Quaternion().setFromAxisAngle(eixo, ang * peso);
+  orientarMundo(A, giro.multiply(A.getWorldQuaternion(new THREE.Quaternion())), 1);
+}
+
 /** Gira o osso para que sua orientação no mundo seja q (peso mistura com a atual). */
 export function orientarMundo(osso, q, peso = 1) {
   if (!osso || peso <= 0) return;
@@ -109,7 +135,7 @@ export function cadeiasDe(inst) {
   return out;
 }
 
-function poloMundo(perna, escala = 1) {
+export function poloMundo(perna, escala = 1) {
   const pai = perna.A.parent;
   pai.updateWorldMatrix(true, false);
   const local = perna.repB.clone().sub(perna.repPaiA).addScaledVector(new THREE.Vector3(...(perna.polo || [0, 0, 1])), 0.6 * escala);
