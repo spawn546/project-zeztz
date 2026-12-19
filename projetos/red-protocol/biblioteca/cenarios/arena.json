@@ -20,9 +20,9 @@
    "metalico": 0
   },
   "pedra": {
-   "textura": "Rock030",
-   "repeticao_m": 1.6,
-   "cor": "#5f5a55",
+   "textura": "PedraBranca01",
+   "repeticao_m": 4.2,
+   "cor": "#a8a196",
    "rugosidade": 1
   }
  },
@@ -550,9 +550,9 @@
    ]
   },
   {
-   "nome": "plataforma",
+   "nome": "arena_exterior",
    "tipo": "incluir",
-   "ref": "props/plataforma_central",
+   "ref": "props/arena_exterior",
    "pos": [
     0,
     0,
@@ -565,27 +565,12 @@
    ]
   },
   {
-   "nome": "pedestal",
+   "nome": "arena_subsolo",
    "tipo": "incluir",
-   "ref": "props/pedestal",
+   "ref": "props/arena_subsolo",
    "pos": [
     0,
     0,
-    0
-   ],
-   "rot": [
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "nome": "red_core",
-   "tipo": "incluir",
-   "ref": "props/red_core",
-   "pos": [
-    0,
-    2,
     0
    ],
    "rot": [
@@ -704,13 +689,13 @@
    "tipo": "incluir",
    "ref": "props/terminal",
    "pos": [
-    8,
-    0.5,
-    -14
+    14,
+    6,
+    -6
    ],
    "rot": [
     0,
-    -30,
+    -60,
     0
    ]
   },
@@ -1089,7 +1074,7 @@
      170
     ]
    },
-   "quantidade": 90000,
+   "quantidade": 40000,
    "escala": [
     0.7,
     1.2
@@ -1107,7 +1092,71 @@
       0,
       0
      ],
-     "raio": 19.5,
+     "raio": 22,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       12.5,
+       41
+      ],
+      [
+       12.5,
+       12
+      ]
+     ],
+     "largura": 4.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       -5,
+       31
+      ],
+      [
+       0,
+       24
+      ],
+      [
+       1,
+       19
+      ]
+     ],
+     "largura": 3.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       24
+      ],
+      [
+       6.5,
+       30.5
+      ],
+      [
+       12.5,
+       40
+      ]
+     ],
+     "largura": 3.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       -17
+      ],
+      [
+       0,
+       -30
+      ]
+     ],
+     "largura": 8,
      "borda": 0
     },
     {
@@ -1272,7 +1321,71 @@
       0,
       0
      ],
-     "raio": 19.5,
+     "raio": 22,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       12.5,
+       41
+      ],
+      [
+       12.5,
+       12
+      ]
+     ],
+     "largura": 4.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       -5,
+       31
+      ],
+      [
+       0,
+       24
+      ],
+      [
+       1,
+       19
+      ]
+     ],
+     "largura": 3.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       24
+      ],
+      [
+       6.5,
+       30.5
+      ],
+      [
+       12.5,
+       40
+      ]
+     ],
+     "largura": 3.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       -17
+      ],
+      [
+       0,
+       -30
+      ]
+     ],
+     "largura": 8,
      "borda": 0
     },
     {
@@ -1339,6 +1452,70 @@
     "#c4572f"
    ],
    "excluir": [
+    {
+     "caminho": [
+      [
+       12.5,
+       41
+      ],
+      [
+       12.5,
+       12
+      ]
+     ],
+     "largura": 4.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       -5,
+       31
+      ],
+      [
+       0,
+       24
+      ],
+      [
+       1,
+       19
+      ]
+     ],
+     "largura": 3.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       24
+      ],
+      [
+       6.5,
+       30.5
+      ],
+      [
+       12.5,
+       40
+      ]
+     ],
+     "largura": 3.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       -17
+      ],
+      [
+       0,
+       -30
+      ]
+     ],
+     "largura": 8,
+     "borda": 0
+    },
     {
      "centro": [
       0,
@@ -1460,6 +1637,70 @@
    ],
    "excluir": [
     {
+     "caminho": [
+      [
+       12.5,
+       41
+      ],
+      [
+       12.5,
+       12
+      ]
+     ],
+     "largura": 4.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       -5,
+       31
+      ],
+      [
+       0,
+       24
+      ],
+      [
+       1,
+       19
+      ]
+     ],
+     "largura": 3.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       24
+      ],
+      [
+       6.5,
+       30.5
+      ],
+      [
+       12.5,
+       40
+      ]
+     ],
+     "largura": 3.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       -17
+      ],
+      [
+       0,
+       -30
+      ]
+     ],
+     "largura": 8,
+     "borda": 0
+    },
+    {
      "centro": [
       0,
       0
@@ -1576,7 +1817,71 @@
       0,
       0
      ],
-     "raio": 19.5,
+     "raio": 22,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       12.5,
+       41
+      ],
+      [
+       12.5,
+       12
+      ]
+     ],
+     "largura": 4.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       -5,
+       31
+      ],
+      [
+       0,
+       24
+      ],
+      [
+       1,
+       19
+      ]
+     ],
+     "largura": 3.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       24
+      ],
+      [
+       6.5,
+       30.5
+      ],
+      [
+       12.5,
+       40
+      ]
+     ],
+     "largura": 3.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       -17
+      ],
+      [
+       0,
+       -30
+      ]
+     ],
+     "largura": 8,
      "borda": 0
     },
     {
@@ -1641,7 +1946,71 @@
       0,
       0
      ],
-     "raio": 19.5,
+     "raio": 22,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       12.5,
+       41
+      ],
+      [
+       12.5,
+       12
+      ]
+     ],
+     "largura": 4.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       -5,
+       31
+      ],
+      [
+       0,
+       24
+      ],
+      [
+       1,
+       19
+      ]
+     ],
+     "largura": 3.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       24
+      ],
+      [
+       6.5,
+       30.5
+      ],
+      [
+       12.5,
+       40
+      ]
+     ],
+     "largura": 3.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       -17
+      ],
+      [
+       0,
+       -30
+      ]
+     ],
+     "largura": 8,
      "borda": 0
     },
     {

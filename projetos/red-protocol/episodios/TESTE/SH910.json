@@ -1,0 +1,197 @@
+{
+  "assets": [
+    {
+      "nome": "bloco_arena",
+      "ref": "cenarios/bloco_arena",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "nome": "operator",
+      "ref": "personagens/haze-operator",
+      "pos": [
+        1,
+        0,
+        24
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    }
+  ],
+  "camera": {
+    "lente_mm": 20
+  },
+  "episodio": "TESTE",
+  "id": "SH910",
+  "trilhas": [
+    {
+      "alvo": "camera",
+      "prop": "pos",
+      "camada": "base",
+      "keys": [
+        {
+          "q": 0,
+          "v": [
+            -6,
+            1.4,
+            36
+          ],
+          "i": "linear"
+        }
+      ]
+    },
+    {
+      "alvo": "camera",
+      "prop": "alvo",
+      "camada": "base",
+      "keys": [
+        {
+          "q": 0,
+          "v": [
+            2,
+            7,
+            0
+          ],
+          "i": "linear"
+        }
+      ]
+    }
+  ],
+  "quadros": [
+    0,
+    89
+  ],
+  "luz": {
+    "rig": "luzes/entardecer",
+    "modo": "realtime"
+  },
+  "ambiente": {
+    "ceu": {
+      "tipo": "tempestade",
+      "zenite": "#241a5c",
+      "meio": "#a24a9a",
+      "horizonte": "#ff8a5e",
+      "halo_sol": 1.4,
+      "cor_halo": "#ffb070",
+      "nuvem_clara": "#ffb4a8",
+      "nuvem_escura": "#5a3a78",
+      "cobertura": 0.55,
+      "escala": 1.2,
+      "velocidade": 0.02,
+      "base": 500,
+      "topo": 1500,
+      "densidade": 0.012,
+      "absorcao": 0.7,
+      "luz_sol": 1.1,
+      "sol": [
+        -0.33,
+        0.1,
+        -0.94
+      ]
+    },
+    "vento": {
+      "forca": 0.45,
+      "direcao": [
+        0.9,
+        0.35
+      ]
+    },
+    "nevoa": {
+      "densidade": 0.0024,
+      "cor": "#7a5a90"
+    }
+  },
+  "pos": {
+    "bloom": 0.7,
+    "bloom_raio": 0.55,
+    "bloom_limiar": 0.7,
+    "contraste": 1.22,
+    "saturacao": 1.15,
+    "temperatura": 0.05,
+    "sombras": [
+      0.02,
+      0,
+      0.05
+    ],
+    "vinheta": 0.4,
+    "grao": 0.03
+  },
+  "render": {
+    "motor": "raster",
+    "preset": "Rascunho"
+  },
+  "overrides": [],
+  "luzes_extras": [
+    {
+      "nome": "Gema",
+      "tipo": "ponto",
+      "pos": [
+        0,
+        9.2,
+        0
+      ],
+      "cor": "#ff2a1f",
+      "intensidade": 60,
+      "alcance": 16
+    },
+    {
+      "nome": "Boca do subsolo",
+      "tipo": "ponto",
+      "pos": [
+        0,
+        2.6,
+        15
+      ],
+      "cor": "#ff3a26",
+      "intensidade": 40,
+      "alcance": 14
+    },
+    {
+      "nome": "Conduíte",
+      "tipo": "ponto",
+      "pos": [
+        0,
+        2.4,
+        7.2
+      ],
+      "cor": "#ff2a1f",
+      "intensidade": 30,
+      "alcance": 10
+    },
+    {
+      "nome": "Galeria azul",
+      "tipo": "ponto",
+      "pos": [
+        -10,
+        3.6,
+        8
+      ],
+      "cor": "#4a80ff",
+      "intensidade": 25,
+      "alcance": 12
+    },
+    {
+      "nome": "Rampa",
+      "tipo": "ponto",
+      "pos": [
+        15.5,
+        4.5,
+        26
+      ],
+      "cor": "#ffae5a",
+      "intensidade": 20,
+      "alcance": 12
+    }
+  ]
+}

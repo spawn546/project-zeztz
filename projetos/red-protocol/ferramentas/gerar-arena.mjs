@@ -11,8 +11,8 @@ const aleatorio = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 
 
 // ------------------------------------------------------------------ paleta (seção 3.1)
 const MAT = {
-  pedra: { textura: 'Rock030', repeticao_m: 2.2, cor: '#a89f93', rugosidade: 1 },          // branco envelhecido
-  pedra_escura: { textura: 'Rock030', repeticao_m: 1.6, cor: '#5f5a55', rugosidade: 1 },
+  pedra: { textura: 'PedraBranca01', repeticao_m: 4.2, cor: '#ffffff', rugosidade: 1, relevo: 1.2 },          // branco envelhecido
+  pedra_escura: { textura: 'PedraBranca01', repeticao_m: 4.2, cor: '#a8a196', rugosidade: 1 },
   piso: { textura: 'Concrete048', repeticao_m: 3, cor: '#8f897f', rugosidade: 0.9 },
   grafite: { textura: 'MetalPlates006', repeticao_m: 1.5, cor: '#2a2c30', metalico: 0.6, rugosidade: 0.55 },
   metal: { textura: 'Metal032', repeticao_m: 1.5, cor: '#8a8e94', metalico: 0.8, rugosidade: 0.45 },
@@ -319,7 +319,9 @@ const inc = (nome, ref, pos, rot = [0, 0, 0], escala) => ({ nome, tipo: 'incluir
 const LAGO = { centro: [-42, 20], raio: [19, 13] };
 const rnd = aleatorio(77);
 const RAVINA = [[-26, 31], [-12, 32], [0, 33], [12, 31], [24, 34]];
-const ARENA = { centro: [0, 0], raio: 19.5, borda: 0 };
+const ARENA = { centro: [0, 0], raio: 22, borda: 0 };
+// rampa, caminho de pedra e escadaria norte da arena (gerar-arena-central.mjs) ficam limpos
+const EXC_ARENA = [{ caminho: [[12.5, 41], [12.5, 12]], largura: 4.5, borda: 0 }, { caminho: [[-5, 31], [0, 24], [1, 19]], largura: 3.5, borda: 0 }, { caminho: [[0, 24], [6.5, 30.5], [12.5, 40]], largura: 3.5, borda: 0 }, { caminho: [[0, -17], [0, -30]], largura: 8, borda: 0 }];
 const VERDE = ['#2f4a26', '#3e5a2c', '#4a6630', '#29401f', '#56703a'];
 const VERMELHA = ['#7a1f1c', '#9c2a22', '#b8432c', '#5e1a1d', '#c4572f'];
 
@@ -367,9 +369,9 @@ const passos = [
   inc('colunata', 'colunata', [46, 0, -4], [0, -10, 0]),
   inc('coluna_fratura', 'coluna', [24, 0, -6]),
   // centro
-  inc('plataforma', 'plataforma_central', [0, 0, 0]),
-  inc('pedestal', 'pedestal', [0, 0, 0]),
-  inc('red_core', 'red_core', [0, 2.0, 0]),
+  // arena central em blocos próprios (gerar-arena-central.mjs): exterior alto e subsolo
+  inc('arena_exterior', 'arena_exterior', [0, 0, 0]),
+  inc('arena_subsolo', 'arena_subsolo', [0, 0, 0]),
   // sul
   inc('ponte', 'ponte_quebrada', [-5, 0, 32], [0, 90, 0]),
   inc('observacao', 'plataforma_elevada', [40, 0, 35], [0, -15, 0]),
@@ -379,7 +381,7 @@ const passos = [
   inc('torre_luz_2', 'torre_luz', [14, 0, -34], [0, -40, 0]),
   inc('torre_luz_3', 'torre_luz', [-24, 0, 26], [0, 110, 0]),
   inc('torre_luz_4', 'torre_luz', [24, 0, 20], [0, 200, 0]),
-  inc('terminal_1', 'terminal', [8, 0.5, -14], [0, -30, 0]),
+  inc('terminal_1', 'terminal', [14, 6, -6], [0, -60, 0]),
   inc('terminal_2', 'terminal', [-30, 0.3, -2], [0, 60, 0]),
   inc('terminal_3', 'terminal', [36, 6.4, 33], [0, 180, 0]),
   inc('suspensa_1', 'estrutura_suspensa', [-9, 24, -56]),
@@ -397,34 +399,34 @@ const passos = [
     ({ nome: `pedra_grande_${i}`, tipo: 'rocha', raio: r, achatar: 0.62, rugosidade: 0.45, semente: 50 + s, pos: [x, r * 0.2 - 0.6, z], rot: [0, s * 47, 0], material: 'pedra' })),
   // vegetação densa
   {
-    nome: 'grama', tipo: 'espalhar', forma: 'grama', terreno: 'terreno', area: { tamanho: [170, 170] }, quantidade: 90000, escala: [0.7, 1.2], semente: 12, ruido: 0.3, altura: 0.5,
+    nome: 'grama', tipo: 'espalhar', forma: 'grama', terreno: 'terreno', area: { tamanho: [170, 170] }, quantidade: 40000, escala: [0.7, 1.2], semente: 12, ruido: 0.3, altura: 0.5,
     cores: ['#3d5a2a', '#6e7a40'],
-    excluir: [ARENA, { centro: LAGO.centro, raio: 13.5, borda: 0 }, { caminho: [[0, 66], [2, 48], [0, 24], [0, 18]], largura: 3, borda: 0 }, { centro: [0, -60], raio: 22, borda: 0 }, { caminho: RAVINA, largura: 3, borda: 0 }],
+    excluir: [ARENA, ...EXC_ARENA, { centro: LAGO.centro, raio: 13.5, borda: 0 }, { caminho: [[0, 66], [2, 48], [0, 24], [0, 18]], largura: 3, borda: 0 }, { centro: [0, -60], raio: 22, borda: 0 }, { caminho: RAVINA, largura: 3, borda: 0 }],
   },
   {
     nome: 'grama_alta', tipo: 'espalhar', forma: 'grama', terreno: 'terreno', area: { centro: LAGO.centro, raio: 30 }, quantidade: 22000, escala: [0.9, 1.4], semente: 19, altura: 0.75,
     cores: ['#34502a', '#5f7038'], excluir: [{ centro: LAGO.centro, raio: 15.5, borda: 0 }],
   },
   { nome: 'flores', tipo: 'espalhar', forma: 'flor', terreno: 'terreno', area: { centro: LAGO.centro, raio: 32 }, quantidade: 4200, escala: [0.9, 1.5], semente: 23, ruido: 0.5, cores: ['#7a4ad8', '#a070f0'], excluir: [{ centro: LAGO.centro, raio: 15.5, borda: 0 }] },
-  { nome: 'flores_vermelhas', tipo: 'espalhar', forma: 'flor', terreno: 'terreno', area: { tamanho: [150, 150] }, quantidade: 3000, escala: [0.8, 1.3], semente: 24, ruido: 0.65, cores: ['#c0303a', '#e06a4a'], excluir: [ARENA, { centro: LAGO.centro, raio: 15.5, borda: 0 }] },
+  { nome: 'flores_vermelhas', tipo: 'espalhar', forma: 'flor', terreno: 'terreno', area: { tamanho: [150, 150] }, quantidade: 3000, escala: [0.8, 1.3], semente: 24, ruido: 0.65, cores: ['#c0303a', '#e06a4a'], excluir: [ARENA, ...EXC_ARENA, { centro: LAGO.centro, raio: 15.5, borda: 0 }] },
   { nome: 'flores_ruinas', tipo: 'espalhar', forma: 'flor', terreno: 'terreno', area: { centro: [-28, -10], raio: 18 }, quantidade: 1400, escala: [0.8, 1.2], semente: 29, ruido: 0.5, cores: ['#d8c9a8', '#a04a8a'] },
   {
     nome: 'arvores_vermelhas', tipo: 'espalhar', forma: 'arvore', especie: 'folhosa', esparsas: true, distancia_min: 8, terreno: 'terreno', area: { tamanho: [150, 150] }, quantidade: 22, altura: 11, variantes: 4, semente: 41, escala: [0.9, 1.4],
     cores_folha: VERMELHA,
-    excluir: [{ centro: [0, 0], raio: 27, borda: 0 }, { centro: LAGO.centro, raio: 16.5, borda: 0 }, { caminho: [[0, 66], [0, 18]], largura: 8, borda: 0 }, { centro: [0, -58], raio: 26, borda: 0 }, { centro: [46, -4], raio: 20, borda: 0 }, { centro: [40, 35], raio: 9, borda: 0 }, { centro: [-50, -30], raio: 8, borda: 0 }, { caminho: RAVINA, largura: 5, borda: 0 }],
+    excluir: [...EXC_ARENA, { centro: [0, 0], raio: 27, borda: 0 }, { centro: LAGO.centro, raio: 16.5, borda: 0 }, { caminho: [[0, 66], [0, 18]], largura: 8, borda: 0 }, { centro: [0, -58], raio: 26, borda: 0 }, { centro: [46, -4], raio: 20, borda: 0 }, { centro: [40, 35], raio: 9, borda: 0 }, { centro: [-50, -30], raio: 8, borda: 0 }, { caminho: RAVINA, largura: 5, borda: 0 }],
   },
   {
     nome: 'arvores_verdes', tipo: 'espalhar', forma: 'arvore', especie: 'folhosa', esparsas: true, distancia_min: 6, terreno: 'terreno', area: { tamanho: [200, 200] }, quantidade: 70, altura: 10, variantes: 4, semente: 57, escala: [0.8, 1.5],
     cores_folha: VERDE,
-    excluir: [{ centro: [0, 0], raio: 30, borda: 0 }, { centro: LAGO.centro, raio: 16.5, borda: 0 }, { caminho: [[0, 66], [0, 18]], largura: 8, borda: 0 }, { centro: [0, -58], raio: 28, borda: 0 }, { centro: [46, -4], raio: 20, borda: 0 }, { centro: [40, 35], raio: 9, borda: 0 }, { caminho: RAVINA, largura: 5, borda: 0 }],
+    excluir: [...EXC_ARENA, { centro: [0, 0], raio: 30, borda: 0 }, { centro: LAGO.centro, raio: 16.5, borda: 0 }, { caminho: [[0, 66], [0, 18]], largura: 8, borda: 0 }, { centro: [0, -58], raio: 28, borda: 0 }, { centro: [46, -4], raio: 20, borda: 0 }, { centro: [40, 35], raio: 9, borda: 0 }, { caminho: RAVINA, largura: 5, borda: 0 }],
   },
   {
     nome: 'arbustos', tipo: 'espalhar', forma: 'arvore', especie: 'folhosa', esparsas: true, distancia_min: 2.5, terreno: 'terreno', area: { tamanho: [160, 160] }, quantidade: 220, altura: 2.2, variantes: 3, semente: 63, escala: [0.6, 1.2],
-    cores_folha: VERDE, excluir: [ARENA, { centro: LAGO.centro, raio: 15, borda: 0 }, { caminho: [[0, 66], [0, 18]], largura: 5, borda: 0 }, { centro: [0, -58], raio: 22, borda: 0 }],
+    cores_folha: VERDE, excluir: [ARENA, ...EXC_ARENA, { centro: LAGO.centro, raio: 15, borda: 0 }, { caminho: [[0, 66], [0, 18]], largura: 5, borda: 0 }, { centro: [0, -58], raio: 22, borda: 0 }],
   },
   {
     nome: 'pedras', tipo: 'espalhar', forma: 'rocha', terreno: 'terreno', material: 'pedra', area: { tamanho: [160, 160] }, quantidade: 320, escala: [0.3, 1.8], semente: 31, ruido: 0.45,
-    cores: ['#7d786f', '#5f5a53'], neve: 0, excluir: [ARENA, { centro: LAGO.centro, raio: 14, borda: 0 }],
+    cores: ['#7d786f', '#5f5a53'], neve: 0, excluir: [ARENA, ...EXC_ARENA, { centro: LAGO.centro, raio: 14, borda: 0 }],
   },
   { nome: 'entulho', tipo: 'espalhar', forma: 'pedrinha', terreno: 'terreno', material: 'pedra', area: { centro: [-30, -10], raio: 18 }, quantidade: 700, escala: [0.15, 0.6], semente: 37, cores: ['#c9c2b4', '#8f8a82'], neve: 0 },
   { nome: 'entulho_portal', tipo: 'espalhar', forma: 'pedrinha', terreno: 'terreno', material: 'pedra', area: { centro: [0, -46], raio: 22 }, quantidade: 500, escala: [0.15, 0.7], semente: 39, cores: ['#c9c2b4', '#8f8a82'], neve: 0 },

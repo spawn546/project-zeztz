@@ -10,10 +10,11 @@
  },
  "materiais": {
   "pedra": {
-   "textura": "Rock030",
-   "repeticao_m": 2.2,
-   "cor": "#a89f93",
-   "rugosidade": 1
+   "textura": "PedraBranca01",
+   "repeticao_m": 4.2,
+   "cor": "#ffffff",
+   "rugosidade": 1,
+   "relevo": 1.2
   },
   "vermelho_fraco": {
    "cor": "#300808",

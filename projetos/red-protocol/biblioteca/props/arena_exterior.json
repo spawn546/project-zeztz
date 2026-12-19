@@ -1,0 +1,6475 @@
+{
+ "id": "arena_exterior",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Arena central alta (6 m): muralha de pedra branca em segmentos, contrafortes com lanternas e H azul, friso vermelho, trecho desabado, piso com anéis de luz, pilares partidos, arco partido com pedras suspensas, pedestal e Red Core, rampa sobre pilares, escadaria norte, caminho de pedra e musgo",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "PedraBranca01",
+   "repeticao_m": 4.2,
+   "cor": "#ffffff",
+   "rugosidade": 1,
+   "relevo": 1.2
+  },
+  "pedra_suja": {
+   "textura": "PedraBranca01",
+   "repeticao_m": 4.2,
+   "cor": "#a8a196",
+   "rugosidade": 1,
+   "relevo": 1.2
+  },
+  "laje": {
+   "textura": "Concrete048",
+   "repeticao_m": 2.5,
+   "cor": "#d6cfc2",
+   "rugosidade": 0.9
+  },
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#8a8e94",
+   "metalico": 0.8,
+   "rugosidade": 0.45
+  },
+  "vermelho": {
+   "cor": "#2a0606",
+   "emissivo": "#ff2a1f",
+   "intensidade_emissiva": 4,
+   "rugosidade": 0.3
+  },
+  "vermelho_fraco": {
+   "cor": "#300808",
+   "emissivo": "#ff3322",
+   "intensidade_emissiva": 1.6,
+   "rugosidade": 0.4
+  },
+  "azul": {
+   "cor": "#06101e",
+   "emissivo": "#3d7bff",
+   "intensidade_emissiva": 3,
+   "rugosidade": 0.3
+  },
+  "quente": {
+   "cor": "#2a1206",
+   "emissivo": "#ffae5a",
+   "intensidade_emissiva": 3,
+   "rugosidade": 0.5
+  },
+  "musgo": {
+   "textura": "Grass001",
+   "repeticao_m": 0.8,
+   "cor": "#9cc070",
+   "rugosidade": 1
+  },
+  "estandarte": {
+   "textura": "Fabric048",
+   "repeticao_m": 1,
+   "cor": "#9a1414",
+   "rugosidade": 0.9
+  },
+  "branco_h": {
+   "cor": "#f2ede4",
+   "rugosidade": 0.7
+  },
+  "gema": {
+   "cor": "#5a0000",
+   "emissivo": "#ff1a10",
+   "intensidade_emissiva": 5,
+   "transmissao": 0.35,
+   "espessura": 0.4,
+   "ior": 1.6,
+   "rugosidade": 0.08
+  }
+ },
+ "passos": [
+  {
+   "nome": "muro_0",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    17.018,
+    3,
+    1.676
+   ],
+   "rot": [
+    0,
+    84,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "soco_0",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    18.162,
+    0.6,
+    1.789
+   ],
+   "rot": [
+    0,
+    84,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_0",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    17.117,
+    6.05,
+    1.686
+   ],
+   "rot": [
+    0,
+    84,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_0",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    17.943,
+    5.5,
+    1.767
+   ],
+   "rot": [
+    0,
+    84,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_1",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    16.364,
+    3,
+    4.964
+   ],
+   "rot": [
+    0,
+    73,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_1",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    17.464,
+    0.6,
+    5.298
+   ],
+   "rot": [
+    0,
+    73,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_1",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    16.459,
+    6.05,
+    4.993
+   ],
+   "rot": [
+    0,
+    73,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_1",
+   "tipo": "caixa",
+   "tamanho": [
+    2.7517050306302893,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    16.938,
+    6.7,
+    5.138
+   ],
+   "rot": [
+    0,
+    73,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_1",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    17.254,
+    5.5,
+    5.234
+   ],
+   "rot": [
+    0,
+    73,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_2",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    15.081,
+    3,
+    8.061
+   ],
+   "rot": [
+    0,
+    62,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_2",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    16.095,
+    0.6,
+    8.603
+   ],
+   "rot": [
+    0,
+    62,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_2",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    15.169,
+    6.05,
+    8.108
+   ],
+   "rot": [
+    0,
+    62,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_2",
+   "tipo": "caixa",
+   "tamanho": [
+    2.7772608329011437,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    15.61,
+    6.7,
+    8.344
+   ],
+   "rot": [
+    0,
+    62,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_2",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    15.901,
+    5.5,
+    8.499
+   ],
+   "rot": [
+    0,
+    62,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_3",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    13.218,
+    3,
+    10.848
+   ],
+   "rot": [
+    0,
+    51,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "soco_3",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    14.107,
+    0.6,
+    11.578
+   ],
+   "rot": [
+    0,
+    51,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_3",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    13.296,
+    6.05,
+    10.912
+   ],
+   "rot": [
+    0,
+    51,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_3",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    13.937,
+    5.5,
+    11.438
+   ],
+   "rot": [
+    0,
+    51,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_4",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    10.848,
+    3,
+    13.218
+   ],
+   "rot": [
+    0,
+    39,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_4",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    11.578,
+    0.6,
+    14.107
+   ],
+   "rot": [
+    0,
+    39,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_4",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    10.912,
+    6.05,
+    13.296
+   ],
+   "rot": [
+    0,
+    39,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_4",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    11.438,
+    5.5,
+    13.937
+   ],
+   "rot": [
+    0,
+    39,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_5",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    8.061,
+    3,
+    15.081
+   ],
+   "rot": [
+    0,
+    28,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_5",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    8.603,
+    0.6,
+    16.095
+   ],
+   "rot": [
+    0,
+    28,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_5",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    8.108,
+    6.05,
+    15.169
+   ],
+   "rot": [
+    0,
+    28,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_5",
+   "tipo": "caixa",
+   "tamanho": [
+    2.514565216269716,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    8.344,
+    6.7,
+    15.61
+   ],
+   "rot": [
+    0,
+    28,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_5",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    8.499,
+    5.5,
+    15.901
+   ],
+   "rot": [
+    0,
+    28,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_10",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    -8.061,
+    3,
+    15.081
+   ],
+   "rot": [
+    0,
+    -28,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_10",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -8.603,
+    0.6,
+    16.095
+   ],
+   "rot": [
+    0,
+    -28,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_10",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    -8.108,
+    6.05,
+    15.169
+   ],
+   "rot": [
+    0,
+    -28,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_10",
+   "tipo": "caixa",
+   "tamanho": [
+    2.4999219650246705,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    -8.344,
+    6.7,
+    15.61
+   ],
+   "rot": [
+    0,
+    -28,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_10",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    -8.499,
+    5.5,
+    15.901
+   ],
+   "rot": [
+    0,
+    -28,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_11",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    -10.848,
+    3,
+    13.218
+   ],
+   "rot": [
+    0,
+    -39,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_11",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -11.578,
+    0.6,
+    14.107
+   ],
+   "rot": [
+    0,
+    -39,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_11",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    -10.912,
+    6.05,
+    13.296
+   ],
+   "rot": [
+    0,
+    -39,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_11",
+   "tipo": "caixa",
+   "tamanho": [
+    2.743479222703124,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    -11.229,
+    6.7,
+    13.682
+   ],
+   "rot": [
+    0,
+    -39,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_11",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    -11.438,
+    5.5,
+    13.937
+   ],
+   "rot": [
+    0,
+    -39,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_12",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    -13.218,
+    3,
+    10.848
+   ],
+   "rot": [
+    0,
+    -51,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "soco_12",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -14.107,
+    0.6,
+    11.578
+   ],
+   "rot": [
+    0,
+    -51,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_12",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    -13.296,
+    6.05,
+    10.912
+   ],
+   "rot": [
+    0,
+    -51,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_12",
+   "tipo": "caixa",
+   "tamanho": [
+    3.547933108406754,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    -13.682,
+    6.7,
+    11.229
+   ],
+   "rot": [
+    0,
+    -51,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_12",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    -13.937,
+    5.5,
+    11.438
+   ],
+   "rot": [
+    0,
+    -51,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_13",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    -15.081,
+    3,
+    8.061
+   ],
+   "rot": [
+    0,
+    -62,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_13",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -16.095,
+    0.6,
+    8.603
+   ],
+   "rot": [
+    0,
+    -62,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_13",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    -15.169,
+    6.05,
+    8.108
+   ],
+   "rot": [
+    0,
+    -62,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_13",
+   "tipo": "caixa",
+   "tamanho": [
+    2.437876683663326,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    -15.61,
+    6.7,
+    8.344
+   ],
+   "rot": [
+    0,
+    -62,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_13",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    -15.901,
+    5.5,
+    8.499
+   ],
+   "rot": [
+    0,
+    -62,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_14",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    -16.364,
+    3,
+    4.964
+   ],
+   "rot": [
+    0,
+    -73,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_14",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -17.464,
+    0.6,
+    5.298
+   ],
+   "rot": [
+    0,
+    -73,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_14",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    -16.459,
+    6.05,
+    4.993
+   ],
+   "rot": [
+    0,
+    -73,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_14",
+   "tipo": "caixa",
+   "tamanho": [
+    2.3468307133202004,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    -16.938,
+    6.7,
+    5.138
+   ],
+   "rot": [
+    0,
+    -73,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_14",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    -17.254,
+    5.5,
+    5.234
+   ],
+   "rot": [
+    0,
+    -73,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_15",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    -17.018,
+    3,
+    1.676
+   ],
+   "rot": [
+    0,
+    -84,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "soco_15",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -18.162,
+    0.6,
+    1.789
+   ],
+   "rot": [
+    0,
+    -84,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_15",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    -17.117,
+    6.05,
+    1.686
+   ],
+   "rot": [
+    0,
+    -84,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_15",
+   "tipo": "caixa",
+   "tamanho": [
+    2.4082383379452135,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    -17.615,
+    6.7,
+    1.735
+   ],
+   "rot": [
+    0,
+    -84,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_15",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    -17.943,
+    5.5,
+    1.767
+   ],
+   "rot": [
+    0,
+    -84,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_16",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    -17.018,
+    3,
+    -1.676
+   ],
+   "rot": [
+    0,
+    -96,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_16",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -18.162,
+    0.6,
+    -1.789
+   ],
+   "rot": [
+    0,
+    -96,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_16",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    -17.117,
+    6.05,
+    -1.686
+   ],
+   "rot": [
+    0,
+    -96,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_16",
+   "tipo": "caixa",
+   "tamanho": [
+    3.2974758309120946,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    -17.615,
+    6.7,
+    -1.735
+   ],
+   "rot": [
+    0,
+    -96,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_16",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    -17.943,
+    5.5,
+    -1.767
+   ],
+   "rot": [
+    0,
+    -96,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_17",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    -16.364,
+    3,
+    -4.964
+   ],
+   "rot": [
+    0,
+    -107,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_17",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -17.464,
+    0.6,
+    -5.298
+   ],
+   "rot": [
+    0,
+    -107,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_17",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    -16.459,
+    6.05,
+    -4.993
+   ],
+   "rot": [
+    0,
+    -107,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_17",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    -17.254,
+    5.5,
+    -5.234
+   ],
+   "rot": [
+    0,
+    -107,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_18",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    2.271908620126503,
+    1.8
+   ],
+   "pos": [
+    -15.081,
+    1.136,
+    -8.061
+   ],
+   "rot": [
+    0,
+    -118,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "soco_18",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -16.095,
+    0.6,
+    -8.603
+   ],
+   "rot": [
+    0,
+    -118,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "caido_18_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.13,
+    0.942,
+    1.362
+   ],
+   "pos": [
+    -18.115,
+    0.35,
+    -9.179
+   ],
+   "rot": [
+    10,
+    199,
+    22
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "caido_18_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.471,
+    0.863,
+    0.825
+   ],
+   "pos": [
+    -18.038,
+    0.35,
+    -10.219
+   ],
+   "rot": [
+    28,
+    298,
+    21
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "caido_18_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.367,
+    1.081,
+    1.185
+   ],
+   "pos": [
+    -18.32,
+    0.35,
+    -11.411
+   ],
+   "rot": [
+    13,
+    262,
+    13
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "muro_19",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    2.8506793175128657,
+    1.8
+   ],
+   "pos": [
+    -13.218,
+    1.425,
+    -10.848
+   ],
+   "rot": [
+    0,
+    -129,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_19",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -14.107,
+    0.6,
+    -11.578
+   ],
+   "rot": [
+    0,
+    -129,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "caido_19_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.755,
+    0.96,
+    1.048
+   ],
+   "pos": [
+    -16.316,
+    0.35,
+    -12.409
+   ],
+   "rot": [
+    14,
+    130,
+    18
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "caido_19_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.863,
+    1.068,
+    1.005
+   ],
+   "pos": [
+    -15.172,
+    0.35,
+    -12.742
+   ],
+   "rot": [
+    21,
+    186,
+    14
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "caido_19_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.322,
+    1.182,
+    1.125
+   ],
+   "pos": [
+    -18.023,
+    0.35,
+    -12.82
+   ],
+   "rot": [
+    1,
+    331,
+    16
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "muro_20",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    -10.848,
+    3,
+    -13.218
+   ],
+   "rot": [
+    0,
+    -141,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_20",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -11.578,
+    0.6,
+    -14.107
+   ],
+   "rot": [
+    0,
+    -141,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_20",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    -10.912,
+    6.05,
+    -13.296
+   ],
+   "rot": [
+    0,
+    -141,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_20",
+   "tipo": "caixa",
+   "tamanho": [
+    2.334248961888413,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    -11.229,
+    6.7,
+    -13.682
+   ],
+   "rot": [
+    0,
+    -141,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_20",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    -11.438,
+    5.5,
+    -13.937
+   ],
+   "rot": [
+    0,
+    -141,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_21",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    -8.061,
+    3,
+    -15.081
+   ],
+   "rot": [
+    0,
+    -152,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "soco_21",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -8.603,
+    0.6,
+    -16.095
+   ],
+   "rot": [
+    0,
+    -152,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_21",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    -8.108,
+    6.05,
+    -15.169
+   ],
+   "rot": [
+    0,
+    -152,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_21",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    -8.499,
+    5.5,
+    -15.901
+   ],
+   "rot": [
+    0,
+    -152,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_22",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    -4.964,
+    3,
+    -16.364
+   ],
+   "rot": [
+    0,
+    -163,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_22",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -5.298,
+    0.6,
+    -17.464
+   ],
+   "rot": [
+    0,
+    -163,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_22",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    -4.993,
+    6.05,
+    -16.459
+   ],
+   "rot": [
+    0,
+    -163,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_22",
+   "tipo": "caixa",
+   "tamanho": [
+    3.1703271830324384,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    -5.138,
+    6.7,
+    -16.938
+   ],
+   "rot": [
+    0,
+    -163,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_22",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    -5.234,
+    5.5,
+    -17.254
+   ],
+   "rot": [
+    0,
+    -163,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_23",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    -1.676,
+    3,
+    -17.018
+   ],
+   "rot": [
+    0,
+    -174,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_23",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    -1.789,
+    0.6,
+    -18.162
+   ],
+   "rot": [
+    0,
+    -174,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_23",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    -1.686,
+    6.05,
+    -17.117
+   ],
+   "rot": [
+    0,
+    -174,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_23",
+   "tipo": "caixa",
+   "tamanho": [
+    2.909002621396439,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    -1.735,
+    6.7,
+    -17.615
+   ],
+   "rot": [
+    0,
+    -174,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_23",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    -1.767,
+    5.5,
+    -17.943
+   ],
+   "rot": [
+    0,
+    -174,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_24",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    1.676,
+    3,
+    -17.018
+   ],
+   "rot": [
+    0,
+    -186,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "soco_24",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    1.789,
+    0.6,
+    -18.162
+   ],
+   "rot": [
+    0,
+    -186,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_24",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    1.686,
+    6.05,
+    -17.117
+   ],
+   "rot": [
+    0,
+    -186,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_24",
+   "tipo": "caixa",
+   "tamanho": [
+    2.986796457140004,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    1.735,
+    6.7,
+    -17.615
+   ],
+   "rot": [
+    0,
+    -186,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_24",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    1.767,
+    5.5,
+    -17.943
+   ],
+   "rot": [
+    0,
+    -186,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_25",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    4.964,
+    3,
+    -16.364
+   ],
+   "rot": [
+    0,
+    -197,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_25",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    5.298,
+    0.6,
+    -17.464
+   ],
+   "rot": [
+    0,
+    -197,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_25",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    4.993,
+    6.05,
+    -16.459
+   ],
+   "rot": [
+    0,
+    -197,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_25",
+   "tipo": "caixa",
+   "tamanho": [
+    2.751694979418083,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    5.138,
+    6.7,
+    -16.938
+   ],
+   "rot": [
+    0,
+    -197,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_25",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    5.234,
+    5.5,
+    -17.254
+   ],
+   "rot": [
+    0,
+    -197,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_26",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    8.061,
+    3,
+    -15.081
+   ],
+   "rot": [
+    0,
+    -208,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_26",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    8.603,
+    0.6,
+    -16.095
+   ],
+   "rot": [
+    0,
+    -208,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_26",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    8.108,
+    6.05,
+    -15.169
+   ],
+   "rot": [
+    0,
+    -208,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_26",
+   "tipo": "caixa",
+   "tamanho": [
+    2.872401804927417,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    8.344,
+    6.7,
+    -15.61
+   ],
+   "rot": [
+    0,
+    -208,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_26",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    8.499,
+    5.5,
+    -15.901
+   ],
+   "rot": [
+    0,
+    -208,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_27",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    10.848,
+    3,
+    -13.218
+   ],
+   "rot": [
+    0,
+    -219,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "soco_27",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    11.578,
+    0.6,
+    -14.107
+   ],
+   "rot": [
+    0,
+    -219,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_27",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    10.912,
+    6.05,
+    -13.296
+   ],
+   "rot": [
+    0,
+    -219,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_27",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    11.438,
+    5.5,
+    -13.937
+   ],
+   "rot": [
+    0,
+    -219,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_28",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    13.218,
+    3,
+    -10.848
+   ],
+   "rot": [
+    0,
+    -231,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_28",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    14.107,
+    0.6,
+    -11.578
+   ],
+   "rot": [
+    0,
+    -231,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_28",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    13.296,
+    6.05,
+    -10.912
+   ],
+   "rot": [
+    0,
+    -231,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_28",
+   "tipo": "caixa",
+   "tamanho": [
+    2.868183013645735,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    13.682,
+    6.7,
+    -11.229
+   ],
+   "rot": [
+    0,
+    -231,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_28",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    13.937,
+    5.5,
+    -11.438
+   ],
+   "rot": [
+    0,
+    -231,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_29",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    15.081,
+    3,
+    -8.061
+   ],
+   "rot": [
+    0,
+    -242,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_29",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    16.095,
+    0.6,
+    -8.603
+   ],
+   "rot": [
+    0,
+    -242,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_29",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    15.169,
+    6.05,
+    -8.108
+   ],
+   "rot": [
+    0,
+    -242,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_29",
+   "tipo": "caixa",
+   "tamanho": [
+    2.1548060286398476,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    15.61,
+    6.7,
+    -8.344
+   ],
+   "rot": [
+    0,
+    -242,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_29",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    15.901,
+    5.5,
+    -8.499
+   ],
+   "rot": [
+    0,
+    -242,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_30",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    16.364,
+    3,
+    -4.964
+   ],
+   "rot": [
+    0,
+    -253,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "soco_30",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    17.464,
+    0.6,
+    -5.298
+   ],
+   "rot": [
+    0,
+    -253,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_30",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    16.459,
+    6.05,
+    -4.993
+   ],
+   "rot": [
+    0,
+    -253,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_30",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    17.254,
+    5.5,
+    -5.234
+   ],
+   "rot": [
+    0,
+    -253,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_31",
+   "tipo": "caixa",
+   "tamanho": [
+    3.588617051864182,
+    6,
+    1.8
+   ],
+   "pos": [
+    17.018,
+    3,
+    -1.676
+   ],
+   "rot": [
+    0,
+    -264,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "soco_31",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    1.2,
+    0.7
+   ],
+   "pos": [
+    18.162,
+    0.6,
+    -1.789
+   ],
+   "rot": [
+    0,
+    -264,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "cornija_31",
+   "tipo": "caixa",
+   "tamanho": [
+    3.688617051864182,
+    0.45,
+    2.3
+   ],
+   "pos": [
+    17.117,
+    6.05,
+    -1.686
+   ],
+   "rot": [
+    0,
+    -264,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "parapeito_31",
+   "tipo": "caixa",
+   "tamanho": [
+    2.776385029211903,
+    0.9,
+    0.5
+   ],
+   "pos": [
+    17.615,
+    6.7,
+    -1.735
+   ],
+   "rot": [
+    0,
+    -264,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "friso_31",
+   "tipo": "caixa",
+   "tamanho": [
+    3.288617051864182,
+    0.12,
+    0.05
+   ],
+   "pos": [
+    17.943,
+    5.5,
+    -1.767
+   ],
+   "rot": [
+    0,
+    -264,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "contraforte_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    7.2,
+    2.2
+   ],
+   "pos": [
+    18.6,
+    3.6,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "contraforte_topo_0",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.5,
+    2.6
+   ],
+   "pos": [
+    18.6,
+    7.45,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "h_0_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.27999999999999997,
+    1.4,
+    0.06
+   ],
+   "pos": [
+    19.73,
+    3.4,
+    0.294
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "h_0_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.27999999999999997,
+    1.4,
+    0.06
+   ],
+   "pos": [
+    19.73,
+    3.4,
+    -0.294
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "h_0_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.30800000000000005,
+    0.27999999999999997,
+    0.06
+   ],
+   "pos": [
+    19.73,
+    3.4,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "contraforte_4",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    7.2,
+    2.2
+   ],
+   "pos": [
+    13.152,
+    3.6,
+    13.152
+   ],
+   "rot": [
+    0,
+    45,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "contraforte_topo_4",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.5,
+    2.6
+   ],
+   "pos": [
+    13.152,
+    7.45,
+    13.152
+   ],
+   "rot": [
+    0,
+    45,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "lanterna_4",
+   "tipo": "caixa",
+   "tamanho": [
+    0.35,
+    1.6,
+    0.08
+   ],
+   "pos": [
+    13.951,
+    3.6,
+    13.951
+   ],
+   "rot": [
+    0,
+    45,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "contraforte_12",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    7.2,
+    2.2
+   ],
+   "pos": [
+    -13.152,
+    3.6,
+    13.152
+   ],
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "contraforte_topo_12",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.5,
+    2.6
+   ],
+   "pos": [
+    -13.152,
+    7.45,
+    13.152
+   ],
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "lanterna_12",
+   "tipo": "caixa",
+   "tamanho": [
+    0.35,
+    1.6,
+    0.08
+   ],
+   "pos": [
+    -13.951,
+    3.6,
+    13.951
+   ],
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "contraforte_16",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    7.2,
+    2.2
+   ],
+   "pos": [
+    -18.6,
+    3.6,
+    0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "contraforte_topo_16",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.5,
+    2.6
+   ],
+   "pos": [
+    -18.6,
+    7.45,
+    0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "h_16_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.27999999999999997,
+    1.4,
+    0.06
+   ],
+   "pos": [
+    -19.73,
+    3.4,
+    -0.294
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "h_16_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.27999999999999997,
+    1.4,
+    0.06
+   ],
+   "pos": [
+    -19.73,
+    3.4,
+    0.294
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "h_16_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.30800000000000005,
+    0.27999999999999997,
+    0.06
+   ],
+   "pos": [
+    -19.73,
+    3.4,
+    0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "contraforte_24",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    7.2,
+    2.2
+   ],
+   "pos": [
+    0,
+    3.6,
+    -18.6
+   ],
+   "rot": [
+    0,
+    -180,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "contraforte_topo_24",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.5,
+    2.6
+   ],
+   "pos": [
+    0,
+    7.45,
+    -18.6
+   ],
+   "rot": [
+    0,
+    -180,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "h_24_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.27999999999999997,
+    1.4,
+    0.06
+   ],
+   "pos": [
+    0.294,
+    3.4,
+    -19.73
+   ],
+   "rot": [
+    0,
+    -180,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "h_24_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.27999999999999997,
+    1.4,
+    0.06
+   ],
+   "pos": [
+    -0.294,
+    3.4,
+    -19.73
+   ],
+   "rot": [
+    0,
+    -180,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "h_24_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.30800000000000005,
+    0.27999999999999997,
+    0.06
+   ],
+   "pos": [
+    0,
+    3.4,
+    -19.73
+   ],
+   "rot": [
+    0,
+    -180,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "contraforte_28",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    7.2,
+    2.2
+   ],
+   "pos": [
+    13.152,
+    3.6,
+    -13.152
+   ],
+   "rot": [
+    0,
+    -225,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "contraforte_topo_28",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.5,
+    2.6
+   ],
+   "pos": [
+    13.152,
+    7.45,
+    -13.152
+   ],
+   "rot": [
+    0,
+    -225,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "lanterna_28",
+   "tipo": "caixa",
+   "tamanho": [
+    0.35,
+    1.6,
+    0.08
+   ],
+   "pos": [
+    13.951,
+    3.6,
+    -13.951
+   ],
+   "rot": [
+    0,
+    -225,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "piso",
+   "tipo": "cilindro",
+   "raio": 17.8,
+   "altura": 0.6,
+   "segmentos": 96,
+   "pos": [
+    0,
+    5.7,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "anel_1",
+   "tipo": "toro",
+   "raio": 14.5,
+   "espessura": 0.07,
+   "pos": [
+    0,
+    6.01,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "anel_2",
+   "tipo": "toro",
+   "raio": 6.5,
+   "espessura": 0.06,
+   "pos": [
+    0,
+    6.01,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "estrado",
+   "tipo": "cilindro",
+   "raio": 4.2,
+   "altura": 0.5,
+   "segmentos": 64,
+   "pos": [
+    0,
+    6.25,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "estrado_2",
+   "tipo": "cilindro",
+   "raio": 3.2,
+   "altura": 0.4,
+   "segmentos": 64,
+   "pos": [
+    0,
+    6.7,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "laje_solta_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.139,
+    0.18,
+    0.803
+   ],
+   "pos": [
+    10.79,
+    6.098,
+    -4.175
+   ],
+   "rot": [
+    -6,
+    148,
+    -1
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.138,
+    0.18,
+    0.701
+   ],
+   "pos": [
+    12.393,
+    6.113,
+    4.584
+   ],
+   "rot": [
+    0,
+    45,
+    4
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.936,
+    0.18,
+    0.638
+   ],
+   "pos": [
+    -7.992,
+    6.056,
+    6.351
+   ],
+   "rot": [
+    -4,
+    193,
+    5
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_3",
+   "tipo": "caixa",
+   "tamanho": [
+    1.473,
+    0.18,
+    1.021
+   ],
+   "pos": [
+    9.019,
+    6.069,
+    -3.104
+   ],
+   "rot": [
+    -4,
+    330,
+    -1
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_4",
+   "tipo": "caixa",
+   "tamanho": [
+    1.475,
+    0.18,
+    0.928
+   ],
+   "pos": [
+    8.589,
+    6.101,
+    2.787
+   ],
+   "rot": [
+    0,
+    281,
+    -4
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_5",
+   "tipo": "caixa",
+   "tamanho": [
+    0.845,
+    0.18,
+    0.953
+   ],
+   "pos": [
+    -12.557,
+    6.085,
+    3.814
+   ],
+   "rot": [
+    -4,
+    351,
+    -2
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_6",
+   "tipo": "caixa",
+   "tamanho": [
+    1.134,
+    0.18,
+    0.603
+   ],
+   "pos": [
+    4.449,
+    6.057,
+    -9.606
+   ],
+   "rot": [
+    -5,
+    298,
+    1
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_7",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.18,
+    1.172
+   ],
+   "pos": [
+    11.681,
+    6.091,
+    -0.632
+   ],
+   "rot": [
+    -2,
+    233,
+    -4
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_8",
+   "tipo": "caixa",
+   "tamanho": [
+    1.533,
+    0.18,
+    0.848
+   ],
+   "pos": [
+    14.513,
+    6.115,
+    -0.723
+   ],
+   "rot": [
+    -6,
+    239,
+    -2
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_9",
+   "tipo": "caixa",
+   "tamanho": [
+    1.061,
+    0.18,
+    1.132
+   ],
+   "pos": [
+    -0.218,
+    6.121,
+    8.785
+   ],
+   "rot": [
+    3,
+    55,
+    2
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_10",
+   "tipo": "caixa",
+   "tamanho": [
+    1.38,
+    0.18,
+    0.847
+   ],
+   "pos": [
+    4.469,
+    6.118,
+    -8.332
+   ],
+   "rot": [
+    -2,
+    50,
+    -3
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_11",
+   "tipo": "caixa",
+   "tamanho": [
+    1.293,
+    0.18,
+    0.97
+   ],
+   "pos": [
+    -3.192,
+    6.099,
+    -7.533
+   ],
+   "rot": [
+    2,
+    108,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_12",
+   "tipo": "caixa",
+   "tamanho": [
+    1.497,
+    0.18,
+    1.027
+   ],
+   "pos": [
+    -8.767,
+    6.083,
+    12.138
+   ],
+   "rot": [
+    6,
+    288,
+    -4
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_solta_13",
+   "tipo": "caixa",
+   "tamanho": [
+    1.218,
+    0.18,
+    0.683
+   ],
+   "pos": [
+    -3.927,
+    6.11,
+    -7.9
+   ],
+   "rot": [
+    0,
+    6,
+    -3
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "pilar_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.3,
+    5.043323087712435,
+    1.3
+   ],
+   "pos": [
+    14.413,
+    8.522,
+    5.97
+   ],
+   "rot": [
+    0,
+    68,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.34,
+    0.12,
+    1.34
+   ],
+   "pos": [
+    14.413,
+    7.2,
+    5.97
+   ],
+   "rot": [
+    0,
+    68,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "pilar_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.3,
+    4.4311351828887755,
+    1.3
+   ],
+   "pos": [
+    5.97,
+    8.216,
+    14.413
+   ],
+   "rot": [
+    0,
+    23,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.34,
+    0.12,
+    1.34
+   ],
+   "pos": [
+    5.97,
+    7.2,
+    14.413
+   ],
+   "rot": [
+    0,
+    23,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "pilar_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.3,
+    5.389018811652912,
+    1.3
+   ],
+   "pos": [
+    -5.97,
+    8.695,
+    14.413
+   ],
+   "rot": [
+    0,
+    -22,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.34,
+    0.12,
+    1.34
+   ],
+   "pos": [
+    -5.97,
+    7.2,
+    14.413
+   ],
+   "rot": [
+    0,
+    -22,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "pilar_3",
+   "tipo": "caixa",
+   "tamanho": [
+    1.3,
+    4.539167450479775,
+    1.3
+   ],
+   "pos": [
+    -14.413,
+    8.27,
+    5.97
+   ],
+   "rot": [
+    0,
+    -67,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_3",
+   "tipo": "caixa",
+   "tamanho": [
+    1.34,
+    0.12,
+    1.34
+   ],
+   "pos": [
+    -14.413,
+    7.2,
+    5.97
+   ],
+   "rot": [
+    0,
+    -67,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "pilar_4",
+   "tipo": "caixa",
+   "tamanho": [
+    1.3,
+    4.587340213585338,
+    1.3
+   ],
+   "pos": [
+    -14.413,
+    8.294,
+    -5.97
+   ],
+   "rot": [
+    0,
+    -112,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_4",
+   "tipo": "caixa",
+   "tamanho": [
+    1.34,
+    0.12,
+    1.34
+   ],
+   "pos": [
+    -14.413,
+    7.2,
+    -5.97
+   ],
+   "rot": [
+    0,
+    -112,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "pilar_5",
+   "tipo": "caixa",
+   "tamanho": [
+    1.3,
+    2.2269697287711177,
+    1.3
+   ],
+   "pos": [
+    -5.97,
+    7.113,
+    -14.413
+   ],
+   "rot": [
+    0,
+    -157,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_5",
+   "tipo": "caixa",
+   "tamanho": [
+    1.34,
+    0.12,
+    1.34
+   ],
+   "pos": [
+    -5.97,
+    7.2,
+    -14.413
+   ],
+   "rot": [
+    0,
+    -157,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "pilar_6",
+   "tipo": "caixa",
+   "tamanho": [
+    1.3,
+    3.9802314561699665,
+    1.3
+   ],
+   "pos": [
+    5.97,
+    7.99,
+    -14.413
+   ],
+   "rot": [
+    0,
+    -202,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_6",
+   "tipo": "caixa",
+   "tamanho": [
+    1.34,
+    0.12,
+    1.34
+   ],
+   "pos": [
+    5.97,
+    7.2,
+    -14.413
+   ],
+   "rot": [
+    0,
+    -202,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "pilar_7",
+   "tipo": "caixa",
+   "tamanho": [
+    1.3,
+    4.55008384862453,
+    1.3
+   ],
+   "pos": [
+    14.413,
+    8.275,
+    -5.97
+   ],
+   "rot": [
+    0,
+    -247,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_7",
+   "tipo": "caixa",
+   "tamanho": [
+    1.34,
+    0.12,
+    1.34
+   ],
+   "pos": [
+    14.413,
+    7.2,
+    -5.97
+   ],
+   "rot": [
+    0,
+    -247,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "arco_pe_o",
+   "tipo": "caixa",
+   "tamanho": [
+    1.8,
+    4,
+    2.2
+   ],
+   "pos": [
+    -8.5,
+    8,
+    -2
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "arco_pe_l",
+   "tipo": "caixa",
+   "tamanho": [
+    1.8,
+    4,
+    2.2
+   ],
+   "pos": [
+    8.5,
+    8,
+    -2
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "aduela_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    -8.5,
+    10,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "aduela_luz_0",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.1,
+    0.05
+   ],
+   "pos": [
+    -7.88,
+    10,
+    -0.93
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "aduela_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    -8.337,
+    11.658,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    78.69999999999999
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "aduela_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    -7.853,
+    13.253,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    67.5
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "aduela_luz_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.1,
+    0.05
+   ],
+   "pos": [
+    -7.28,
+    13.016,
+    -0.93
+   ],
+   "rot": [
+    0,
+    0,
+    67.5
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "aduela_3",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    -7.067,
+    14.722,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    56.30000000000001
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "aduela_4",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    -6.01,
+    16.01,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "aduela_luz_4",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.1,
+    0.05
+   ],
+   "pos": [
+    -5.572,
+    15.572,
+    -0.93
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "aduela_5",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    -4.722,
+    17.067,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    33.7
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "aduela_6",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    -3.253,
+    17.853,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    22.5
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "aduela_luz_6",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.1,
+    0.05
+   ],
+   "pos": [
+    -3.016,
+    17.28,
+    -0.93
+   ],
+   "rot": [
+    0,
+    0,
+    22.5
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "aduela_7",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    -1.658,
+    18.337,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    11.200000000000003
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "aduela_8",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    0,
+    18.5,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "aduela_12",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    6.01,
+    16.01,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "aduela_luz_12",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.1,
+    0.05
+   ],
+   "pos": [
+    5.572,
+    15.572,
+    -0.93
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "aduela_13",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    7.067,
+    14.722,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    -56.3
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "aduela_14",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    7.853,
+    13.253,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    -67.5
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "aduela_luz_14",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.1,
+    0.05
+   ],
+   "pos": [
+    7.28,
+    13.016,
+    -0.93
+   ],
+   "rot": [
+    0,
+    0,
+    -67.5
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "aduela_15",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    8.337,
+    11.658,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    -78.7
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "aduela_16",
+   "tipo": "caixa",
+   "tamanho": [
+    1.75,
+    1.2,
+    2.1
+   ],
+   "pos": [
+    8.5,
+    10,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "aduela_luz_16",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.1,
+    0.05
+   ],
+   "pos": [
+    7.88,
+    10,
+    -0.93
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "suspensa_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.98,
+    1.26,
+    1.8
+   ],
+   "pos": [
+    1.2,
+    12.600000000000001,
+    -1.6
+   ],
+   "rot": [
+    4,
+    8,
+    35
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "suspensa_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.54,
+    0.98,
+    1.4
+   ],
+   "pos": [
+    -0.6,
+    11.2,
+    -2.6
+   ],
+   "rot": [
+    11,
+    50,
+    14
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "suspensa_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.21,
+    0.77,
+    1.1
+   ],
+   "pos": [
+    2.6,
+    10.399999999999999,
+    -1.2
+   ],
+   "rot": [
+    33,
+    67,
+    18
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "suspensa_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.88,
+    0.56,
+    0.8
+   ],
+   "pos": [
+    0.2,
+    9.6,
+    0.4
+   ],
+   "rot": [
+    15,
+    32,
+    37
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "suspensa_4",
+   "tipo": "caixa",
+   "tamanho": [
+    0.77,
+    0.49,
+    0.7
+   ],
+   "pos": [
+    -2.4,
+    9,
+    -0.8
+   ],
+   "rot": [
+    26,
+    23,
+    5
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pedestal",
+   "tipo": "torno",
+   "pontos": [
+    [
+     0,
+     0
+    ],
+    [
+     1.6,
+     0
+    ],
+    [
+     1.6,
+     0.3
+    ],
+    [
+     1.15,
+     0.45
+    ],
+    [
+     0.8,
+     0.6
+    ],
+    [
+     0.7,
+     1.1
+    ],
+    [
+     0.95,
+     1.25
+    ],
+    [
+     0.95,
+     1.35
+    ],
+    [
+     0,
+     1.35
+    ]
+   ],
+   "segmentos": 48,
+   "pos": [
+    0,
+    6.9,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "coroa",
+   "tipo": "cilindro",
+   "raio": 0.9,
+   "altura": 0.12,
+   "segmentos": 48,
+   "pos": [
+    0,
+    8.31,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "coroa_luz",
+   "tipo": "toro",
+   "raio": 0.85,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    8.379999999999999,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "gema",
+   "tipo": "rocha",
+   "raio": 0.32,
+   "achatar": 1.6,
+   "rugosidade": 0.25,
+   "semente": 21,
+   "pos": [
+    0,
+    8.95,
+    0
+   ],
+   "material": "gema"
+  },
+  {
+   "nome": "gema_lasca_1",
+   "tipo": "rocha",
+   "raio": 0.12,
+   "achatar": 1.8,
+   "rugosidade": 0.2,
+   "semente": 5,
+   "pos": [
+    0.18,
+    8.78,
+    0.05
+   ],
+   "rot": [
+    0,
+    0,
+    -25
+   ],
+   "material": "gema"
+  },
+  {
+   "nome": "boca_ombreira_o",
+   "tipo": "caixa",
+   "tamanho": [
+    2.2,
+    6,
+    2.6
+   ],
+   "pos": [
+    4.503,
+    3,
+    16.807
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "boca_ombreira_l",
+   "tipo": "caixa",
+   "tamanho": [
+    2.2,
+    6,
+    2.6
+   ],
+   "pos": [
+    -4.503,
+    3,
+    16.807
+   ],
+   "rot": [
+    0,
+    -15,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "boca_lintel",
+   "tipo": "caixa",
+   "tamanho": [
+    10.2,
+    1.4,
+    2.6
+   ],
+   "pos": [
+    0,
+    5.4,
+    17.1
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "boca_lintel_luz",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
+    0.1,
+    0.05
+   ],
+   "pos": [
+    0,
+    4.75,
+    18.42
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "boca_cornija",
+   "tipo": "caixa",
+   "tamanho": [
+    10.8,
+    0.45,
+    2.9
+   ],
+   "pos": [
+    0,
+    6.05,
+    17.1
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "boca_h_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.18000000000000002,
+    0.9,
+    0.06
+   ],
+   "pos": [
+    -0.189,
+    5.45,
+    18.42
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "boca_h_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.18000000000000002,
+    0.9,
+    0.06
+   ],
+   "pos": [
+    0.189,
+    5.45,
+    18.42
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "boca_h_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.198,
+    0.18000000000000002,
+    0.06
+   ],
+   "pos": [
+    0,
+    5.45,
+    18.42
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "estandarte_o",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    4.6,
+    0.04
+   ],
+   "pos": [
+    9.025,
+    3.4,
+    15.632
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "material": "estandarte"
+  },
+  {
+   "nome": "estandarte_barra_o",
+   "tipo": "cilindro",
+   "raio": 0.05,
+   "altura": 2.4,
+   "pos": [
+    9.025,
+    5.7,
+    15.632
+   ],
+   "rot": [
+    0,
+    30,
+    90
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "estandarte_h_o_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.24,
+    1.2,
+    0.02
+   ],
+   "pos": [
+    8.832,
+    4,
+    15.801
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "material": "branco_h"
+  },
+  {
+   "nome": "estandarte_h_o_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.24,
+    1.2,
+    0.02
+   ],
+   "pos": [
+    9.268,
+    4,
+    15.549
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "material": "branco_h"
+  },
+  {
+   "nome": "estandarte_h_o_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.264,
+    0.24,
+    0.02
+   ],
+   "pos": [
+    9.05,
+    4,
+    15.675
+   ],
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "material": "branco_h"
+  },
+  {
+   "nome": "estandarte_l",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    4.6,
+    0.04
+   ],
+   "pos": [
+    -9.025,
+    3.4,
+    15.632
+   ],
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "material": "estandarte"
+  },
+  {
+   "nome": "estandarte_barra_l",
+   "tipo": "cilindro",
+   "raio": 0.05,
+   "altura": 2.4,
+   "pos": [
+    -9.025,
+    5.7,
+    15.632
+   ],
+   "rot": [
+    0,
+    -30,
+    90
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "estandarte_h_l_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.24,
+    1.2,
+    0.02
+   ],
+   "pos": [
+    -9.268,
+    4,
+    15.549
+   ],
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "material": "branco_h"
+  },
+  {
+   "nome": "estandarte_h_l_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.24,
+    1.2,
+    0.02
+   ],
+   "pos": [
+    -8.832,
+    4,
+    15.801
+   ],
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "material": "branco_h"
+  },
+  {
+   "nome": "estandarte_h_l_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.264,
+    0.24,
+    0.02
+   ],
+   "pos": [
+    -9.05,
+    4,
+    15.675
+   ],
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "material": "branco_h"
+  },
+  {
+   "nome": "rampa",
+   "tipo": "caixa",
+   "tamanho": [
+    5,
+    0.6,
+    25.5154854941073
+   ],
+   "pos": [
+    12.5,
+    2.7,
+    25.6
+   ],
+   "rot": [
+    13.6,
+    0,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "rampa_pilar_o_0",
+   "tipo": "caixa",
+   "tamanho": [
+    0.9,
+    1.2000000000000004,
+    1.2
+   ],
+   "pos": [
+    10.45,
+    0.3,
+    33.04
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "rampa_pilar_l_0",
+   "tipo": "caixa",
+   "tamanho": [
+    0.9,
+    1.2000000000000004,
+    1.2
+   ],
+   "pos": [
+    14.55,
+    0.3,
+    33.04
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "rampa_poste_0",
+   "tipo": "caixa",
+   "tamanho": [
+    0.25,
+    1.4,
+    0.25
+   ],
+   "pos": [
+    14.8,
+    1.6,
+    33.04
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "rampa_lume_0",
+   "tipo": "caixa",
+   "tamanho": [
+    0.27,
+    0.35,
+    0.27
+   ],
+   "pos": [
+    14.8,
+    2.4,
+    33.04
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "rampa_pilar_o_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.9,
+    2.4000000000000004,
+    1.2
+   ],
+   "pos": [
+    10.45,
+    0.9,
+    28.08
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "rampa_pilar_l_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.9,
+    2.4000000000000004,
+    1.2
+   ],
+   "pos": [
+    14.55,
+    0.9,
+    28.08
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "rampa_poste_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.25,
+    1.4,
+    0.25
+   ],
+   "pos": [
+    14.8,
+    2.8,
+    28.08
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "rampa_lume_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.27,
+    0.35,
+    0.27
+   ],
+   "pos": [
+    14.8,
+    3.6,
+    28.08
+   ],
+   "material": "quente"
+  },
+  {
+   "nome": "rampa_pilar_o_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.9,
+    3.599999999999999,
+    1.2
+   ],
+   "pos": [
+    10.45,
+    1.5,
+    23.12
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "rampa_pilar_l_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.9,
+    3.599999999999999,
+    1.2
+   ],
+   "pos": [
+    14.55,
+    1.5,
+    23.12
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "rampa_poste_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.25,
+    1.4,
+    0.25
+   ],
+   "pos": [
+    14.8,
+    4,
+    23.12
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "rampa_lume_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.27,
+    0.35,
+    0.27
+   ],
+   "pos": [
+    14.8,
+    4.8,
+    23.12
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "rampa_pilar_o_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.9,
+    4.8,
+    1.2
+   ],
+   "pos": [
+    10.45,
+    2.1,
+    18.16
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "rampa_pilar_l_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.9,
+    4.8,
+    1.2
+   ],
+   "pos": [
+    14.55,
+    2.1,
+    18.16
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "rampa_poste_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.25,
+    1.4,
+    0.25
+   ],
+   "pos": [
+    14.8,
+    5.2,
+    18.16
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "rampa_lume_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.27,
+    0.35,
+    0.27
+   ],
+   "pos": [
+    14.8,
+    6,
+    18.16
+   ],
+   "material": "quente"
+  },
+  {
+   "nome": "rampa_guarda_o",
+   "tipo": "caixa",
+   "tamanho": [
+    0.4,
+    0.8,
+    25.5154854941073
+   ],
+   "pos": [
+    10.2,
+    3.3,
+    25.6
+   ],
+   "rot": [
+    13.6,
+    0,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "rampa_patamar",
+   "tipo": "caixa",
+   "tamanho": [
+    6,
+    0.6,
+    3
+   ],
+   "pos": [
+    12.5,
+    5.7,
+    13.799999999999999
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "escada_n_0",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    6,
+    0.55
+   ],
+   "pos": [
+    0,
+    3,
+    -17.6
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_1",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    5.7,
+    0.55
+   ],
+   "pos": [
+    0,
+    2.85,
+    -18.15
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_2",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    5.4,
+    0.55
+   ],
+   "pos": [
+    0,
+    2.7,
+    -18.7
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_3",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    5.1,
+    0.55
+   ],
+   "pos": [
+    0,
+    2.55,
+    -19.25
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_4",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    4.8,
+    0.55
+   ],
+   "pos": [
+    0,
+    2.4,
+    -19.8
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "escada_n_5",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    4.5,
+    0.55
+   ],
+   "pos": [
+    0,
+    2.25,
+    -20.35
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_6",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    4.2,
+    0.55
+   ],
+   "pos": [
+    0,
+    2.1,
+    -20.9
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_7",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    3.9,
+    0.55
+   ],
+   "pos": [
+    0,
+    1.95,
+    -21.45
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_8",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    3.6,
+    0.55
+   ],
+   "pos": [
+    0,
+    1.8,
+    -22
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_9",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    3.3000000000000003,
+    0.55
+   ],
+   "pos": [
+    0,
+    1.65,
+    -22.55
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "escada_n_10",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    3,
+    0.55
+   ],
+   "pos": [
+    0,
+    1.5,
+    -23.1
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_11",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    2.7,
+    0.55
+   ],
+   "pos": [
+    0,
+    1.35,
+    -23.65
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_12",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    2.4000000000000004,
+    0.55
+   ],
+   "pos": [
+    0,
+    1.2,
+    -24.2
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_13",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    2.1,
+    0.55
+   ],
+   "pos": [
+    0,
+    1.05,
+    -24.75
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_14",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    1.7999999999999998,
+    0.55
+   ],
+   "pos": [
+    0,
+    0.9,
+    -25.3
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "escada_n_15",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    1.5,
+    0.55
+   ],
+   "pos": [
+    0,
+    0.75,
+    -25.85
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_16",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    1.2000000000000002,
+    0.55
+   ],
+   "pos": [
+    0,
+    0.6,
+    -26.4
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_17",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    0.9000000000000004,
+    0.55
+   ],
+   "pos": [
+    0,
+    0.45,
+    -26.95
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_18",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    0.6000000000000005,
+    0.55
+   ],
+   "pos": [
+    0,
+    0.3,
+    -27.5
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_19",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    0.2999999999999998,
+    0.55
+   ],
+   "pos": [
+    0,
+    0.15,
+    -28.05
+   ],
+   "material": "pedra_suja"
+  },
+  {
+   "nome": "escada_n_muro_o",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    6.6,
+    11.4
+   ],
+   "pos": [
+    -5.6,
+    3.3,
+    -23
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_muro_l",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    6.6,
+    11.4
+   ],
+   "pos": [
+    5.6,
+    3.3,
+    -23
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_n_luz_o",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.12,
+    10.8
+   ],
+   "pos": [
+    -4.98,
+    5.8,
+    -23
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "escada_n_luz_l",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.12,
+    10.8
+   ],
+   "pos": [
+    4.98,
+    5.8,
+    -23
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "laje_cam_0_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.449,
+    0.22,
+    1.07
+   ],
+   "pos": [
+    -6.634,
+    0.06,
+    30.213
+   ],
+   "rot": [
+    0,
+    9,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_0_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.711,
+    0.22,
+    1.48
+   ],
+   "pos": [
+    -5.054,
+    0.06,
+    30.091
+   ],
+   "rot": [
+    0,
+    -16,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_0_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.643,
+    0.22,
+    1.273
+   ],
+   "pos": [
+    -3.283,
+    0.06,
+    29.925
+   ],
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_1_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.11,
+    0.22,
+    1.446
+   ],
+   "pos": [
+    -4.476,
+    0.06,
+    26.618
+   ],
+   "rot": [
+    0,
+    3,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_1_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.614,
+    0.22,
+    0.951
+   ],
+   "pos": [
+    -3.092,
+    0.06,
+    27.025
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_1_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.43,
+    0.22,
+    1.019
+   ],
+   "pos": [
+    -1.343,
+    0.06,
+    26.835
+   ],
+   "rot": [
+    0,
+    -14,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_2_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.666,
+    0.22,
+    1.275
+   ],
+   "pos": [
+    -1.413,
+    0.06,
+    24.791
+   ],
+   "rot": [
+    0,
+    11,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_2_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.724,
+    0.22,
+    1.436
+   ],
+   "pos": [
+    0.008,
+    0.06,
+    24.123
+   ],
+   "rot": [
+    0,
+    12,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_2_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.776,
+    0.22,
+    1.062
+   ],
+   "pos": [
+    1.29,
+    0.06,
+    24.269
+   ],
+   "rot": [
+    0,
+    -15,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_3_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.449,
+    0.22,
+    1.291
+   ],
+   "pos": [
+    0.395,
+    0.06,
+    21.852
+   ],
+   "rot": [
+    0,
+    -13,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_3_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.349,
+    0.22,
+    1.479
+   ],
+   "pos": [
+    2.105,
+    0.06,
+    21.85
+   ],
+   "rot": [
+    0,
+    -13,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_3_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.479,
+    0.22,
+    1.131
+   ],
+   "pos": [
+    3.405,
+    0.06,
+    22.117
+   ],
+   "rot": [
+    0,
+    -9,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_4_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.233,
+    0.22,
+    1.284
+   ],
+   "pos": [
+    -1.193,
+    0.06,
+    20.077
+   ],
+   "rot": [
+    0,
+    -10,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_4_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.394,
+    0.22,
+    1.352
+   ],
+   "pos": [
+    0.371,
+    0.06,
+    20.498
+   ],
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_4_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.215,
+    0.22,
+    0.977
+   ],
+   "pos": [
+    1.844,
+    0.06,
+    20.322
+   ],
+   "rot": [
+    0,
+    6,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_5_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.24,
+    0.22,
+    0.977
+   ],
+   "pos": [
+    1.936,
+    0.06,
+    27.577
+   ],
+   "rot": [
+    0,
+    17,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_5_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.109,
+    0.22,
+    1.042
+   ],
+   "pos": [
+    3.513,
+    0.06,
+    27.563
+   ],
+   "rot": [
+    0,
+    12,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_5_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.442,
+    0.22,
+    1.211
+   ],
+   "pos": [
+    5.011,
+    0.06,
+    27.813
+   ],
+   "rot": [
+    0,
+    1,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_6_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.499,
+    0.22,
+    0.981
+   ],
+   "pos": [
+    5.211,
+    0.06,
+    30.862
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_6_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.26,
+    0.22,
+    1.171
+   ],
+   "pos": [
+    6.619,
+    0.06,
+    30.352
+   ],
+   "rot": [
+    0,
+    7,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_6_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.388,
+    0.22,
+    1.416
+   ],
+   "pos": [
+    8.242,
+    0.06,
+    30.446
+   ],
+   "rot": [
+    0,
+    -10,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_7_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.509,
+    0.22,
+    1.289
+   ],
+   "pos": [
+    7.538,
+    0.06,
+    33.309
+   ],
+   "rot": [
+    0,
+    -6,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_7_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.787,
+    0.22,
+    1.186
+   ],
+   "pos": [
+    8.849,
+    0.06,
+    33.182
+   ],
+   "rot": [
+    0,
+    -3,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_7_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.677,
+    0.22,
+    1.2
+   ],
+   "pos": [
+    10.331,
+    0.06,
+    33.744
+   ],
+   "rot": [
+    0,
+    -13,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_8_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.21,
+    0.22,
+    0.968
+   ],
+   "pos": [
+    10.181,
+    0.06,
+    36.388
+   ],
+   "rot": [
+    0,
+    -6,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_8_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.51,
+    0.22,
+    1.441
+   ],
+   "pos": [
+    11.385,
+    0.06,
+    36.476
+   ],
+   "rot": [
+    0,
+    -14,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_8_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.296,
+    0.22,
+    1.169
+   ],
+   "pos": [
+    12.937,
+    0.06,
+    36.449
+   ],
+   "rot": [
+    0,
+    17,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_9_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.537,
+    0.22,
+    0.901
+   ],
+   "pos": [
+    10.793,
+    0.06,
+    39.475
+   ],
+   "rot": [
+    0,
+    -1,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_9_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.398,
+    0.22,
+    1.138
+   ],
+   "pos": [
+    12.402,
+    0.06,
+    39.301
+   ],
+   "rot": [
+    0,
+    -5,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "laje_cam_9_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.363,
+    0.22,
+    1.175
+   ],
+   "pos": [
+    14.156,
+    0.06,
+    39.666
+   ],
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "material": "laje"
+  },
+  {
+   "nome": "musgo_0",
+   "tipo": "rocha",
+   "raio": 0.7808443204876241,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 300,
+   "pos": [
+    -1.804,
+    0.153,
+    19.919
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_1",
+   "tipo": "rocha",
+   "raio": 0.6496049070496135,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 301,
+   "pos": [
+    8.805,
+    0.223,
+    17.644
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_2",
+   "tipo": "rocha",
+   "raio": 0.9041963040848245,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 302,
+   "pos": [
+    8.336,
+    0.18,
+    17.246
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_3",
+   "tipo": "rocha",
+   "raio": 0.9953874244798847,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 303,
+   "pos": [
+    -1.688,
+    0.26,
+    19.58
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_4",
+   "tipo": "rocha",
+   "raio": 0.6944164417658077,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 304,
+   "pos": [
+    0.258,
+    0.166,
+    20.013
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_5",
+   "tipo": "rocha",
+   "raio": 0.8281586889774346,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 305,
+   "pos": [
+    13.842,
+    0.16,
+    13.343
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_6",
+   "tipo": "rocha",
+   "raio": 1.0259187347842,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 306,
+   "pos": [
+    -7.079,
+    0.287,
+    18.633
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_7",
+   "tipo": "rocha",
+   "raio": 0.9490819839989217,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 307,
+   "pos": [
+    -5.039,
+    0.117,
+    18.881
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_8",
+   "tipo": "rocha",
+   "raio": 0.7617953997393117,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 308,
+   "pos": [
+    -11.467,
+    0.143,
+    15.512
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_9",
+   "tipo": "rocha",
+   "raio": 0.9668099402761132,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 309,
+   "pos": [
+    10.558,
+    0.205,
+    15.856
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_10",
+   "tipo": "rocha",
+   "raio": 0.8663165745168535,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 310,
+   "pos": [
+    1.874,
+    0.233,
+    18.973
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_11",
+   "tipo": "rocha",
+   "raio": 0.7906593528067039,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 311,
+   "pos": [
+    -14.527,
+    0.253,
+    13.635
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_12",
+   "tipo": "rocha",
+   "raio": 1.0853474249063746,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 312,
+   "pos": [
+    2.84,
+    0.234,
+    19.361
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_13",
+   "tipo": "rocha",
+   "raio": 0.9881649245918565,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 313,
+   "pos": [
+    -13.01,
+    0.109,
+    14.223
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_14",
+   "tipo": "rocha",
+   "raio": 0.6347973058627906,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 314,
+   "pos": [
+    -1.452,
+    0.146,
+    19.924
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_15",
+   "tipo": "rocha",
+   "raio": 1.0250418016337983,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 315,
+   "pos": [
+    -14.695,
+    0.251,
+    12.443
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_16",
+   "tipo": "rocha",
+   "raio": 0.6041037970707304,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 316,
+   "pos": [
+    -12.625,
+    0.166,
+    14.259
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_17",
+   "tipo": "rocha",
+   "raio": 0.9985348682378115,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 317,
+   "pos": [
+    -0.947,
+    0.18,
+    19.828
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_18",
+   "tipo": "rocha",
+   "raio": 0.6626981170674312,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 318,
+   "pos": [
+    8.766,
+    0.143,
+    17.345
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_19",
+   "tipo": "rocha",
+   "raio": 0.8741078737071286,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 319,
+   "pos": [
+    8.869,
+    0.226,
+    17.211
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_20",
+   "tipo": "rocha",
+   "raio": 0.5157012933938304,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 320,
+   "pos": [
+    6.76,
+    0.22,
+    18.699
+   ],
+   "material": "musgo"
+  },
+  {
+   "nome": "musgo_21",
+   "tipo": "rocha",
+   "raio": 0.8506505879343722,
+   "achatar": 0.35,
+   "rugosidade": 0.6,
+   "semente": 321,
+   "pos": [
+    1.585,
+    0.146,
+    19.204
+   ],
+   "material": "musgo"
+  }
+ ]
+}

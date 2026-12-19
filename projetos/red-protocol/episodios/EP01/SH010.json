@@ -19,9 +19,9 @@
       "nome": "operator",
       "ref": "personagens/haze-operator",
       "pos": [
+        11,
         0,
-        0.5,
-        8
+        40
       ],
       "rot": [
         0,
@@ -31,7 +31,7 @@
     }
   ],
   "camera": {
-    "lente_mm": 20
+    "lente_mm": 22
   },
   "episodio": "EP01",
   "id": "SH010",
@@ -44,9 +44,9 @@
         {
           "q": 0,
           "v": [
-            -50,
-            1.3,
-            39
+            3,
+            1.2,
+            47
           ],
           "i": "linear"
         }
@@ -60,9 +60,9 @@
         {
           "q": 0,
           "v": [
-            -8,
-            9,
-            -58
+            4,
+            7,
+            4
           ],
           "i": "linear"
         }
@@ -132,5 +132,67 @@
     "motor": "raster",
     "preset": "Rascunho"
   },
-  "overrides": []
+  "overrides": [],
+  "luzes_extras": [
+    {
+      "nome": "Gema",
+      "tipo": "ponto",
+      "pos": [
+        0,
+        9.2,
+        0
+      ],
+      "cor": "#ff2a1f",
+      "intensidade": 60,
+      "alcance": 16
+    },
+    {
+      "nome": "Boca do subsolo",
+      "tipo": "ponto",
+      "pos": [
+        0,
+        2.6,
+        15
+      ],
+      "cor": "#ff3a26",
+      "intensidade": 40,
+      "alcance": 14
+    },
+    {
+      "nome": "Conduíte",
+      "tipo": "ponto",
+      "pos": [
+        0,
+        2.4,
+        7.2
+      ],
+      "cor": "#ff2a1f",
+      "intensidade": 30,
+      "alcance": 10
+    },
+    {
+      "nome": "Galeria azul",
+      "tipo": "ponto",
+      "pos": [
+        -10,
+        3.6,
+        8
+      ],
+      "cor": "#4a80ff",
+      "intensidade": 25,
+      "alcance": 12
+    },
+    {
+      "nome": "Rampa",
+      "tipo": "ponto",
+      "pos": [
+        15.5,
+        4.5,
+        26
+      ],
+      "cor": "#ffae5a",
+      "intensidade": 20,
+      "alcance": 12
+    }
+  ]
 }

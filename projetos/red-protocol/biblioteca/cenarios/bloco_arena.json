@@ -1,0 +1,56 @@
+{
+ "id": "bloco_arena",
+ "tipo": "cenario",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Bloco de teste da arena central, fora do mapa: exterior e subsolo sobre um chão próprio.",
+ "som": {
+  "piso": "pedra",
+  "ambiente": "externo_vento"
+ },
+ "materiais": {
+  "chao": {
+   "textura": "Ground037",
+   "repeticao_m": 3,
+   "cor": "#8a8070",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "chao",
+   "tipo": "caixa",
+   "tamanho": [
+    120,
+    0.2,
+    120
+   ],
+   "pos": [
+    0,
+    -0.1,
+    0
+   ],
+   "material": "chao"
+  },
+  {
+   "nome": "exterior",
+   "tipo": "incluir",
+   "ref": "props/arena_exterior",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "nome": "subsolo",
+   "tipo": "incluir",
+   "ref": "props/arena_subsolo",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}
