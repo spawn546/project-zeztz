@@ -2490,11 +2490,65 @@
         "inicio_s": 5
       },
       {
-        "som": "animal/rosnado_reverb_01",
+        "som": "sintese/rosnado_mecha_02",
         "q": 318,
         "volume": 0.45,
         "dur_s": 1.6,
         "inicio_s": 4
+      },
+      {
+        "som": "passo/grama_04",
+        "q": 314,
+        "volume": 0.6,
+        "pan": 0.03
+      },
+      {
+        "som": "passo/grama_03",
+        "q": 328,
+        "volume": 0.6,
+        "pan": 0.04
+      },
+      {
+        "som": "passo/grama_05",
+        "q": 341,
+        "volume": 0.6,
+        "pan": 0.03
+      },
+      {
+        "som": "passo/grama_04",
+        "q": 355,
+        "volume": 0.6,
+        "pan": 0.04
+      },
+      {
+        "som": "passo/grama_05",
+        "q": 320,
+        "volume": 0.6,
+        "pan": -0.04
+      },
+      {
+        "som": "passo/grama_04",
+        "q": 334,
+        "volume": 0.6,
+        "pan": -0.04
+      },
+      {
+        "som": "passo/grama_03",
+        "q": 348,
+        "volume": 0.6,
+        "pan": -0.03
+      },
+      {
+        "som": "sintese/pata_metal_03",
+        "q": 328,
+        "volume": 0.05,
+        "pan": 0.24
+      },
+      {
+        "som": "sintese/pata_metal_04",
+        "q": 317,
+        "volume": 0.05,
+        "pan": 0.21
       }
     ]
   },

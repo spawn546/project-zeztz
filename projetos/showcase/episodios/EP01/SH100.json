@@ -2357,15 +2357,14 @@
     ],
     "eventos": [
       {
-        "som": "animal/rugido_tigre_01",
+        "som": "sintese/rugido_mecha_01",
         "q": 842,
-        "volume": 1,
-        "dur_s": 2.6
+        "volume": 1.15
       },
       {
         "som": "animal/rugido_gutural_01",
         "q": 844,
-        "volume": 0.55
+        "volume": 0.25
       },
       {
         "som": "clima/trovao_continuo_01",
@@ -2375,9 +2374,15 @@
         "inicio_s": 20
       },
       {
-        "som": "servo/grave_02",
+        "som": "sintese/transformar_02",
+        "q": 808,
+        "volume": 0.7
+      },
+      {
+        "som": "sintese/pata_metal_01",
         "q": 834,
-        "volume": 0.6
+        "volume": 0.79,
+        "pan": -0.16
       }
     ]
   },

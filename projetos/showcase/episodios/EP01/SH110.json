@@ -2743,28 +2743,30 @@
     ],
     "eventos": [
       {
-        "som": "animal/rosnado_grave_01",
+        "som": "sintese/rugido_mecha_02",
         "q": 896,
-        "volume": 0.9
+        "volume": 1
       },
       {
-        "som": "arma/carga_01",
-        "q": 907,
-        "volume": 0.9,
-        "dur_s": 0.8,
-        "inicio_s": 1
+        "som": "sintese/carga_feixe_01",
+        "q": 896,
+        "volume": 0.95
       },
       {
-        "som": "arma/feixe_grande_01",
+        "som": "sintese/feixe_tchum_01",
         "q": 922,
-        "volume": 1,
-        "dur_s": 1.4,
-        "inicio_s": 4
+        "volume": 2.2
+      },
+      {
+        "som": "sintese/feixe_tchum_02",
+        "q": 922,
+        "volume": 0.9,
+        "pan": 0.25
       },
       {
         "som": "scifi/laser_grande_02",
         "q": 922,
-        "volume": 0.7
+        "volume": 0.35
       },
       {
         "som": "faisca/eletrica_01",
@@ -2780,6 +2782,42 @@
         "som": "impacto/placa_pesada_03",
         "q": 927,
         "volume": 0.7
+      },
+      {
+        "som": "sintese/pata_metal_05",
+        "q": 914,
+        "volume": 0.29,
+        "pan": -0.02
+      },
+      {
+        "som": "sintese/pata_metal_03",
+        "q": 923,
+        "volume": 0.39,
+        "pan": -0.04
+      },
+      {
+        "som": "sintese/pata_metal_03",
+        "q": 936,
+        "volume": 0.42,
+        "pan": -0.07
+      },
+      {
+        "som": "sintese/pata_metal_01",
+        "q": 915,
+        "volume": 0.3,
+        "pan": -0.06
+      },
+      {
+        "som": "sintese/pata_metal_04",
+        "q": 925,
+        "volume": 0.4,
+        "pan": -0.1
+      },
+      {
+        "som": "sintese/pata_metal_05",
+        "q": 937,
+        "volume": 0.45,
+        "pan": -0.09
       }
     ]
   },

@@ -2393,14 +2393,55 @@
         "dur_s": 2.8
       },
       {
-        "som": "animal/rosnado_grave_01",
-        "q": 333,
-        "volume": 0.9
+        "som": "sintese/rosnado_mecha_01",
+        "q": 329,
+        "volume": 0.85
       },
       {
-        "som": "servo/grave_01",
-        "q": 367,
-        "volume": 0.6
+        "som": "sintese/transformar_01",
+        "q": 361,
+        "volume": 0.75
+      },
+      {
+        "som": "sintese/rosnado_mecha_02",
+        "q": 371,
+        "volume": 0.8
+      },
+      {
+        "som": "sintese/pata_metal_03",
+        "q": 328,
+        "volume": 0.52,
+        "pan": 0.07
+      },
+      {
+        "som": "sintese/pata_metal_06",
+        "q": 350,
+        "volume": 0.52,
+        "pan": 0.07
+      },
+      {
+        "som": "sintese/pata_metal_02",
+        "q": 373,
+        "volume": 0.52,
+        "pan": 0.07
+      },
+      {
+        "som": "sintese/pata_metal_05",
+        "q": 317,
+        "volume": 0.51,
+        "pan": 0.02
+      },
+      {
+        "som": "sintese/pata_metal_02",
+        "q": 339,
+        "volume": 0.51,
+        "pan": 0.02
+      },
+      {
+        "som": "sintese/pata_metal_05",
+        "q": 361,
+        "volume": 0.52,
+        "pan": 0.02
       }
     ]
   },

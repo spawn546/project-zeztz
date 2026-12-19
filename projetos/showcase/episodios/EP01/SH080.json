@@ -2383,6 +2383,168 @@
         "som": "passo/concreto_04",
         "q": 561,
         "volume": 0.5
+      },
+      {
+        "som": "passo/grama_01",
+        "q": 545,
+        "volume": 0.15,
+        "pan": 0.06
+      },
+      {
+        "som": "passo/concreto_03",
+        "q": 558,
+        "volume": 0.17,
+        "pan": 0.06
+      },
+      {
+        "som": "passo/concreto_02",
+        "q": 572,
+        "volume": 0.19,
+        "pan": 0.06
+      },
+      {
+        "som": "passo/concreto_04",
+        "q": 585,
+        "volume": 0.23,
+        "pan": 0.05
+      },
+      {
+        "som": "passo/concreto_03",
+        "q": 599,
+        "volume": 0.27,
+        "pan": 0.04
+      },
+      {
+        "som": "passo/grama_05",
+        "q": 537,
+        "volume": 0.14,
+        "pan": 0.04
+      },
+      {
+        "som": "passo/concreto_04",
+        "q": 551,
+        "volume": 0.15,
+        "pan": 0.04
+      },
+      {
+        "som": "passo/concreto_03",
+        "q": 565,
+        "volume": 0.18,
+        "pan": 0.05
+      },
+      {
+        "som": "passo/concreto_05",
+        "q": 578,
+        "volume": 0.2,
+        "pan": 0.04
+      },
+      {
+        "som": "passo/concreto_04",
+        "q": 592,
+        "volume": 0.24,
+        "pan": 0.03
+      },
+      {
+        "som": "passo/concreto_01",
+        "q": 605,
+        "volume": 0.3,
+        "pan": -0.01
+      },
+      {
+        "som": "sintese/pata_metal_03",
+        "q": 538,
+        "volume": 0.07,
+        "pan": 0.25
+      },
+      {
+        "som": "sintese/pata_metal_06",
+        "q": 548,
+        "volume": 0.08,
+        "pan": 0.26
+      },
+      {
+        "som": "sintese/pata_metal_04",
+        "q": 557,
+        "volume": 0.08,
+        "pan": 0.28
+      },
+      {
+        "som": "sintese/pata_metal_01",
+        "q": 567,
+        "volume": 0.09,
+        "pan": 0.31
+      },
+      {
+        "som": "sintese/pata_metal_04",
+        "q": 577,
+        "volume": 0.1,
+        "pan": 0.35
+      },
+      {
+        "som": "sintese/pata_metal_02",
+        "q": 586,
+        "volume": 0.11,
+        "pan": 0.39
+      },
+      {
+        "som": "sintese/pata_metal_05",
+        "q": 596,
+        "volume": 0.12,
+        "pan": 0.44
+      },
+      {
+        "som": "sintese/pata_metal_02",
+        "q": 606,
+        "volume": 0.14,
+        "pan": 0.5
+      },
+      {
+        "som": "sintese/pata_metal_04",
+        "q": 539,
+        "volume": 0.07,
+        "pan": 0.24
+      },
+      {
+        "som": "sintese/pata_metal_01",
+        "q": 549,
+        "volume": 0.08,
+        "pan": 0.26
+      },
+      {
+        "som": "sintese/pata_metal_05",
+        "q": 558,
+        "volume": 0.08,
+        "pan": 0.28
+      },
+      {
+        "som": "sintese/pata_metal_02",
+        "q": 568,
+        "volume": 0.09,
+        "pan": 0.31
+      },
+      {
+        "som": "sintese/pata_metal_05",
+        "q": 578,
+        "volume": 0.1,
+        "pan": 0.34
+      },
+      {
+        "som": "sintese/pata_metal_03",
+        "q": 587,
+        "volume": 0.11,
+        "pan": 0.38
+      },
+      {
+        "som": "sintese/pata_metal_06",
+        "q": 597,
+        "volume": 0.13,
+        "pan": 0.43
+      },
+      {
+        "som": "sintese/pata_metal_03",
+        "q": 607,
+        "volume": 0.14,
+        "pan": 0.49
       }
     ]
   },

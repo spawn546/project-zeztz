@@ -120,7 +120,8 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
   const A = [];
   for (let q = 0; q <= N; q++) {
     amostrarQuadro(cena, q);
-    A[q] = { r: pos(cena, 'runner'), rc: pos(cena, 'runner', 'cabeca'), rp: pos(cena, 'runner', 'peito'), t: pos(cena, 'tigre'), tc: pos(cena, 'tigre', 'cabeca'), tp: pos(cena, 'tigre', 'peito'), a: pos(cena, 'arma') };
+    A[q] = { r: pos(cena, 'runner'), rc: pos(cena, 'runner', 'cabeca'), rp: pos(cena, 'runner', 'peito'), t: pos(cena, 'tigre'), tc: pos(cena, 'tigre', 'cabeca'), tp: pos(cena, 'tigre', 'peito'), a: pos(cena, 'arma'),
+      pes: [pos(cena, 'runner', 'pe_esq'), pos(cena, 'runner', 'pe_dir')], patas: ['pata_esq', 'pata_dir', 'pata_tras_esq', 'pata_tras_dir'].map((o) => pos(cena, 'tigre', o)) };
   }
   const solo = (x, z) => (cena.solo ? cena.solo(x, z) : 0);
   const V = (a) => new THREE.Vector3(...a);
@@ -203,7 +204,7 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
   shot('SH030', 'Tigre de espreita no capim: teleobjetiva rente ao chão, olhos ciano acesos entre as folhas', Math.max(0, qGalope - 64), qGalope + 6, {
     camera: { lente_mm: 85, foco_m: 6, abertura: 2, dof: true },
     trilhas: acompanhar(Math.max(0, qGalope - 64), qGalope + 6, (q) => { const f = frente('t', q), l = lado(f); const p = A[q].tc.clone().addScaledVector(f, 6).addScaledVector(l, -1.0); p.y = solo(p.x, p.z) + 0.55; return { pos: p, alvo: A[q].tc.clone().add(V([0, 0.02, 0])) }; }, 4),
-    sons: { ambiente: [ev('grama/vento_capim_01', 0, 0.5, { laco: true })], eventos: [ev('grama/farfalhar_01', Math.max(0, qGalope - 64), 0.7, { dur_s: 2.8 }), ev('animal/rosnado_grave_01', Math.max(0, qGalope - 40), 0.9), ev('servo/grave_01', qGalope - 6, 0.6)] },
+    sons: { ambiente: [ev('grama/vento_capim_01', 0, 0.5, { laco: true })], eventos: [ev('grama/farfalhar_01', Math.max(0, qGalope - 64), 0.7, { dur_s: 2.8 }), ev('sintese/rosnado_mecha_01', Math.max(0, qGalope - 44), 0.85), ev('sintese/transformar_01', qGalope - 12, 0.75), ev('sintese/rosnado_mecha_02', qGalope - 2, 0.8)] },
   });
 
   // SH040 · pés mancando: câmera no nível do chão, lateral
@@ -221,7 +222,7 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
     camera: { lente_mm: 21, foco_m: 9, abertura: 4, dof: false },
     trilhas: acompanhar(q50, q50 + 54, (q) => ({ pos: cam50.clone().add(V([0, 0, -(q - q50) * 0.04])), alvo: A[q].tc.clone().add(V([0, 0.1, 0])) }), 3),
     luzes_extras: corredor,
-    sons: { ambiente: [ev('ambiente/externo_vento_01', q50, 0.4, { laco: true })], eventos: [ev('animal/rosnado_reverb_01', q50, 0.8, { dur_s: 2.4 }), ev('impacto/metal_pesado_02', q50 + 8, 0.6), ev('impacto/metal_pesado_04', q50 + 20, 0.6), ev('impacto/metal_pesado_01', q50 + 33, 0.7), ev('whoosh/longo_01', q50 + 40, 0.8)] },
+    sons: { ambiente: [ev('ambiente/externo_vento_01', q50, 0.4, { laco: true })], eventos: [ev('sintese/rosnado_mecha_02', q50, 0.8, { dur_s: 2.4 }), ev('whoosh/longo_01', q50 + 40, 0.8)] },
   });
 
   // SH060 · Runner no corredor olha para trás (luzes ciano e laranja nos contêineres)
@@ -230,7 +231,7 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
     camera: { lente_mm: 40, foco_m: 3, abertura: 2.8, dof: true },
     trilhas: acompanhar(q60, q60 + 50, (q) => { const f = frente('r', q), l = lado(f); return { pos: A[q].rp.clone().addScaledVector(f, 3.0).addScaledVector(l, -0.7).add(V([0, 0.15, 0])), alvo: A[q].rp.clone().add(V([0, 0.2, 0])) }; }, 3),
     luzes_extras: corredor,
-    sons: { ambiente: [ev('ambiente/externo_vento_01', q60, 0.35, { laco: true }), ev('corpo/batimento_01', q60, 0.5, { laco: true })], eventos: [ev('respiracao/correndo_01', q60, 0.8, { dur_s: 2.1, inicio_s: 5 }), ev('animal/rosnado_reverb_01', q60 + 10, 0.45, { dur_s: 1.6, inicio_s: 4 })] },
+    sons: { ambiente: [ev('ambiente/externo_vento_01', q60, 0.35, { laco: true }), ev('corpo/batimento_01', q60, 0.5, { laco: true })], eventos: [ev('respiracao/correndo_01', q60, 0.8, { dur_s: 2.1, inicio_s: 5 }), ev('sintese/rosnado_mecha_02', q60 + 10, 0.45, { dur_s: 1.6, inicio_s: 4 })] },
   });
 
   // SH070 · os dois no mesmo quadro pela primeira vez: teleobjetiva alta atrás do tigre
@@ -239,7 +240,7 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
     camera: { lente_mm: 70, foco_m: 25, abertura: 5.6, dof: false },
     trilhas: acompanhar(q70, q70 + 54, (q) => { const f = frente('t', q); return { pos: A[q].t.clone().addScaledVector(f, -9).add(V([1.6, 4.2, 0])), alvo: A[q].r.clone().lerp(A[q].t, 0.35).add(V([0, 0.8, 0])) }; }, 3),
     luzes_extras: [...corredor, ...arena.filter((l) => l.nome.startsWith('giroflex'))],
-    sons: { ambiente: [ev('ambiente/externo_vento_01', q70, 0.35, { laco: true })], eventos: [ev('grama/corrida_panico_01', q70, 0.3, { dur_s: 2.3, inicio_s: 12 }), ev('impacto/metal_pesado_03', q70 + 12, 0.5), ev('impacto/metal_pesado_05', q70 + 26, 0.5), ev('impacto/metal_pesado_02', q70 + 39, 0.55)] },
+    sons: { ambiente: [ev('ambiente/externo_vento_01', q70, 0.35, { laco: true })], eventos: [ev('grama/corrida_panico_01', q70, 0.3, { dur_s: 2.3, inicio_s: 12 })] },
   });
 
   // SH080 · arena: o Runner atravessa o pórtico, o céu abre em chuva e relâmpago
@@ -268,7 +269,7 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
       { alvo: 'camera', prop: 'pos', camada: 'base', keys: [{ q: qRugido - 10, v: arr(base) }, { q: qRugido + 56, v: arr(base.clone().addScaledVector(f, -0.9).add(V([0, 0.12, 0]))), i: 'suave' }] },
       { alvo: 'camera', prop: 'alvo', camada: 'base', keys: [{ q: qRugido - 10, v: arr(A[qRugido - 10].tc) }, { q: qRugido + 56, v: arr(A[qRugido + 56].tc.clone().add(V([0, 0.1, 0]))), i: 'suave' }] }]; })(),
     luzes_extras: arena,
-    sons: { ambiente: [ev('clima/chuva_forte_01', qRugido - 10, 0.6, { laco: true, inicio_s: 20 })], eventos: [ev('animal/rugido_tigre_01', qRugido + 4, 1.0, { dur_s: 2.6 }), ev('animal/rugido_gutural_01', qRugido + 6, 0.55), ev('clima/trovao_continuo_01', qRugido + 12, 0.9, { dur_s: 2.4, inicio_s: 20 }), ev('servo/grave_02', qRugido - 4, 0.6)] },
+    sons: { ambiente: [ev('clima/chuva_forte_01', qRugido - 10, 0.6, { laco: true, inicio_s: 20 })], eventos: [ev('sintese/rugido_mecha_01', qRugido + 4, 1.15), ev('animal/rugido_gutural_01', qRugido + 6, 0.25), ev('clima/trovao_continuo_01', qRugido + 12, 0.9, { dur_s: 2.4, inicio_s: 20 }), ev('sintese/transformar_02', qRugido - 30, 0.7)] },
   });
 
   // SH110 · disparo: por cima do ombro do Runner, o tigre ataca, carga, feixe, impacto
@@ -279,7 +280,7 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
     luzes_extras: arena,
     efeitos: [{ tipo: 'feixe', de: qImpacto - 1, ate: qImpacto + 20, carga: 15, origem: 'arma', deslocamento_origem: [0, 0.07, 0.8], destino: 'tigre.peito', cor: '#7ff6ff', largura: 0.06 },
       { tipo: 'faiscas', de: qImpacto, em: 'tigre.peito', n: 220, forca: 7, cor: '#ffc070' }],
-    sons: { ambiente: [ev('clima/chuva_forte_01', qAtaque - 6, 0.55, { laco: true, inicio_s: 30 })], eventos: [ev('animal/rosnado_grave_01', qAtaque - 4, 0.9), ev('arma/carga_01', qCarga, 0.9, { dur_s: 0.8, inicio_s: 1 }), ev('arma/feixe_grande_01', qImpacto - 1, 1.0, { dur_s: 1.4, inicio_s: 4 }), ev('scifi/laser_grande_02', qImpacto - 1, 0.7), ev('faisca/eletrica_01', qImpacto + 2, 0.9), ev('explosao/grave_01', qImpacto + 1, 0.8), ev('impacto/placa_pesada_03', qImpacto + 4, 0.7)] },
+    sons: { ambiente: [ev('clima/chuva_forte_01', qAtaque - 6, 0.55, { laco: true, inicio_s: 30 })], eventos: [ev('sintese/rugido_mecha_02', qAtaque - 4, 1.0), ev('sintese/carga_feixe_01', Math.min(qCarga, qImpacto - 27), 0.95), ev('sintese/feixe_tchum_01', qImpacto - 1, 2.2), ev('sintese/feixe_tchum_02', qImpacto - 1, 0.9, { pan: 0.25 }), ev('scifi/laser_grande_02', qImpacto - 1, 0.35), ev('faisca/eletrica_01', qImpacto + 2, 0.9), ev('explosao/grave_01', qImpacto + 1, 0.8), ev('impacto/placa_pesada_03', qImpacto + 4, 0.7)] },
   });
 
   // SH120 · depois: guindaste sobe, o Runner de pé na chuva, o tigre caído soltando fumaça e faísca
@@ -300,6 +301,51 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
     { alvo: 'tigre.cabeca', prop: 'rot', camada: 'correcoes', keys: [{ q: qImpacto, v: [0, 0, 0] }, { q: qImpacto + 6, v: [-14, 0, 0], i: 'saida' }, { q: qImpacto + 30, v: [18, 0, 14], i: 'suave' }] },
   ];
 
+  // ---------------------------------------------------------------- passos (contatos reais dos pés)
+  // um pé pousa quando chega ao ponto mais baixo depois de ter subido 4 cm acima da sua altura de apoio
+  const contatos = (lista, k) => {
+    const alt = (q) => { const p = A[q][lista][k]; return p.y - solo(p.x, p.z); };
+    let base = Infinity; for (let q = 0; q <= N; q++) base = Math.min(base, alt(q));
+    const out = []; let alto = true;
+    for (let q = 1; q < N; q++) {
+      const y0 = alt(q - 1), y1 = alt(q), y2 = alt(q + 1);
+      if (y1 > base + 0.04) alto = true;
+      if (alto && y1 <= y0 && y1 <= y2 && y1 < base + 0.03) { out.push({ q, p: A[q][lista][k] }); alto = false; }
+    }
+    return out;
+  };
+  const passosRunner = [0, 1].flatMap((k) => contatos('pes', k));
+  const passosTigre = [0, 1, 2, 3].flatMap((k) => contatos('patas', k));
+  const camEm = (s, q, prop) => {
+    const tr = (s.trilhas || []).find((t) => t.alvo === 'camera' && t.prop === prop); if (!tr) return null;
+    const K = tr.keys; if (q <= K[0].q) return V(K[0].v); if (q >= K[K.length - 1].q) return V(K[K.length - 1].v);
+    for (let i = 0; i < K.length - 1; i++) if (q < K[i + 1].q) { const u = (q - K[i].q) / (K[i + 1].q - K[i].q); return V(K[i].v).lerp(V(K[i + 1].v), u); }
+  };
+  const passosDoShot = (s) => {
+    const ev2 = [];
+    const somar = (lista, nome, base) => lista.filter((c) => c.q >= s.q0 && c.q <= s.q1).forEach((c, i) => {
+      const cam = camEm(s, c.q, 'pos'), alvo = camEm(s, c.q, 'alvo'); if (!cam) return;
+      const d = cam.distanceTo(c.p), vol = base * clamp01(4 / Math.max(d, 1));
+      if (vol < 0.05) return;
+      const dir = (alvo || c.p).clone().sub(cam).normalize(), dir2 = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)).normalize();
+      const pan = +Math.max(-0.8, Math.min(0.8, c.p.clone().sub(cam).normalize().dot(dir2) * 1.3)).toFixed(2);
+      ev2.push(ev(nome(c, i), c.q, +vol.toFixed(2), { pan }));
+    });
+    somar(passosRunner, (c, i) => (c.q >= qPortico ? 'passo/concreto_0' : 'passo/grama_0') + (1 + (c.q * 7 + i) % 5), 0.6);
+    somar(passosTigre, (c, i) => 'sintese/pata_metal_0' + (1 + (c.q * 5 + i) % 6), 1.0);
+    return ev2;
+  };
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
+  // ---------------------------------------------------------------- trilha: onde cada evento cai na montagem
+  {
+    let t0 = 0; const seq = shots.map((s) => { const it = { s, t0 }; t0 += s.q1 - s.q0 + 1; return it; });
+    const tDe = (q) => { const it = seq.find((x) => q >= x.s.q0 && q <= x.s.q1) || seq.reduce((m, x) => (Math.abs(x.s.q0 - q) < Math.abs(m.s.q0 - q) ? x : m)); return +((it.t0 + Math.max(0, q - it.s.q0)) / FPS).toFixed(3); };
+    const cues = { total_s: +(t0 / FPS).toFixed(3), galope: tDe(qGalope), portico: tDe(qPortico), pega: tDe(qPega), rugido: tDe(qRugido + 4), ataque: tDe(qAtaque), impacto: tDe(qImpacto - 1) };
+    if (salvar) await api.escrever('audio/cues_trilha.json', cues);
+    log('cues da trilha: ' + JSON.stringify(cues));
+  }
+
   // ---------------------------------------------------------------- grava
   const saida = [];
   for (const s of shots) {
@@ -311,7 +357,7 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
       // na arena a tempestade fecha o céu: o ambiente escurece para os refletores, neons e relâmpagos desenharem a cena
       camera: s.camera, ambiente: usaArena ? { ...ambienteBase, ceu: ceuNoite, nevoa: { densidade: 0.0019, cor: '#262b31' } } : ambienteBase,
       trilhas: [...s.trilhas, ...correcoesTigre], procedurais, efeitos: s.efeitos || [], luzes_extras: s.luzes_extras || [],
-      sons: s.sons, marcadores: [], overrides: [], pos: graduacao(usaArena ? { bloom: 0.85, contraste: 1.24, saturacao: 0.85, sombras: [0, 0.01, 0.035], vinheta: 0.62 } : {}),
+      sons: s.sons ? { ...s.sons, eventos: [...(s.sons.eventos || []), ...passosDoShot(s)] } : { eventos: passosDoShot(s) }, marcadores: [], overrides: [], pos: graduacao(usaArena ? { bloom: 0.85, contraste: 1.24, saturacao: 0.85, sombras: [0, 0.01, 0.035], vinheta: 0.62 } : {}),
       gerado_por: 'ferramentas/decupagem-cacada.js',
     };
     saida.push(doc);

@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-19",
+ "gerado_em": "2026-12-19T17:46:04.171Z",
  "sons": [
   {
    "id": "passo/carpete_01",
@@ -4546,6 +4546,240 @@
    ],
    "duracao": 20,
    "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/rugido_mecha_01",
+   "arquivo": "biblioteca/sintese/rugido_mecha_01.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/rugido_mecha",
+   "tags": [
+    "tigre",
+    "rugido",
+    "robo",
+    "mecanico",
+    "transformacao"
+   ],
+   "duracao": 4.5,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/rugido_mecha_02",
+   "arquivo": "biblioteca/sintese/rugido_mecha_02.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/rugido_mecha",
+   "tags": [
+    "tigre",
+    "rugido",
+    "robo",
+    "mecanico"
+   ],
+   "duracao": 3.8,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/rosnado_mecha_01",
+   "arquivo": "biblioteca/sintese/rosnado_mecha_01.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/rosnado_mecha",
+   "tags": [
+    "tigre",
+    "rosnado",
+    "robo",
+    "grave"
+   ],
+   "duracao": 4,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/rosnado_mecha_02",
+   "arquivo": "biblioteca/sintese/rosnado_mecha_02.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/rosnado_mecha",
+   "tags": [
+    "tigre",
+    "rosnado",
+    "robo",
+    "curto"
+   ],
+   "duracao": 2.9,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/transformar_01",
+   "arquivo": "biblioteca/sintese/transformar_01.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/transformar",
+   "tags": [
+    "transformacao",
+    "robo",
+    "catraca",
+    "servo"
+   ],
+   "duracao": 2.6,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/transformar_02",
+   "arquivo": "biblioteca/sintese/transformar_02.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/transformar",
+   "tags": [
+    "transformacao",
+    "robo",
+    "catraca",
+    "servo"
+   ],
+   "duracao": 2.6,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/pata_metal_01",
+   "arquivo": "biblioteca/sintese/pata_metal_01.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/pata_metal",
+   "tags": [
+    "passo",
+    "tigre",
+    "metal",
+    "pesado",
+    "robo"
+   ],
+   "duracao": 0.9,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/pata_metal_02",
+   "arquivo": "biblioteca/sintese/pata_metal_02.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/pata_metal",
+   "tags": [
+    "passo",
+    "tigre",
+    "metal",
+    "pesado",
+    "robo"
+   ],
+   "duracao": 0.9,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/pata_metal_03",
+   "arquivo": "biblioteca/sintese/pata_metal_03.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/pata_metal",
+   "tags": [
+    "passo",
+    "tigre",
+    "metal",
+    "pesado",
+    "robo"
+   ],
+   "duracao": 0.9,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/pata_metal_04",
+   "arquivo": "biblioteca/sintese/pata_metal_04.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/pata_metal",
+   "tags": [
+    "passo",
+    "tigre",
+    "metal",
+    "pesado",
+    "robo"
+   ],
+   "duracao": 0.9,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/pata_metal_05",
+   "arquivo": "biblioteca/sintese/pata_metal_05.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/pata_metal",
+   "tags": [
+    "passo",
+    "tigre",
+    "metal",
+    "pesado",
+    "robo"
+   ],
+   "duracao": 0.9,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/pata_metal_06",
+   "arquivo": "biblioteca/sintese/pata_metal_06.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/pata_metal",
+   "tags": [
+    "passo",
+    "tigre",
+    "metal",
+    "pesado",
+    "robo"
+   ],
+   "duracao": 0.9,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/carga_feixe_01",
+   "arquivo": "biblioteca/sintese/carga_feixe_01.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/carga_feixe",
+   "tags": [
+    "arma",
+    "carga",
+    "feixe",
+    "scifi"
+   ],
+   "duracao": 1.7,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/feixe_tchum_01",
+   "arquivo": "biblioteca/sintese/feixe_tchum_01.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/feixe_tchum",
+   "tags": [
+    "arma",
+    "disparo",
+    "feixe",
+    "laser",
+    "forte"
+   ],
+   "duracao": 4.8,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "sintese/feixe_tchum_02",
+   "arquivo": "biblioteca/sintese/feixe_tchum_02.wav",
+   "categoria": "sintese",
+   "grupo": "sintese/feixe_tchum",
+   "tags": [
+    "arma",
+    "disparo",
+    "feixe",
+    "laser",
+    "forte"
+   ],
+   "duracao": 4.8,
+   "origem": "Project Zeztz (sintetizado por projetos/showcase/ferramentas/sintetizar-audio.mjs)",
    "licenca": "CC0 1.0"
   }
  ]

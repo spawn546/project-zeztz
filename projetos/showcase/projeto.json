@@ -81,8 +81,8 @@
     }
   },
   "audio_episodio": {
-    "arquivo": "audio/trilha_v3.wav",
+    "arquivo": "audio/trilha_epica.wav",
     "inicio_s": 0,
-    "volume": 0.5
+    "volume": 0.6
   }
 }
