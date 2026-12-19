@@ -22,3 +22,11 @@
 | 2026-12-18 | Showcase "Caçada" vertical: Runner ferido fugindo do tigre biomecânico, céu cinzento, chuva no fim, arma e feixe; sem Tripo; música pelo Assistente; Freesound pelo Chrome; limitações viram prioridades | em andamento: projeto projetos/showcase (9:16), 30 sons Freesound CC0, trilha v1-v3 e 10 SFX gerados no Assistente (ACE-Step/Stable Audio), docs/PRIORIDADES.md, cenário tundra (terreno, montanhas, grama com vento, rochas) |
 | 2026-12-18 | Fazer a animação dentro do estúdio para acompanhar em tempo real | feito: produção no Chrome visível, arquivos recarregam ao vivo |
 | 2026-12-18 | Nuvens volumétricas | feito: céu com raymarching (camada 650 a 2200 m, ruído 3D, sombra na direção do sol, vento pelo tempo do shot), parâmetros em shot.ambiente.ceu; pós (bloom, cor, vinheta, grão) pela câmera do shot |
+
+| 2026-12-18 | Texturas reais (ambientCG) | feito: 22 materiais CC0, triplanar, terreno em 5 camadas |
+| 2026-12-18 | Botão de voo WASD | feito (canto inferior direito, V liga, Esc sai) |
+| 2026-12-18 | Cenário: arena da referência, corredores, árvores, pedrinhas | feito v1: kit de 19 peças, arena circular, corredor de contêineres, 360 coníferas, 4200 pedrinhas |
+| 2026-12-18 | Path tracing sumia tudo | corrigido e verificado |
+| 2026-12-18 | Montanhas sem textura e chapadas | feito: cristas, camadas rocha/neve (neve limpa Snow010A) |
+| 2026-12-18 | Nuvens mais baixas e visíveis | feito: base 90 m, névoa aérea mais leve |
+| 2026-12-18 | Diário de erros e melhorias | feito: docs/DIARIO-PRODUCAO.md (25 itens) |

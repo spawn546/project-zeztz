@@ -1,0 +1,307 @@
+{
+ "id": "passarela",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Passarela elevada de grade metálica com guarda-corpo laranja (segmento de 4 m)",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {
+  "grade": {
+   "textura": "Fence007A",
+   "repeticao_m": 0.8,
+   "cor": "#6a6d71",
+   "rugosidade": 1
+  },
+  "escuro": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#45484d",
+   "rugosidade": 1
+  },
+  "laranja": {
+   "textura": "Metal016",
+   "repeticao_m": 2,
+   "cor": "#d96a2b",
+   "metalico": 0.15,
+   "rugosidade": 1
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#7a7d82",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "piso_1",
+   "tipo": "caixa",
+   "tamanho": [
+    4,
+    0.06,
+    1.6
+   ],
+   "pos": [
+    0,
+    3.6,
+    0
+   ],
+   "material": "grade"
+  },
+  {
+   "nome": "longarina_2",
+   "tipo": "caixa",
+   "tamanho": [
+    4,
+    0.18,
+    0.1
+   ],
+   "pos": [
+    0,
+    3.52,
+    0.78
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "longarina_3",
+   "tipo": "caixa",
+   "tamanho": [
+    4,
+    0.18,
+    0.1
+   ],
+   "pos": [
+    0,
+    3.52,
+    -0.78
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "corrimao_4",
+   "tipo": "caixa",
+   "tamanho": [
+    4,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    0,
+    4.65,
+    0.78
+   ],
+   "material": "laranja"
+  },
+  {
+   "nome": "corrimao_5",
+   "tipo": "caixa",
+   "tamanho": [
+    4,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    0,
+    4.65,
+    -0.78
+   ],
+   "material": "laranja"
+  },
+  {
+   "nome": "meio_6",
+   "tipo": "caixa",
+   "tamanho": [
+    4,
+    0.04,
+    0.04
+   ],
+   "pos": [
+    0,
+    4.15,
+    0.78
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "meio_7",
+   "tipo": "caixa",
+   "tamanho": [
+    4,
+    0.04,
+    0.04
+   ],
+   "pos": [
+    0,
+    4.15,
+    -0.78
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_8",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    -1.95,
+    4.12,
+    0.78
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_9",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    -1.95,
+    4.12,
+    -0.78
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_10",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    0,
+    4.12,
+    0.78
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_11",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    0,
+    4.12,
+    -0.78
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_12",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    1.95,
+    4.12,
+    0.78
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_13",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    1.95,
+    4.12,
+    -0.78
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "pilar_14",
+   "tipo": "cilindro",
+   "raio": 0.08,
+   "altura": 3.6,
+   "pos": [
+    -1.85,
+    1.8,
+    0.68
+   ],
+   "material": "escuro",
+   "segmentos": 12
+  },
+  {
+   "nome": "pilar_15",
+   "tipo": "cilindro",
+   "raio": 0.08,
+   "altura": 3.6,
+   "pos": [
+    -1.85,
+    1.8,
+    -0.68
+   ],
+   "material": "escuro",
+   "segmentos": 12
+  },
+  {
+   "nome": "pilar_16",
+   "tipo": "cilindro",
+   "raio": 0.08,
+   "altura": 3.6,
+   "pos": [
+    1.85,
+    1.8,
+    0.68
+   ],
+   "material": "escuro",
+   "segmentos": 12
+  },
+  {
+   "nome": "pilar_17",
+   "tipo": "cilindro",
+   "raio": 0.08,
+   "altura": 3.6,
+   "pos": [
+    1.85,
+    1.8,
+    -0.68
+   ],
+   "material": "escuro",
+   "segmentos": 12
+  },
+  {
+   "nome": "diagonal_18",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.05,
+    2.552
+   ],
+   "pos": [
+    1.85,
+    1.62,
+    0
+   ],
+   "material": "escuro",
+   "rot": [
+    57.80852400803206,
+    0,
+    0
+   ]
+  }
+ ]
+}

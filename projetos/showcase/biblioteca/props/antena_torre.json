@@ -1,0 +1,360 @@
+{
+ "id": "antena_torre",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Torre de antena treliçada com luz de balizamento",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {
+  "escuro": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#45484d",
+   "rugosidade": 1
+  },
+  "alerta": {
+   "cor": "#ff6a1a",
+   "emissivo": "#ff5a10",
+   "intensidade_emissiva": 5,
+   "rugosidade": 0.4
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#7a7d82",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "perna_1",
+   "tipo": "cilindro",
+   "raio": 0.045,
+   "altura": 16,
+   "pos": [
+    0.45,
+    8,
+    0
+   ],
+   "material": "escuro",
+   "segmentos": 8,
+   "raio_topo": 0.03
+  },
+  {
+   "nome": "perna_2",
+   "tipo": "cilindro",
+   "raio": 0.045,
+   "altura": 16,
+   "pos": [
+    -0.225,
+    8,
+    0.39
+   ],
+   "material": "escuro",
+   "segmentos": 8,
+   "raio_topo": 0.03
+  },
+  {
+   "nome": "perna_3",
+   "tipo": "cilindro",
+   "raio": 0.045,
+   "altura": 16,
+   "pos": [
+    -0.225,
+    8,
+    -0.39
+   ],
+   "material": "escuro",
+   "segmentos": 8,
+   "raio_topo": 0.03
+  },
+  {
+   "nome": "anel_4",
+   "tipo": "toro",
+   "raio": 0.441,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    0.8,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "anel_5",
+   "tipo": "toro",
+   "raio": 0.4275,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    2,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "anel_6",
+   "tipo": "toro",
+   "raio": 0.414,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    3.2,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "anel_7",
+   "tipo": "toro",
+   "raio": 0.4005,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    4.4,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "anel_8",
+   "tipo": "toro",
+   "raio": 0.387,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    5.6000000000000005,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "anel_9",
+   "tipo": "toro",
+   "raio": 0.3735,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    6.800000000000001,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "anel_10",
+   "tipo": "toro",
+   "raio": 0.36000000000000004,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    8,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "anel_11",
+   "tipo": "toro",
+   "raio": 0.34650000000000003,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    9.2,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "anel_12",
+   "tipo": "toro",
+   "raio": 0.333,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    10.399999999999999,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "anel_13",
+   "tipo": "toro",
+   "raio": 0.3195,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    11.599999999999998,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "anel_14",
+   "tipo": "toro",
+   "raio": 0.30600000000000005,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    12.799999999999997,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "anel_15",
+   "tipo": "toro",
+   "raio": 0.2925000000000001,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    13.999999999999996,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "anel_16",
+   "tipo": "toro",
+   "raio": 0.2790000000000001,
+   "espessura": 0.025,
+   "pos": [
+    0,
+    15.199999999999996,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "topo_17",
+   "tipo": "cilindro",
+   "raio": 0.04,
+   "altura": 3,
+   "pos": [
+    0,
+    17.5,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "luz_18",
+   "tipo": "esfera",
+   "raio": 0.1,
+   "pos": [
+    0,
+    19.05,
+    0
+   ],
+   "material": "alerta",
+   "segmentos": 16
+  },
+  {
+   "nome": "painel_19",
+   "tipo": "caixa",
+   "tamanho": [
+    0.35,
+    1.2,
+    0.1
+   ],
+   "pos": [
+    0.6,
+    14,
+    0
+   ],
+   "material": "metal",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "nome": "painel_20",
+   "tipo": "caixa",
+   "tamanho": [
+    0.35,
+    1.2,
+    0.1
+   ],
+   "pos": [
+    -0.3,
+    12.5,
+    0.52
+   ],
+   "material": "metal",
+   "rot": [
+    0,
+    -120,
+    0
+   ]
+  }
+ ]
+}

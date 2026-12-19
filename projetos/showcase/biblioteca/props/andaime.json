@@ -1,0 +1,436 @@
+{
+ "id": "andaime",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Torre de andaime com piso de grade",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#7a7d82",
+   "rugosidade": 1
+  },
+  "laranja": {
+   "textura": "Metal016",
+   "repeticao_m": 2,
+   "cor": "#d96a2b",
+   "metalico": 0.15,
+   "rugosidade": 1
+  },
+  "grade": {
+   "textura": "Fence007A",
+   "repeticao_m": 0.8,
+   "cor": "#6a6d71",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "montante_1",
+   "tipo": "cilindro",
+   "raio": 0.05,
+   "altura": 6.4,
+   "pos": [
+    -1,
+    3.2,
+    -1
+   ],
+   "material": "metal",
+   "segmentos": 10
+  },
+  {
+   "nome": "montante_2",
+   "tipo": "cilindro",
+   "raio": 0.05,
+   "altura": 6.4,
+   "pos": [
+    -1,
+    3.2,
+    1
+   ],
+   "material": "metal",
+   "segmentos": 10
+  },
+  {
+   "nome": "montante_3",
+   "tipo": "cilindro",
+   "raio": 0.05,
+   "altura": 6.4,
+   "pos": [
+    1,
+    3.2,
+    -1
+   ],
+   "material": "metal",
+   "segmentos": 10
+  },
+  {
+   "nome": "montante_4",
+   "tipo": "cilindro",
+   "raio": 0.05,
+   "altura": 6.4,
+   "pos": [
+    1,
+    3.2,
+    1
+   ],
+   "material": "metal",
+   "segmentos": 10
+  },
+  {
+   "nome": "travessa_5",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.4,
+    1
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_6",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    0.4,
+    -1
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_7",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.05,
+    2
+   ],
+   "pos": [
+    1,
+    0.4,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_8",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.05,
+    2
+   ],
+   "pos": [
+    -1,
+    0.4,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_9",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    1.9,
+    1
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_10",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    1.9,
+    -1
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_11",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.05,
+    2
+   ],
+   "pos": [
+    1,
+    1.9,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_12",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.05,
+    2
+   ],
+   "pos": [
+    -1,
+    1.9,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_13",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    3.4,
+    1
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_14",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    3.4,
+    -1
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_15",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.05,
+    2
+   ],
+   "pos": [
+    1,
+    3.4,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_16",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.05,
+    2
+   ],
+   "pos": [
+    -1,
+    3.4,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_17",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    4.9,
+    1
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_18",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    4.9,
+    -1
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_19",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.05,
+    2
+   ],
+   "pos": [
+    1,
+    4.9,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "travessa_20",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    0.05,
+    2
+   ],
+   "pos": [
+    -1,
+    4.9,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "diagonal_21",
+   "tipo": "caixa",
+   "tamanho": [
+    0.04,
+    0.04,
+    2.5
+   ],
+   "pos": [
+    1,
+    1.15,
+    0
+   ],
+   "material": "laranja",
+   "rot": [
+    36.9,
+    0,
+    0
+   ]
+  },
+  {
+   "nome": "diagonal_22",
+   "tipo": "caixa",
+   "tamanho": [
+    0.04,
+    0.04,
+    2.5
+   ],
+   "pos": [
+    1,
+    2.65,
+    0
+   ],
+   "material": "laranja",
+   "rot": [
+    36.9,
+    0,
+    0
+   ]
+  },
+  {
+   "nome": "diagonal_23",
+   "tipo": "caixa",
+   "tamanho": [
+    0.04,
+    0.04,
+    2.5
+   ],
+   "pos": [
+    1,
+    4.15,
+    0
+   ],
+   "material": "laranja",
+   "rot": [
+    36.9,
+    0,
+    0
+   ]
+  },
+  {
+   "nome": "diagonal_24",
+   "tipo": "caixa",
+   "tamanho": [
+    0.04,
+    0.04,
+    2.5
+   ],
+   "pos": [
+    1,
+    5.65,
+    0
+   ],
+   "material": "laranja",
+   "rot": [
+    36.9,
+    0,
+    0
+   ]
+  },
+  {
+   "nome": "piso_25",
+   "tipo": "caixa",
+   "tamanho": [
+    2.1,
+    0.06,
+    2.1
+   ],
+   "pos": [
+    0,
+    6.2,
+    0
+   ],
+   "material": "grade"
+  },
+  {
+   "nome": "rodape_26",
+   "tipo": "caixa",
+   "tamanho": [
+    2.1,
+    0.25,
+    0.04
+   ],
+   "pos": [
+    0,
+    6.35,
+    1.03
+   ],
+   "material": "laranja"
+  }
+ ]
+}

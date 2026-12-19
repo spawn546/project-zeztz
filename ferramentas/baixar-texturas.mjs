@@ -27,10 +27,15 @@ const MATERIAIS = {
   Plastic010: ['sintetico', 'plástico branco liso'],
   Fabric048: ['tecido', 'tecido técnico de colete'],
   Rubber004: ['sintetico', 'borracha preta'],
+  Bark014: ['natureza', 'casca de abeto'],
+  Snow010A: ['chao', 'neve limpa'],
+  Fence007A: ['metal', 'grade metálica vazada (passarela)'],
+  Gravel041: ['chao', 'cascalho e pedrinhas'],
+  Ground110: ['chao', 'terra seca com cascalho'],
 };
 for (const id of process.argv.slice(3)) MATERIAIS[id] ||= ['extra', id];
 
-const MAPAS = { Color: 'cor', NormalGL: 'normal', Roughness: 'rugosidade', AmbientOcclusion: 'ao', Metalness: 'metalico', Displacement: 'altura' };
+const MAPAS = { Color: 'cor', NormalGL: 'normal', Roughness: 'rugosidade', AmbientOcclusion: 'ao', Metalness: 'metalico', Displacement: 'altura', Opacity: 'opacidade' };
 
 async function info(id) {
   const r = await fetch(`https://ambientcg.com/api/v2/full_json?id=${id}&include=downloadData,tagData`, { headers: UA });
@@ -61,7 +66,7 @@ for (const [id, [categoria, uso]] of Object.entries(MATERIAIS)) {
     fs.mkdirSync(dest, { recursive: true });
     const mapas = {};
     for (const f of fs.readdirSync(ex)) {
-      const m = f.match(/_(Color|NormalGL|Roughness|AmbientOcclusion|Metalness|Displacement)\.jpg$/i);
+      const m = f.match(/_(Color|NormalGL|Roughness|AmbientOcclusion|Metalness|Displacement|Opacity)\.jpg$/i);
       if (!m) continue;
       const nome = MAPAS[m[1]];
       fs.copyFileSync(path.join(ex, f), path.join(dest, `${nome}.jpg`));

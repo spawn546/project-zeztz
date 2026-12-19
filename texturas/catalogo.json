@@ -441,5 +441,138 @@
     "origem": "ambientCG Rubber004",
     "licenca": "CC0 1.0",
     "url": "https://ambientcg.com/view?id=Rubber004"
+  },
+  "Bark014": {
+    "id": "Bark014",
+    "categoria": "natureza",
+    "uso": "casca de abeto",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/Bark014/ao.jpg",
+      "cor": "ambientcg/Bark014/cor.jpg",
+      "altura": "ambientcg/Bark014/altura.jpg",
+      "normal": "ambientcg/Bark014/normal.jpg",
+      "rugosidade": "ambientcg/Bark014/rugosidade.jpg"
+    },
+    "tamanho_m": [
+      1.2,
+      1.2
+    ],
+    "tags": [
+      "bark",
+      "brown",
+      "fir",
+      "forest",
+      "tree",
+      "wood"
+    ],
+    "origem": "ambientCG Bark014",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Bark014"
+  },
+  "Snow010A": {
+    "id": "Snow010A",
+    "categoria": "chao",
+    "uso": "neve limpa",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/Snow010A/ao.jpg",
+      "cor": "ambientcg/Snow010A/cor.jpg",
+      "altura": "ambientcg/Snow010A/altura.jpg",
+      "normal": "ambientcg/Snow010A/normal.jpg",
+      "rugosidade": "ambientcg/Snow010A/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "clean",
+      "snow",
+      "white"
+    ],
+    "origem": "ambientCG Snow010A",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Snow010A"
+  },
+  "Fence007A": {
+    "id": "Fence007A",
+    "categoria": "metal",
+    "uso": "grade metálica vazada (passarela)",
+    "resolucao": "2K",
+    "mapas": {
+      "cor": "ambientcg/Fence007A/cor.jpg",
+      "altura": "ambientcg/Fence007A/altura.jpg",
+      "metalico": "ambientcg/Fence007A/metalico.jpg",
+      "normal": "ambientcg/Fence007A/normal.jpg",
+      "opacidade": "ambientcg/Fence007A/opacidade.jpg",
+      "rugosidade": "ambientcg/Fence007A/rugosidade.jpg"
+    },
+    "tamanho_m": [
+      0.95,
+      0.95
+    ],
+    "tags": [
+      "fence",
+      "grate",
+      "metal"
+    ],
+    "origem": "ambientCG Fence007A",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Fence007A"
+  },
+  "Gravel041": {
+    "id": "Gravel041",
+    "categoria": "chao",
+    "uso": "cascalho e pedrinhas",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/Gravel041/ao.jpg",
+      "cor": "ambientcg/Gravel041/cor.jpg",
+      "altura": "ambientcg/Gravel041/altura.jpg",
+      "normal": "ambientcg/Gravel041/normal.jpg",
+      "rugosidade": "ambientcg/Gravel041/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "beach",
+      "gravel",
+      "ground",
+      "pebbles",
+      "stone",
+      "stones"
+    ],
+    "origem": "ambientCG Gravel041",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Gravel041"
+  },
+  "Ground110": {
+    "id": "Ground110",
+    "categoria": "chao",
+    "uso": "terra seca com cascalho",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/Ground110/ao.jpg",
+      "cor": "ambientcg/Ground110/cor.jpg",
+      "altura": "ambientcg/Ground110/altura.jpg",
+      "normal": "ambientcg/Ground110/normal.jpg",
+      "rugosidade": "ambientcg/Ground110/rugosidade.jpg"
+    },
+    "tamanho_m": [
+      2.1,
+      2.1
+    ],
+    "tags": [
+      "brown",
+      "dirt",
+      "dry",
+      "gravel",
+      "gray",
+      "ground",
+      "ground110",
+      "rocky",
+      "rough",
+      "scattered"
+    ],
+    "origem": "ambientCG Ground110",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Ground110"
   }
 }

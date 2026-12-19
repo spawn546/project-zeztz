@@ -1,0 +1,115 @@
+{
+ "id": "canos",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Canos paralelos sobre suportes",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {
+  "teal": {
+   "textura": "Metal032",
+   "repeticao_m": 1,
+   "cor": "#3a9c97",
+   "metalico": 0.6,
+   "rugosidade": 0.8
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#7a7d82",
+   "rugosidade": 1
+  },
+  "escuro": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#45484d",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "cano_1",
+   "tipo": "tubo",
+   "pontos": [
+    [
+     -4,
+     0.5,
+     -0.25
+    ],
+    [
+     4,
+     0.5,
+     -0.25
+    ]
+   ],
+   "raio": 0.14,
+   "material": "metal"
+  },
+  {
+   "nome": "cano_2",
+   "tipo": "tubo",
+   "pontos": [
+    [
+     -4,
+     0.5,
+     0.25
+    ],
+    [
+     4,
+     0.5,
+     0.25
+    ]
+   ],
+   "raio": 0.11,
+   "material": "teal"
+  },
+  {
+   "nome": "suporte_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.15,
+    0.5,
+    0.8
+   ],
+   "pos": [
+    -3,
+    0.25,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "suporte_4",
+   "tipo": "caixa",
+   "tamanho": [
+    0.15,
+    0.5,
+    0.8
+   ],
+   "pos": [
+    0,
+    0.25,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "suporte_5",
+   "tipo": "caixa",
+   "tamanho": [
+    0.15,
+    0.5,
+    0.8
+   ],
+   "pos": [
+    3,
+    0.25,
+    0
+   ],
+   "material": "escuro"
+  }
+ ]
+}

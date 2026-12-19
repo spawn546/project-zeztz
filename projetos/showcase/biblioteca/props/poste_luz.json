@@ -1,0 +1,160 @@
+{
+ "id": "poste_luz",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Poste de iluminação de área com duas luminárias",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {
+  "concreto": {
+   "textura": "Concrete034",
+   "repeticao_m": 2,
+   "cor": "#cfcabe",
+   "rugosidade": 1
+  },
+  "escuro": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#45484d",
+   "rugosidade": 1
+  },
+  "lampada": {
+   "cor": "#fff4e0",
+   "emissivo": "#ffe2b8",
+   "intensidade_emissiva": 7,
+   "rugosidade": 0.4
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#7a7d82",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "base_1",
+   "tipo": "cilindro",
+   "raio": 0.35,
+   "altura": 0.6,
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "material": "concreto"
+  },
+  {
+   "nome": "poste_2",
+   "tipo": "cilindro",
+   "raio": 0.11,
+   "altura": 9,
+   "pos": [
+    0,
+    5.1,
+    0
+   ],
+   "material": "escuro",
+   "raio_topo": 0.07,
+   "segmentos": 12
+  },
+  {
+   "nome": "travessa_3",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.1,
+    0.1
+   ],
+   "pos": [
+    0,
+    9.4,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "luminaria_4",
+   "tipo": "caixa",
+   "tamanho": [
+    0.55,
+    0.16,
+    0.35
+   ],
+   "pos": [
+    -0.7,
+    9.3,
+    0
+   ],
+   "material": "metal",
+   "rot": [
+    0,
+    0,
+    12
+   ]
+  },
+  {
+   "nome": "luminaria_5",
+   "tipo": "caixa",
+   "tamanho": [
+    0.55,
+    0.16,
+    0.35
+   ],
+   "pos": [
+    0.7,
+    9.3,
+    0
+   ],
+   "material": "metal",
+   "rot": [
+    0,
+    0,
+    -12
+   ]
+  },
+  {
+   "nome": "lampada_6",
+   "tipo": "caixa",
+   "tamanho": [
+    0.45,
+    0.03,
+    0.26
+   ],
+   "pos": [
+    -0.7,
+    9.21,
+    0
+   ],
+   "material": "lampada",
+   "rot": [
+    0,
+    0,
+    12
+   ]
+  },
+  {
+   "nome": "lampada_7",
+   "tipo": "caixa",
+   "tamanho": [
+    0.45,
+    0.03,
+    0.26
+   ],
+   "pos": [
+    0.7,
+    9.21,
+    0
+   ],
+   "material": "lampada",
+   "rot": [
+    0,
+    0,
+    -12
+   ]
+  }
+ ]
+}

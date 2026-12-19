@@ -11,7 +11,12 @@
     {
       "nome": "tundra",
       "ref": "cenarios/tundra",
-      "versao": 2
+      "versao": 3
+    },
+    {
+      "nome": "arena",
+      "ref": "cenarios/arena",
+      "versao": 1
     }
   ],
   "luz": {

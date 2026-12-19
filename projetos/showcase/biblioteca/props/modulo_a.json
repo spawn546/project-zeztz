@@ -1,0 +1,871 @@
+{
+ "id": "modulo_a",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Módulo pré-fabricado de dois andares: creme com faixas laranja, tubos teal, antena, escada, ar-condicionado",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {
+  "concreto": {
+   "textura": "Concrete034",
+   "repeticao_m": 2,
+   "cor": "#cfcabe",
+   "rugosidade": 1
+  },
+  "creme": {
+   "textura": "Metal016",
+   "repeticao_m": 2.5,
+   "cor": "#e9dfca",
+   "metalico": 0.15,
+   "rugosidade": 1
+  },
+  "escuro": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#45484d",
+   "rugosidade": 1
+  },
+  "laranja": {
+   "textura": "Metal016",
+   "repeticao_m": 2,
+   "cor": "#d96a2b",
+   "metalico": 0.15,
+   "rugosidade": 1
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#7a7d82",
+   "rugosidade": 1
+  },
+  "vidro": {
+   "cor": "#10161b",
+   "rugosidade": 0.12,
+   "metalico": 0.4
+  },
+  "tela": {
+   "cor": "#0b1a22",
+   "emissivo": "#5ad2ff",
+   "intensidade_emissiva": 2.2,
+   "rugosidade": 0.3
+  },
+  "teal": {
+   "textura": "Metal032",
+   "repeticao_m": 1,
+   "cor": "#3a9c97",
+   "metalico": 0.6,
+   "rugosidade": 0.8
+  },
+  "alerta": {
+   "cor": "#ff6a1a",
+   "emissivo": "#ff5a10",
+   "intensidade_emissiva": 5,
+   "rugosidade": 0.4
+  }
+ },
+ "passos": [
+  {
+   "nome": "laje_1",
+   "tipo": "caixa",
+   "tamanho": [
+    9.2,
+    0.3,
+    7.2
+   ],
+   "pos": [
+    0,
+    0.15,
+    0
+   ],
+   "material": "concreto"
+  },
+  {
+   "nome": "terreo_2",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    8.4,
+    3.2,
+    6.4
+   ],
+   "raio": 0.14,
+   "pos": [
+    0,
+    1.9,
+    0
+   ],
+   "material": "creme"
+  },
+  {
+   "nome": "rodape_3",
+   "tipo": "caixa",
+   "tamanho": [
+    8.46,
+    0.42,
+    6.46
+   ],
+   "pos": [
+    0,
+    0.52,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "faixa_4",
+   "tipo": "caixa",
+   "tamanho": [
+    8.46,
+    0.34,
+    6.46
+   ],
+   "pos": [
+    0,
+    1.15,
+    0
+   ],
+   "material": "laranja"
+  },
+  {
+   "nome": "cornija_5",
+   "tipo": "caixa",
+   "tamanho": [
+    8.7,
+    0.24,
+    6.7
+   ],
+   "pos": [
+    0,
+    3.58,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "superior_6",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    6.2,
+    2.8,
+    5.2
+   ],
+   "raio": 0.12,
+   "pos": [
+    -0.8,
+    5.1,
+    -0.3
+   ],
+   "material": "creme"
+  },
+  {
+   "nome": "faixa_sup_7",
+   "tipo": "caixa",
+   "tamanho": [
+    6.26,
+    0.3,
+    5.26
+   ],
+   "pos": [
+    -0.8,
+    4.3,
+    -0.3
+   ],
+   "material": "laranja"
+  },
+  {
+   "nome": "cornija_sup_8",
+   "tipo": "caixa",
+   "tamanho": [
+    6.4,
+    0.2,
+    5.4
+   ],
+   "pos": [
+    -0.8,
+    6.55,
+    -0.3
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "moldura_9",
+   "tipo": "caixa",
+   "tamanho": [
+    2,
+    2.75,
+    0.16
+   ],
+   "pos": [
+    1.6,
+    1.68,
+    3.2
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "porta_10",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    2.45,
+    0.12
+   ],
+   "pos": [
+    1.6,
+    1.55,
+    3.27
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "visor_11",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.35,
+    0.04
+   ],
+   "pos": [
+    1.6,
+    2.15,
+    3.34
+   ],
+   "material": "vidro"
+  },
+  {
+   "nome": "painel_acesso_12",
+   "tipo": "caixa",
+   "tamanho": [
+    0.22,
+    0.32,
+    0.06
+   ],
+   "pos": [
+    2.75,
+    1.6,
+    3.24
+   ],
+   "material": "tela"
+  },
+  {
+   "nome": "janela_13",
+   "tipo": "caixa",
+   "tamanho": [
+    1.5,
+    0.55,
+    0.1
+   ],
+   "pos": [
+    -2.3,
+    2.45,
+    3.2
+   ],
+   "material": "vidro"
+  },
+  {
+   "nome": "janela_14",
+   "tipo": "caixa",
+   "tamanho": [
+    1.4,
+    0.5,
+    0.1
+   ],
+   "pos": [
+    -2.4,
+    5.35,
+    2.3
+   ],
+   "material": "vidro"
+  },
+  {
+   "nome": "janela_15",
+   "tipo": "caixa",
+   "tamanho": [
+    1.4,
+    0.5,
+    0.1
+   ],
+   "pos": [
+    0.2,
+    5.35,
+    2.3
+   ],
+   "material": "vidro"
+  },
+  {
+   "nome": "tubo_16",
+   "tipo": "tubo",
+   "pontos": [
+    [
+     -4.25,
+     0.7,
+     3.1
+    ],
+    [
+     -4.25,
+     2.55,
+     3.1
+    ],
+    [
+     -4.3,
+     2.95,
+     2.7
+    ],
+    [
+     -4.3,
+     2.95,
+     -2.6
+    ]
+   ],
+   "raio": 0.09,
+   "material": "teal"
+  },
+  {
+   "nome": "tubo_17",
+   "tipo": "tubo",
+   "pontos": [
+    [
+     -4,
+     2.75,
+     3.32
+    ],
+    [
+     -0.3,
+     2.75,
+     3.32
+    ],
+    [
+     0.2,
+     2.75,
+     3.15
+    ],
+    [
+     0.45,
+     2.3,
+     3.25
+    ],
+    [
+     0.45,
+     0.6,
+     3.25
+    ]
+   ],
+   "raio": 0.075,
+   "material": "teal"
+  },
+  {
+   "nome": "tubo_18",
+   "tipo": "tubo",
+   "pontos": [
+    [
+     4.25,
+     0.6,
+     -2.4
+    ],
+    [
+     4.3,
+     3,
+     -2.4
+    ],
+    [
+     3.9,
+     3.85,
+     -2.4
+    ]
+   ],
+   "raio": 0.07,
+   "material": "teal"
+  },
+  {
+   "nome": "ar_condicionado_19",
+   "tipo": "caixa",
+   "tamanho": [
+    1.3,
+    0.85,
+    1
+   ],
+   "pos": [
+    2.6,
+    4.12,
+    -1.6
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "ventoinha_20",
+   "tipo": "cilindro",
+   "raio": 0.38,
+   "altura": 0.06,
+   "pos": [
+    2.6,
+    4.57,
+    -1.6
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "caixa_eletrica_21",
+   "tipo": "caixa",
+   "tamanho": [
+    0.9,
+    1.4,
+    0.55
+   ],
+   "pos": [
+    4.5,
+    1.25,
+    1
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "caixa_eletrica_22",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    0.8,
+    0.4
+   ],
+   "pos": [
+    -4.45,
+    1.6,
+    -1.2
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "luz_alerta_23",
+   "tipo": "esfera",
+   "raio": 0.11,
+   "pos": [
+    4,
+    3.82,
+    3
+   ],
+   "material": "alerta",
+   "segmentos": 16
+  },
+  {
+   "nome": "trilho_24",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    3.3,
+    0.06
+   ],
+   "pos": [
+    4.45,
+    1.95,
+    -0.6
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "trilho_25",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    3.3,
+    0.06
+   ],
+   "pos": [
+    4.45,
+    1.95,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_26",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.04,
+    0.6
+   ],
+   "pos": [
+    4.45,
+    0.55,
+    -0.3
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_27",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.04,
+    0.6
+   ],
+   "pos": [
+    4.45,
+    0.87,
+    -0.3
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_28",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.04,
+    0.6
+   ],
+   "pos": [
+    4.45,
+    1.19,
+    -0.3
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_29",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.04,
+    0.6
+   ],
+   "pos": [
+    4.45,
+    1.51,
+    -0.3
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_30",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.04,
+    0.6
+   ],
+   "pos": [
+    4.45,
+    1.83,
+    -0.3
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_31",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.04,
+    0.6
+   ],
+   "pos": [
+    4.45,
+    2.15,
+    -0.3
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_32",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.04,
+    0.6
+   ],
+   "pos": [
+    4.45,
+    2.47,
+    -0.3
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_33",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.04,
+    0.6
+   ],
+   "pos": [
+    4.45,
+    2.79,
+    -0.3
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_34",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.04,
+    0.6
+   ],
+   "pos": [
+    4.45,
+    3.11,
+    -0.3
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_35",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.04,
+    0.6
+   ],
+   "pos": [
+    4.45,
+    3.43,
+    -0.3
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "mastro_36",
+   "tipo": "cilindro",
+   "raio": 0.06,
+   "altura": 6.5,
+   "pos": [
+    -3,
+    9.9,
+    -1.9
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "travessa_37",
+   "tipo": "caixa",
+   "tamanho": [
+    0.9,
+    0.04,
+    0.04
+   ],
+   "pos": [
+    -3,
+    8.2,
+    -1.9
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "travessa_38",
+   "tipo": "caixa",
+   "tamanho": [
+    0.75,
+    0.04,
+    0.04
+   ],
+   "pos": [
+    -3,
+    9.3,
+    -1.9
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "travessa_39",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    0.04,
+    0.04
+   ],
+   "pos": [
+    -3,
+    10.4,
+    -1.9
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "travessa_40",
+   "tipo": "caixa",
+   "tamanho": [
+    0.45,
+    0.04,
+    0.04
+   ],
+   "pos": [
+    -3,
+    11.5,
+    -1.9
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "luz_mastro_41",
+   "tipo": "esfera",
+   "raio": 0.08,
+   "pos": [
+    -3,
+    13.2,
+    -1.9
+   ],
+   "material": "alerta",
+   "segmentos": 16
+  },
+  {
+   "nome": "suporte_prato_42",
+   "tipo": "cilindro",
+   "raio": 0.08,
+   "altura": 1.2,
+   "pos": [
+    0.8,
+    7.1,
+    -1.5
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "prato_43",
+   "tipo": "torno",
+   "pontos": [
+    [
+     0,
+     0
+    ],
+    [
+     0.11,
+     0.00605
+    ],
+    [
+     0.22,
+     0.0242
+    ],
+    [
+     0.33,
+     0.054450000000000005
+    ],
+    [
+     0.44,
+     0.0968
+    ],
+    [
+     0.55,
+     0.15125000000000002
+    ],
+    [
+     0.66,
+     0.21780000000000002
+    ],
+    [
+     0.77,
+     0.29645
+    ],
+    [
+     0.88,
+     0.3872
+    ]
+   ],
+   "pos": [
+    0.8,
+    7.75,
+    -1.5
+   ],
+   "rot": [
+    -55,
+    30,
+    0
+   ],
+   "material": "creme",
+   "lado": "duplo"
+  },
+  {
+   "nome": "corrimao_44",
+   "tipo": "caixa",
+   "tamanho": [
+    8.2,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    4.75,
+    3.15
+   ],
+   "material": "laranja"
+  },
+  {
+   "nome": "poste_gc_45",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    1.05,
+    0.05
+   ],
+   "pos": [
+    -4,
+    4.22,
+    3.15
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_gc_46",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    1.05,
+    0.05
+   ],
+   "pos": [
+    -2,
+    4.22,
+    3.15
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_gc_47",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    1.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    4.22,
+    3.15
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_gc_48",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    1.05,
+    0.05
+   ],
+   "pos": [
+    2,
+    4.22,
+    3.15
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_gc_49",
+   "tipo": "caixa",
+   "tamanho": [
+    0.05,
+    1.05,
+    0.05
+   ],
+   "pos": [
+    4,
+    4.22,
+    3.15
+   ],
+   "material": "metal"
+  }
+ ]
+}

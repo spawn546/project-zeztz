@@ -1,0 +1,209 @@
+{
+ "id": "portico",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Pórtico de entrada com viga de perigo e luz de alerta",
+ "som": {
+  "corpo": "objeto",
+  "material": "concreto"
+ },
+ "materiais": {
+  "creme": {
+   "textura": "Metal016",
+   "repeticao_m": 2.5,
+   "cor": "#e9dfca",
+   "metalico": 0.15,
+   "rugosidade": 1
+  },
+  "laranja": {
+   "textura": "Metal016",
+   "repeticao_m": 2,
+   "cor": "#d96a2b",
+   "metalico": 0.15,
+   "rugosidade": 1
+  },
+  "perigo_laranja": {
+   "listras": {
+    "cores": [
+     "#d96a2b",
+     "#191919"
+    ],
+    "largura_m": 0.14,
+    "angulo": 45
+   },
+   "textura": "Metal016",
+   "repeticao_m": 1.5,
+   "rugosidade": 0.8
+  },
+  "escuro": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#45484d",
+   "rugosidade": 1
+  },
+  "alerta": {
+   "cor": "#ff6a1a",
+   "emissivo": "#ff5a10",
+   "intensidade_emissiva": 5,
+   "rugosidade": 0.4
+  },
+  "concreto": {
+   "textura": "Concrete034",
+   "repeticao_m": 2,
+   "cor": "#cfcabe",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "sapata_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.3,
+    1.2
+   ],
+   "pos": [
+    -3.4,
+    0.15,
+    0
+   ],
+   "material": "concreto"
+  },
+  {
+   "nome": "sapata_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.2,
+    0.3,
+    1.2
+   ],
+   "pos": [
+    3.4,
+    0.15,
+    0
+   ],
+   "material": "concreto"
+  },
+  {
+   "nome": "pilar_3",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.85,
+    4.6,
+    0.85
+   ],
+   "raio": 0.08,
+   "pos": [
+    -3.4,
+    2.6,
+    0
+   ],
+   "material": "creme"
+  },
+  {
+   "nome": "pilar_4",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.85,
+    4.6,
+    0.85
+   ],
+   "raio": 0.08,
+   "pos": [
+    3.4,
+    2.6,
+    0
+   ],
+   "material": "creme"
+  },
+  {
+   "nome": "faixa_5",
+   "tipo": "caixa",
+   "tamanho": [
+    0.88,
+    0.3,
+    0.88
+   ],
+   "pos": [
+    -3.4,
+    1.4,
+    0
+   ],
+   "material": "laranja"
+  },
+  {
+   "nome": "faixa_6",
+   "tipo": "caixa",
+   "tamanho": [
+    0.88,
+    0.3,
+    0.88
+   ],
+   "pos": [
+    3.4,
+    1.4,
+    0
+   ],
+   "material": "laranja"
+  },
+  {
+   "nome": "viga_7",
+   "tipo": "caixa",
+   "tamanho": [
+    7.7,
+    0.65,
+    0.7
+   ],
+   "pos": [
+    0,
+    5.1,
+    0
+   ],
+   "material": "perigo_laranja"
+  },
+  {
+   "nome": "capa_8",
+   "tipo": "caixa",
+   "tamanho": [
+    7.8,
+    0.12,
+    0.8
+   ],
+   "pos": [
+    0,
+    5.48,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "alerta_9",
+   "tipo": "esfera",
+   "raio": 0.14,
+   "pos": [
+    0,
+    5.65,
+    0
+   ],
+   "material": "alerta",
+   "segmentos": 16
+  },
+  {
+   "nome": "painel_10",
+   "tipo": "caixa",
+   "tamanho": [
+    0.4,
+    0.5,
+    0.1
+   ],
+   "pos": [
+    -2.85,
+    2.2,
+    0.45
+   ],
+   "material": "escuro"
+  }
+ ]
+}

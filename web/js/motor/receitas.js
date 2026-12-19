@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Brush, Evaluator, SUBTRACTION, ADDITION, INTERSECTION } from 'three-bvh-csg';
-import { terreno, montanhas, rocha, espalhar } from './natureza.js';
+import { terreno, montanhas, rocha, espalhar, espalharArvores } from './natureza.js';
 import { materialTexturizado, materialTerreno } from './texturas.js';
 
 const rad = THREE.MathUtils.degToRad;
@@ -12,12 +12,15 @@ const avaliador = new Evaluator();
 avaliador.attributes = ['position', 'normal', 'uv'];
 
 export const TIPOS_FORMA = ['caixa', 'caixa_arredondada', 'cilindro', 'esfera', 'capsula', 'tubo', 'torno', 'cone', 'toro', 'terreno', 'montanhas', 'rocha'];
-export const TIPOS_MODIFICADOR = ['booleana', 'espelho', 'array', 'espalhar'];
+export const TIPOS_MODIFICADOR = ['booleana', 'espelho', 'array', 'espalhar', 'incluir'];
+/** Receitas da biblioteca do projeto, para o passo "incluir" (kits modulares). */
+let BIBLIOTECA = {};
+export function definirBiblioteca(b) { BIBLIOTECA = b || {}; }
 const COM_CORES = new Set(['terreno', 'montanhas', 'rocha']);
 
 /** Material PBR a partir da definição da receita. */
 export function criarMaterial(nome, d = {}) {
-  if (d.textura) { const t = materialTexturizado(nome, d); if (t) return t; }
+  if (d.textura || d.listras) { const t = materialTexturizado(nome, d); if (t) return t; }
   const m = new THREE.MeshPhysicalMaterial({
     name: nome,
     color: new THREE.Color(d.cor || '#808080'),
@@ -132,7 +135,7 @@ function array(passo, partes, grupo) {
  * Constrói o asset. Devolve { grupo, partes, erros, stats }.
  * `ate` limita a execução até o passo N (para ver o estado de um passo intermediário).
  */
-export function construir(receita, { ate = Infinity, ligados } = {}) {
+export function construir(receita, { ate = Infinity, ligados, profundidade = 0 } = {}) {
   const grupo = new THREE.Group();
   grupo.name = receita.id;
   grupo.userData = { asset: receita.id, tipo: receita.tipo, versao: receita.versao };
@@ -147,10 +150,23 @@ export function construir(receita, { ate = Infinity, ligados } = {}) {
       if (p.tipo === 'booleana') booleana(p, partes, materiais);
       else if (p.tipo === 'espelho') espelho(p, partes, grupo);
       else if (p.tipo === 'array') array(p, partes, grupo);
+      else if (p.tipo === 'incluir') {
+        // { ref: "props/barreira", pos, rot, escala } ou { ref, copias: [{ pos, rot, escala }, ...] }
+        const sub = BIBLIOTECA[p.ref];
+        if (!sub) throw new Error(`receita ${p.ref} não está na biblioteca`);
+        if (profundidade > 4) throw new Error('incluir aninhado demais (ciclo?)');
+        const copias = p.copias || [{ pos: p.pos, rot: p.rot, escala: p.escala }];
+        const sg = new THREE.Group(); sg.name = p.nome; sg.userData = { passo: p.nome, tipo: 'incluir', ref: p.ref };
+        copias.forEach((cp, k) => {
+          const { grupo: g2 } = construir(sub, { profundidade: profundidade + 1 });
+          g2.name = `${p.nome}#${k}`; aplicarTransformacao(g2, cp); sg.add(g2);
+        });
+        partes.set(p.nome, sg); grupo.add(sg);
+      }
       else if (p.tipo === 'espalhar') {
         const tdef = receita.passos.find((x) => x.tipo === 'terreno' && (!p.terreno || x.nome === p.terreno));
         const mr = (materiais[p.material] || criarMaterial('rocha', { cor: '#ffffff', rugosidade: 0.9 })).clone(); mr.vertexColors = true;
-        const im = espalhar(p, tdef, mr); im.name = p.nome; im.userData = { passo: p.nome, tipo: 'espalhar', material: p.material };
+        const im = p.forma === 'arvore' ? espalharArvores(p, tdef, criarMaterial('casca', { textura: p.textura_tronco || 'Bark014', repeticao_m: 1.2, cor: '#9a8f86' })) : espalhar(p, tdef, mr); im.name = p.nome; im.userData = { passo: p.nome, tipo: 'espalhar', material: p.material };
         if (p.pos) im.position.set(...p.pos);
         partes.set(p.nome, im); grupo.add(im);
       }

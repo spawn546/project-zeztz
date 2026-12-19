@@ -242,3 +242,113 @@ export function espalhar(p, terrenoDef, materialPadrao) {
   im.castShadow = forma !== 'grama'; im.receiveShadow = true;
   return im;
 }
+
+// ---------------------------------------------------------------- árvores (coníferas)
+let texAgulhas = null;
+/** Textura de um ramo de abeto desenhada em canvas: galho central com camadas de agulhas, fundo transparente. */
+function texturaAgulhas() {
+  if (texAgulhas) return texAgulhas;
+  const W = 256, H = 512, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'); const rnd = aleatorio(99);
+  const verdes = ['#1f2d1c', '#26361f', '#2e4026', '#34482b', '#3d5232', '#22301d'];
+  // ramificações laterais (o ramo se abre em leque da base para a ponta)
+  const ramos = [{ x0: W / 2, y0: H, x1: W / 2, y1: 6, larg: 1 }];
+  for (let i = 0; i < 9; i++) { const y = H * (0.12 + i * 0.09), lado = i % 2 ? 1 : -1, comp = W * (0.22 + 0.2 * (1 - i / 9)); ramos.push({ x0: W / 2, y0: y, x1: W / 2 + lado * comp, y1: y - comp * 0.55, larg: 0.6 }); }
+  g.lineCap = 'round';
+  for (const r of ramos) { g.strokeStyle = '#3a2c20'; g.lineWidth = 3 * r.larg; g.beginPath(); g.moveTo(r.x0, r.y0); g.lineTo(r.x1, r.y1); g.stroke(); }
+  for (let camada = 0; camada < 3; camada++) for (const r of ramos) {
+    const n = Math.round(Math.hypot(r.x1 - r.x0, r.y1 - r.y0) / 2.2);
+    for (let k = 0; k < n; k++) {
+      const t = k / n, x = r.x0 + (r.x1 - r.x0) * t, y = r.y0 + (r.y1 - r.y0) * t;
+      const dirAng = Math.atan2(r.y1 - r.y0, r.x1 - r.x0);
+      for (const lado of [-1, 1]) {
+        const a = dirAng + lado * (0.75 + rnd() * 0.5) - 0.25, comp = (9 + rnd() * 9) * (1 - t * 0.35) * (camada === 2 ? 0.7 : 1);
+        g.strokeStyle = verdes[Math.floor(rnd() * verdes.length)]; g.globalAlpha = 0.85 + rnd() * 0.15; g.lineWidth = 1.6 + rnd();
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * comp, y + Math.sin(a) * comp); g.stroke();
+      }
+    }
+  }
+  // geada leve nas pontas
+  g.globalAlpha = 0.18; g.fillStyle = '#c9d2cf';
+  for (let i = 0; i < 260; i++) { g.beginPath(); g.arc(rnd() * W, rnd() * H * 0.6, 1 + rnd() * 1.5, 0, 7); g.fill(); }
+  g.globalAlpha = 1;
+  texAgulhas = new THREE.CanvasTexture(cv); texAgulhas.colorSpace = THREE.SRGBColorSpace; texAgulhas.anisotropy = 8;
+  return texAgulhas;
+}
+
+/** Geometrias de uma conífera: tronco cônico e copa de cartões de ramo em verticilos. Origem na base. */
+export function arvoreConifera(semente = 1, altura = 12) {
+  const rnd = aleatorio(semente * 7 + 3), H = altura * (0.85 + rnd() * 0.3);
+  const raio = 0.17 + H * 0.016;
+  const tronco = new THREE.CylinderGeometry(raio * 0.12, raio, H, 10, 8); tronco.translate(0, H / 2, 0);
+  { const ps = tronco.attributes.position; for (let i = 0; i < ps.count; i++) { const y = ps.getY(i); ps.setX(i, ps.getX(i) + Math.sin(y * 0.7 + semente) * 0.05); } tronco.computeVertexNormals(); }
+  const cartoes = [];
+  const base = new THREE.PlaneGeometry(1, 1); base.translate(0, 0.5, 0); // cartão: base do ramo na origem, ponta em +Y
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3(), t = new THREE.Vector3();
+  const verticilos = Math.round(H * 1.25);
+  for (let v = 0; v < verticilos; v++) {
+    const u = v / verticilos, y = H * (0.14 + 0.84 * u);
+    const L = Math.max(0.35, (H * 0.3) * Math.pow(1 - u, 0.85) * (0.85 + rnd() * 0.3) + 0.25);
+    const n = 5 + Math.floor(rnd() * 3), gir = rnd() * Math.PI * 2;
+    for (let k = 0; k < n; k++) {
+      const yaw = gir + (k / n) * Math.PI * 2 + (rnd() - 0.5) * 0.4;
+      const queda = 0.25 + u * 0.15 + (1 - u) * 0.35 + rnd() * 0.15; // ramos de baixo caem mais
+      for (const rolo of [0, Math.PI / 2]) {
+        // aponta para fora (horizontal), cai pelo peso e gira o cartão no próprio eixo (cartões cruzados)
+        e.set(0, yaw, 0, 'YXZ'); q.setFromEuler(e);
+        const qh = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2 + queda);
+        const qr = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rolo);
+        q.multiply(qh).multiply(qr);
+        s.set(L * 0.62, L, 1); t.set(0, y, 0);
+        const g = base.clone(); g.applyMatrix4(m4.compose(t, q, s)); cartoes.push(g);
+      }
+    }
+  }
+  // ponta (guia) vertical
+  for (const rolo of [0, Math.PI / 2]) { const g = base.clone(); g.applyMatrix4(m4.compose(new THREE.Vector3(0, H * 0.93, 0), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rolo), new THREE.Vector3(0.5, H * 0.12, 1))); cartoes.push(g); }
+  const copa = mergeGeometries(cartoes);
+  // normais "esféricas" a partir do eixo: luz suave e volumétrica em vez de cartão chapado
+  const ps = copa.attributes.position, nn = copa.attributes.normal;
+  for (let i = 0; i < ps.count; i++) { const x = ps.getX(i), y = ps.getY(i), z = ps.getZ(i); const v = new THREE.Vector3(x, (y - H * 0.55) * 0.35, z).normalize(); nn.setXYZ(i, v.x, v.y + 0.3, v.z); }
+  return { tronco, copa, altura: H };
+}
+
+let matCopa = null;
+export function materialCopa() {
+  return (matCopa ||= new THREE.MeshStandardMaterial({ name: 'agulhas', map: texturaAgulhas(), alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.88, metalness: 0 }));
+}
+
+/** Espalha coníferas: devolve um Group com InstancedMesh de tronco e copa por variante. */
+export function espalharArvores(p, terrenoDef, materialTronco) {
+  const rnd = aleatorio(p.semente ?? 41);
+  const variantes = Array.from({ length: p.variantes ?? 3 }, (_, i) => arvoreConifera((p.semente ?? 41) + i * 13, p.altura ?? 12));
+  const lugares = [];
+  let tent = 0; const n = p.quantidade ?? 60;
+  while (lugares.length < n && tent < n * 40) {
+    tent++;
+    let x, z;
+    if (p.area?.raio) { const a = rnd() * Math.PI * 2, r = (p.area.raio_min ?? 0) + Math.sqrt(rnd()) * (p.area.raio - (p.area.raio_min ?? 0)); x = (p.area.centro?.[0] ?? 0) + Math.cos(a) * r; z = (p.area.centro?.[1] ?? 0) + Math.sin(a) * r; }
+    else { const [w, d] = p.area?.tamanho || [100, 100]; x = (p.area?.centro?.[0] ?? 0) + (rnd() - 0.5) * w; z = (p.area?.centro?.[1] ?? 0) + (rnd() - 0.5) * d; }
+    if ((p.excluir || []).some((zn) => distZona(zn, x, z) < 0)) continue;
+    // aglomera em bosques: só aceita onde o ruído de bosque é alto
+    const b = fbm(x * 0.025 + 7, 3.3, z * 0.025 - 2, 3) * 0.5 + 0.5; if (rnd() > suave(0.42, 0.62, b)) continue;
+    if (lugares.some((l) => Math.hypot(l[0] - x, l[1] - z) < 2.2)) continue;
+    lugares.push([x, z]);
+  }
+  const grupo = new THREE.Group(); grupo.name = p.nome; grupo.userData = { passo: p.nome, tipo: 'espalhar', fundo: true };
+  const porVar = variantes.map(() => []);
+  for (const l of lugares) porVar[Math.floor(rnd() * variantes.length)].push(l);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), t = new THREE.Vector3();
+  variantes.forEach((v, i) => {
+    const L = porVar[i]; if (!L.length) return;
+    const tr = new THREE.InstancedMesh(v.tronco, materialTronco, L.length), cp = new THREE.InstancedMesh(v.copa, materialCopa(), L.length);
+    L.forEach(([x, z], k) => {
+      const y = terrenoDef ? alturaTerreno(terrenoDef, x, z) : 0;
+      const esc = (p.escala?.[0] ?? 0.7) + ((p.escala?.[1] ?? 1.25) - (p.escala?.[0] ?? 0.7)) * rnd();
+      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() * Math.PI * 2); s.set(esc, esc * (0.9 + rnd() * 0.2), esc); t.set(x, y - 0.15, z);
+      m4.compose(t, q, s); tr.setMatrixAt(k, m4); cp.setMatrixAt(k, m4);
+    });
+    for (const im of [tr, cp]) { im.castShadow = true; im.receiveShadow = true; im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere?.(); grupo.add(im); }
+  });
+  return grupo;
+}

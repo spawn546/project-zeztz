@@ -1,0 +1,133 @@
+{
+ "id": "barreira_baixa",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Barreira jersey de concreto (2 m) com faixa de perigo",
+ "som": {
+  "corpo": "objeto",
+  "material": "concreto"
+ },
+ "materiais": {
+  "concreto": {
+   "textura": "Concrete034",
+   "repeticao_m": 2,
+   "cor": "#cfcabe",
+   "rugosidade": 1
+  },
+  "perigo": {
+   "listras": {
+    "cores": [
+     "#e0a21e",
+     "#191919"
+    ],
+    "largura_m": 0.13,
+    "angulo": 45
+   },
+   "textura": "Concrete034",
+   "repeticao_m": 1.5,
+   "rugosidade": 0.9
+  },
+  "ferrugem": {
+   "textura": "Rust004",
+   "repeticao_m": 1.5,
+   "cor": "#9a8070",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "base_1",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    2,
+    0.224,
+    0.62
+   ],
+   "raio": 0.04,
+   "pos": [
+    0,
+    0.112,
+    0
+   ],
+   "material": "concreto"
+  },
+  {
+   "nome": "corpo_2",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    2,
+    0.364,
+    0.36
+   ],
+   "raio": 0.04,
+   "pos": [
+    0,
+    0.392,
+    0
+   ],
+   "material": "concreto"
+  },
+  {
+   "nome": "topo_3",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    2,
+    0.084,
+    0.24
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    0.602,
+    0
+   ],
+   "material": "concreto"
+  },
+  {
+   "nome": "faixa_4",
+   "tipo": "caixa",
+   "tamanho": [
+    1.92,
+    0.14,
+    0.372
+   ],
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "material": "perigo"
+  },
+  {
+   "nome": "gancho_5",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.16,
+    0.2
+   ],
+   "pos": [
+    1.02,
+    0.35,
+    0
+   ],
+   "material": "ferrugem"
+  },
+  {
+   "nome": "gancho_6",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.16,
+    0.2
+   ],
+   "pos": [
+    -1.02,
+    0.35,
+    0
+   ],
+   "material": "ferrugem"
+  }
+ ]
+}

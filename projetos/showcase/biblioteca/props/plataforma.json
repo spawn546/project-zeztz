@@ -1,0 +1,530 @@
+{
+ "id": "plataforma",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Plataforma metálica de chapa xadrez com escada e guarda-corpo",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {
+  "chapa": {
+   "textura": "DiamondPlate008A",
+   "repeticao_m": 1,
+   "cor": "#8d9094",
+   "rugosidade": 1
+  },
+  "escuro": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#45484d",
+   "rugosidade": 1
+  },
+  "laranja": {
+   "textura": "Metal016",
+   "repeticao_m": 2,
+   "cor": "#d96a2b",
+   "metalico": 0.15,
+   "rugosidade": 1
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#7a7d82",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "piso_1",
+   "tipo": "caixa",
+   "tamanho": [
+    6,
+    0.12,
+    5
+   ],
+   "pos": [
+    0,
+    1.5,
+    0
+   ],
+   "material": "chapa"
+  },
+  {
+   "nome": "quadro_2",
+   "tipo": "caixa",
+   "tamanho": [
+    6.1,
+    0.22,
+    0.12
+   ],
+   "pos": [
+    0,
+    1.38,
+    2.5
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "quadro_3",
+   "tipo": "caixa",
+   "tamanho": [
+    6.1,
+    0.22,
+    0.12
+   ],
+   "pos": [
+    0,
+    1.38,
+    -2.5
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "quadro_4",
+   "tipo": "caixa",
+   "tamanho": [
+    0.12,
+    0.22,
+    5
+   ],
+   "pos": [
+    3,
+    1.38,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "quadro_5",
+   "tipo": "caixa",
+   "tamanho": [
+    0.12,
+    0.22,
+    5
+   ],
+   "pos": [
+    -3,
+    1.38,
+    0
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "perna_6",
+   "tipo": "caixa",
+   "tamanho": [
+    0.14,
+    1.5,
+    0.14
+   ],
+   "pos": [
+    -2.9,
+    0.75,
+    -2.4
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "perna_7",
+   "tipo": "caixa",
+   "tamanho": [
+    0.14,
+    1.5,
+    0.14
+   ],
+   "pos": [
+    -2.9,
+    0.75,
+    2.4
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "perna_8",
+   "tipo": "caixa",
+   "tamanho": [
+    0.14,
+    1.5,
+    0.14
+   ],
+   "pos": [
+    0,
+    0.75,
+    -2.4
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "perna_9",
+   "tipo": "caixa",
+   "tamanho": [
+    0.14,
+    1.5,
+    0.14
+   ],
+   "pos": [
+    0,
+    0.75,
+    2.4
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "perna_10",
+   "tipo": "caixa",
+   "tamanho": [
+    0.14,
+    1.5,
+    0.14
+   ],
+   "pos": [
+    2.9,
+    0.75,
+    -2.4
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "perna_11",
+   "tipo": "caixa",
+   "tamanho": [
+    0.14,
+    1.5,
+    0.14
+   ],
+   "pos": [
+    2.9,
+    0.75,
+    2.4
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "corrimao_12",
+   "tipo": "caixa",
+   "tamanho": [
+    6,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    0,
+    2.55,
+    -2.45
+   ],
+   "material": "laranja"
+  },
+  {
+   "nome": "corrimao_13",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.06,
+    5
+   ],
+   "pos": [
+    2.95,
+    2.55,
+    0
+   ],
+   "material": "laranja"
+  },
+  {
+   "nome": "corrimao_14",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    0.06,
+    5
+   ],
+   "pos": [
+    -2.95,
+    2.55,
+    0
+   ],
+   "material": "laranja"
+  },
+  {
+   "nome": "corrimao_15",
+   "tipo": "caixa",
+   "tamanho": [
+    2.1,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    -1.9,
+    2.55,
+    2.45
+   ],
+   "material": "laranja"
+  },
+  {
+   "nome": "corrimao_16",
+   "tipo": "caixa",
+   "tamanho": [
+    2.1,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    1.9,
+    2.55,
+    2.45
+   ],
+   "material": "laranja"
+  },
+  {
+   "nome": "poste_17",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    -2.95,
+    2.05,
+    -2.45
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_18",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    0,
+    2.05,
+    -2.45
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_19",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    2.95,
+    2.05,
+    -2.45
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_20",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    -2.95,
+    2.05,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_21",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    2.95,
+    2.05,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_22",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    -2.95,
+    2.05,
+    2.45
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_23",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    2.95,
+    2.05,
+    2.45
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_24",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    -0.85,
+    2.05,
+    2.45
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "poste_25",
+   "tipo": "caixa",
+   "tamanho": [
+    0.06,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    0.85,
+    2.05,
+    2.45
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "degrau_26",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.06,
+    0.34
+   ],
+   "pos": [
+    0,
+    1.25,
+    2.72
+   ],
+   "material": "chapa"
+  },
+  {
+   "nome": "degrau_27",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.06,
+    0.34
+   ],
+   "pos": [
+    0,
+    1,
+    3.04
+   ],
+   "material": "chapa"
+  },
+  {
+   "nome": "degrau_28",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.06,
+    0.34
+   ],
+   "pos": [
+    0,
+    0.75,
+    3.36
+   ],
+   "material": "chapa"
+  },
+  {
+   "nome": "degrau_29",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.06,
+    0.34
+   ],
+   "pos": [
+    0,
+    0.5,
+    3.68
+   ],
+   "material": "chapa"
+  },
+  {
+   "nome": "degrau_30",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    0.06,
+    0.34
+   ],
+   "pos": [
+    0,
+    0.25,
+    4
+   ],
+   "material": "chapa"
+  },
+  {
+   "nome": "banzo_31",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.22,
+    2.421
+   ],
+   "pos": [
+    -0.84,
+    0.75,
+    3.35
+   ],
+   "material": "escuro",
+   "rot": [
+    38.29298369899246,
+    0,
+    0
+   ]
+  },
+  {
+   "nome": "banzo_32",
+   "tipo": "caixa",
+   "tamanho": [
+    0.08,
+    0.22,
+    2.421
+   ],
+   "pos": [
+    0.84,
+    0.75,
+    3.35
+   ],
+   "material": "escuro",
+   "rot": [
+    38.29298369899246,
+    0,
+    0
+   ]
+  }
+ ]
+}

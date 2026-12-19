@@ -21,3 +21,8 @@ Todas CC0 1.0 (domínio público), de ambientCG.com. Crédito não obrigatório,
 | Plastic010 | plástico branco liso | https://ambientcg.com/view?id=Plastic010 |
 | Fabric048 | tecido técnico de colete | https://ambientcg.com/view?id=Fabric048 |
 | Rubber004 | borracha preta | https://ambientcg.com/view?id=Rubber004 |
+| Bark014 | casca de abeto | https://ambientcg.com/view?id=Bark014 |
+| Snow010A | neve limpa | https://ambientcg.com/view?id=Snow010A |
+| Fence007A | grade metálica vazada (passarela) | https://ambientcg.com/view?id=Fence007A |
+| Gravel041 | cascalho e pedrinhas | https://ambientcg.com/view?id=Gravel041 |
+| Ground110 | terra seca com cascalho | https://ambientcg.com/view?id=Ground110 |

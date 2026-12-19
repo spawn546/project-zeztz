@@ -1,0 +1,228 @@
+{
+ "id": "container_ferrugem",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Contêiner de 20 pés",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {
+  "container_ferrugem": {
+   "textura": "Rust004",
+   "repeticao_m": 2.4,
+   "cor": "#a07a62",
+   "rugosidade": 1
+  },
+  "escuro": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#45484d",
+   "rugosidade": 1
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#7a7d82",
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "corpo_1",
+   "tipo": "caixa",
+   "tamanho": [
+    5.96,
+    2.49,
+    2.34
+   ],
+   "pos": [
+    0,
+    1.295,
+    0
+   ],
+   "material": "container_ferrugem"
+  },
+  {
+   "nome": "coluna_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.16,
+    2.59,
+    0.16
+   ],
+   "pos": [
+    -2.95,
+    1.295,
+    -1.14
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "coluna_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.16,
+    2.59,
+    0.16
+   ],
+   "pos": [
+    -2.95,
+    1.295,
+    1.14
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "coluna_4",
+   "tipo": "caixa",
+   "tamanho": [
+    0.16,
+    2.59,
+    0.16
+   ],
+   "pos": [
+    2.95,
+    1.295,
+    -1.14
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "coluna_5",
+   "tipo": "caixa",
+   "tamanho": [
+    0.16,
+    2.59,
+    0.16
+   ],
+   "pos": [
+    2.95,
+    1.295,
+    1.14
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "viga_6",
+   "tipo": "caixa",
+   "tamanho": [
+    6.06,
+    0.16,
+    0.16
+   ],
+   "pos": [
+    0,
+    0.08,
+    -1.14
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "viga_7",
+   "tipo": "caixa",
+   "tamanho": [
+    6.06,
+    0.16,
+    0.16
+   ],
+   "pos": [
+    0,
+    0.08,
+    1.14
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "viga_8",
+   "tipo": "caixa",
+   "tamanho": [
+    6.06,
+    0.16,
+    0.16
+   ],
+   "pos": [
+    0,
+    2.51,
+    -1.14
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "viga_9",
+   "tipo": "caixa",
+   "tamanho": [
+    6.06,
+    0.16,
+    0.16
+   ],
+   "pos": [
+    0,
+    2.51,
+    1.14
+   ],
+   "material": "escuro"
+  },
+  {
+   "nome": "tranca_10",
+   "tipo": "caixa",
+   "tamanho": [
+    0.04,
+    2.29,
+    0.04
+   ],
+   "pos": [
+    3.05,
+    1.295,
+    -0.45
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "tranca_11",
+   "tipo": "caixa",
+   "tamanho": [
+    0.04,
+    2.29,
+    0.04
+   ],
+   "pos": [
+    3.05,
+    1.295,
+    -0.15
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "tranca_12",
+   "tipo": "caixa",
+   "tamanho": [
+    0.04,
+    2.29,
+    0.04
+   ],
+   "pos": [
+    3.05,
+    1.295,
+    0.15
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "tranca_13",
+   "tipo": "caixa",
+   "tamanho": [
+    0.04,
+    2.29,
+    0.04
+   ],
+   "pos": [
+    3.05,
+    1.295,
+    0.45
+   ],
+   "material": "metal"
+  }
+ ]
+}

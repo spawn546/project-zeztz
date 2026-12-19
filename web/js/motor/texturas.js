@@ -11,7 +11,7 @@
 import * as THREE from 'three';
 import {
   Fn, texture, positionGeometry, normalGeometry, normalLocal, positionWorld, normalWorld, abs, pow, vec2, vec3, vec4, float,
-  mix, normalize, transformNormalToView, materialColor, materialRoughness, materialMetalness, attribute, mx_noise_float, clamp,
+  mix, normalize, transformNormalToView, dot, step, fract, materialColor, materialRoughness, materialMetalness, attribute, mx_noise_float, clamp,
 } from 'three/tsl';
 
 export let catalogoTexturas = {};
@@ -56,7 +56,7 @@ const variacao = (p) => mx_noise_float(p.mul(0.045)).mul(0.5).add(0.5).mul(0.3).
 
 /** Cria um MeshPhysicalNodeMaterial texturizado ou null se a textura não estiver no catálogo. */
 export function materialTexturizado(nome, d) {
-  const c = catalogoTexturas[d.textura];
+  const c = catalogoTexturas[d.textura] || (d.listras ? { mapas: {} } : null);
   if (!c) return null;
   const m = new THREE.MeshPhysicalNodeMaterial({
     name: nome, color: new THREE.Color(d.cor || '#ffffff'),
@@ -65,13 +65,24 @@ export function materialTexturizado(nome, d) {
   });
   const esc = 1 / (d.repeticao_m ?? c.tamanho_m?.[0] ?? 2);
   const p = positionGeometry.mul(esc), w = pesosTri(normalGeometry);
-  m.colorNode = tri(tex(c.mapas.cor, true), p, w).rgb.mul(materialColor).mul(variacao(positionGeometry));
+  const base = c.mapas.cor ? tri(tex(c.mapas.cor, true), p, w).rgb : vec3(1);
+  if (d.listras) {
+    // faixas de perigo em metros, no espaço local da peça: { cores: [a, b], largura_m, angulo (graus no plano XY) }
+    const L = d.listras, ca = new THREE.Color(L.cores?.[0] || '#e07a1f'), cb = new THREE.Color(L.cores?.[1] || '#1b1b1b');
+    const ang = THREE.MathUtils.degToRad(L.angulo ?? 45);
+    const u = positionGeometry.x.mul(Math.cos(ang)).add(positionGeometry.y.mul(Math.sin(ang))).add(positionGeometry.z.mul(Math.cos(ang) * 0.0001));
+    const faixa = step(0.5, fract(u.div(L.largura_m ?? 0.15).mul(0.5)));
+    // sujeira: luminância da textura (se houver) escurece a pintura nas marcas
+    const sujeira = c.mapas.cor ? mix(float(1), dot(base, vec3(0.299, 0.587, 0.114)).mul(1.9), 0.55) : float(1);
+    m.colorNode = mix(vec3(ca.r, ca.g, ca.b), vec3(cb.r, cb.g, cb.b), faixa).mul(sujeira);
+  } else m.colorNode = base.mul(materialColor).mul(variacao(positionGeometry));
+  if (c.mapas.opacidade) { m.opacityNode = tri(tex(c.mapas.opacidade), p, w).r; m.alphaTest = 0.5; m.side = THREE.DoubleSide; }
   if (c.mapas.rugosidade) m.roughnessNode = tri(tex(c.mapas.rugosidade), p, w).r.mul(materialRoughness);
   if (c.mapas.metalico) m.metalnessNode = tri(tex(c.mapas.metalico), p, w).r.mul(materialMetalness);
   if (c.mapas.ao) m.aoNode = mix(float(1), tri(tex(c.mapas.ao), p, w).r, 0.8);
   if (c.mapas.normal) m.normalNode = transformNormalToView(triNormal(tex(c.mapas.normal), p, normalLocal, w, float(d.relevo ?? 1)));
   if (d.emissivo) { m.emissive = new THREE.Color(d.emissivo); m.emissiveIntensity = d.intensidade_emissiva ?? 1; }
-  m.userData.def = d; m.userData.textura = d.textura; m.userData.mapaCor = tex(c.mapas.cor, true);
+  m.userData.def = d; m.userData.textura = d.textura || 'listras'; if (c.mapas.cor) m.userData.mapaCor = tex(c.mapas.cor, true); if (d.listras) m.userData.corPath = d.listras.cores?.[0] || '#e07a1f';
   return m;
 }
 

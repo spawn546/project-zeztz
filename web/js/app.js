@@ -25,6 +25,7 @@ import { analisarSons, sugerirSons } from './motor/sons.js';
 import Render from './ui/area-render.js';
 import { criarVoo } from './ui/voo.js';
 import { carregarCatalogoTexturas } from './motor/texturas.js';
+import { definirBiblioteca } from './motor/receitas.js';
 
 const AREAS = [Animacao, Modelagem, Rig, Luz, Biblioteca, Revisao, Render];
 const $ = (s) => document.querySelector(s);
@@ -56,6 +57,7 @@ async function carregarProjeto() {
     else if (ref.startsWith('luzes/')) estado.luzes[ref] = j;
     else estado.assets[ref] = j;
   }));
+  definirBiblioteca(estado.assets);
   estado.shots = estado.arquivos.filter((a) => /^episodios\/[^/]+\/[^/]+\.json$/.test(a)).sort();
   if (!estado.shotCaminho || !estado.shots.includes(estado.shotCaminho)) estado.shotCaminho = localStorage.getItem('estudio.shot') || estado.shots[0];
   if (!estado.shots.includes(estado.shotCaminho)) estado.shotCaminho = estado.shots[0];
