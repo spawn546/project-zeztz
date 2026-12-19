@@ -303,5 +303,6 @@
     ],
     "vinheta": 0.45,
     "grao": 0.05
-  }
+  },
+  "montagem": false
 }

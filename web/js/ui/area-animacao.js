@@ -132,10 +132,11 @@ export default {
   montar(ctx) {
     const esq = document.getElementById('lateral-esq'), dir = document.getElementById('lateral-dir'), baixo = document.getElementById('painel-baixo');
     const arvore = h('div'), ovs = h('div'), props = h('div');
-    limpar(esq, h('section.sec', h('div.cab', h('h2', 'Outliner'), h('span.etiqueta', { style: { color: 'var(--fraco)' } }, ctx.estado.shot?.id))), arvore, ovs);
+    const etiquetaShot = h('span.etiqueta', { style: { color: 'var(--fraco)' } }, ctx.estado.shot?.id);
+    limpar(esq, h('section.sec', h('div.cab', h('h2', 'Outliner'), etiquetaShot)), arvore, ovs);
     limpar(dir, props);
     const tl = criarTimeline(ctx, baixo);
-    const tudo = () => { outliner(ctx, arvore); listaOverrides(ctx, ovs); propriedades(ctx, props); };
+    const tudo = () => { etiquetaShot.textContent = ctx.estado.shot?.id || ''; outliner(ctx, arvore); listaOverrides(ctx, ovs); propriedades(ctx, props); };
     const offs = [
       ctx.ouvir('selecao', () => { outliner(ctx, arvore); propriedades(ctx, props); }),
       ctx.ouvir('cena', tudo), ctx.ouvir('overrides', () => listaOverrides(ctx, ovs)),

@@ -103,7 +103,14 @@ export class Cena {
   }
 
   async iniciar() {
-    const r = new THREE.WebGPURenderer({ canvas: this.canvas, antialias: true, alpha: false, trackTimestamp: true });
+    // pede à placa os limites de buffer que ela tem de verdade (o padrão do WebGPU é 128 MB por binding;
+    // a cena com vegetação passa disso no path tracer)
+    const requiredLimits = {};
+    try {
+      const ad = await navigator.gpu?.requestAdapter({ powerPreference: 'high-performance' });
+      if (ad) for (const k of ['maxStorageBufferBindingSize', 'maxBufferSize']) requiredLimits[k] = ad.limits[k];
+    } catch { /* sem adaptador: segue com o padrão */ }
+    const r = new THREE.WebGPURenderer({ canvas: this.canvas, antialias: true, alpha: false, trackTimestamp: true, powerPreference: 'high-performance', requiredLimits });
     await r.init();
     r.toneMapping = THREE.AgXToneMapping;
     r.toneMappingExposure = 1;
@@ -266,8 +273,14 @@ export class Cena {
     if (previa?.esqueleto) this.ajudantes.remove(previa.esqueleto);
     if (previa?.juntas) this.ajudantes.remove(previa.juntas);
     for (const inst of this.instancias.values()) { this.cena.remove(inst.raiz); if (inst.esqueleto) this.ajudantes.remove(inst.esqueleto); if (inst.juntas) this.ajudantes.remove(inst.juntas); }
-    for (const l of this.luzes.values()) { this.cena.remove(l.luz); if (l.luz.target) this.cena.remove(l.luz.target); this.ajudantes.remove(l.gizmo); if (l.cone) this.cena.remove(l.cone.cone); }
-    this.instancias.clear(); this.luzes.clear(); this.cena.fog = null;
+    // luzes não saem da cena: voltam para a reserva apagadas (mudar o conjunto de luzes recompila
+    // todos os materiais; trocar de shot só muda intensidade, cor e posição)
+    this.reservaCones ||= new Map();
+    for (const l of this.luzes.values()) {
+      this.devolverLuz(l); this.ajudantes.remove(l.gizmo);
+      if (l.cone) { this.cena.remove(l.cone.cone); if (!this.reservaCones.has(l.cone.chave)) this.reservaCones.set(l.cone.chave, []); this.reservaCones.get(l.cone.chave).push(l.cone); }
+    }
+    this.instancias.clear(); this.luzes.clear();
     this.transform.detach();
   }
 
@@ -438,10 +451,17 @@ export class Cena {
   montarLuzes(rig, overrides, extras = []) {
     this.rigLuz = rig || { luzes: [] };
     const amb = rig?.ambiente || { ceu: '#808080', horizonte: '#404040', chao: '#202020', intensidade: 0.5 };
-    this.cena.environment = ceuGradiente(amb);
-    this.cena.background = new THREE.Color(amb.horizonte).multiplyScalar(0.6);
+    // céu de ambiente e névoa são os mesmos objetos o episódio inteiro, só com valores novos:
+    // trocar o objeto (ou ligar/desligar a névoa) recompila todos os materiais
+    const ceu = ceuGradiente(amb);
+    if (this.cena.environment?.userData?.ceuEstavel) { this.cena.environment.image.data.set(ceu.image.data); this.cena.environment.needsUpdate = true; }
+    else { ceu.userData.ceuEstavel = true; this.cena.environment = ceu; }
+    if (this.cena.background?.isColor) this.cena.background.set(amb.horizonte).multiplyScalar(0.6);
+    else this.cena.background = new THREE.Color(amb.horizonte).multiplyScalar(0.6);
     const nev = this.shot?.ambiente?.nevoa;
-    this.cena.fog = nev && nev.densidade > 0 ? new THREE.FogExp2(new THREE.Color(nev.cor || amb.horizonte), nev.densidade) : null;
+    this.cena.fog ||= new THREE.FogExp2(0x000000, 0);
+    this.cena.fog.color.set(nev?.cor || amb.horizonte);
+    this.cena.fog.density = nev && nev.densidade > 0 ? nev.densidade : 0;
     const ov = (nome) => Object.fromEntries(overrides.filter((o) => o.alvo === `luz:${nome}`).map((o) => [o.campo, o.valor]));
     const todas = [...(rig?.luzes || []).map((d) => ({ d, extra: false })), ...extras.map((d) => ({ d, extra: true }))];
     for (const { d: d0, extra } of todas) {
@@ -451,25 +471,80 @@ export class Cena {
     }
   }
 
-  criarLuz(d, base = d, extra = false) {
+  /** Vaga de luz: tipo + se projeta sombra. Luzes de vagas iguais são intercambiáveis sem recompilar. */
+  static vagaLuz(d) { return `${['spot', 'area', 'direcional'].includes(d.tipo) ? d.tipo : 'ponto'}${d.sombra ? '+sombra' : ''}`; }
+
+  /** Cria uma luz da vaga, já na cena, apagada. */
+  novaLuzDaVaga(vaga) {
+    const [tipo, sombra] = [vaga.replace('+sombra', ''), vaga.endsWith('+sombra')];
     let l;
-    if (d.tipo === 'spot') {
-      l = new THREE.SpotLight(d.cor, d.intensidade, d.alcance || 0, rad(d.angulo || 30), d.suavidade ?? 0.4, 2);
-      l.radius = d.raio ?? 0.1;
-      this.cena.add(l.target);
-    } else if (d.tipo === 'area') {
-      l = new THREE.RectAreaLight(d.cor, d.intensidade, d.largura || 1, d.altura || 1);
-    } else if (d.tipo === 'direcional') {
-      l = new THREE.DirectionalLight(d.cor, d.intensidade); this.cena.add(l.target);
-    } else {
-      l = new THREE.PointLight(d.cor, d.intensidade, d.alcance || 0, 2);
+    if (tipo === 'spot') { l = new THREE.SpotLight(0xffffff, 0, 0, rad(30), 0.4, 2); this.cena.add(l.target); }
+    else if (tipo === 'area') l = new THREE.RectAreaLight(0xffffff, 0, 1, 1);
+    else if (tipo === 'direcional') { l = new THREE.DirectionalLight(0xffffff, 0); this.cena.add(l.target); }
+    else l = new THREE.PointLight(0xffffff, 0, 0, 2);
+    if (sombra && l.shadow) { l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -0.0004; l.shadow.normalBias = 0.02; l.shadow.autoUpdate = false; }
+    l.userData.vaga = vaga;
+    this.cena.add(l);
+    return l;
+  }
+
+  /** Apaga a luz e guarda na reserva (sombra para de ser desenhada). */
+  devolverLuz(reg) {
+    const l = reg.luz;
+    l.intensity = 0; l.name = '';
+    if (l.shadow) l.shadow.autoUpdate = false;
+    this.reservaLuzes ||= new Map();
+    const v = l.userData.vaga || Cena.vagaLuz(reg.def);
+    if (!this.reservaLuzes.has(v)) this.reservaLuzes.set(v, []);
+    this.reservaLuzes.get(v).push(l);
+  }
+
+  /**
+   * Reserva de luzes do episódio: o máximo de cada vaga entre todos os shots, criado de uma vez.
+   * Assim o primeiro shot já compila com o conjunto final e nenhuma troca de shot recompila.
+   */
+  reservarLuzes(shots, rigs) {
+    const max = new Map();
+    for (const s of shots) {
+      const c = new Map();
+      for (const d of [...(rigs[s.luz?.rig]?.luzes || []), ...(s.luzes_extras || [])]) { const v = Cena.vagaLuz(d); c.set(v, (c.get(v) || 0) + 1); }
+      for (const [v, n] of c) max.set(v, Math.max(max.get(v) || 0, n));
     }
+    this.reservaLuzes ||= new Map();
+    const emUso = new Map();
+    for (const r of this.luzes.values()) { const v = r.luz.userData.vaga; emUso.set(v, (emUso.get(v) || 0) + 1); }
+    for (const [v, n] of max) {
+      const lista = this.reservaLuzes.get(v) || [];
+      for (let i = lista.length + (emUso.get(v) || 0); i < n; i++) lista.push(this.novaLuzDaVaga(v));
+      this.reservaLuzes.set(v, lista);
+    }
+  }
+
+  criarLuz(d, base = d, extra = false) {
+    const vaga = Cena.vagaLuz(d);
+    const l = this.reservaLuzes?.get(vaga)?.pop() || this.novaLuzDaVaga(vaga);
+    l.color.set(d.cor);
+    if (l.isSpotLight) { l.distance = d.alcance || 0; l.angle = rad(d.angulo || 30); l.penumbra = d.suavidade ?? 0.4; l.radius = d.raio ?? 0.1; }
+    else if (l.isRectAreaLight) { l.width = d.largura || 1; l.height = d.altura || 1; }
+    else if (l.isPointLight) l.distance = d.alcance || 0;
     l.name = d.nome;
     l.position.fromArray(d.pos);
-    if (d.sombra && l.shadow) { l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -0.0004; l.shadow.normalBias = 0.02; }
-    l.visible = d.ligada !== false;
-    // gizmo: losango + seta que mostra para onde a luz aponta (girar o gizmo gira a luz)
-    const gizmo = new THREE.Group();
+    if (l.shadow && l.castShadow) l.shadow.autoUpdate = true;
+    // desligada = intensidade 0 (esconder a luz muda o conjunto e recompila tudo)
+    l.visible = true;
+    l.intensity = d.ligada === false ? 0 : d.intensidade;
+    // gizmo: losango + seta que mostra para onde a luz aponta (girar o gizmo gira a luz).
+    // Fica com a luz da reserva: material novo a cada troca de shot seria compilado de novo.
+    let gizmo = l.userData.gizmo;
+    const formaGizmo = `${d.tipo}|${d.largura || 1}|${d.altura || 1}`;
+    if (gizmo && gizmo.userData.forma === formaGizmo) {
+      gizmo.rotation.set(0, 0, 0);
+      gizmo.traverse((o) => o.material?.color?.set(d.cor));
+    } else gizmo = null;
+    if (!gizmo) {
+    gizmo = new THREE.Group();
+    gizmo.userData.forma = formaGizmo;
+    l.userData.gizmo = gizmo;
     gizmo.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.12), new THREE.MeshBasicMaterial({ color: new THREE.Color(d.cor), wireframe: true })));
     if (d.tipo !== 'ponto') {
       const seta = new THREE.Group();
@@ -483,13 +558,21 @@ export class Cena {
         gizmo.add(quadro);
       }
     }
+    }
     gizmo.traverse((o) => { o.userData.luz = d.nome; });
     gizmo.position.copy(l.position);
     gizmo.name = `gizmo:${d.nome}`;
     this.ajudantes.add(gizmo);
-    this.cena.add(l);
+    if (l.parent !== this.cena) this.cena.add(l); // re-adicionar dispara removed/added e o three refaz as luzes
     const reg = { luz: l, gizmo, def: d, base, extra };
-    if (l.isSpotLight && d.volume) { reg.cone = criarCone(l, d); this.cena.add(reg.cone.cone); }
+    if (l.isSpotLight && d.volume) {
+      // cones reaproveitados por forma (alcance e ângulo entram no shader); cor e força são uniforms
+      const chave = `${d.alcance_volume || Math.min(d.alcance || 18, 22)}|${d.angulo || 30}`;
+      reg.cone = this.reservaCones?.get(chave)?.pop() || Object.assign(criarCone(l, d), { chave });
+      reg.cone.forca.value = d.volume ?? 0.35; reg.cone.cor.value.set(d.cor || '#ffffff');
+      reg.cone.cone.name = `cone:${d.nome}`;
+      this.cena.add(reg.cone.cone);
+    }
     this.luzes.set(d.nome, reg);
     this.mirarLuz(reg, d.alvo);
     return reg;
@@ -527,15 +610,18 @@ export class Cena {
     const L = l.luz;
     if (campo === 'pos') { L.position.fromArray(valor); l.gizmo.position.fromArray(valor); this.mirarLuz(l, l.def.alvo); }
     else if (campo === 'alvo') this.mirarLuz(l, valor);
-    else if (campo === 'intensidade') L.intensity = valor;
+    else if (campo === 'intensidade') L.intensity = l.def.ligada === false ? 0 : valor;
     else if (campo === 'cor') { L.color.set(valor); l.gizmo.traverse((o) => o.material?.color?.set(valor)); }
     else if (campo === 'angulo' && L.isSpotLight) L.angle = rad(valor);
     else if (campo === 'suavidade' && L.isSpotLight) L.penumbra = valor;
     else if (campo === 'raio' && L.isSpotLight) L.radius = valor;
     else if (campo === 'largura' && L.isRectAreaLight) L.width = valor;
     else if (campo === 'altura' && L.isRectAreaLight) L.height = valor;
-    else if (campo === 'sombra' && L.shadow) L.castShadow = valor;
-    else if (campo === 'ligada') L.visible = valor;
+    else if (campo === 'sombra' && L.shadow) {
+      L.castShadow = valor; L.userData.vaga = Cena.vagaLuz(l.def);
+      if (valor) { L.shadow.mapSize.set(2048, 2048); L.shadow.bias = -0.0004; L.shadow.normalBias = 0.02; L.shadow.autoUpdate = true; }
+    }
+    else if (campo === 'ligada') L.intensity = valor === false ? 0 : l.def.intensidade;
     this.sujo = true;
     this.aoMudarLuz?.();
   }

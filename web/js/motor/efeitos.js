@@ -85,7 +85,7 @@ export function animarLuz(reg, t) {
   if (d.pisca) {
     const per = d.pisca.periodo_s || 1, ciclo = d.pisca.ciclo ?? 0.5;
     const on = ((t / per) % 1) < ciclo;
-    L.intensity = on ? d.intensidade : 0;
+    L.intensity = on && d.ligada !== false ? d.intensidade : 0;
   }
 }
 

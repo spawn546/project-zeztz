@@ -63,15 +63,57 @@ async function carregarProjeto() {
   estado.shots = estado.arquivos.filter((a) => /^episodios\/[^/]+\/[^/]+\.json$/.test(a)).sort();
   if (!estado.shotCaminho || !estado.shots.includes(estado.shotCaminho)) estado.shotCaminho = localStorage.getItem('estudio.shot') || estado.shots[0];
   if (!estado.shots.includes(estado.shotCaminho)) estado.shotCaminho = estado.shots[0];
+  // todos os shots em memória: trocar de shot é trocar de trecho da timeline, sem ler disco
+  estado.dadosShots = {};
+  await Promise.all(estado.shots.map(async (c) => { estado.dadosShots[c] = await api.ler(c).catch(() => null); }));
+  montarSequencia();
+  // luzes do episódio inteiro reservadas de uma vez: nenhuma troca de shot recompila materiais
+  cena.reservarLuzes(Object.values(estado.dadosShots).filter(Boolean), estado.luzes);
   estado.tickets = await api.tickets().catch(() => []);
 }
 
-async function abrirShot(caminho) {
+/**
+ * Sequência do episódio: os shots em ordem de montagem (nome do arquivo), cada um um trecho
+ * [ini, fim] da coreografia mestre. Shot com "montagem": false (ensaio) fica fora.
+ */
+function montarSequencia() {
+  const pasta = (estado.shotCaminho || '').split('/').slice(0, -1).join('/');
+  let t = 0;
+  const itens = estado.shots.filter((c) => c.startsWith(pasta + '/') && estado.dadosShots?.[c] && estado.dadosShots[c].montagem !== false).map((c) => {
+    const s = estado.dadosShots[c]; const [ini, fim] = s.quadros || [0, 120];
+    const it = { caminho: c, id: s.id || c.split('/').pop().replace('.json', ''), ini, fim, dur: fim - ini + 1, t0: t };
+    t += it.dur; return it;
+  });
+  estado.sequencia = { itens, total: t };
+  emitir('sequencia');
+}
+
+/** Posição na sequência (quadro global da montagem) → shot e quadro local. */
+function pontoDaSequencia(t) {
+  const S = estado.sequencia; if (!S?.itens.length) return null;
+  t = Math.max(0, Math.min(S.total - 1, t));
+  const it = S.itens.find((x) => t < x.t0 + x.dur) || S.itens.at(-1);
+  return { item: it, q: it.ini + Math.round(t - it.t0) };
+}
+
+/** Vai a um ponto da sequência: troca de trecho (shot) se precisar, sem recarregar a cena. */
+async function irSequencia(t) {
+  const p = pontoDaSequencia(t); if (!p) return;
+  if (p.item.caminho !== estado.shotCaminho) await abrirShot(p.item.caminho, p.q);
+  else irQuadro(p.q);
+}
+
+async function abrirShot(caminho, quadro) {
+  const outraPasta = caminho.split('/').slice(0, -1).join('/') !== (estado.shotCaminho || '').split('/').slice(0, -1).join('/');
   estado.shotCaminho = caminho;
   localStorage.setItem('estudio.shot', caminho);
-  estado.shot = await api.ler(caminho);
+  const cache = estado.dadosShots?.[caminho];
+  estado.shot = cache ? clonar(cache) : await api.ler(caminho);
+  if (quadro != null) estado.quadro = quadro;
+  if (outraPasta) montarSequencia();
   montarCena();
   atualizarTrilha();
+  emitir('shot', caminho);
 }
 
 function montarCena() {
@@ -100,6 +142,7 @@ async function salvar(caminho, valor, descricao = 'ajuste', quem = 'você') {
   const antes = await api.ler(caminho).then((v) => JSON.stringify(v, null, 2)).catch(() => null);
   if (antes === texto) return;
   escritos.set(caminho, texto);
+  if (estado.dadosShots && caminho.startsWith('episodios/')) { estado.dadosShots[caminho] = JSON.parse(texto); montarSequencia(); }
   salvoUI?.salvando();
   try { await api.escrever(caminho, texto); } catch (e) { salvoUI?.erro(e.message); aviso('Não salvou: ' + e.message, 'erro'); throw e; }
   salvoUI?.salvo(descricao);
@@ -128,7 +171,8 @@ async function aplicarArquivoExterno(caminho, texto) {
   if (!caminho.endsWith('.json')) return;
   const v = texto != null ? JSON.parse(texto) : await api.ler(caminho).catch(() => null);
   if (!v) return;
-  if (caminho === estado.shotCaminho) { estado.shot = v; montarCena(); }
+  if (estado.dadosShots && caminho.startsWith('episodios/')) { estado.dadosShots[caminho] = v; montarSequencia(); }
+  if (caminho === estado.shotCaminho) { estado.shot = clonar(v); montarCena(); }
   else if (caminho.startsWith('biblioteca/_versoes/')) {
     const m = caminho.match(/^biblioteca\/_versoes\/(.+)\/v(\d+)\.json$/); if (m) (estado.versoes[m[1]] ||= {})[+m[2]] = v;
   } else if (caminho.startsWith('biblioteca/')) {
@@ -228,8 +272,17 @@ function laco(t) {
     if (n > 0) {
       acumulado -= n / fps;
       const [ini, fim] = estado.shot.quadros;
-      let q = estado.quadro + n; if (q > fim) q = ini;
-      irQuadro(q);
+      let q = estado.quadro + n;
+      if (q > fim) {
+        // tocando a sequência: passa para o próximo trecho (shot) sem recarregar; no fim, volta ao início
+        const S = estado.sequencia, i = S?.itens.findIndex((x) => x.caminho === estado.shotCaminho) ?? -1;
+        if (estado.tocarSequencia !== false && i >= 0 && S.itens.length > 1) {
+          const prox = S.itens[(i + 1) % S.itens.length];
+          if (!laco.trocando) { laco.trocando = true; abrirShot(prox.caminho, prox.ini).finally(() => { laco.trocando = false; }); }
+          q = null;
+        } else q = ini;
+      }
+      if (q != null) irQuadro(q);
     }
   }
   if (!estado.renderRodando) motor.passo(); // no render a captura desenha cada quadro; o laço só duplicaria o trabalho da GPU
@@ -456,7 +509,7 @@ async function tratarComando(m) {
 
 // ---------------- contexto passado às áreas ----------------
 const ctx = {
-  estado, cena, motor, api, ouvir, emitir, salvar, desfazer, refazer, irQuadro, tocar, abrirShot, montarCena,
+  estado, cena, motor, api, ouvir, emitir, salvar, desfazer, refazer, irQuadro, tocar, abrirShot, montarCena, irSequencia, pontoDaSequencia,
   definirOverride, preverOverride, reverterOverride, promoverOverride, lerOverride, definirMotor, alternarCameraShot, trocarArea,
   atualizarBarra, gravarCamera, catalogoSons, recarregarProjeto: async () => { await carregarProjeto(); await abrirShot(estado.shotCaminho); },
   async atualizarTickets() { estado.tickets = await api.tickets().catch(() => estado.tickets); statusClaude(); atualizarNotificacoes(ctx, estado.tickets); emitir('tickets'); },

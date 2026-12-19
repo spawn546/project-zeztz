@@ -23,6 +23,45 @@ export function criarTimeline(ctx, raiz) {
     h('button', { dica: 'Curvas de valor da trilha selecionada; arraste a key na vertical para mudar o valor', onclick: () => { modo = 'curvas'; desenharTudo(); } }, 'Curvas'));
   const mudos = h('div.linha', { style: { gap: '4px' } });
 
+  // ---- faixa da sequência: o episódio inteiro, cada shot um trecho; clicar/arrastar navega por tudo
+  const seqCanvas = h('canvas', { 'aria-label': 'Sequência do episódio: clique ou arraste para ir a qualquer ponto' });
+  const seqTempo = h('span.mono', { style: { fontSize: '11px', color: 'var(--texto2)', minWidth: '118px', textAlign: 'right' } });
+  const btSeq = h('button.tb', { dica: 'Tocar a sequência inteira (passa de um shot para o outro) ou só o shot aberto em loop', onclick: () => { estado.tocarSequencia = estado.tocarSequencia === false; localStorage.setItem('zeztz.tocarSequencia', estado.tocarSequencia ? '1' : '0'); desenharTudo(); } });
+  estado.tocarSequencia = localStorage.getItem('zeztz.tocarSequencia') !== '0';
+  const seq = h('div.tl-seq', h('div.tl-seq-rot', btSeq, seqTempo), seqCanvas);
+  const tSeq = () => { const S = estado.sequencia; const it = S?.itens.find((x) => x.caminho === estado.shotCaminho); return it ? it.t0 + (estado.quadro - it.ini) : null; };
+  const fmt = (q) => { const s = q / (estado.manifesto.fps || 24); return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`; };
+  function desenharSeq() {
+    const S = estado.sequencia; const W = seqCanvas.clientWidth, H = seqCanvas.clientHeight; if (!W || !H) return;
+    const dpr = devicePixelRatio || 1; seqCanvas.width = W * dpr; seqCanvas.height = H * dpr;
+    const g = seqCanvas.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, W, H);
+    btSeq.textContent = estado.tocarSequencia ? 'Sequência' : 'Só o shot';
+    btSeq.setAttribute('aria-pressed', String(!!estado.tocarSequencia));
+    if (!S?.itens.length) { seqTempo.textContent = ''; return; }
+    const x = (t) => 6 + (t / S.total) * (W - 12);
+    for (const it of S.itens) {
+      const a = x(it.t0), b = x(it.t0 + it.dur), atual = it.caminho === estado.shotCaminho;
+      g.fillStyle = atual ? '#0e2a1e' : '#1b1e24'; g.fillRect(a + 1, 4, b - a - 2, H - 8);
+      g.strokeStyle = atual ? '#3ee08f' : '#3d434d'; g.lineWidth = 1; g.strokeRect(a + 1.5, 4.5, b - a - 3, H - 9);
+      g.fillStyle = atual ? '#3ee08f' : '#8b93a0'; g.font = '11px Geist, sans-serif'; g.textBaseline = 'middle';
+      if (b - a > 30) g.fillText(it.id, a + 6, H / 2);
+    }
+    const t = tSeq();
+    if (t != null) { const px = x(t); g.fillStyle = '#ff3355'; g.fillRect(px - 1, 0, 2, H); seqTempo.textContent = `${fmt(t)} / ${fmt(S.total)}`; }
+  }
+  let seqArrasto = false, seqPendente = null, seqIndo = false;
+  const seqIr = async (e) => {
+    const S = estado.sequencia; if (!S?.itens.length) return;
+    const r = seqCanvas.getBoundingClientRect();
+    seqPendente = Math.round(((e.clientX - r.left - 6) / (r.width - 12)) * S.total);
+    if (seqIndo) return; // arrastando rápido: só o último ponto conta
+    seqIndo = true;
+    try { while (seqPendente != null) { const t = seqPendente; seqPendente = null; await ctx.irSequencia(t); desenharSeq(); } } finally { seqIndo = false; }
+  };
+  seqCanvas.addEventListener('pointerdown', (e) => { seqArrasto = true; seqCanvas.setPointerCapture(e.pointerId); seqIr(e); });
+  seqCanvas.addEventListener('pointermove', (e) => { if (seqArrasto) seqIr(e); });
+  seqCanvas.addEventListener('pointerup', () => { seqArrasto = false; });
+
   limpar(raiz,
     h('div.tl-barra',
       h('button.tb', { 'aria-label': 'Voltar ao início', dica: 'Volta ao primeiro quadro | Home', onclick: () => ctx.irQuadro(estado.shot.quadros[0]) }, '|◀'),
@@ -38,6 +77,7 @@ export function criarTimeline(ctx, raiz) {
         h('option', { value: '' }, '+ Movimento'), TIPOS_PROCEDURAL.map((t) => h('option', { value: t }, t.replace('_', ' ')))),
       h('button.tb', { dica: 'Grava key da seleção no quadro atual, na camada escolhida | K', onclick: () => inserirKey() }, 'Inserir key'),
       h('button.tb', { dica: 'Apaga a key selecionada | Delete', onclick: () => apagarKey() }, 'Apagar key')),
+    seq,
     corpo);
 
   async function adicionarProcedural(tipo) {
@@ -274,16 +314,18 @@ export function criarTimeline(ctx, raiz) {
     btModo.children[1].setAttribute('aria-pressed', String(modo === 'curvas'));
     campoQ.value = estado.quadro; campoQ.min = estado.shot.quadros[0]; campoQ.max = estado.shot.quadros[1];
     btTocar.textContent = estado.tocando ? '❚❚' : '▶';
-    desenharMudos(); desenharRotulos(); desenhar();
+    desenharMudos(); desenharRotulos(); desenhar(); desenharSeq();
   }
 
   const offs = [
-    ctx.ouvir('quadro', () => { campoQ.value = estado.quadro; desenhar(); }),
+    ctx.ouvir('quadro', () => { campoQ.value = estado.quadro; desenhar(); desenharSeq(); }),
+    ctx.ouvir('sequencia', desenharSeq),
+    ctx.ouvir('shot', desenharTudo),
     ctx.ouvir('tocando', desenharTudo),
     ctx.ouvir('cena', desenharTudo),
     ctx.ouvir('arquivo', desenharTudo),
   ];
-  const ro = new ResizeObserver(() => desenhar()); ro.observe(areaTrilhas);
+  const ro = new ResizeObserver(() => { desenhar(); desenharSeq(); }); ro.observe(areaTrilhas); ro.observe(seqCanvas);
   const tecla = (e) => { if (e.target.closest('input,textarea,select')) return; if (e.key === 'Delete') apagarKey(); else if (e.key.toLowerCase() === 'k' && !e.ctrlKey) inserirKey(); };
   addEventListener('keydown', tecla);
   desenharTudo();

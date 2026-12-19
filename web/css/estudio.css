@@ -384,3 +384,10 @@ body.renderizando .barra-ferramentas, body.renderizando .trilha, body.renderizan
 .atalhos dd { margin: 0; color: var(--texto2); }
 kbd { font: 500 11px/1 var(--mono); padding: 3px 6px; border: 1px solid var(--borda3); border-bottom-width: 2px; border-radius: 3px; background: #15181d; color: var(--texto); white-space: nowrap; }
 .vp-voo { font-family: var(--titulo); }
+
+/* faixa da sequência: o episódio inteiro na timeline, um bloco por shot */
+.tl-seq { height: 34px; flex: none; display: flex; border-bottom: 1px solid var(--borda); background: var(--painel2, #15171b); }
+.tl-seq-rot { width: 250px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 10px; border-right: 1px solid var(--borda); }
+.tl-seq-rot .tb { height: 24px; padding: 0 8px; font-size: 11px; }
+.tl-seq-rot .tb[aria-pressed="true"] { color: var(--sel); border-color: var(--sel); }
+.tl-seq canvas { flex: 1; min-width: 0; height: 100%; cursor: pointer; display: block; }
