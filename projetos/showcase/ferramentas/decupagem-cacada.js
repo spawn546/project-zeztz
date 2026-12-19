@@ -13,6 +13,7 @@ const FPS = 24;
 
 // ------------------------------------------------------------------ caminhos (x, z)
 const CAIXA_Z = 1.6;
+const ALTURA_ARMA = 0.94; // topo do caixote + meia empunhadura
 const CAMINHO_RUNNER = [[9, 121], [8.6, 106], [7.6, 90], [7, 76], [6.1, 60], [3.2, 42], [1.2, 29], [0.4, 19], [0.15, 9], [0.1, CAIXA_Z],
   [0, 0.2], [-0.6, -0.6], [-1.3, -0.3], [-1.45, 0.6]];
 const CAMINHO_TIGRE = [[18, 150], [15.5, 138], [12.5, 124], [10, 110], [8.4, 94], [7.4, 80], [6.6, 64], [4.4, 47], [2.2, 33], [0.9, 24],
@@ -48,11 +49,12 @@ const rampa = (s, a, b, va, vb) => (s <= a ? va : s >= b ? vb : va + (vb - va) *
 export async function gerar({ THREE, estudio, api, salvar = true, log = console.log }) {
   const e = estudio, cena = e.cena;
   const R = curva(THREE, CAMINHO_RUNNER), T = curva(THREE, CAMINHO_TIGRE);
-  const N = 1000;
+  const N = 1200; // folga: shots do fim passam do quadro 1000 quando a pega fica mais lenta
 
   // ---------------------------------------------------------------- Runner
   const sPega = distanciaPerto(R, 0.1, CAIXA_Z);
-  const vR = (q, s) => (s < sPega - 5 ? 4.3 : s < sPega ? rampa(s, sPega - 5, sPega, 4.3, 1.8) : s < R.L - 0.6 ? 2.0 : s < R.L - 0.05 ? rampa(s, R.L - 0.6, R.L - 0.05, 2.0, 0.4) : 0);
+  // chega na caixa freando (ninguém pega uma arma andando a 2 m/s), quase para na pega e retoma
+  const vR = (q, s) => (s < sPega - 6 ? 4.3 : s < sPega - 0.3 ? rampa(s, sPega - 6, sPega - 0.3, 4.3, 0.55) : s < sPega + 0.35 ? 0.55 : s < sPega + 2.6 ? rampa(s, sPega + 0.35, sPega + 2.6, 0.55, 1.8) : s < R.L - 0.6 ? 1.8 : s < R.L - 0.05 ? rampa(s, R.L - 0.6, R.L - 0.05, 1.8, 0.4) : 0);
   const simR = simular(vR, N);
   const qPega = quadroEm(simR, sPega - 0.25), qPronto = quadroEm(simR, R.L - 0.06);
   const zDe = (cv, z) => { let lo = 0, hi = cv.L; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; (cv.c.getPointAt(m / cv.L).z > z ? (lo = m) : (hi = m)); } return lo; };
@@ -86,11 +88,13 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
   // ---------------------------------------------------------------- mestre
   const caixa = R.c.getPointAt(sPega / R.L);
   const chao0 = cena.solo ? cena.solo(caixa.x + 0.95, caixa.z) : 0.3;
+  const tg = R.c.getTangentAt(sPega / R.L), yawPega = Math.atan2(tg.x, tg.z) * 180 / Math.PI;
   const assets = [
     { nome: 'tundra', ref: 'cenarios/tundra', versao: 4 }, { nome: 'arena', ref: 'cenarios/arena', versao: 1 },
     { nome: 'tigre', ref: 'personagens/tigre', pos: [0, 0, 0] }, { nome: 'runner', ref: 'personagens/runner', pos: [0, 0, 0] },
     { nome: 'caixa_arma', ref: 'props/caixote', pos: [+(caixa.x + 0.95).toFixed(3), +chao0.toFixed(3), +caixa.z.toFixed(3)], rot: [0, 90, 0] },
-    { nome: 'arma', ref: 'props/arma', pos: [+(caixa.x + 0.72).toFixed(3), +(chao0 + 0.885).toFixed(3), +(caixa.z + 0.1).toFixed(3)], rot: [0, -20, 90] },
+    // de pé sobre a caixa, cano quase na direção em que o Runner anda: a pega vira um levantar, sem cambalhota
+    { nome: 'arma', ref: 'props/arma', pos: [+(caixa.x + 0.72).toFixed(3), +(chao0 + ALTURA_ARMA).toFixed(3), +(caixa.z + 0.1).toFixed(3)], rot: [0, +(yawPega + 14).toFixed(1), 0] },
   ];
   const procedurais = [
     { tipo: 'marcha', alvo: 'tigre', de: 0, ate: N, caminho: CAMINHO_TIGRE, velocidade: simT.chaves,
@@ -98,28 +102,19 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
       transicao: 10, olhar: 'runner', secundario: 1.2,
       boca: [[0, 4], [qGalope - 20, 4], [qGalope - 6, 30], [qGalope + 10, 10], [qRugido, 8], [qRugido + 8, 58], [qRugido + 50, 52], [qRugido + 60, 14], [qAtaque + 10, 34], [qImpacto, 46], [qImpacto + 8, 62], [qImpacto + 30, 20]] },
     { tipo: 'marcha', alvo: 'runner', de: 0, ate: N, caminho: CAMINHO_RUNNER, velocidade: simR.chaves,
-      andaduras: [[0, 'correr'], [qPega - 14, 'andar'], [qPronto - 4, 'parado']], transicao: 12,
+      andaduras: [[0, 'correr'], [qPega - 22, 'andar'], [qPronto - 4, 'parado']], transicao: 14,
       mancar: { cadeia: 'perna_dir', intensidade: 0.55 }, cansaco: 0.75,
       ajustes: { correr: { inclinacao: 16, bracos: 46 } },
-      olhares: [[96, 122, 'tigre'], [260, 286, 'tigre']] },
-    // pega a arma: mão direita vai à empunhadura
-    { tipo: 'alcancar', alvo: 'runner', cadeia: 'braco_dir', objeto: 'arma', deslocamento: [0, -0.05, 0], de: qPega - 12, ate: qPega + 3, entrada: 9 },
+      olhares: [[96, 122, 'tigre'], [260, 286, 'tigre'], [qPega - 26, qPega + 10, 'arma']] },
+    // pega a arma: freia, curva o tronco e desce o quadril olhando para ela; a arma sobe em arco até a guarda baixa
+    { tipo: 'postura', alvo: 'runner', chaves: [[qPega - 20, {}], [qPega - 3, { curvar: 24, descer: 0.11, torcer: -8 }], [qPega + 6, { curvar: 14, descer: 0.05 }], [qPega + 20, {}]] },
+    { tipo: 'empunhar', alvo: 'arma', dono: 'runner', de: qPega, subir: 18, arco: 0.1, baixa: { inclinar: 18, cruzar: 22, baixo: 0.22 }, mirar: 'tigre.peito', mirar_de: qPega + 20, mirar_entrada: 20 },
+    { tipo: 'alcancar', alvo: 'runner', cadeia: 'braco_dir', objeto: 'arma', deslocamento: [0, -0.05, 0], de: qPega - 16, ate: N, entrada: 14 },
+    { tipo: 'alcancar', alvo: 'runner', cadeia: 'braco_esq', objeto: 'arma', deslocamento: [0, -0.04, 0.3], de: qPega + 10, ate: N, entrada: 12 },
   ];
   const M = { id: 'MESTRE', episodio: 'EP01', quadros: [0, N], assets, luz: { rig: 'luzes/tempestade', modo: 'realtime' }, ambiente: {}, trilhas: [], procedurais };
   await carregar(e, M);
 
-  // mira: ponto à frente do peito na direção do tigre parado no rugido
-  amostrarQuadro(cena, qPronto);
-  const rP = pos(cena, 'runner'), tP = pos(cena, 'tigre', null);
-  const dirMira = new THREE.Vector3(tP.x - rP.x, 0, tP.z - rP.z).normalize();
-  const peito = pos(cena, 'runner', 'peito');
-  const pontoMira = peito.clone().addScaledVector(dirMira, 0.48).add(new THREE.Vector3(0, 0.02, 0)).addScaledVector(new THREE.Vector3(-dirMira.z, 0, dirMira.x), -0.12);
-  procedurais.push(
-    { tipo: 'alcancar', alvo: 'runner', cadeia: 'braco_dir', mirar: 'tigre.peito', alcance: 0.48, lado: -0.12, altura: 0.02, de: qPega + 2, ate: N, entrada: 16 },
-    { tipo: 'prender', alvo: 'arma', em: 'runner.mao_dir', deslocamento: [0, -0.06, 0.02], mirar: 'tigre.peito', de: qPega + 1, entrada: 5, mirar_de: qPega + 6, mirar_entrada: 12 },
-    { tipo: 'alcancar', alvo: 'runner', cadeia: 'braco_esq', objeto: 'arma', deslocamento: [0, -0.04, 0.3], de: qPronto - 6, ate: N, entrada: 12 },
-  );
-  await carregar(e, M);
 
   // ---------------------------------------------------------------- amostras
   const A = [];

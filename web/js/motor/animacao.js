@@ -161,6 +161,69 @@ Object.assign(PROCEDURAIS, {
     r.updateMatrixWorld(true);
   },
 
+  /**
+   * Postura: curva o tronco para a frente e desce o quadril com os pés plantados, por chaves
+   * [[q, { curvar: graus, descer: metros, torcer: graus }]] com transição suave. Para pegar algo baixo,
+   * olhar no chão, recuperar o fôlego. Roda depois da marcha.
+   */
+  postura(p, q, alvo) {
+    const ks = p.chaves || []; if (!ks.length || !alvo.ossos) return;
+    if (q < ks[0][0] || q > ks.at(-1)[0]) return; // fora das chaves: postura neutra (feche com zeros)
+    let i = 0; while (i < ks.length - 2 && q > ks[i + 1][0]) i++;
+    const [q0, a] = ks[i], [q1, b] = ks[Math.min(i + 1, ks.length - 1)];
+    const t = suaveP((q - q0) / (q1 - q0 || 1));
+    const v = (k) => (a[k] ?? 0) + ((b[k] ?? 0) - (a[k] ?? 0)) * t;
+    const curvar = v('curvar'), descer = v('descer'), torcer = v('torcer');
+    const add = somar(alvo.ossos, 1);
+    // curvatura dividida pela coluna (lombar dobra mais que o peito), cabeça compensa metade
+    add('coluna', curvar * 0.6, torcer * 0.5); add('peito', curvar * 0.4, torcer * 0.5); add('cabeca', -curvar * 0.25);
+    if (descer) descerComPesPlantados(alvo, descer);
+  },
+
+  /**
+   * Empunhar: a arma é animada no espaço do corpo de quem a pega (as mãos a seguem por IK, nunca o
+   * contrário). Fases: na caixa (pose da base) → sobe em arco em `subir` quadros até a guarda baixa
+   * (cano à frente e para baixo, cruzando o corpo) → mira no alvo quando o corpo o encara.
+   * p: { dono, de, subir, arco, baixa: { frente, baixo, lado, inclinar, cruzar }, mirar, mirar_de,
+   *      mirar_entrada, mira: { frente, alto, lado } }
+   */
+  empunhar(p, q, alvo, instancias) {
+    if (q < (p.de ?? 0)) return;
+    const dono = instancias?.get(p.dono); if (!dono) return;
+    dono.raiz.updateMatrixWorld(true);
+    const V = () => new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), m = new THREE.Matrix4();
+    const peito = (dono.ossos?.get('peito') || dono.raiz).getWorldPosition(V());
+    const frente = new THREE.Vector3(0, 0, 1).applyQuaternion(dono.raiz.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize();
+    const direita = new THREE.Vector3(-frente.z, 0, frente.x);
+    // guarda baixa
+    const b = { frente: 0.32, baixo: 0.26, lado: 0.07, inclinar: 32, cruzar: 18, ...(p.baixa || {}) };
+    const posB = peito.clone().addScaledVector(frente, b.frente).addScaledVector(up, -b.baixo).addScaledVector(direita, b.lado);
+    const dirB = frente.clone().applyAxisAngle(up, rad(b.cruzar)).multiplyScalar(Math.cos(rad(b.inclinar))).addScaledVector(up, -Math.sin(rad(b.inclinar))).normalize();
+    const quatB = new THREE.Quaternion().setFromRotationMatrix(m.lookAt(posB.clone().add(dirB), posB, up));
+    let pos = posB, quat = quatB;
+    // mira: sobe do quadril ao ombro quando o alvo está à frente do corpo
+    const alvoM = mundoDe(p.mirar, instancias);
+    if (alvoM) {
+      const a = { frente: 0.34, alto: 0.05, lado: 0.11, ...(p.mira || {}) };
+      const dirH = alvoM.clone().sub(peito).setY(0).normalize();
+      const w = suaveP((frente.dot(dirH) - 0.25) / 0.5) * suaveP((q - (p.mirar_de ?? p.de)) / (p.mirar_entrada ?? 18));
+      if (w > 0) {
+        const posA = peito.clone().addScaledVector(up, a.alto).addScaledVector(direita, a.lado).addScaledVector(dirH, a.frente);
+        const quatA = new THREE.Quaternion().setFromRotationMatrix(m.lookAt(alvoM, posA, up));
+        pos = posB.clone().lerp(posA, w); quat = quatB.clone().slerp(quatA, w);
+      }
+    }
+    // tirar da caixa: da pose da base até a guarda, em arco (sobe e vem para o corpo)
+    const t = suaveP((q - p.de) / (p.subir ?? 14));
+    const r = alvo.raiz;
+    if (t < 1) {
+      const p0 = r.position.clone(), q0 = r.quaternion.clone();
+      r.position.copy(p0.lerp(pos, t)).addScaledVector(up, Math.sin(Math.PI * t) * (p.arco ?? 0.1));
+      r.quaternion.copy(q0.slerp(quat, t));
+    } else { r.position.copy(pos); r.quaternion.copy(quat); }
+    r.updateMatrixWorld(true);
+  },
+
   /** Corrida: ciclo curto, passada e braços maiores, tronco inclinado, fase aérea. */
   correr(p, q, alvo) {
     const peso = rampa(q, p.de, p.ate, p.entrada || 6);
@@ -237,6 +300,8 @@ export const PADROES_PROCEDURAL = {
   marcha: { caminho: [[0, 0], [0, 10]], velocidade: [[0, 0], [12, 1.5]], andaduras: [[0, 'passo']], transicao: 10 },
   alcancar: { cadeia: 'braco_dir', ponto: [0.3, 1.2, 0.4], entrada: 8 },
   prender: { em: 'runner.mao_dir', deslocamento: [0, 0, 0], mirar: null },
+  postura: { chaves: [] },
+  empunhar: { dono: 'runner', subir: 14, arco: 0.1, mirar: null },
   andar: { ciclo: 24, passada: 28, balanco: 18, quique: 0.02 },
   correr: { ciclo: 14, passada: 45, balanco: 40, inclinacao: 12, quique: 0.05 },
   pular: { altura: 0.4, agachar: 0.35 },

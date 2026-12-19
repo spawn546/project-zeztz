@@ -407,7 +407,12 @@ export function marcha(p, q, inst, instancias) {
       const wO = suave(Math.min(1, (q - o0) / 7, (o1 - q) / 7)) * (pesoO ?? 1);
       let pO = null;
       if (Array.isArray(alvoO)) pO = new THREE.Vector3(...alvoO);
-      else if (instancias?.get(alvoO)) { const o = instancias.get(alvoO); pO = o.raiz.getWorldPosition(new THREE.Vector3()); pO.y += (o.receita?.altura || 1) * 0.7; }
+      else if (instancias?.get(alvoO)) {
+        const o = instancias.get(alvoO);
+        // objeto sem esqueleto (arma, caixa): olha para o centro dele; personagem: para a altura do rosto
+        if (!o.ossos) pO = new THREE.Box3().setFromObject(o.raiz).getCenter(new THREE.Vector3());
+        else { pO = o.raiz.getWorldPosition(new THREE.Vector3()); pO.y += (o.receita?.altura || 1) * 0.7; }
+      }
       if (!pO) continue;
       const dO = pO.sub(cabPos).normalize();
       let yO = Math.atan2(dO.x, dO.z); let dy = yO - yawC; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
