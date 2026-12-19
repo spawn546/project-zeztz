@@ -30,3 +30,9 @@
 | 2026-12-18 | Montanhas sem textura e chapadas | feito: cristas, camadas rocha/neve (neve limpa Snow010A) |
 | 2026-12-18 | Nuvens mais baixas e visíveis | feito: base 90 m, névoa aérea mais leve |
 | 2026-12-18 | Diário de erros e melhorias | feito: docs/DIARIO-PRODUCAO.md (25 itens) |
+
+## 2026-12-19
+- [feito] Texturas sumiam no path tracing: o substituto do path tracer agora recebe mapas reais (cor, normal, rugosidade, metálico, alfa) com UV em metros; listras viram textura.
+- [feito] Relevo e tesselação obrigatória: subdivisão na CPU com orçamento por área e deslocamento pelo mapa de altura em toda peça texturizada; terreno com malha graduada (densa no foco da ação) e relevo por camada. Visível em raster e em path tracing.
+- [parcial] "Cenário sempre cheio": falta espalhar cascalho, entulho, galhos e manchas de neve com relevo, e adensar a grama perto da ação.
+- [feito, iterando] Tigre e Runner muito abaixo da referência: refeitos com primitivas novas (placa, loft, feixe, casca). Tigre v2: armadura creme recortada da superfície, musculatura em fibras, costelas, vértebras com brilho, visor com olhos ciano, cauda anelada com lâmina. Runner v2: jaqueta marinho com painéis laranja/teal/creme, ombreiras segmentadas, arnês, capacete com visor, antebraços robóticos, caneleiras com chevrons, botas, mochila 03. Próxima rodada: proporções da cabeça do tigre, peito/zíper do Runner, mãos e decalques de texto (M-07).
