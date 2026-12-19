@@ -31,7 +31,9 @@ import { carregarAlturas } from './motor/relevo.js';
 
 const AREAS = [Animacao, Modelagem, Rig, Luz, Biblioteca, Revisao, Render];
 const $ = (s) => document.querySelector(s);
-const escritos = new Map(); // caminho → texto que nós mesmos gravamos (ignora o eco do watcher)
+// caminho → últimos textos que nós mesmos gravamos (ignora o eco do watcher). Vários, não só o último:
+// com gravações rápidas (ajuste e desfazer em seguida) o eco da primeira chega depois da segunda.
+const escritos = { m: new Map(), set(c, t) { const l = this.m.get(c) || []; l.push(t); if (l.length > 8) l.shift(); this.m.set(c, l); }, tem(c, t) { return !!this.m.get(c)?.includes(t); } };
 
 const cena = new Cena($('#tela'));
 const motor = new Motor(cena);
@@ -164,6 +166,32 @@ async function refazer() {
   estado.ajustes.push(a);
   await aplicarArquivoExterno(a.caminho, a.depois);
   aviso(`Refeito: ${a.descricao}`); emitir('ajustes');
+}
+
+/** Botões de desfazer/refazer dizem o que vão fazer. */
+function atualizarDesfazer() {
+  const d = document.getElementById('btn-desfazer'), r = document.getElementById('btn-refazer');
+  const ult = estado.ajustes.at(-1), prox = estado.refazer.at(-1);
+  if (d) { d.dataset.dica = ult ? `Desfazer: ${ult.descricao} (${ult.quem}) | Ctrl+Z` : 'Nada para desfazer | Ctrl+Z'; d.disabled = !ult; d.setAttribute('aria-label', ult ? 'Desfazer ' + ult.descricao : 'Desfazer'); }
+  if (r) { r.dataset.dica = prox ? `Refazer: ${prox.descricao} (${prox.quem}) | Ctrl+Shift+Z` : 'Nada para refazer | Ctrl+Shift+Z'; r.disabled = !prox; r.setAttribute('aria-label', prox ? 'Refazer ' + prox.descricao : 'Refazer'); }
+}
+/** Lista do histórico: desfeitos em cinza; clicar volta (ou avança) até aquele ponto. */
+function abrirHistorico(bt) {
+  document.getElementById('pop-historico')?.remove();
+  const feitos = estado.ajustes.map((a, i) => ({ a, i, feito: true })), desfeitos = [...estado.refazer].reverse().map((a, i) => ({ a, i, feito: false }));
+  const hora = (t) => new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const r = bt.getBoundingClientRect();
+  const pop = h('div.pop-historico', { id: 'pop-historico', role: 'menu', 'aria-label': 'Histórico de ajustes', style: { top: r.bottom + 6 + 'px', left: Math.max(8, r.right - 360) + 'px' } },
+    h('div.pop-tit', 'Histórico desta sessão'),
+    !feitos.length && !desfeitos.length && h('div.pop-vazio', 'Nenhum ajuste ainda.'),
+    [...feitos.slice(-40), ...desfeitos].reverse().map(({ a, i, feito }) => h('button.pop-item' + (feito ? '' : '.desfeito'), {
+      role: 'menuitem',
+      onclick: async () => { pop.remove(); if (feito) { for (let k = estado.ajustes.length - 1; k > i; k--) await desfazer(); } else { for (let k = 0; k <= i; k++) await refazer(); } },
+    }, h('span.pop-desc', a.descricao), h('span.pop-meta', `${a.quem} · ${hora(a.em)} · ${a.caminho.split('/').pop()}`))));
+  document.body.append(pop);
+  const fechar = (e) => { if (!pop.contains(e.target) && e.target !== bt) { pop.remove(); removeEventListener('pointerdown', fechar, true); } };
+  addEventListener('pointerdown', fechar, true);
+  addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { pop.remove(); removeEventListener('keydown', esc); } });
 }
 
 /** Um arquivo mudou (por Claude, por desfazer ou por outro editor): atualiza só o que depende dele. */
@@ -332,12 +360,14 @@ function montarBarraViewport() {
     h('button.tb', { id: 'btn-camshot', dica: 'Olhar pela câmera do shot: lente, foco, abertura e profundidade de campo | C', onclick: () => alternarCameraShot() }, 'Câmera do shot'),
     h('button.tb', { dica: 'Enquadra a seleção, ou a cena toda | F', onclick: () => cena.enquadrar() }, 'Enquadrar'),
     h('span.sep'),
-    h('button.tb', { 'aria-label': 'Desfazer', dica: 'Desfaz o último ajuste, seu ou de Claude | Ctrl+Z', onclick: desfazer }, '↶'),
-    h('button.tb', { 'aria-label': 'Refazer', dica: 'Refaz | Ctrl+Shift+Z', onclick: refazer }, '↷'),
+    h('button.tb', { id: 'btn-desfazer', 'aria-label': 'Desfazer', dica: 'Desfaz o último ajuste, seu ou de Claude | Ctrl+Z', onclick: desfazer }, '↶'),
+    h('button.tb', { id: 'btn-refazer', 'aria-label': 'Refazer', dica: 'Refaz | Ctrl+Shift+Z', onclick: refazer }, '↷'),
+    h('button.tb', { id: 'btn-historico', 'aria-label': 'Histórico de ajustes', 'aria-haspopup': 'true', dica: 'Lista dos ajustes desta sessão, seus e de Claude. Clique num deles para voltar até ali', onclick: (e) => abrirHistorico(e.currentTarget) }, 'Histórico'),
     h('button.tb', { 'aria-label': 'Excluir seleção', dica: 'Exclui a luz ou o objeto selecionado do shot | Delete', onclick: () => excluirSelecao(ctx) }, 'Excluir'),
     h('span', { style: { flex: 1 } }),
     h('button.tb', { id: 'btn-bandeja', dica: 'Pedir uma mudança a Claude sobre o ponto clicado: textura, forma, luz ou animação | T', onclick: () => Bandeja.alternar(ctx) }, 'Bandeja'));
   atualizarBarra();
+  ouvir('ajustes', atualizarDesfazer); atualizarDesfazer();
   cena.aoMudarVisual = () => { vis.value = cena.modoVisual; iso.value = cena.isolar; };
 }
 
@@ -585,7 +615,7 @@ async function iniciar() {
     if (m.tipo === 'arquivo') {
       if (!/\.[a-z0-9]+$/i.test(m.caminho) || m.caminho.startsWith('tickets/')) return; // pasta, ou ticket (tem popup próprio)
       const texto = await api.ler(m.caminho).then((v) => JSON.stringify(v, null, 2)).catch(() => null);
-      if (texto != null && escritos.get(m.caminho) === texto) return; // eco da nossa própria escrita
+      if (texto != null && escritos.tem(m.caminho, texto)) return; // eco da nossa própria escrita
       if (!estado.arquivos.includes(m.caminho)) estado.arquivos.push(m.caminho);
       await aplicarArquivoExterno(m.caminho, texto);
       if (texto != null) aviso(`Atualizado por fora: ${m.caminho}`);
@@ -663,7 +693,7 @@ function estadoVazio() {
 function abrirAtalhos() {
   const camada = $('#camada-tour');
   if (camada.querySelector('.atalhos')) { camada.replaceChildren(); return; }
-  const L = [['Espaço', 'tocar / pausar'], ['← →', 'quadro anterior / seguinte (Shift: 10)'], ['Home / End', 'início / fim do shot'], ['G R S', 'mover, girar, escalar'], ['F', 'enquadrar a seleção'], ['C', 'câmera do shot'], ['V', 'voar (WASD, Q/E desce e sobe)'], ['K', 'inserir key'], ['Shift+A', 'adicionar à cena'], ['T', 'pedir a Claude (bandeja)'], ['Delete', 'excluir a seleção'], ['Ctrl+Z / Ctrl+Y', 'desfazer / refazer'], ['F1', 'tour da área'], ['?', 'esta lista']];
+  const L = [['Espaço', 'tocar / pausar'], ['← →', 'quadro anterior / seguinte (Shift: 10)'], ['Home / End', 'início / fim do shot'], ['Ctrl + roda na timeline', 'zoom no cursor (duplo clique na régua volta ao shot inteiro)'], ['Shift + roda ou botão do meio', 'arrasta a timeline'], ['G R S', 'mover, girar, escalar'], ['F', 'enquadrar a seleção'], ['C', 'câmera do shot'], ['V', 'voar (WASD, Q/E desce e sobe)'], ['K', 'inserir key'], ['Shift+A', 'adicionar à cena'], ['T', 'pedir a Claude (bandeja)'], ['Delete', 'excluir a seleção'], ['Ctrl+Z / Ctrl+Y', 'desfazer / refazer'], ['F1', 'tour da área'], ['?', 'esta lista']];
   const fechar = () => { camada.replaceChildren(); removeEventListener('keydown', esc, true); };
   const esc = (e) => { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); e.stopPropagation(); fechar(); } };
   addEventListener('keydown', esc, true);

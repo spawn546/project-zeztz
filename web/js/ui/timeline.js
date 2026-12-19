@@ -10,6 +10,8 @@ const COR_CAMADA = { base: '#f2c94c', procedural: '#9ac7a0', correcoes: '#c39bff
 export function criarTimeline(ctx, raiz) {
   const { estado } = ctx;
   let modo = 'dope', trilhaSel = 0, keySel = null, arrasto = null;
+  // janela visível da timeline (zoom e arrasto); null = o shot inteiro
+  let vista = null, vistaShot = null;
   const canvas = h('canvas', { 'aria-label': 'Trilhas de animação' });
   const rotulos = h('div.tl-rotulos');
   const areaTrilhas = h('div.tl-trilhas', canvas);
@@ -127,8 +129,25 @@ export function criarTimeline(ctx, raiz) {
       l.tipo === 'trilha' && flag(l, 'travada', 'L', 'Trava: protege as keys contra edição, sua ou de Claude'))));
   }
 
+  const janela = () => {
+    const [a, b] = estado.shot.quadros;
+    if (vistaShot !== estado.shotCaminho) { vista = null; vistaShot = estado.shotCaminho; }
+    if (!vista) return [a, b];
+    const larg = Math.max(4, Math.min(b - a, vista[1] - vista[0]));
+    const i = Math.min(Math.max(a, vista[0]), b - larg);
+    return [i, i + larg];
+  };
+  /** Zoom em torno do quadro qc (fator < 1 aproxima). */
+  function zoom(fator, qc) {
+    const [a, b] = estado.shot.quadros, [i, f] = janela();
+    const larg = Math.min(b - a, Math.max(4, (f - i) * fator));
+    const u = (qc - i) / (f - i || 1);
+    vista = larg >= b - a ? null : [qc - u * larg, qc - u * larg + larg];
+    desenhar();
+  }
+  function deslocar(dq) { const [i, f] = janela(); if (!vista && f - i >= estado.shot.quadros[1] - estado.shot.quadros[0]) return; vista = [i + dq, f + dq]; desenhar(); }
   const escala = () => {
-    const [ini, fim] = estado.shot.quadros; const w = areaTrilhas.clientWidth - 24;
+    const [ini, fim] = janela(); const w = areaTrilhas.clientWidth - 24;
     return { x: (q) => 12 + ((q - ini) / (fim - ini || 1)) * w, q: (x) => ini + ((x - 12) / w) * (fim - ini), ini, fim };
   };
 
@@ -145,9 +164,10 @@ export function criarTimeline(ctx, raiz) {
     // régua
     g.fillStyle = '#121417'; g.fillRect(0, 0, W, REGUA);
     g.font = '11px "Geist Mono", monospace'; g.textBaseline = 'middle';
-    const passo = Math.max(1, Math.ceil((E.fim - E.ini) / (W / 60) / 12) * 12);
-    for (let q = E.ini; q <= E.fim; q += passo / 2) {
-      const x = E.x(q), grande = (q - E.ini) % passo === 0;
+    const bruto = (E.fim - E.ini) / (W / 60);
+    const passo = bruto > 6 ? Math.ceil(bruto / 12) * 12 : [1, 2, 4, 6].find((x) => x >= bruto) || 6;
+    for (let q = Math.ceil(E.ini / passo) * passo; q <= E.fim; q += passo / 2) {
+      const x = E.x(q), grande = q % passo === 0;
       g.strokeStyle = grande ? '#4a515c' : '#30353d'; g.beginPath(); g.moveTo(x, grande ? 12 : 18); g.lineTo(x, H); g.stroke();
       if (grande) { g.fillStyle = '#9a9ca3'; const fpsR = estado.manifesto?.fps || 24; g.fillText(`${q}  ${(q / fpsR).toFixed(1)}s`, x + 3, 8); }
     }
@@ -223,6 +243,7 @@ export function criarTimeline(ctx, raiz) {
 
   canvas.addEventListener('pointerdown', (e) => {
     const r = canvas.getBoundingClientRect(); const px = e.clientX - r.left, py = e.clientY - r.top;
+    if (e.button === 1) { e.preventDefault(); arrasto = { tipo: 'pan', x0: px, janela: janela() }; canvas.setPointerCapture(e.pointerId); return; }
     if (py < REGUA) { arrasto = { tipo: 'cabeca' }; ctx.irQuadro(escala().q(px)); canvas.setPointerCapture(e.pointerId); return; }
     const a = acharKey(px, py);
     if (modo === 'dope' && a.linha >= 0 && a.linha < linhas().length) trilhaSel = a.linha;
@@ -238,6 +259,7 @@ export function criarTimeline(ctx, raiz) {
     if (!arrasto) return;
     const r = canvas.getBoundingClientRect(); const px = e.clientX - r.left, py = e.clientY - r.top;
     if (arrasto.tipo === 'cabeca') return ctx.irQuadro(escala().q(px));
+    if (arrasto.tipo === 'pan') { const [i, f] = arrasto.janela; const dq = -((px - arrasto.x0) / (areaTrilhas.clientWidth - 24)) * (f - i); vista = [i + dq, f + dq]; return desenhar(); }
     const l = linhas()[keySel.linha]; const k = l.t.keys[keySel.key];
     if (arrasto.tipo === 'key') { k.q = Math.round(Math.min(escala().fim, Math.max(escala().ini, escala().q(px)))); }
     else if (faixa) { const v = +faixa.yinv(py).toFixed(3); if (Array.isArray(k.v)) k.v[keySel.comp] = v; else k.v = v; }
@@ -252,8 +274,18 @@ export function criarTimeline(ctx, raiz) {
       await ctx.salvar(estado.shotCaminho, estado.shot, `key ${l.nome} q${k.q}`);
     }
   });
+  // Ctrl+roda: zoom no cursor; Shift+roda (ou roda horizontal): arrasta; botão do meio: arrasta
+  canvas.addEventListener('wheel', (e) => {
+    const r = canvas.getBoundingClientRect(); const px = e.clientX - r.left;
+    if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(Math.exp(e.deltaY * 0.0025), escala().q(px)); return; }
+    const dx = e.shiftKey ? e.deltaY : e.deltaX;
+    if (dx) { e.preventDefault(); const [i, f] = janela(); deslocar((dx / (areaTrilhas.clientWidth - 24)) * (f - i)); }
+  }, { passive: false });
+  canvas.addEventListener('auxclick', (e) => { if (e.button === 1) e.preventDefault(); });
   canvas.addEventListener('dblclick', (e) => {
-    const r = canvas.getBoundingClientRect(); const a = acharKey(e.clientX - r.left, e.clientY - r.top);
+    const r = canvas.getBoundingClientRect();
+    if (e.clientY - r.top < REGUA) { vista = null; desenhar(); return; }
+    const a = acharKey(e.clientX - r.left, e.clientY - r.top);
     if (a.key != null) { const l = linhas()[a.linha]; ctx.irQuadro(l.t.keys[a.key].q); }
   });
 
