@@ -492,6 +492,14 @@ const COMANDOS = {
     if (a.ver !== undefined) alternarCameraShot(!!a.ver);
     return { camera: n.camera, profundidade: cena.parametrosDof(n.camera) };
   },
+  /** Espelho da interface: árvore de controles em texto com referências, estado e imagem marcada. */
+  async espelho(a = {}) {
+    const { espelho } = await import('./espelho.js');
+    const vp = document.getElementById('tela').getBoundingClientRect();
+    return espelho(a, { capturarViewport: async () => blobParaBase64(await motor.capturar({ largura: Math.max(320, Math.round(vp.width)), camera: cena.usarCameraShot ? 'shot' : 'trabalho', ajudantes: true })) });
+  },
+  /** Age numa referência do espelho: clicar, digitar, escolher, marcar, rolar, arrastar, tecla, passar. */
+  async interagir(a = {}) { const { interagir } = await import('./espelho.js'); return interagir(a); },
   /** Simula a física do shot (shot.fisica) e grava keys e sons de impacto. */
   async simular_fisica() {
     const { simularEGravar } = await import('./ui/area-animacao.js');

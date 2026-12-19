@@ -74,6 +74,16 @@ fn ferramentas() -> Value {
             "categoria": { "type": "string", "description": "passo, impacto, servo, whoosh, ambiente, roupa, objeto, motor, scifi, explosao, interface" },
             "busca": { "type": "string", "description": "Texto em id ou tags, ex.: metal, robo, concreto, loop." }
         }), &[]) },
+        { "name": "estudio_espelho", "description": "Espelho da interface do estúdio aberto: estado (área, shot, quadro, seleção, avisos), a árvore em texto de todos os controles visíveis com referências (e1, e2...) e, se imagem não for false, a tela inteira com as referências marcadas. Use para ver a interface como o usuário vê, sem navegador; depois aja com estudio_interagir.", "inputSchema": obj(json!({
+            "imagem": { "type": "boolean", "description": "false: só texto (modelos sem visão ou para economizar)." },
+            "marcar": { "type": "boolean", "description": "Marca as referências na imagem (padrão true)." },
+            "escala": { "type": "number", "description": "Escala da imagem (padrão 1)." }
+        }), &[]) },
+        { "name": "estudio_interagir", "description": "Age na interface por uma referência do último estudio_espelho e devolve o que apareceu e sumiu, o estado e a árvore nova. Ações: clicar (em tela/canvas use x e y de 0 a 1), duplo, digitar {valor, enter}, escolher {valor: texto ou valor da opção}, marcar {valor: true/false}, rolar {valor: px}, arrastar {x, y, x2, y2}, tecla {tecla: 'ctrl+z', sem ref vai para a página}, passar (mostra a dica).", "inputSchema": obj(json!({
+            "ref": { "type": "string" }, "acao": { "type": "string" }, "valor": {}, "tecla": { "type": "string" },
+            "x": { "type": "number" }, "y": { "type": "number" }, "x2": { "type": "number" }, "y2": { "type": "number" },
+            "enter": { "type": "boolean" }, "esperar_ms": { "type": "integer" }, "arvore": { "type": "boolean", "description": "false: não devolve a árvore inteira, só as mudanças." }
+        }), &[]) },
         { "name": "estudio_comando", "description": "Comando direto ao estúdio aberto: estado_cena, selecionar {objeto}, isolar {modo}, modo_visual {modo}, ir_quadro {quadro}, abrir {caminho}, validar {asset}, testar_rig {asset, pose}, camera {lente_mm, foco_m, abertura, dof, ver}, adicionar_luz {tipo, pos, alvo, cor, intensidade}, analisar_sons {}, aplicar_sons {sons}, medir_estalos {de, ate, limite, limite_camera} (trancos na animação: rode depois de mexer em movimento), renderizar_shot {passo, resolucao}, exportar_glb {}, recarregar {}. Siga a seção Som das instruções para analisar_sons e aplicar_sons.", "inputSchema": obj(json!({ "nome": { "type": "string" }, "args": { "type": "object" } }), &["nome"]) }
     ])
 }
@@ -133,6 +143,20 @@ fn chamar(nome: &str, a: &Value) -> Result<Value> {
                     .map(|x| json!({ "id": x["id"], "duracao": x["duracao"], "tags": x["tags"] })).collect();
                 texto(&json!({ "sons": lista }))
             }
+        }
+        "estudio_espelho" => {
+            let mut r = comando("espelho", a.clone(), 120)?;
+            let arvore = r["arvore"].as_str().unwrap_or("").to_string();
+            let png = r.get("png").and_then(|p| p.as_str()).map(|b| base64::engine::general_purpose::STANDARD.decode(b.trim_start_matches("data:image/png;base64,")));
+            r.as_object_mut().map(|o| { o.remove("png"); o.remove("arvore"); });
+            let cab = format!("Estado: {}\n\n{}", serde_json::to_string(&r).unwrap_or_default(), arvore);
+            match png { Some(Ok(p)) => imagem(&p, &cab), _ => json!({ "content": [{ "type": "text", "text": cab }] }) }
+        }
+        "estudio_interagir" => {
+            let mut r = comando("interagir", a.clone(), 120)?;
+            let arvore = r.get("arvore").and_then(|v| v.as_str()).unwrap_or("").to_string();
+            r.as_object_mut().map(|o| o.remove("arvore"));
+            json!({ "content": [{ "type": "text", "text": format!("{}\n\n{}", serde_json::to_string_pretty(&r).unwrap_or_default(), arvore) }] })
         }
         "estudio_comando" => {
             let r = comando(&s("nome"), a.get("args").cloned().unwrap_or(json!({})), 600)?;

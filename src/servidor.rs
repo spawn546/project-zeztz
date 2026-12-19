@@ -93,6 +93,8 @@ pub async fn servir(porta: u16, projeto: &str) -> Result<()> {
         .nest_service("/sons", ServeDir::new(raiz.join("sons")))
         .nest_service("/texturas", ServeDir::new(raiz.join("texturas")))
         .route("/api/comando", post(comando))
+        .route("/api/espelho", get(espelho_json).post(interagir_http))
+        .route("/api/espelho.png", get(espelho_png))
         .route("/api/comando/{id}/resposta", post(resposta_comando))
         .route("/ws", get(ws))
         .fallback_service(estatico)
@@ -420,17 +422,46 @@ struct Comando { nome: String, #[serde(default)] args: Value, timeout_s: Option<
 
 /// Ponte MCP/CLI → navegador: envia o comando ao estúdio aberto e espera a resposta.
 async fn comando(State(e): State<E>, Json(c): Json<Comando>) -> Response {
+    match pedir(&e, &c.nome, c.args, c.timeout_s.unwrap_or(60)).await { Ok(v) => Json(v).into_response(), Err(r) => r }
+}
+
+/// Envia um comando à página aberta e espera a resposta.
+async fn pedir(e: &E, nome: &str, args: Value, timeout_s: u64) -> std::result::Result<Value, Response> {
     if e.navegadores.load(Ordering::SeqCst) == 0 {
-        return erro(StatusCode::SERVICE_UNAVAILABLE, "nenhum estúdio aberto no navegador: abra http://127.0.0.1:7878");
+        return Err(erro(StatusCode::SERVICE_UNAVAILABLE, "nenhum estúdio aberto no navegador: abra http://127.0.0.1:7878"));
     }
     let id = e.seq.fetch_add(1, Ordering::SeqCst);
     let (tx, rx) = oneshot::channel();
     e.pendentes.lock().unwrap().insert(id, tx);
-    let _ = e.eventos.send(json!({ "tipo": "comando", "id": id, "nome": c.nome, "args": c.args }).to_string());
-    match tokio::time::timeout(Duration::from_secs(c.timeout_s.unwrap_or(60)), rx).await {
-        Ok(Ok(v)) => Json(v).into_response(),
-        _ => { e.pendentes.lock().unwrap().remove(&id); erro(StatusCode::GATEWAY_TIMEOUT, "o estúdio não respondeu a tempo") }
+    let _ = e.eventos.send(json!({ "tipo": "comando", "id": id, "nome": nome, "args": args }).to_string());
+    match tokio::time::timeout(Duration::from_secs(timeout_s), rx).await {
+        Ok(Ok(v)) => Ok(v),
+        _ => { e.pendentes.lock().unwrap().remove(&id); Err(erro(StatusCode::GATEWAY_TIMEOUT, "o estúdio não respondeu a tempo")) }
     }
+}
+
+#[derive(Deserialize)]
+struct EspelhoQ { imagem: Option<bool>, marcar: Option<bool>, escala: Option<f64> }
+
+/// Espelho por HTTP simples (para modelos sem MCP): GET /api/espelho → JSON com estado e árvore em
+/// texto (imagem=1 inclui o PNG em base64); GET /api/espelho.png → só a imagem marcada.
+async fn espelho_json(State(e): State<E>, Query(q): Query<EspelhoQ>) -> Response {
+    let args = json!({ "imagem": q.imagem.unwrap_or(false), "marcar": q.marcar.unwrap_or(true), "escala": q.escala.unwrap_or(1.0) });
+    match pedir(&e, "espelho", args, 120).await { Ok(v) => Json(v).into_response(), Err(r) => r }
+}
+async fn espelho_png(State(e): State<E>, Query(q): Query<EspelhoQ>) -> Response {
+    use base64::Engine;
+    let args = json!({ "imagem": true, "marcar": q.marcar.unwrap_or(true), "escala": q.escala.unwrap_or(1.0) });
+    match pedir(&e, "espelho", args, 120).await {
+        Ok(v) => match v["png"].as_str().map(|b| base64::engine::general_purpose::STANDARD.decode(b.trim_start_matches("data:image/png;base64,"))) {
+            Some(Ok(png)) => ([(axum::http::header::CONTENT_TYPE, "image/png")], png).into_response(),
+            _ => erro(StatusCode::INTERNAL_SERVER_ERROR, v["aviso_imagem"].as_str().unwrap_or("sem imagem").to_string()),
+        },
+        Err(r) => r,
+    }
+}
+async fn interagir_http(State(e): State<E>, Json(a): Json<Value>) -> Response {
+    match pedir(&e, "interagir", a, 120).await { Ok(v) => Json(v).into_response(), Err(r) => r }
 }
 
 async fn resposta_comando(State(e): State<E>, Rota(id): Rota<u64>, Json(v): Json<Value>) -> Response {

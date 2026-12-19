@@ -120,3 +120,6 @@ O IK roda depois de base, procedurais e correções; a ponta mantém a orientaç
 
 ## Física (Rapier)
 `shot.fisica = { corpos: [{ alvo, forma: auto|caixa|esfera|casco, massa, quique, atrito, vel: [x,y,z], giro: [x,y,z] }], explosoes: [{ q, pos, forca (m/s), raio }], gravidade, inicio, fim, subpassos, chao, sons }`. Depois rode `estudio_comando simular_fisica {}`: simula e GRAVA keys de pos e rot por quadro (trilhas `gerado: "fisica"`, trocadas a cada simulação) e eventos de som de impacto escolhidos pelo material (metal, madeira, macio, placa) e pela força. Colisores fixos: todas as instâncias sem esqueleto que não são corpos. Ragdoll e fratura ainda não existem. Na interface: propriedades da instância, seção Física.
+
+## Espelho da interface
+Para ver a interface como o usuário vê, sem navegador: `estudio_espelho` (imagem marcada mais árvore em texto com referências e1, e2...) e `estudio_interagir {ref, acao, valor}` para clicar, digitar, escolher, arrastar ou mandar tecla. A resposta diz o que apareceu e sumiu. Detalhes e a versão HTTP pura (para outros modelos) em docs/ESPELHO.md.
