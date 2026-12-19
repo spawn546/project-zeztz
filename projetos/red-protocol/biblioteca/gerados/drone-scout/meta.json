@@ -1,0 +1,33 @@
+{
+  "nome": "drone-scout",
+  "glb": "drone-scout.glb",
+  "entrada": "entrada.png",
+  "entrada_sem_fundo": "entrada-sem-fundo.png",
+  "motor": "Hunyuan3D-2mini turbo (FlashVDM)",
+  "faces": 40000,
+  "vertices": 20002,
+  "caixa": [
+    [
+      -0.5063756391422299,
+      0.0,
+      -0.31781558593445575
+    ],
+    [
+      0.5063756391422299,
+      1.0,
+      0.31781558593445575
+    ]
+  ],
+  "parametros": {
+    "passos": 8,
+    "octree": 256,
+    "semente": 1234,
+    "faces_max": 40000
+  },
+  "vram_pico_mb": 4469,
+  "duracao_s": 76.5,
+  "criado": 1797711894,
+  "eixo_frente": "+Z",
+  "espelho": false,
+  "iou_silhueta": 0.653
+}

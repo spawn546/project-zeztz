@@ -446,6 +446,7 @@ body[data-area="gerador"] #barra-viewport, body[data-area="gerador"] #vp-info, b
 .ger-info-vis { position: absolute; left: 10px; bottom: 10px; font-size: 11px; color: var(--texto2); background: rgba(12,13,15,.75); padding: 4px 8px; border-radius: 5px; }
 .ger-vazio { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--fraco); text-align: center; padding: 40px; pointer-events: none; }
 .ger-vazio b { color: var(--texto2); font-family: var(--titulo); font-size: 16px; }
+.ger-vazio[hidden] { display: none; }
 .ger-solta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 150px; border: 1px dashed var(--borda3); border-radius: 8px; background: var(--campo); color: var(--fraco); text-align: center; padding: 10px; cursor: pointer; font-size: 12px; }
 .ger-solta.sobre { border-color: var(--sel); background: var(--sel-fundo); }
 .ger-solta img { max-width: 100%; max-height: 190px; object-fit: contain; border-radius: 4px; background: repeating-conic-gradient(#1b1e22 0% 25%, #23272c 0% 50%) 50% / 16px 16px; }

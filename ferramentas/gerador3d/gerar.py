@@ -138,7 +138,7 @@ def main():
     # chão em y=0 e altura 1 (o app escala depois)
     import numpy as np
     v = np.asarray(malha.vertices)
-    malha.vertices = (v - [(v[:, 0].min() + v[:, 0].max()) / 2, v[:, 1].min(), (v[:, 2].min() + v[:, 2].max()) / 2]) / max(v[:, 1].ptp(), 1e-6)
+    malha.vertices = (v - [(v[:, 0].min() + v[:, 0].max()) / 2, v[:, 1].min(), (v[:, 2].min() + v[:, 2].max()) / 2]) / max(np.ptp(v[:, 1]), 1e-6)
 
     glb = os.path.join(a.saida, f'{a.nome}.glb')
     malha.export(glb)
