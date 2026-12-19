@@ -88,3 +88,13 @@ Rampa de velocidade em função da distância (v → 0 quando s → alvo) é um 
 - Hunyuan3D-2mv (frente/esquerda/costas/direita) entra quando há mais de uma vista; o FlashVDM dele usa a VAE turbo do repositório Hunyuan3D-2 (precisa baixar à parte).
 - Operator: 144 s, 5,5 GB de VRAM, 80% dos texels com vista real.
 - Melhorar depois: atlas muito fragmentado (malha de marching cubes); remalhar antes de abrir UV deixaria a textura mais limpa e leve.
+
+## #54 · 2026-12-19 · Rig automático para personagem gerado
+- Problema: o app só ligava ossos a peças separadas; a malha gerada é uma peça só, e o importador pulava malha com esqueleto.
+- Correção: ferramentas/gerador3d/rigar.py roda no Blender portátil. Acha as juntas por fatias da malha: o punho é onde o braço se solta do tronco, o ombro sai da borda do tronco, o cotovelo fica na reta entre os dois. Cria o esqueleto com os nomes do template humanoide, calcula pesos por difusão de calor numa cópia soldada (a malha com UV tem vértices duplicados nas costuras) e transfere para a malha texturizada. O app religa os pesos pelo nome do osso.
+- Autoteste dentro do rigar.py, com as mesmas poses e a mesma medida de volume do app (as duas batem: 12,4% contra 12,3%).
+- Achado: abrir o braço para o lado estica a axila fundida (+12%), e suavizar os pesos não resolve. As poses do filme (mira, prontidão, corrida) ficam abaixo de 3%. A receita agora aceita poses_extras e poses_dispensadas, sempre com o motivo visível na aprovação.
+
+## #55 · 2026-12-19 · Gerador: traseira sem referência virava camuflagem
+- Problema (segunda vez): nos drones sem vista de costas, a cor do que não foi visto vinha do pixel visível mais próximo, e isso dava manchas. Os recortes de 130 px também pixelavam a textura.
+- Correção estrutural: paleta de 4 tons tirada só das faces vistas, rótulos espalhados pela malha a partir delas, e a cor lisa do tom entra na proporção da falta de confiança. Recortes menores que 768 px são ampliados antes de tudo.

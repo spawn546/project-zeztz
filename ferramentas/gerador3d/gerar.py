@@ -24,6 +24,22 @@ EIXOS = {'+Z': ((0, 0, 1), (1, 0, 0)), '-Z': ((0, 0, -1), (-1, 0, 0)), '+X': ((1
 OPOSTO = {'+Z': '-Z', '-Z': '+Z', '+X': '-X', '-X': '+X'}
 
 
+def so_objeto_principal(img):
+    """Folhas de referência trazem detalhes ampliados, setas e textos: fica só a maior mancha
+    (e as que tenham ao menos 8% dela, como peças soltas do mesmo objeto)."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    rgba = np.asarray(img).copy()
+    rot, n = ndimage.label(rgba[:, :, 3] > 40)
+    if n <= 1:
+        return img
+    tam = ndimage.sum(np.ones_like(rot), rot, index=np.arange(1, n + 1))
+    manter = np.isin(rot, 1 + np.nonzero(tam >= 0.08 * tam.max())[0])
+    rgba[~manter, 3] = 0
+    return Image.fromarray(rgba)
+
+
 def recorte_alfa(rgba):
     """Caixa quadrada em volta do objeto (como o modelo normaliza cada vista)."""
     import numpy as np
@@ -182,10 +198,46 @@ def assar_textura(malha, res=2048):
     ws = ws * np.exp(-np.clip(lum - lmin, 0, None) / 28.0)
     tot = ws.sum(0)
     cor = (cols * ws[..., None]).sum(0) / np.maximum(tot, 1e-9)[:, None]
-    # sem vista nenhuma: cor dos vértices (já preenchida pelo vizinho mais próximo)
-    cv = np.asarray(malha.metadata['cor_srgb'], float)[vmap]
+    # onde nenhuma vista real olha de frente, copiar o pixel mais próximo vira camuflagem (traseira
+    # sem referência). Em vez disso: paleta de k tons tirada só do que foi visto, rótulo por face
+    # espalhado pela malha a partir das faces vistas, e a cor lisa do tom entra na proporção da
+    # falta de confiança. Hard surface fica com painéis limpos; o que foi visto fica como na imagem.
     sem = tot < 1e-4
-    cor[sem] = np.einsum('ni,nij->nj', bc[sem], cv[f2[t[sem]]])
+    conf = np.clip((tot - 0.04) / 0.3, 0, 1); conf = conf * conf * (3 - 2 * conf)
+    nf = len(f2)
+    fconf = np.bincount(t, conf, nf) / np.maximum(np.bincount(t, None, nf), 1)
+    fcor = np.stack([np.bincount(t, cor[:, c] * conf, nf) for c in range(3)], 1) / np.maximum(np.bincount(t, conf, nf), 1e-9)[:, None]
+    from scipy.cluster.vq import kmeans2
+    vistas_f = fconf > 0.5
+    if vistas_f.sum() >= 50:
+        centros, _ = kmeans2(fcor[vistas_f] / 255.0, 4, minit='++', seed=7)
+        centros = centros * 255.0
+        rot = np.full(nf, -1)
+        rot[vistas_f] = np.argmin(((fcor[vistas_f, None, :] - centros[None]) ** 2).sum(-1), 1)
+        adj = trimesh.Trimesh(v2, f2, process=False).face_adjacency
+        for _ in range(400):  # espalha rótulos pelas faces vizinhas até cobrir tudo
+            falta = rot < 0
+            if not falta.any():
+                break
+            votos = np.zeros((nf, 4))
+            for x, y in ((0, 1), (1, 0)):
+                ok = rot[adj[:, y]] >= 0
+                np.add.at(votos, (adj[ok, x], rot[adj[ok, y]]), 1)
+            pega = falta & (votos.sum(1) > 0)
+            if not pega.any():
+                break
+            rot[pega] = votos[pega].argmax(1)
+        rot[rot < 0] = np.bincount(rot[rot >= 0], minlength=4).argmax()
+        # limpa salpicos só nas faces de pouca confiança
+        for _ in range(4):
+            votos = np.zeros((nf, 4)); votos[np.arange(nf), rot] += 1.5
+            np.add.at(votos, (adj[:, 0], rot[adj[:, 1]]), 1); np.add.at(votos, (adj[:, 1], rot[adj[:, 0]]), 1)
+            rot = np.where(fconf < 0.5, votos.argmax(1), rot)
+        liso = centros[rot[t]]
+    else:
+        cv = np.asarray(malha.metadata['cor_srgb'], float)[vmap]
+        liso = np.einsum('ni,nij->nj', bc, cv[f2[t]])
+    cor = np.where(sem[:, None], liso, conf[:, None] * cor + (1 - conf[:, None]) * liso)
     img = np.zeros((res, res, 3), float); img[ty, tx] = cor
     # 3) estende as bordas das ilhas de UV (sem costura escura no mipmap)
     vazio = ids < 0
@@ -194,7 +246,7 @@ def assar_textura(malha, res=2048):
     textura = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
     mat = trimesh.visual.material.PBRMaterial(baseColorTexture=textura, roughnessFactor=0.72, metallicFactor=0.05)
     nova = trimesh.Trimesh(v2, f2, process=False, visual=trimesh.visual.TextureVisuals(uv=uv, material=mat))
-    return nova, textura, {'textura': f'{res}x{res}', 'texels_com_vista': round(float(1 - sem.mean()), 3)}
+    return nova, textura, {'textura': f'{res}x{res}', 'texels_com_vista': round(float(1 - sem.mean()), 3), 'texels_confiaveis': round(float((conf > 0.5).mean()), 3)}
 
 
 def separar_partes(malha, k, alvo=None):
@@ -253,10 +305,13 @@ def main():
         img = Image.open(c)
         tem_alfa = img.mode == 'RGBA' and img.getchannel('A').getextrema()[0] < 250
         img = img.convert('RGBA')
+        if max(img.size) < 768:  # recorte pequeno de ficha: amplia (menos serrilhado na textura)
+            f_ = 768 / max(img.size); img = img.resize((round(img.width * f_), round(img.height * f_)), Image.LANCZOS)
         if not a.sem_remover_fundo and not tem_alfa:
             diga(fase=f'removendo o fundo ({k})', progresso=0.06)
             from hy3dgen.rembg import BackgroundRemover
             img = BackgroundRemover()(img.convert('RGB'))
+        img = so_objeto_principal(img)
         img.save(os.path.join(a.saida, 'entrada-sem-fundo.png' if k == 'frente' else f'{k}-sem-fundo.png'))
         vistas[k] = img
     multi = len(vistas) > 1

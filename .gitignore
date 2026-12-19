@@ -12,3 +12,4 @@ texturas/ambientcg/
 texturas/_zip/
 motores/
 projetos/*/fontes/
+__pycache__/

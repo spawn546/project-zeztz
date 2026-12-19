@@ -437,6 +437,9 @@ export class Cena {
   aplicarRig(inst, tpl) {
     const r = montarRig(inst.raiz, inst.partes, inst.receita, tpl);
     volumesRepouso(r.suaves);
+    // poses do próprio personagem (as que o filme usa) entram nos testes; dispensadas ficam visíveis com o motivo
+    const cfg = inst.receita.rig || {};
+    if (cfg.poses_extras || cfg.poses_dispensadas) tpl = { ...tpl, poses_teste: { ...tpl.poses_teste, ...(cfg.poses_extras || {}) }, dispensadas: cfg.poses_dispensadas || {} };
     Object.assign(inst, { ossos: r.ossos, esqueletoObj: r.esqueleto, suaves: r.suaves, mundoOssos: r.mundo, listaOssos: r.lista, template: tpl, quadrilY: r.ossos.get('quadril')?.position.y ?? 0 });
     inst.esqueleto = new THREE.SkeletonHelper(inst.raiz);
     inst.esqueleto.material.depthTest = false; inst.esqueleto.material.transparent = true;

@@ -33,7 +33,9 @@ export async function precarregarGLBs(caminhos, url = (c) => '/api/arquivo?camin
       const g = await carregador.loadAsync(url(c));
       const malhas = [];
       g.scene.updateMatrixWorld(true);
-      g.scene.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh) { const geo = o.geometry.clone().applyMatrix4(o.matrixWorld); malhas.push({ nome: o.name, geo, cores: !!geo.attributes.color, material: o.material }); } });
+      // malha com esqueleto (rig automático): mantém skinIndex/skinWeight e o nome de cada junta, para o rig
+      // do app religar os pesos aos próprios ossos pelo nome
+      g.scene.traverse((o) => { if (o.isMesh) { const geo = o.geometry.clone().applyMatrix4(o.matrixWorld); malhas.push({ nome: o.name, geo, cores: !!geo.attributes.color, material: o.material, juntas: o.isSkinnedMesh ? o.skeleton.bones.map((b) => b.name) : null }); } });
       GLBS.set(c, malhas);
     } catch (e) { console.warn('GLB não carregou', c, e); GLBS.set(c, []); }
   }));
@@ -56,9 +58,14 @@ function importar(p, materiais, grupo, partes) {
     else mat = m.material?.isMaterial ? m.material : materiais.__padrao;
     const me = new THREE.Mesh(m.geo, mat); me.name = `${p.nome}/${m.nome || 'malha'}`; me.castShadow = true; me.receiveShadow = true;
     me.userData = { passo: p.nome, material: daParte || p.material, osso: p.osso || null, tipo: 'importar' };
+    if (m.juntas) {
+      // pesos vindos do arquivo: a peça entra sozinha no rig (o montarRig só liga malhas, não grupos)
+      Object.assign(me.userData, { osso: p.osso || 'quadril', vinculo: 'suave', juntasImportadas: m.juntas });
+      aplicarTransformacao(me, p); grupo.add(me); partes.set(me.name, me); continue;
+    }
     g.add(me);
   }
-  partes.set(p.nome, g); grupo.add(g);
+  if (g.children.length) { partes.set(p.nome, g); grupo.add(g); }
 }
 
 /** Material PBR a partir da definição da receita. */

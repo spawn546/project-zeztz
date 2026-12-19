@@ -1,5 +1,15 @@
 {
-  "assets": [],
+  "assets": [
+    {
+      "nome": "operator",
+      "ref": "personagens/haze-operator",
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
   "camera": {
     "lente_mm": 35
   },

@@ -82,7 +82,7 @@ class Visualizador {
 }
 
 export default {
-  id: 'gerador', nome: 'Gerar 3D', dica: 'Gerar um modelo 3D a partir de uma imagem, na sua placa de vídeo (Hunyuan3D 2mini local)',
+  id: 'gerador', nome: 'Gerar 3D', dica: 'Gerar um modelo 3D a partir de uma imagem, na sua placa de vídeo (Hunyuan3D local: uma vista no 2mini, várias no 2mv)',
   montar(ctx) {
     const esq = document.getElementById('lateral-esq'), dir = document.getElementById('lateral-dir');
     const vp = document.getElementById('viewport');

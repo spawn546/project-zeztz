@@ -1,0 +1,209 @@
+{
+ "id": "haze-operator",
+ "tipo": "personagem",
+ "versao": 1,
+ "origem": "gerado",
+ "descricao": "HAZE Operator: malha do Hunyuan3D-2mv (frente, lado e costas da ficha) com textura assada e rig automático (pesos por difusão de calor no Blender)",
+ "som": {
+  "corpo": "humano",
+  "material": "tecido"
+ },
+ "altura": 1.8,
+ "rig": {
+  "template": "humanoide",
+  "modo": "suave",
+  "posicoes": {
+   "quadril": [
+    0,
+    0.9,
+    0.0525
+   ],
+   "coluna": [
+    0,
+    1.08,
+    -0.0032
+   ],
+   "peito": [
+    0,
+    1.296,
+    0.014
+   ],
+   "pescoco": [
+    0,
+    1.512,
+    0.0193
+   ],
+   "cabeca": [
+    0,
+    1.584,
+    -0.0334
+   ],
+   "ombro_esq": [
+    0.0785,
+    1.44,
+    0.0418
+   ],
+   "braco_esq": [
+    0.1744,
+    1.422,
+    0.0418
+   ],
+   "antebraco_esq": [
+    0.2235,
+    1.134,
+    0.0297
+   ],
+   "mao_esq": [
+    0.2666,
+    0.882,
+    0.053
+   ],
+   "ombro_dir": [
+    -0.0785,
+    1.44,
+    0.0418
+   ],
+   "braco_dir": [
+    -0.1744,
+    1.422,
+    0.0418
+   ],
+   "antebraco_dir": [
+    -0.2235,
+    1.134,
+    0.0297
+   ],
+   "mao_dir": [
+    -0.2666,
+    0.882,
+    0.053
+   ],
+   "coxa_esq": [
+    0.128,
+    0.864,
+    0.0309
+   ],
+   "canela_esq": [
+    0.1375,
+    0.486,
+    -0.0368
+   ],
+   "pe_esq": [
+    0.1635,
+    0.108,
+    -0.0832
+   ],
+   "coxa_dir": [
+    -0.128,
+    0.864,
+    0.0309
+   ],
+   "canela_dir": [
+    -0.1375,
+    0.486,
+    -0.0368
+   ],
+   "pe_dir": [
+    -0.1635,
+    0.108,
+    -0.0832
+   ]
+  },
+  "poses_extras": {
+   "Mira (ombro)": {
+    "braco_dir": [
+     -80,
+     0,
+     -15
+    ],
+    "antebraco_dir": [
+     -40,
+     0,
+     0
+    ],
+    "braco_esq": [
+     -70,
+     0,
+     20
+    ],
+    "antebraco_esq": [
+     -60,
+     0,
+     0
+    ],
+    "peito": [
+     0,
+     -15,
+     0
+    ]
+   },
+   "Prontidão baixa": {
+    "braco_dir": [
+     -35,
+     0,
+     -10
+    ],
+    "antebraco_dir": [
+     -50,
+     0,
+     0
+    ],
+    "braco_esq": [
+     -40,
+     0,
+     15
+    ],
+    "antebraco_esq": [
+     -70,
+     0,
+     0
+    ]
+   },
+   "Corrida": {
+    "coxa_esq": [
+     -60,
+     0,
+     0
+    ],
+    "canela_esq": [
+     70,
+     0,
+     0
+    ],
+    "coxa_dir": [
+     30,
+     0,
+     0
+    ],
+    "braco_esq": [
+     40,
+     0,
+     0
+    ],
+    "braco_dir": [
+     -50,
+     0,
+     0
+    ],
+    "antebraco_dir": [
+     -70,
+     0,
+     0
+    ]
+   }
+  },
+  "poses_dispensadas": {
+   "Braço 120°": "malha gerada com braço fundido ao tronco na axila; abrir o braço para o lado estica a membrana (+12%). O roteiro não tem esse gesto: mira, prontidão e corrida ficam abaixo de 3%"
+  }
+ },
+ "materiais": {},
+ "passos": [
+  {
+   "nome": "corpo",
+   "tipo": "importar",
+   "arquivo": "biblioteca/gerados/haze-operator/haze-operator-rig.glb",
+   "osso": "quadril",
+   "vinculo": "suave"
+  }
+ ]
+}

@@ -77,6 +77,15 @@ function distSegmento(p, a, b) {
   return _ap.addScaledVector(_ab, -t).length();
 }
 
+/** Pesos que vieram no arquivo (rig automático do Blender): troca o índice da junta do arquivo pelo
+ * índice do osso de mesmo nome no esqueleto do app. Junta sem par cai no osso base da peça. */
+function religarPesos(geo, juntas, indice, reserva) {
+  const si = geo.attributes.skinIndex, mapa = juntas.map((n) => indice.get(n) ?? reserva ?? 0);
+  const novo = new Uint16Array(si.count * 4);
+  for (let v = 0; v < si.count; v++) for (let j = 0; j < 4; j++) novo[v * 4 + j] = mapa[si.getComponent(v, j)] ?? 0;
+  geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(novo, 4));
+}
+
 /** Pesos automáticos por distância aos segmentos dos ossos vizinhos, mais as pinceladas. */
 function calcularPesos(geo, nomes, indice, info, ossoBase, candidatosExtra, pinceladas, rigidez = 4, meia = null) {
   const pos = geo.attributes.position, n = pos.count, B = nomes.length;
@@ -220,7 +229,8 @@ export function montarRig(grupo, partes, receita, template) {
     const os2 = m.userData.ossos || [];
     const aux = os2.length === 2 ? (auxiliares.get(os2[1])?.pai === os2[0] ? auxiliares.get(os2[1]) : auxiliares.get(os2[0])?.pai === os2[1] ? auxiliares.get(os2[0]) : null) : null;
     const meia = aux && m.userData.preservar_volume !== false ? { a: aux.pai, b: aux.osso.name, meio: aux.meio.name } : null;
-    calcularPesos(geo, nomes, indice, info, nome, m.userData.ossos, pinceladas, m.userData.rigidez || 4, meia);
+    if (m.userData.juntasImportadas && geo.attributes.skinIndex) religarPesos(geo, m.userData.juntasImportadas, indice, indice.get(nome));
+    else calcularPesos(geo, nomes, indice, info, nome, m.userData.ossos, pinceladas, m.userData.rigidez || 4, meia);
     const sk = new THREE.SkinnedMesh(geo, m.material);
     sk.name = m.name;
     sk.userData = { ...m.userData, vinculo: 'suave' };
@@ -307,6 +317,7 @@ export function testarTodas(grupo, ossos, template, suaves = []) {
   for (const [nome, pose] of Object.entries(template.poses_teste || {})) {
     poseRepouso(ossos); aplicarPose(ossos, pose);
     r[nome] = checarPose(grupo, ossos, template, suaves);
+    if (template.dispensadas?.[nome]) r[nome] = { ...r[nome], ok: true, dispensada: template.dispensadas[nome] };
   }
   poseRepouso(ossos);
   return r;

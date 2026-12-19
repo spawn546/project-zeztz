@@ -1,0 +1,565 @@
+{
+ "id": "quadrupede",
+ "versao": 2,
+ "descricao": "Esqueleto quadrúpede felino (Módulo Ossos). Normalizado para altura de cernelha 1; o estúdio escala pela altura do asset. Olha para +Z, esquerda = +X. Pernas com IK de duas juntas + pata travada no chão.",
+ "ossos": [
+  {
+   "nome": "pelvis",
+   "pai": null,
+   "pos": [
+    0,
+    0.95,
+    -0.7
+   ]
+  },
+  {
+   "nome": "lombar",
+   "pai": "pelvis",
+   "pos": [
+    0,
+    0.97,
+    -0.3
+   ]
+  },
+  {
+   "nome": "torax",
+   "pai": "lombar",
+   "pos": [
+    0,
+    0.97,
+    0.12
+   ]
+  },
+  {
+   "nome": "peito",
+   "pai": "torax",
+   "pos": [
+    0,
+    0.92,
+    0.5
+   ]
+  },
+  {
+   "nome": "pescoco1",
+   "pai": "peito",
+   "pos": [
+    0,
+    0.92,
+    0.66
+   ]
+  },
+  {
+   "nome": "pescoco2",
+   "pai": "pescoco1",
+   "pos": [
+    0,
+    0.88,
+    0.78
+   ]
+  },
+  {
+   "nome": "cabeca",
+   "pai": "pescoco2",
+   "pos": [
+    0,
+    0.84,
+    0.86
+   ]
+  },
+  {
+   "nome": "mandibula",
+   "pai": "cabeca",
+   "pos": [
+    0,
+    0.75,
+    0.92
+   ]
+  },
+  {
+   "nome": "escapula_esq",
+   "pai": "peito",
+   "pos": [
+    0.19,
+    1,
+    0.55
+   ]
+  },
+  {
+   "nome": "escapula_dir",
+   "pai": "peito",
+   "pos": [
+    -0.19,
+    1,
+    0.55
+   ]
+  },
+  {
+   "nome": "umero_esq",
+   "pai": "escapula_esq",
+   "pos": [
+    0.22,
+    0.74,
+    0.56
+   ]
+  },
+  {
+   "nome": "umero_dir",
+   "pai": "escapula_dir",
+   "pos": [
+    -0.22,
+    0.74,
+    0.56
+   ]
+  },
+  {
+   "nome": "radio_esq",
+   "pai": "umero_esq",
+   "pos": [
+    0.23,
+    0.44,
+    0.47
+   ]
+  },
+  {
+   "nome": "radio_dir",
+   "pai": "umero_dir",
+   "pos": [
+    -0.23,
+    0.44,
+    0.47
+   ]
+  },
+  {
+   "nome": "carpo_esq",
+   "pai": "radio_esq",
+   "pos": [
+    0.23,
+    0.13,
+    0.52
+   ]
+  },
+  {
+   "nome": "carpo_dir",
+   "pai": "radio_dir",
+   "pos": [
+    -0.23,
+    0.13,
+    0.52
+   ]
+  },
+  {
+   "nome": "pata_esq",
+   "pai": "carpo_esq",
+   "pos": [
+    0.23,
+    0.03,
+    0.64
+   ]
+  },
+  {
+   "nome": "pata_dir",
+   "pai": "carpo_dir",
+   "pos": [
+    -0.23,
+    0.03,
+    0.64
+   ]
+  },
+  {
+   "nome": "femur_esq",
+   "pai": "pelvis",
+   "pos": [
+    0.2,
+    0.9,
+    -0.74
+   ]
+  },
+  {
+   "nome": "femur_dir",
+   "pai": "pelvis",
+   "pos": [
+    -0.2,
+    0.9,
+    -0.74
+   ]
+  },
+  {
+   "nome": "tibia_esq",
+   "pai": "femur_esq",
+   "pos": [
+    0.21,
+    0.56,
+    -0.55
+   ]
+  },
+  {
+   "nome": "tibia_dir",
+   "pai": "femur_dir",
+   "pos": [
+    -0.21,
+    0.56,
+    -0.55
+   ]
+  },
+  {
+   "nome": "tarso_esq",
+   "pai": "tibia_esq",
+   "pos": [
+    0.21,
+    0.3,
+    -0.88
+   ]
+  },
+  {
+   "nome": "tarso_dir",
+   "pai": "tibia_dir",
+   "pos": [
+    -0.21,
+    0.3,
+    -0.88
+   ]
+  },
+  {
+   "nome": "pata_tras_esq",
+   "pai": "tarso_esq",
+   "pos": [
+    0.21,
+    0.03,
+    -0.78
+   ]
+  },
+  {
+   "nome": "pata_tras_dir",
+   "pai": "tarso_dir",
+   "pos": [
+    -0.21,
+    0.03,
+    -0.78
+   ]
+  },
+  {
+   "nome": "cauda1",
+   "pai": "pelvis",
+   "pos": [
+    0,
+    0.96,
+    -0.92
+   ]
+  },
+  {
+   "nome": "cauda2",
+   "pai": "cauda1",
+   "pos": [
+    0,
+    0.95,
+    -1.15
+   ]
+  },
+  {
+   "nome": "cauda3",
+   "pai": "cauda2",
+   "pos": [
+    0,
+    0.9,
+    -1.38
+   ]
+  },
+  {
+   "nome": "cauda4",
+   "pai": "cauda3",
+   "pos": [
+    0,
+    0.88,
+    -1.6
+   ]
+  },
+  {
+   "nome": "cauda5",
+   "pai": "cauda4",
+   "pos": [
+    0,
+    0.92,
+    -1.8
+   ]
+  },
+  {
+   "nome": "cauda6",
+   "pai": "cauda5",
+   "pos": [
+    0,
+    1.02,
+    -1.96
+   ]
+  },
+  {
+   "nome": "cauda7",
+   "pai": "cauda6",
+   "pos": [
+    0,
+    1.16,
+    -2.06
+   ]
+  }
+ ],
+ "cadeias": {
+  "coluna": {
+   "papel": "coluna",
+   "ossos": [
+    "pelvis",
+    "lombar",
+    "torax",
+    "peito"
+   ]
+  },
+  "pescoco": {
+   "papel": "pescoco",
+   "ossos": [
+    "pescoco1",
+    "pescoco2"
+   ]
+  },
+  "cabeca": {
+   "papel": "cabeca",
+   "ossos": [
+    "cabeca"
+   ]
+  },
+  "mandibula": {
+   "papel": "mandibula",
+   "ossos": [
+    "mandibula"
+   ]
+  },
+  "cauda": {
+   "papel": "cauda",
+   "ossos": [
+    "cauda1",
+    "cauda2",
+    "cauda3",
+    "cauda4",
+    "cauda5",
+    "cauda6"
+   ]
+  },
+  "perna_fe": {
+   "papel": "perna",
+   "a": "umero_esq",
+   "b": "radio_esq",
+   "c": "carpo_esq",
+   "pe": "pata_esq",
+   "polo": [
+    0,
+    0,
+    -1
+   ],
+   "marcha": "fe",
+   "recolher": 45,
+   "dobra_voo": 30
+  },
+  "perna_fd": {
+   "papel": "perna",
+   "a": "umero_dir",
+   "b": "radio_dir",
+   "c": "carpo_dir",
+   "pe": "pata_dir",
+   "polo": [
+    0,
+    0,
+    -1
+   ],
+   "marcha": "fd",
+   "recolher": 45,
+   "dobra_voo": 30
+  },
+  "perna_te": {
+   "papel": "perna",
+   "a": "femur_esq",
+   "b": "tibia_esq",
+   "c": "tarso_esq",
+   "pe": "pata_tras_esq",
+   "polo": [
+    0,
+    0,
+    1
+   ],
+   "marcha": "te",
+   "recolher": -25,
+   "dobra_voo": 25
+  },
+  "perna_td": {
+   "papel": "perna",
+   "a": "femur_dir",
+   "b": "tibia_dir",
+   "c": "tarso_dir",
+   "pe": "pata_tras_dir",
+   "polo": [
+    0,
+    0,
+    1
+   ],
+   "marcha": "td",
+   "recolher": -25,
+   "dobra_voo": 25
+  }
+ },
+ "limites_juntas": {
+  "pescoco1": {
+   "x": [
+    -35,
+    35
+   ],
+   "y": [
+    -40,
+    40
+   ],
+   "z": [
+    -15,
+    15
+   ]
+  },
+  "pescoco2": {
+   "x": [
+    -35,
+    35
+   ],
+   "y": [
+    -40,
+    40
+   ],
+   "z": [
+    -15,
+    15
+   ]
+  },
+  "cabeca": {
+   "x": [
+    -45,
+    45
+   ],
+   "y": [
+    -60,
+    60
+   ],
+   "z": [
+    -20,
+    20
+   ]
+  },
+  "mandibula": {
+   "x": [
+    0,
+    55
+   ],
+   "y": [
+    0,
+    0
+   ],
+   "z": [
+    0,
+    0
+   ]
+  },
+  "lombar": {
+   "x": [
+    -25,
+    25
+   ],
+   "y": [
+    -20,
+    20
+   ],
+   "z": [
+    -12,
+    12
+   ]
+  },
+  "torax": {
+   "x": [
+    -25,
+    25
+   ],
+   "y": [
+    -20,
+    20
+   ],
+   "z": [
+    -12,
+    12
+   ]
+  }
+ },
+ "poses_teste": {
+  "Repouso": {},
+  "Bote (agachar)": {
+   "pelvis": [
+    8,
+    0,
+    0
+   ],
+   "peito": [
+    -10,
+    0,
+    0
+   ],
+   "cabeca": [
+    10,
+    0,
+    0
+   ]
+  },
+  "Rugido": {
+   "pescoco1": [
+    -20,
+    0,
+    0
+   ],
+   "cabeca": [
+    -15,
+    0,
+    0
+   ],
+   "mandibula": [
+    45,
+    0,
+    0
+   ]
+  },
+  "Torção": {
+   "lombar": [
+    0,
+    18,
+    0
+   ],
+   "torax": [
+    0,
+    18,
+    0
+   ],
+   "pescoco1": [
+    0,
+    30,
+    0
+   ]
+  },
+  "Cauda": {
+   "cauda1": [
+    20,
+    25,
+    0
+   ],
+   "cauda2": [
+    10,
+    20,
+    0
+   ],
+   "cauda3": [
+    0,
+    20,
+    0
+   ]
+  }
+ },
+ "limites": {
+  "perda_volume_max": 0.1
+ }
+}

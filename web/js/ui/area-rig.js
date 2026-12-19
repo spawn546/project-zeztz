@@ -64,6 +64,8 @@ export default {
       if (inst?.ossos) {
         const contagem = new Map(); for (const p of inst.partes.values()) if (p.userData.osso) contagem.set(p.userData.osso, (contagem.get(p.userData.osso) || 0) + 1);
         for (const s of inst.suaves || []) for (const b of s.userData.ossos || [s.userData.osso]) contagem.set(b, 1);
+        // malha com pesos do arquivo (rig automático): cobre todo osso que recebe peso de algum vértice
+        for (const sk of inst.suaves || []) if (sk.userData.juntasImportadas) { const si = sk.geometry.attributes.skinIndex, sw = sk.geometry.attributes.skinWeight, nomes = sk.skeleton.bones.map((b) => b.name); for (let v = 0; v < si.count; v++) for (let j = 0; j < 4; j++) if (sw.getComponent(v, j) > 0.2) contagem.set(nomes[si.getComponent(v, j)], 1); }
         const vazios = [...inst.ossos.keys()].filter((b) => !contagem.has(b) && /(mao|pe|cabeca|braco|antebraco|coxa|canela)/.test(b));
         const ajustes = Object.keys(r.rig?.posicoes || {}).length;
         st.encaixe = { ok: !vazios.length, txt: vazios.length ? `membros sem peça: ${vazios.join(', ')}` : `altura ${r.altura || 1} m${ajustes ? ` · ${ajustes} junta(s) ajustada(s)` : ''}` };
@@ -80,9 +82,10 @@ export default {
         st.vinculo = { ok: !sem.length, txt: sem.length ? `sem osso: ${sem.join(', ')}` : `${inst.partes.size - nSuave} rígida(s) · ${nSuave} suave(s)` };
       }
       if (resultados) {
-        const col = Object.values(resultados).filter((v) => v.colisoes.length).length;
-        const vol = Object.values(resultados).filter((v) => v.volumes?.some((x) => !x.ok)).length;
-        st.poses = { ok: !col && !vol, txt: col || vol ? [col && `${col} pose(s) com colisão`, vol && `${vol} com perda de volume`].filter(Boolean).join(' · ') : `${Object.keys(resultados).length} poses limpas` };
+        const valem = Object.values(resultados).filter((v) => !v.dispensada), disp = Object.keys(resultados).filter((k) => resultados[k].dispensada);
+        const col = valem.filter((v) => v.colisoes.length).length;
+        const vol = valem.filter((v) => v.volumes?.some((x) => !x.ok)).length;
+        st.poses = { ok: !col && !vol, txt: col || vol ? [col && `${col} pose(s) com colisão`, vol && `${vol} com perda de volume`].filter(Boolean).join(' · ') : `${valem.length} poses limpas${disp.length ? ` · dispensada(s): ${disp.join(', ')}` : ''}` };
       } else st.poses = { ok: null, txt: 'rode os testes' };
       const pendente = Object.values(st).some((x) => x.ok === false) || !resultados;
       st.aprovacao = r?.rig?.aprovado ? { ok: true, txt: `aprovado na v${r.rig.aprovado.versao}` } : { ok: pendente ? false : null, txt: pendente ? 'falta passar nas etapas' : 'pronto para aprovar' };
@@ -137,7 +140,8 @@ export default {
         resultados && secao('Resultado', null,
           Object.entries(resultados).flatMap(([p, v]) => [
             ...v.colisoes.map((c) => h('div.etiqueta', { style: { color: 'var(--texto2)' } }, `${p}: ${c.a} × ${c.b}`)),
-            ...(v.volumes || []).filter((x) => !x.ok).map((x) => h('div.etiqueta', { style: { color: 'var(--ruim)' } }, `${p}: ${x.malha} perde ${(x.perda * 100).toFixed(1)}% de volume (limite ${lim * 100}%)`)),
+            ...(v.dispensada ? [h('div.etiqueta', { style: { color: 'var(--texto2)' } }, `${p}: dispensada (${v.dispensada})`)] : []),
+            ...(v.dispensada ? [] : v.volumes || []).filter((x) => !x.ok).map((x) => h('div.etiqueta', { style: { color: 'var(--ruim)' } }, `${p}: ${x.malha} perde ${(x.perda * 100).toFixed(1)}% de volume (limite ${lim * 100}%)`)),
           ]).concat(Object.values(resultados).every((v) => v.ok) ? [h('span.etiqueta.ok', 'Todas as poses passaram')] : [])),
         secao('Testar à mão', null, h('p.lbl', { style: { margin: 0, lineHeight: 1.5 } }, 'Clique numa junta amarela e gire com o gizmo (R). Isso não grava: para mudar o esqueleto use a aba Ossos.')));
     }
