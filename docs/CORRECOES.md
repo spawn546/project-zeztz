@@ -91,3 +91,10 @@
 - [planejado] 2026-12-19: assistente de setup de projeto passo a passo (imagens, texturas, prompt, vídeos de referência), alimentável depois.
 - [planejado] 2026-12-19: chat dentro do app para falar com o Claude e ver as ações dele na interface.
 - [anotado] 2026-12-19: quando pedir "o que você criou" da UI, mandar as capturas e arquivos crus, sem montar artefato (o usuário vai gerar o layout).
+- [planejado] 2026-12-19: ferramentas de textura no app, para o usuário aplicar à mão ou o Claude aplicar depois:
+  1. Pintura direto no modelo (pincel, borracha, conta-gotas, camadas) sobre a textura assada.
+  2. Projetar uma imagem num ponto do modelo (decalque: logo, número, faixa), com posição, tamanho e giro.
+  3. Material PBR por região: selecionar faces ou partes por cor e trocar por metal, tecido, borracha, emissivo.
+  4. Refazer a textura de um lado só com uma vista nova, sem gerar a forma de novo.
+  5. Limpeza automática: tirar reflexos pintados, igualar tons, remalhar antes do UV para um atlas mais limpo.
+  6. Tudo também como comando MCP, para o Claude (ou outro modelo) aplicar texturas pelo espelho.
