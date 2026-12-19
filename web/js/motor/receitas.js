@@ -6,13 +6,14 @@ import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Brush, Evaluator, SUBTRACTION, ADDITION, INTERSECTION } from 'three-bvh-csg';
 import { terreno, montanhas, rocha, espalhar, espalharArvores } from './natureza.js';
 import { aplicarRelevo } from './relevo.js';
+import { placa, loft, feixe, casca } from './modelagem.js';
 import { materialTexturizado, materialTerreno } from './texturas.js';
 
 const rad = THREE.MathUtils.degToRad;
 const avaliador = new Evaluator();
 avaliador.attributes = ['position', 'normal', 'uv'];
 
-export const TIPOS_FORMA = ['caixa', 'caixa_arredondada', 'cilindro', 'esfera', 'capsula', 'tubo', 'torno', 'cone', 'toro', 'terreno', 'montanhas', 'rocha'];
+export const TIPOS_FORMA = ['caixa', 'caixa_arredondada', 'cilindro', 'esfera', 'capsula', 'tubo', 'torno', 'cone', 'toro', 'terreno', 'montanhas', 'rocha', 'placa', 'loft', 'feixe', 'casca'];
 export const TIPOS_MODIFICADOR = ['booleana', 'espelho', 'array', 'espalhar', 'incluir'];
 /** Receitas da biblioteca do projeto, para o passo "incluir" (kits modulares). */
 let BIBLIOTECA = {};
@@ -59,6 +60,10 @@ function geometria(p, suave) {
     case 'terreno': return terreno(p);
     case 'montanhas': return montanhas(p);
     case 'rocha': return rocha(p);
+    case 'placa': return placa(p);
+    case 'loft': return loft(p);
+    case 'feixe': return feixe(p);
+    case 'casca': return casca(p);
     default: throw new Error(`tipo de forma desconhecido: ${p.tipo}`);
   }
 }

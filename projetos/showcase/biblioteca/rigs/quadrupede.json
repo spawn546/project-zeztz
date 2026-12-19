@@ -1,6 +1,6 @@
 {
  "id": "quadrupede",
- "versao": 1,
+ "versao": 2,
  "descricao": "Esqueleto quadrúpede felino (Módulo Ossos). Normalizado para altura de cernelha 1; o estúdio escala pela altura do asset. Olha para +Z, esquerda = +X. Pernas com IK de duas juntas + pata travada no chão.",
  "ossos": [
   {
@@ -26,7 +26,7 @@
    "pai": "lombar",
    "pos": [
     0,
-    0.99,
+    0.97,
     0.12
    ]
   },
@@ -35,7 +35,7 @@
    "pai": "torax",
    "pos": [
     0,
-    0.96,
+    0.92,
     0.5
    ]
   },
@@ -44,8 +44,8 @@
    "pai": "peito",
    "pos": [
     0,
-    1.02,
-    0.72
+    0.92,
+    0.66
    ]
   },
   {
@@ -53,8 +53,8 @@
    "pai": "pescoco1",
    "pos": [
     0,
-    1.1,
-    0.92
+    0.88,
+    0.78
    ]
   },
   {
@@ -62,8 +62,8 @@
    "pai": "pescoco2",
    "pos": [
     0,
-    1.14,
-    1.08
+    0.84,
+    0.86
    ]
   },
   {
@@ -71,8 +71,8 @@
    "pai": "cabeca",
    "pos": [
     0,
-    1.06,
-    1.14
+    0.75,
+    0.92
    ]
   },
   {
@@ -251,8 +251,8 @@
    "pai": "cauda1",
    "pos": [
     0,
-    0.92,
-    -1.16
+    0.95,
+    -1.15
    ]
   },
   {
@@ -260,8 +260,8 @@
    "pai": "cauda2",
    "pos": [
     0,
-    0.84,
-    -1.4
+    0.9,
+    -1.38
    ]
   },
   {
@@ -269,8 +269,8 @@
    "pai": "cauda3",
    "pos": [
     0,
-    0.74,
-    -1.62
+    0.88,
+    -1.6
    ]
   },
   {
@@ -278,8 +278,8 @@
    "pai": "cauda4",
    "pos": [
     0,
-    0.64,
-    -1.82
+    0.92,
+    -1.8
    ]
   },
   {
@@ -287,8 +287,8 @@
    "pai": "cauda5",
    "pos": [
     0,
-    0.56,
-    -2
+    1.02,
+    -1.96
    ]
   },
   {
@@ -296,8 +296,8 @@
    "pai": "cauda6",
    "pos": [
     0,
-    0.5,
-    -2.16
+    1.16,
+    -2.06
    ]
   }
  ],

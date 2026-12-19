@@ -3,6 +3,7 @@
 // Uso: node projetos/showcase/ferramentas/gerar-personagens.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { tigre as tigreRef, ossosQuadrupede } from './personagens/tigre.mjs';
 
 const RAIZ = path.resolve(import.meta.dirname, '..', 'biblioteca');
 const r3 = (v) => v.map((x) => Math.round(x * 1000) / 1000);
@@ -81,9 +82,9 @@ const QUAD = ESPELHAR([
 
 const quadrupede = {
   id: 'quadrupede',
-  versao: 1,
+  versao: 2,
   descricao: 'Esqueleto quadrúpede felino (Módulo Ossos). Normalizado para altura de cernelha 1; o estúdio escala pela altura do asset. Olha para +Z, esquerda = +X. Pernas com IK de duas juntas + pata travada no chão.',
-  ossos: QUAD,
+  ossos: ossosQuadrupede(),
   cadeias: {
     coluna: { papel: 'coluna', ossos: ['pelvis', 'lombar', 'torax', 'peito'] },
     pescoco: { papel: 'pescoco', ossos: ['pescoco1', 'pescoco2'] },
@@ -388,6 +389,6 @@ function arma() {
 
 salvar('rigs/quadrupede', quadrupede);
 salvar('rigs/humanoide', humanoide);
-salvar('personagens/tigre', tigre());
+salvar('personagens/tigre', tigreRef());
 salvar('personagens/runner', runner());
 salvar('props/arma', arma());

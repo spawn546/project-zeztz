@@ -26,3 +26,9 @@ Todas CC0 1.0 (domínio público), de ambientCG.com. Crédito não obrigatório,
 | Fence007A | grade metálica vazada (passarela) | https://ambientcg.com/view?id=Fence007A |
 | Gravel041 | cascalho e pedrinhas | https://ambientcg.com/view?id=Gravel041 |
 | Ground110 | terra seca com cascalho | https://ambientcg.com/view?id=Ground110 |
+| PaintedMetal012 | tinta branca lascada com ferrugem | https://ambientcg.com/view?id=PaintedMetal012 |
+| PaintedMetal010 | tinta branca gasta | https://ambientcg.com/view?id=PaintedMetal010 |
+| Leather037 | couro escuro | https://ambientcg.com/view?id=Leather037 |
+| Leather026 | couro escuro liso | https://ambientcg.com/view?id=Leather026 |
+| Plastic004 | plástico fosco claro | https://ambientcg.com/view?id=Plastic004 |
+| Fabric004 | fibra técnica escura | https://ambientcg.com/view?id=Fabric004 |

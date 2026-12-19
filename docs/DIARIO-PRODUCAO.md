@@ -32,3 +32,15 @@ Status: **corrigido** · **contornado** (funciona, mas a causa de produto contin
 | 23 | 2026-12-18 | Listras de perigo somem no path tracing | Substituto clássico usa uma cor só | aberto | Assar listras numa CanvasTexture para o substituto |
 | 24 | 2026-12-18 | Cartões de galho das árvores parecem chapados vistos de baixo | Copa feita de planos cruzados | aberto | Variante de copa com mais cartões e normais por cartão; LOD por distância |
 | 25 | 2026-12-18 | Montar a arena peça por peça seria inviável | Não havia composição de receitas | resolvido: passo "incluir" + gerador do kit (ferramentas/gerar-set.mjs) | Paleta de kits na interface para arrastar módulos |
+
+## 26. Subdivisão gerava NaN e derrubava toda peça texturizada (corrigido)
+Índice novo da aresta era `nv + extras.length` em vez de `/2`. O erro era engolido pelo `construir`, então a arena sumia e parecia bug do path tracer. **Melhoria sugerida:** mostrar os `erros` de construção no Outliner/HUD (peça com ícone de alerta) em vez de falhar em silêncio.
+
+## 27. Tesselação estourou para 53 M de triângulos (corrigido)
+Peças finas de metal (pilar, corrimão) subdividiam até o teto porque o critério era só "maior aresta". Agora: pula se a amplitude < 5 mm, orçamento por área (2·área/alvo²) e para ao passar do orçamento. Cena voltou a ~6 M.
+
+## 28. Cache do navegador servindo JS velho
+`location.reload()` não basta; usar recarga forçada (ctrl+shift+r). **Melhoria sugerida:** o servidor Rust mandar `Cache-Control: no-store` para /js em modo desenvolvimento.
+
+## 29. Personagens v1 muito abaixo da referência
+Placas planas posicionadas à mão não assentavam no corpo (flutuavam ou sumiam dentro do loft) e o mesmo erro se repetiu várias vezes. **Mudança estrutural:** primitiva `casca` (recorte da superfície do próprio loft com espessura, chanfro, cantos cortados e facetas), além de `placa` (contorno extrudado com chanfro e curvatura), `loft` (seções superelípticas ao longo de spline) e `feixe` (fibras musculares em fuso). O tigre v2 usa a mesma superfície para o núcleo muscular e para a armadura, então o encaixe é exato.

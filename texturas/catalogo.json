@@ -574,5 +574,147 @@
     "origem": "ambientCG Ground110",
     "licenca": "CC0 1.0",
     "url": "https://ambientcg.com/view?id=Ground110"
+  },
+  "PaintedMetal012": {
+    "id": "PaintedMetal012",
+    "categoria": "metal",
+    "uso": "tinta branca lascada com ferrugem",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/PaintedMetal012/ao.jpg",
+      "cor": "ambientcg/PaintedMetal012/cor.jpg",
+      "altura": "ambientcg/PaintedMetal012/altura.jpg",
+      "metalico": "ambientcg/PaintedMetal012/metalico.jpg",
+      "normal": "ambientcg/PaintedMetal012/normal.jpg",
+      "rugosidade": "ambientcg/PaintedMetal012/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "metal",
+      "painted",
+      "rust",
+      "white"
+    ],
+    "origem": "ambientCG PaintedMetal012",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=PaintedMetal012"
+  },
+  "PaintedMetal010": {
+    "id": "PaintedMetal010",
+    "categoria": "metal",
+    "uso": "tinta branca gasta",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/PaintedMetal010/ao.jpg",
+      "cor": "ambientcg/PaintedMetal010/cor.jpg",
+      "altura": "ambientcg/PaintedMetal010/altura.jpg",
+      "metalico": "ambientcg/PaintedMetal010/metalico.jpg",
+      "normal": "ambientcg/PaintedMetal010/normal.jpg",
+      "rugosidade": "ambientcg/PaintedMetal010/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "metal",
+      "painted",
+      "rust",
+      "white"
+    ],
+    "origem": "ambientCG PaintedMetal010",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=PaintedMetal010"
+  },
+  "Leather037": {
+    "id": "Leather037",
+    "categoria": "sintetico",
+    "uso": "couro escuro",
+    "resolucao": "2K",
+    "mapas": {
+      "cor": "ambientcg/Leather037/cor.jpg",
+      "altura": "ambientcg/Leather037/altura.jpg",
+      "normal": "ambientcg/Leather037/normal.jpg",
+      "rugosidade": "ambientcg/Leather037/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "brown",
+      "clean",
+      "dark",
+      "leather"
+    ],
+    "origem": "ambientCG Leather037",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Leather037"
+  },
+  "Leather026": {
+    "id": "Leather026",
+    "categoria": "sintetico",
+    "uso": "couro escuro liso",
+    "resolucao": "2K",
+    "mapas": {
+      "cor": "ambientcg/Leather026/cor.jpg",
+      "altura": "ambientcg/Leather026/altura.jpg",
+      "normal": "ambientcg/Leather026/normal.jpg",
+      "rugosidade": "ambientcg/Leather026/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "black",
+      "dark",
+      "leather",
+      "smooth"
+    ],
+    "origem": "ambientCG Leather026",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Leather026"
+  },
+  "Plastic004": {
+    "id": "Plastic004",
+    "categoria": "sintetico",
+    "uso": "plástico fosco claro",
+    "resolucao": "2K",
+    "mapas": {
+      "cor": "ambientcg/Plastic004/cor.jpg",
+      "altura": "ambientcg/Plastic004/altura.jpg",
+      "normal": "ambientcg/Plastic004/normal.jpg",
+      "rugosidade": "ambientcg/Plastic004/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "brown",
+      "light",
+      "plastic",
+      "rough"
+    ],
+    "origem": "ambientCG Plastic004",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Plastic004"
+  },
+  "Fabric004": {
+    "id": "Fabric004",
+    "categoria": "tecido",
+    "uso": "fibra técnica escura",
+    "resolucao": "2K",
+    "mapas": {
+      "cor": "ambientcg/Fabric004/cor.jpg",
+      "altura": "ambientcg/Fabric004/altura.jpg",
+      "metalico": "ambientcg/Fabric004/metalico.jpg",
+      "normal": "ambientcg/Fabric004/normal.jpg",
+      "rugosidade": "ambientcg/Fabric004/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "black",
+      "carbon",
+      "clean",
+      "dark",
+      "fabric",
+      "fi",
+      "fiber",
+      "modern",
+      "sci"
+    ],
+    "origem": "ambientCG Fabric004",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Fabric004"
   }
 }

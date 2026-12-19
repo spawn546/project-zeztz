@@ -32,6 +32,12 @@ const MATERIAIS = {
   Fence007A: ['metal', 'grade metálica vazada (passarela)'],
   Gravel041: ['chao', 'cascalho e pedrinhas'],
   Ground110: ['chao', 'terra seca com cascalho'],
+  PaintedMetal012: ['metal', 'tinta branca lascada com ferrugem'],
+  PaintedMetal010: ['metal', 'tinta branca gasta'],
+  Leather037: ['sintetico', 'couro escuro'],
+  Leather026: ['sintetico', 'couro escuro liso'],
+  Plastic004: ['sintetico', 'plástico fosco claro'],
+  Fabric004: ['tecido', 'fibra técnica escura'],
 };
 for (const id of process.argv.slice(3)) MATERIAIS[id] ||= ['extra', id];
 
