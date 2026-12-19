@@ -102,7 +102,7 @@ export class Motor {
       c.controles.update();
       c.desenharRaster(true);
       // o pós-processo (profundidade de campo) compila no primeiro uso: redesenha mais alguns quadros
-      c.extras = c.sujo && c.dofLigado ? 4 : Math.max(0, (c.extras || 0) - 1);
+      c.extras = c.sujo && c.posLigado ? 4 : Math.max(0, (c.extras || 0) - 1);
       c.sujo = false;
     }
   }
@@ -117,7 +117,7 @@ export class Motor {
     const antes = { shot: c.usarCameraShot, w: c.canvas.width, h: c.canvas.height, pr: c.renderer.getPixelRatio() };
     c.usarCameraShot = camera === 'shot';
     const cam = c.cameraAtiva;
-    const asp = cam === c.cameraShot ? 16 / 9 : c.canvas.clientWidth / c.canvas.clientHeight;
+    const asp = cam === c.cameraShot ? c.proporcao : c.canvas.clientWidth / c.canvas.clientHeight;
     altura = altura || Math.round(largura / asp);
     c.capturando = true;
     c.renderer.setPixelRatio(1);
@@ -139,7 +139,7 @@ export class Motor {
         blob = await paraBlob(c.canvas);
       } else {
         c.desenharRaster(ajudantes);
-        if (c.dofLigado) { await new Promise((r) => requestAnimationFrame(r)); c.desenharRaster(ajudantes); }
+        if (c.posLigado) { await new Promise((r) => requestAnimationFrame(r)); c.desenharRaster(ajudantes); }
         blob = await paraBlob(c.canvas);
       }
     } finally {

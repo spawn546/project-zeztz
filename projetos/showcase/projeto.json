@@ -1,0 +1,83 @@
+{
+  "nome": "Showcase: Caçada",
+  "versao_estudio": "0.1.0",
+  "unidades": "metros",
+  "eixo_cima": "Y",
+  "fps": 24,
+  "resolucao": [
+    1080,
+    1920
+  ],
+  "tonemapping": "AgX",
+  "exposicao": 1,
+  "episodios": [
+    "EP01"
+  ],
+  "orcamentos": {
+    "personagem": {
+      "triangulos": 20000,
+      "textura_px": 2048,
+      "ossos": 64
+    },
+    "cenario": {
+      "triangulos": 150000,
+      "textura_px": 4096
+    },
+    "prop": {
+      "triangulos": 8000,
+      "textura_px": 1024
+    }
+  },
+  "presets_render": {
+    "Rascunho": {
+      "motor": "path",
+      "amostras": 16,
+      "rebatidas": 3,
+      "vidro": 4,
+      "escala": 0.5,
+      "clamp": 5,
+      "tempo_max_s": 5,
+      "denoise": true
+    },
+    "Médio": {
+      "motor": "path",
+      "amostras": 128,
+      "rebatidas": 5,
+      "vidro": 8,
+      "escala": 0.75,
+      "clamp": 10,
+      "tempo_max_s": 20,
+      "denoise": true
+    },
+    "Alto": {
+      "motor": "path",
+      "amostras": 256,
+      "rebatidas": 8,
+      "vidro": 12,
+      "escala": 1,
+      "clamp": 10,
+      "tempo_max_s": 45,
+      "denoise": true
+    },
+    "Final": {
+      "motor": "path",
+      "amostras": 1024,
+      "rebatidas": 12,
+      "vidro": 16,
+      "escala": 1,
+      "clamp": 20,
+      "tempo_max_s": 180,
+      "denoise": true
+    },
+    "Raster Alto": {
+      "motor": "raster",
+      "sombra": 2048,
+      "ao": true,
+      "ssr": true,
+      "ssgi": false,
+      "bloom": 0.25,
+      "aa": "TRAA",
+      "volumetria": 0
+    }
+  }
+}

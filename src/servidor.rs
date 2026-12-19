@@ -275,6 +275,8 @@ struct SomEvento {
     /// cama em loop (ambiente, motor): toca de t até t+duracao (ou até o fim), com fades
     #[serde(default)] laco: bool,
     duracao: Option<f64>,
+    /// trecho do arquivo: começa em inicio s (eventos curtos e camas)
+    inicio: Option<f64>,
 }
 fn um() -> f64 { 1.0 }
 
@@ -306,7 +308,12 @@ fn montar_mix(e: &Estado, f: &Finalizar, dur: f64) -> Option<(Vec<String>, Strin
         for (j, ev) in evs.iter().enumerate() {
             let ms = (ev.t.max(0.0) * 1000.0).round() as u64;
             let (l, r) = ganhos(ev.pan, ev.volume);
-            filtro += &format!("[g{k}_{j}]adelay={ms}|{ms},pan=stereo|c0={l:.3}*c0|c1={r:.3}*c1[e{k}_{j}];");
+            // trecho opcional do arquivo, com fades curtos para não estalar
+            let trecho = match (ev.inicio.filter(|x| *x > 0.0), ev.duracao) {
+                (None, None) => String::new(),
+                (i, d) => { let i = i.unwrap_or(0.0); let mut t = format!("atrim=start={i:.3}"); if let Some(d) = d { t += &format!(":duration={d:.3},afade=t=out:st={:.3}:d=0.08", (d - 0.08).max(0.0)); } format!("{t},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,") }
+            };
+            filtro += &format!("[g{k}_{j}]{trecho}adelay={ms}|{ms},pan=stereo|c0={l:.3}*c0|c1={r:.3}*c1[e{k}_{j}];");
             saidas.push(format!("[e{k}_{j}]"));
         }
         k += 1;
@@ -319,7 +326,8 @@ fn montar_mix(e: &Estado, f: &Finalizar, dur: f64) -> Option<(Vec<String>, Strin
         let ms = (ev.t.max(0.0) * 1000.0).round() as u64;
         let (l, r) = ganhos(ev.pan, ev.volume);
         let fade = (d * 0.2).min(1.0);
-        filtro += &format!("[{k}:a]{fmt},atrim=0:{d:.3},afade=t=in:d={fade:.3},afade=t=out:st={:.3}:d={fade:.3},adelay={ms}|{ms},pan=stereo|c0={l:.3}*c0|c1={r:.3}*c1[l{k}];", d - fade);
+        let ini = ev.inicio.unwrap_or(0.0).max(0.0);
+        filtro += &format!("[{k}:a]{fmt},atrim=start={ini:.3}:duration={d:.3},asetpts=PTS-STARTPTS,afade=t=in:d={fade:.3},afade=t=out:st={:.3}:d={fade:.3},adelay={ms}|{ms},pan=stereo|c0={l:.3}*c0|c1={r:.3}*c1[l{k}];", d - fade);
         saidas.push(format!("[l{k}]")); k += 1;
     }
     if saidas.is_empty() { return None; }

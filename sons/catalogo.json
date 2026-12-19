@@ -3854,6 +3854,443 @@
    "licenca": "CC0 1.0"
   },
   {
+   "id": "clima/chuva_forte_01",
+   "arquivo": "biblioteca/clima/chuva_forte_01.ogg",
+   "categoria": "clima",
+   "grupo": "clima/chuva_forte",
+   "tags": [
+    "chuva",
+    "forte",
+    "rural",
+    "loop"
+   ],
+   "duracao": 69.4,
+   "origem": "Freesound #200272 por freesound",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/estrondo_cinema_01",
+   "arquivo": "biblioteca/impacto/estrondo_cinema_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/estrondo_cinema",
+   "tags": [
+    "impacto",
+    "estrondo",
+    "cinema",
+    "grave"
+   ],
+   "duracao": 7.73,
+   "origem": "Freesound #255111 por rhapsodize",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "animal/rugido_tigre_01",
+   "arquivo": "biblioteca/animal/rugido_tigre_01.ogg",
+   "categoria": "animal",
+   "grupo": "animal/rugido_tigre",
+   "tags": [
+    "rugido",
+    "tigre",
+    "felino"
+   ],
+   "duracao": 11.35,
+   "origem": "Freesound #263115 por lauramellis",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "servo/motor_real_01",
+   "arquivo": "biblioteca/servo/motor_real_01.ogg",
+   "categoria": "servo",
+   "grupo": "servo/motor_real",
+   "tags": [
+    "servo",
+    "motor",
+    "robo",
+    "gravado"
+   ],
+   "duracao": 8.73,
+   "origem": "Freesound #322021 por burningmonkey",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "corpo/batimento_01",
+   "arquivo": "biblioteca/corpo/batimento_01.ogg",
+   "categoria": "corpo",
+   "grupo": "corpo/batimento",
+   "tags": [
+    "coracao",
+    "tensao",
+    "loop"
+   ],
+   "duracao": 30,
+   "origem": "Freesound #332821 por loudernoises",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "grama/farfalhar_01",
+   "arquivo": "biblioteca/grama/farfalhar_01.ogg",
+   "categoria": "grama",
+   "grupo": "grama/farfalhar",
+   "tags": [
+    "grama",
+    "farfalhar",
+    "espreita"
+   ],
+   "duracao": 6.48,
+   "origem": "Freesound #364712 por alegemaate",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "animal/rosnado_reverb_01",
+   "arquivo": "biblioteca/animal/rosnado_reverb_01.ogg",
+   "categoria": "animal",
+   "grupo": "animal/rosnado_reverb",
+   "tags": [
+    "rosnado",
+    "fera",
+    "monstro",
+    "reverb"
+   ],
+   "duracao": 12.86,
+   "origem": "Freesound #366672 por cylon8472",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "respiracao/ofegante_01",
+   "arquivo": "biblioteca/respiracao/ofegante_01.ogg",
+   "categoria": "respiracao",
+   "grupo": "respiracao/ofegante",
+   "tags": [
+    "respiracao",
+    "ofegante",
+    "humano"
+   ],
+   "duracao": 13.06,
+   "origem": "Freesound #395563 por soundsforhim",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "grama/passos_capim_01",
+   "arquivo": "biblioteca/grama/passos_capim_01.ogg",
+   "categoria": "grama",
+   "grupo": "grama/passos_capim",
+   "tags": [
+    "grama",
+    "passos",
+    "capim"
+   ],
+   "duracao": 47.98,
+   "origem": "Freesound #400705 por freesound",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "animal/rugido_gutural_01",
+   "arquivo": "biblioteca/animal/rugido_gutural_01.ogg",
+   "categoria": "animal",
+   "grupo": "animal/rugido_gutural",
+   "tags": [
+    "rugido",
+    "fera",
+    "gutural"
+   ],
+   "duracao": 5.9,
+   "origem": "Freesound #410343 por waxsocks",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "animal/tigre_bravo_01",
+   "arquivo": "biblioteca/animal/tigre_bravo_01.ogg",
+   "categoria": "animal",
+   "grupo": "animal/tigre_bravo",
+   "tags": [
+    "rosnado",
+    "tigre",
+    "felino",
+    "longo",
+    "bufar"
+   ],
+   "duracao": 65.64,
+   "origem": "Freesound #439280 por schots",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "clima/trovao_rumor_01",
+   "arquivo": "biblioteca/clima/trovao_rumor_01.ogg",
+   "categoria": "clima",
+   "grupo": "clima/trovao_rumor",
+   "tags": [
+    "trovao",
+    "rumor",
+    "chuva"
+   ],
+   "duracao": 36.17,
+   "origem": "Freesound #474604 por mycompasstv",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "servo/mech_01",
+   "arquivo": "biblioteca/servo/mech_01.ogg",
+   "categoria": "servo",
+   "grupo": "servo/mech",
+   "tags": [
+    "servo",
+    "mech",
+    "robo",
+    "gravado",
+    "curto"
+   ],
+   "duracao": 0.99,
+   "origem": "Freesound #505670 por breviceps",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "arma/carga_01",
+   "arquivo": "biblioteca/arma/carga_01.ogg",
+   "categoria": "arma",
+   "grupo": "arma/carga",
+   "tags": [
+    "carga",
+    "energia",
+    "arma"
+   ],
+   "duracao": 9.66,
+   "origem": "Freesound #514082 por tim_verberne",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "respiracao/exausta_01",
+   "arquivo": "biblioteca/respiracao/exausta_01.ogg",
+   "categoria": "respiracao",
+   "grupo": "respiracao/exausta",
+   "tags": [
+    "respiracao",
+    "cansado",
+    "humano",
+    "longo"
+   ],
+   "duracao": 36.84,
+   "origem": "Freesound #514224 por freesound",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "faisca/fios_01",
+   "arquivo": "biblioteca/faisca/fios_01.ogg",
+   "categoria": "faisca",
+   "grupo": "faisca/fios",
+   "tags": [
+    "faisca",
+    "cabo",
+    "dano"
+   ],
+   "duracao": 3.02,
+   "origem": "Freesound #524588 por bliind",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "animal/rosnado_grave_01",
+   "arquivo": "biblioteca/animal/rosnado_grave_01.ogg",
+   "categoria": "animal",
+   "grupo": "animal/rosnado_grave",
+   "tags": [
+    "rosnado",
+    "fera",
+    "grave",
+    "ameaca"
+   ],
+   "duracao": 5.29,
+   "origem": "Freesound #536761 por egomassive",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "clima/vento_campo_01",
+   "arquivo": "biblioteca/clima/vento_campo_01.ogg",
+   "categoria": "clima",
+   "grupo": "clima/vento_campo",
+   "tags": [
+    "vento",
+    "campo",
+    "externo",
+    "loop"
+   ],
+   "duracao": 122.07,
+   "origem": "Freesound #553733 por freesound",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "clima/trovao_continuo_01",
+   "arquivo": "biblioteca/clima/trovao_continuo_01.ogg",
+   "categoria": "clima",
+   "grupo": "clima/trovao_continuo",
+   "tags": [
+    "trovao",
+    "tempestade",
+    "longo"
+   ],
+   "duracao": 63.5,
+   "origem": "Freesound #619052 por mrrap4food",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "grama/corrida_panico_01",
+   "arquivo": "biblioteca/grama/corrida_panico_01.ogg",
+   "categoria": "grama",
+   "grupo": "grama/corrida_panico",
+   "tags": [
+    "grama",
+    "passos",
+    "correndo",
+    "panico"
+   ],
+   "duracao": 78.54,
+   "origem": "Freesound #635052 por freesound",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "arma/feixe_grande_01",
+   "arquivo": "biblioteca/arma/feixe_grande_01.ogg",
+   "categoria": "arma",
+   "grupo": "arma/feixe_grande",
+   "tags": [
+    "feixe",
+    "energia",
+    "disparo",
+    "carga"
+   ],
+   "duracao": 26.01,
+   "origem": "Freesound #651108 por lphyper",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/robo_pesado_01",
+   "arquivo": "biblioteca/passo/robo_pesado_01.ogg",
+   "categoria": "passo",
+   "grupo": "passo/robo_pesado",
+   "tags": [
+    "passo",
+    "robo",
+    "pesado",
+    "metal"
+   ],
+   "duracao": 1.82,
+   "origem": "Freesound #813054 por audiopapkin",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "servo/mecanismo_01",
+   "arquivo": "biblioteca/servo/mecanismo_01.ogg",
+   "categoria": "servo",
+   "grupo": "servo/mecanismo",
+   "tags": [
+    "servo",
+    "mecanismo",
+    "robo",
+    "gravado"
+   ],
+   "duracao": 2.09,
+   "origem": "Freesound #813063 por audiopapkin",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/robo_pesado_02",
+   "arquivo": "biblioteca/passo/robo_pesado_02.ogg",
+   "categoria": "passo",
+   "grupo": "passo/robo_pesado",
+   "tags": [
+    "passo",
+    "robo",
+    "pesado",
+    "metal"
+   ],
+   "duracao": 2.03,
+   "origem": "Freesound #815039 por audiopapkin",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "grama/vento_capim_01",
+   "arquivo": "biblioteca/grama/vento_capim_01.ogg",
+   "categoria": "grama",
+   "grupo": "grama/vento_capim",
+   "tags": [
+    "grama",
+    "vento",
+    "loop"
+   ],
+   "duracao": 81.37,
+   "origem": "Freesound #81793 por freesound",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "respiracao/correndo_01",
+   "arquivo": "biblioteca/respiracao/correndo_01.ogg",
+   "categoria": "respiracao",
+   "grupo": "respiracao/correndo",
+   "tags": [
+    "respiracao",
+    "correndo",
+    "humano"
+   ],
+   "duracao": 16.06,
+   "origem": "Freesound #843335 por spaudiobooks",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "clima/vento_uivo_01",
+   "arquivo": "biblioteca/clima/vento_uivo_01.ogg",
+   "categoria": "clima",
+   "grupo": "clima/vento_uivo",
+   "tags": [
+    "vento",
+    "uivo",
+    "frio",
+    "loop"
+   ],
+   "duracao": 32.76,
+   "origem": "Freesound #877970 por freesound",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/explosao_distante_01",
+   "arquivo": "biblioteca/impacto/explosao_distante_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/explosao_distante",
+   "tags": [
+    "explosao",
+    "distante",
+    "grave"
+   ],
+   "duracao": 11.19,
+   "origem": "Freesound #879283 por qvantor",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "arma/laser_continuo_01",
+   "arquivo": "biblioteca/arma/laser_continuo_01.ogg",
+   "categoria": "arma",
+   "grupo": "arma/laser_continuo",
+   "tags": [
+    "laser",
+    "feixe",
+    "continuo"
+   ],
+   "duracao": 2.65,
+   "origem": "Freesound #881254 por qvantor",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "faisca/eletrica_01",
+   "arquivo": "biblioteca/faisca/eletrica_01.ogg",
+   "categoria": "faisca",
+   "grupo": "faisca/eletrica",
+   "tags": [
+    "faisca",
+    "eletrica",
+    "dano"
+   ],
+   "duracao": 1.79,
+   "origem": "Freesound #881276 por qvantor",
+   "licenca": "CC0 1.0"
+  },
+  {
    "id": "servo/curto_01",
    "arquivo": "biblioteca/servo/curto_01.ogg",
    "categoria": "servo",

@@ -239,7 +239,7 @@ export function sonsParaRender(sons, catalogo, inicioQ, fps, deslocamento_s = 0)
   for (const e of [...(sons.ambiente || []), ...(sons.eventos || [])]) {
     if (e.mudo) continue;
     const arquivo = arq.get(e.som); if (!arquivo) continue;
-    lista.push({ arquivo, t: +(deslocamento_s + (e.q - inicioQ) / fps).toFixed(3), volume: e.volume ?? 1, pan: e.pan ?? 0, laco: !!e.laco, ...(e.duracao_q ? { duracao: e.duracao_q / fps } : {}) });
+    lista.push({ arquivo, t: +(deslocamento_s + (e.q - inicioQ) / fps).toFixed(3), volume: e.volume ?? 1, pan: e.pan ?? 0, laco: !!e.laco, ...(e.duracao_q ? { duracao: e.duracao_q / fps } : e.dur_s ? { duracao: e.dur_s } : {}), ...(e.inicio_s ? { inicio: e.inicio_s } : {}) });
   }
   return lista;
 }

@@ -88,7 +88,7 @@ export function atualizarMoldura(ctx) {
   let m = document.getElementById('moldura-camera');
   if (!(cena.usarCameraShot || cena.pilotando)) { m?.remove(); return; }
   if (!m) { m = h('div.moldura#moldura-camera', { 'aria-hidden': 'true' }); vp.append(m); }
-  const W = vp.clientWidth, H = vp.clientHeight, asp = 16 / 9;
+  const W = vp.clientWidth, H = vp.clientHeight, asp = cena.proporcao || 16 / 9;
   // a captura final usa o mesmo fov vertical; com o viewport mais largo que 16:9 o quadro fica no centro
   let w = W, hh = W / asp; if (hh > H) { hh = H; w = H * asp; }
   Object.assign(m.style, { left: (W - w) / 2 + 'px', top: (H - hh) / 2 + 'px', width: w + 'px', height: hh + 'px' });

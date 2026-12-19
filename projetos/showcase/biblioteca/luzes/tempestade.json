@@ -1,0 +1,10 @@
+{
+  "id": "tempestade",
+  "versao": 1,
+  "descricao": "Céu cinza de tempestade: luz difusa fria vinda de cima, sol fraco atrás das nuvens, sombras macias.",
+  "ambiente": { "ceu": "#8a929c", "horizonte": "#6d737a", "chao": "#33362f", "intensidade": 0.9 },
+  "luzes": [
+    { "nome": "Sol encoberto", "tipo": "direcional", "pos": [-18, 30, -22], "alvo": [0, 0, 0], "cor": "#cfd8e2", "intensidade": 1.6, "sombra": true },
+    { "nome": "Céu (preenchimento)", "tipo": "area", "pos": [10, 14, 12], "alvo": [0, 1, 0], "cor": "#b8c4d2", "intensidade": 1.2, "largura": 20, "altura": 20 }
+  ]
+}

@@ -96,7 +96,8 @@ export default {
     async function renderizarShot({ caminho = estado.shotCaminho, job, inicioN = 0, largura, passo = cfg.passo, motorForcado } = {}) {
       if (caminho !== estado.shotCaminho) await ctx.abrirShot(caminho);
       const s = estado.shot;
-      const [w] = largura ? [largura] : RESOLUCOES[cfg.res];
+      // vertical: a resolução nomeada vale para o lado curto (1080p vertical = 1080x1920)
+      const w = largura || (motor.cena.proporcao < 1 ? RESOLUCOES[cfg.res][1] : RESOLUCOES[cfg.res][0]);
       const m = motorForcado || s.render?.motor || 'raster';
       if (m === 'path' && s.render?.config) motor.aplicarConfig(s.render.config);
       const [ini, fim] = s.quadros;

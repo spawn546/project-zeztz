@@ -37,6 +37,7 @@ let salvoUI = null;
 async function carregarProjeto() {
   const p = await api.projeto();
   estado.manifesto = p.manifesto || {};
+  { const r = estado.manifesto.resolucao; cena.proporcao = Array.isArray(r) && r[0] > 0 && r[1] > 0 ? r[0] / r[1] : 16 / 9; cena.fps = estado.manifesto.fps || 24; }
   estado.arquivos = p.arquivos || [];
   estado.assets = {}; estado.rigs = {}; estado.luzes = {}; estado.versoes = {};
   const lib = estado.arquivos.filter((a) => a.startsWith('biblioteca/') && a.endsWith('.json') && !a.startsWith('biblioteca/_versoes/'));

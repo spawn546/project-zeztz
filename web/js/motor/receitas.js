@@ -4,13 +4,15 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Brush, Evaluator, SUBTRACTION, ADDITION, INTERSECTION } from 'three-bvh-csg';
+import { terreno, montanhas, rocha, espalhar } from './natureza.js';
 
 const rad = THREE.MathUtils.degToRad;
 const avaliador = new Evaluator();
 avaliador.attributes = ['position', 'normal', 'uv'];
 
-export const TIPOS_FORMA = ['caixa', 'caixa_arredondada', 'cilindro', 'esfera', 'capsula', 'tubo', 'torno', 'cone', 'toro'];
-export const TIPOS_MODIFICADOR = ['booleana', 'espelho', 'array'];
+export const TIPOS_FORMA = ['caixa', 'caixa_arredondada', 'cilindro', 'esfera', 'capsula', 'tubo', 'torno', 'cone', 'toro', 'terreno', 'montanhas', 'rocha'];
+export const TIPOS_MODIFICADOR = ['booleana', 'espelho', 'array', 'espalhar'];
+const COM_CORES = new Set(['terreno', 'montanhas', 'rocha']);
 
 /** Material PBR a partir da definição da receita. */
 export function criarMaterial(nome, d = {}) {
@@ -48,6 +50,9 @@ function geometria(p, suave) {
       return new THREE.TubeGeometry(curva, p.segmentos ?? Math.max(24, p.pontos.length * 16), p.raio ?? 0.05, 12, false);
     }
     case 'torno': return new THREE.LatheGeometry(p.pontos.map(([x, y]) => new THREE.Vector2(x, y)), p.segmentos ?? 32);
+    case 'terreno': return terreno(p);
+    case 'montanhas': return montanhas(p);
+    case 'rocha': return rocha(p);
     default: throw new Error(`tipo de forma desconhecido: ${p.tipo}`);
   }
 }
@@ -62,6 +67,7 @@ function malha(p, materiais, modoRig) {
   const g = geometria(p, (p.vinculo || modoRig) === 'suave');
   let mat = materiais[p.material] || materiais.__padrao;
   if (p.lado === 'dentro' || p.lado === 'duplo') { mat = mat.clone(); mat.side = p.lado === 'dentro' ? THREE.BackSide : THREE.DoubleSide; }
+  if (COM_CORES.has(p.tipo)) { mat = mat.clone(); mat.vertexColors = true; if (!p.material) mat.color.set('#ffffff'); }
   const m = new THREE.Mesh(g, mat);
   m.name = p.nome;
   aplicarTransformacao(m, p);
@@ -138,6 +144,13 @@ export function construir(receita, { ate = Infinity, ligados } = {}) {
       if (p.tipo === 'booleana') booleana(p, partes, materiais);
       else if (p.tipo === 'espelho') espelho(p, partes, grupo);
       else if (p.tipo === 'array') array(p, partes, grupo);
+      else if (p.tipo === 'espalhar') {
+        const tdef = receita.passos.find((x) => x.tipo === 'terreno' && (!p.terreno || x.nome === p.terreno));
+        const mr = (materiais[p.material] || criarMaterial('rocha', { cor: '#ffffff', rugosidade: 0.9 })).clone(); mr.vertexColors = true;
+        const im = espalhar(p, tdef, mr); im.name = p.nome; im.userData = { passo: p.nome, tipo: 'espalhar', material: p.material };
+        if (p.pos) im.position.set(...p.pos);
+        partes.set(p.nome, im); grupo.add(im);
+      }
       else { const m = malha(p, materiais, receita.rig?.modo); partes.set(p.nome, m); grupo.add(m); }
     } catch (e) { erros.push({ passo: i, nome: p.nome, erro: e.message }); }
   });

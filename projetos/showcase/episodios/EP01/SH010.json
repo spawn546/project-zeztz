@@ -1,0 +1,125 @@
+{
+  "id": "SH010",
+  "episodio": "EP01",
+  "descricao": "Abertura: campo de grama sob o céu carregado.",
+  "quadros": [
+    0,
+    120
+  ],
+  "portao": "layout",
+  "assets": [
+    {
+      "nome": "tundra",
+      "ref": "cenarios/tundra",
+      "versao": 1
+    }
+  ],
+  "luz": {
+    "rig": "luzes/tempestade",
+    "modo": "realtime"
+  },
+  "render": {
+    "motor": "raster",
+    "preset": "Rascunho"
+  },
+  "camadas": {
+    "base": {
+      "mudo": false
+    },
+    "procedural": {
+      "mudo": false
+    },
+    "correcoes": {
+      "mudo": false
+    }
+  },
+  "camera": {
+    "lente_mm": 35,
+    "foco_m": 8,
+    "abertura": 4,
+    "dof": false
+  },
+  "ambiente": {
+    "ceu": {
+      "tipo": "tempestade",
+      "zenite": "#3d434b",
+      "horizonte": "#8a9096",
+      "nuvem_clara": "#b4bac0",
+      "nuvem_escura": "#2c3036",
+      "cobertura": 0.55,
+      "escala": 1,
+      "velocidade": 0.04,
+      "base": 650,
+      "topo": 2200,
+      "densidade": 0.03,
+      "absorcao": 0.9,
+      "luz_sol": 0.9,
+      "sol": [
+        -0.4,
+        0.7,
+        -0.55
+      ]
+    },
+    "vento": {
+      "forca": 0.7,
+      "direcao": [
+        0.9,
+        0.35
+      ]
+    },
+    "nevoa": {
+      "densidade": 0.006,
+      "cor": "#868d94"
+    }
+  },
+  "trilhas": [
+    {
+      "alvo": "camera",
+      "prop": "pos",
+      "camada": "base",
+      "keys": [
+        {
+          "q": 0,
+          "v": [
+            14,
+            1.7,
+            96
+          ],
+          "i": "linear"
+        }
+      ]
+    },
+    {
+      "alvo": "camera",
+      "prop": "alvo",
+      "camada": "base",
+      "keys": [
+        {
+          "q": 0,
+          "v": [
+            2,
+            9,
+            40
+          ],
+          "i": "linear"
+        }
+      ]
+    }
+  ],
+  "procedurais": [],
+  "marcadores": [],
+  "overrides": [],
+  "pos": {
+    "bloom": 0.25,
+    "contraste": 1.08,
+    "saturacao": 0.72,
+    "temperatura": -0.45,
+    "sombras": [
+      0,
+      0.01,
+      0.025
+    ],
+    "vinheta": 0.45,
+    "grao": 0.05
+  }
+}

@@ -9,6 +9,7 @@ import { pass, uniform } from 'three/tsl';
 import { dof } from 'three/addons/tsl/display/DepthOfFieldNode.js';
 import { montarRig, volumesRepouso, pesoDoOsso } from './rig.js';
 import { avaliarShot } from './animacao.js';
+import { U, criarCeu, criarChuva, aplicarAmbiente, valorNoQuadro, criarPipeline, criarUniformsPos, aplicarPos } from './atmosfera.js';
 
 const rad = THREE.MathUtils.degToRad;
 const AZUL = 0x5aa9ff;
@@ -85,9 +86,11 @@ export class Cena {
     this.webgpu = !!r.backend?.isWebGPUBackend;
     try { THREE.RectAreaLightNode.setLTC(RectAreaLightTexturesLib.init()); } catch (e) { console.warn('LTC', e); }
 
-    this.camera = new THREE.PerspectiveCamera(40, 1, 0.05, 500);
+    this.camera = new THREE.PerspectiveCamera(40, 1, 0.05, 4000);
     this.camera.position.set(4.5, 2.6, 5.5);
-    this.cameraShot = new THREE.PerspectiveCamera(40, 16 / 9, 0.05, 500);
+    /** proporção do quadro final (largura/altura), vinda de projeto.resolucao */
+    this.proporcao = 16 / 9;
+    this.cameraShot = new THREE.PerspectiveCamera(40, 16 / 9, 0.05, 4000);
     this.cameraShot.name = 'câmera do shot';
     this.controles = new OrbitControls(this.camera, this.canvas);
     this.controles.target.set(0, 0.9, 0);
@@ -96,6 +99,10 @@ export class Cena {
     this.controles.addEventListener('end', () => { if (this.pilotando) this.aoSoltarPiloto?.(); });
 
     this.grade = new THREE.GridHelper(20, 40, 0x3a3d44, 0x24262b);
+    // atmosfera: céu de nuvens e chuva (ligados pelo ambiente do shot)
+    this.ceu = criarCeu(U); this.ceu.visible = false;
+    this.chuva = criarChuva(U); this.chuva.visible = false;
+    this.fps = 24;
     this.grade.material.transparent = true; this.grade.material.opacity = 0.6;
     this.ajudantes.add(this.grade);
     this.caixaSel = new THREE.Box3Helper(new THREE.Box3(), AZUL); this.caixaSel.visible = false;
@@ -184,6 +191,17 @@ export class Cena {
   }
 
   get dofLigado() { return !!this.shot?.camera?.dof && (this.usarCameraShot || this.pilotando); }
+  /** pela câmera do shot o quadro passa pelo pós (DOF, bloom, cor, vinheta, grão) */
+  get posLigado() { return (this.usarCameraShot || this.pilotando) && (!!this.shot?.pos || this.dofLigado); }
+
+  pipelinePos(cam) {
+    this.posU ||= criarUniformsPos();
+    this.pipes ||= new Map();
+    const chave = cam.uuid + (this.dofLigado ? ':dof' : '');
+    if (!this.pipes.has(chave)) this.pipes.set(chave, criarPipeline(this.renderer, this.cena, cam, U, { ...this.posU, dof: this.dofLigado ? this.posU.dof : null }));
+    if (this.dofLigado) { const d = this.parametrosDof(); this.posU.dof.foco.value = d.foco; this.posU.dof.faixa.value = d.faixa; this.posU.dof.bokeh.value = d.bokeh; }
+    return this.pipes.get(chave);
+  }
 
   pipelineDof(cam) {
     this.dofU ||= { foco: uniform(4), faixa: uniform(1), bokeh: uniform(2) };
@@ -241,6 +259,11 @@ export class Cena {
     this.aplicarOverridesMateriais(shot.overrides || []);
     const cam = shot.camera || {};
     if (cam.lente_mm) this.cameraShot.setFocalLength(cam.lente_mm);
+    const amb = shot.ambiente || {};
+    aplicarAmbiente(U, amb);
+    this.ceu.visible = !!amb.ceu; this.chuva.visible = amb.chuva != null;
+    if (!this.ceu.parent) this.cena.add(this.ceu, this.chuva);
+    this.posU ||= criarUniformsPos(); aplicarPos(this.posU, shot.pos);
     this.aplicarVisual();
     this.sujo = true;
     return relatorio;
@@ -419,6 +442,8 @@ export class Cena {
   irQuadro(q) {
     if (!this.shot) return;
     avaliarShot(this.shot, q, this.instancias, this.cameraShotDados);
+    U.tempo.value = q / (this.fps || 24); U.quadro.value = q;
+    U.chuva.value = valorNoQuadro(this.shot.ambiente?.chuva, q, 0);
     this.cameraShot.position.fromArray(this.cameraShotDados.pos);
     this.cameraShot.lookAt(new THREE.Vector3(...this.cameraShotDados.alvo));
     this.cameraShot.updateMatrixWorld();
@@ -558,14 +583,16 @@ export class Cena {
   desenharRaster(ajudantes = true) {
     const r = this.renderer;
     r.autoClear = true;
-    if (this.dofLigado) {
+    U.camPos.value.copy(this.cameraAtiva.position);
+    this.ceu.position.copy(this.cameraAtiva.position);
+    if (this.posLigado) {
       // o loop é nosso (não setAnimationLoop): avança o quadro dos nós para o pass renderizar de novo
       r._nodes?.nodeFrame?.update();
-      this.pipelineDof(this.cameraAtiva).render();
+      this.pipelinePos(this.cameraAtiva).render();
     }
     else r.render(this.cena, this.cameraAtiva);
     // com profundidade de campo o quadro é o final: desenhar ajudantes por cima trava a apresentação no WebGPU
-    if (ajudantes && !this.dofLigado) {
+    if (ajudantes && !this.posLigado) {
       r.autoClear = false;
       this.gizmoCam.visible = !this.usarCameraShot && !this.pilotando;
       const gradeAntes = this.grade.visible;

@@ -106,6 +106,35 @@ for (const [pasta, origem] of Object.entries(PACOTES)) {
   }
 }
 
+// ---------- Freesound (só CC0, escolhidos para o showcase; id e autor ficam no catálogo) ----------
+const FREESOUND = {
+  536761: ['animal', 'rosnado_grave', ['rosnado', 'fera', 'grave', 'ameaca']], 366672: ['animal', 'rosnado_reverb', ['rosnado', 'fera', 'monstro', 'reverb']],
+  263115: ['animal', 'rugido_tigre', ['rugido', 'tigre', 'felino']], 439280: ['animal', 'tigre_bravo', ['rosnado', 'tigre', 'felino', 'longo', 'bufar']],
+  410343: ['animal', 'rugido_gutural', ['rugido', 'fera', 'gutural']],
+  514224: ['respiracao', 'exausta', ['respiracao', 'cansado', 'humano', 'longo']], 395563: ['respiracao', 'ofegante', ['respiracao', 'ofegante', 'humano']],
+  843335: ['respiracao', 'correndo', ['respiracao', 'correndo', 'humano']], 332821: ['corpo', 'batimento', ['coracao', 'tensao', 'loop']],
+  619052: ['clima', 'trovao_continuo', ['trovao', 'tempestade', 'longo']], 474604: ['clima', 'trovao_rumor', ['trovao', 'rumor', 'chuva']],
+  200272: ['clima', 'chuva_forte', ['chuva', 'forte', 'rural', 'loop']], 553733: ['clima', 'vento_campo', ['vento', 'campo', 'externo', 'loop']],
+  877970: ['clima', 'vento_uivo', ['vento', 'uivo', 'frio', 'loop']],
+  635052: ['grama', 'corrida_panico', ['grama', 'passos', 'correndo', 'panico']], 400705: ['grama', 'passos_capim', ['grama', 'passos', 'capim']],
+  364712: ['grama', 'farfalhar', ['grama', 'farfalhar', 'espreita']], 81793: ['grama', 'vento_capim', ['grama', 'vento', 'loop']],
+  651108: ['arma', 'feixe_grande', ['feixe', 'energia', 'disparo', 'carga']], 514082: ['arma', 'carga', ['carga', 'energia', 'arma']],
+  881254: ['arma', 'laser_continuo', ['laser', 'feixe', 'continuo']],
+  881276: ['faisca', 'eletrica', ['faisca', 'eletrica', 'dano']], 524588: ['faisca', 'fios', ['faisca', 'cabo', 'dano']],
+  322021: ['servo', 'motor_real', ['servo', 'motor', 'robo', 'gravado']], 813063: ['servo', 'mecanismo', ['servo', 'mecanismo', 'robo', 'gravado']],
+  505670: ['servo', 'mech', ['servo', 'mech', 'robo', 'gravado', 'curto']],
+  813054: ['passo', 'robo_pesado', ['passo', 'robo', 'pesado', 'metal']], 815039: ['passo', 'robo_pesado', ['passo', 'robo', 'pesado', 'metal']],
+  255111: ['impacto', 'estrondo_cinema', ['impacto', 'estrondo', 'cinema', 'grave']], 879283: ['impacto', 'explosao_distante', ['explosao', 'distante', 'grave']],
+};
+{
+  const dir = path.join(baixados, 'freesound');
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []) {
+    const id = +f.split('_')[0]; const m = FREESOUND[id]; if (!m) continue;
+    const autor = f.includes('__') ? f.split('__')[1] : 'freesound';
+    registrar(m[0], m[1], m[2], `Freesound #${id} por ${autor}`, 'CC0 1.0', null, (dest) => execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-i', path.join(dir, f), '-ar', '44100', '-c:a', 'libvorbis', '-q:a', '6', dest]));
+  }
+}
+
 // ---------- sintetizados (FFmpeg, deterministas, licença CC0 do próprio Estúdio) ----------
 const sint = (filtro, dur) => (dest) => execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', filtro, '-t', String(dur), '-ac', '1', '-ar', '44100', '-c:a', 'libvorbis', '-q:a', '5', dest]);
 const ORIG = 'Estúdio (sintetizado)';
@@ -141,7 +170,7 @@ Todos os sons de sons/biblioteca podem ser usados em projetos comerciais sem atr
 
 | Origem | Sons | Licença | Fonte |
 |---|---|---|---|
-${Object.entries(porOrigem).map(([o, n]) => `| ${o} | ${n} | CC0 1.0 (domínio público) | ${o.startsWith('Kenney') ? 'https://kenney.nl/assets (category: Audio)' : 'ferramentas/montar-sons.mjs (FFmpeg)'} |`).join('\n')}
+${Object.entries(porOrigem).map(([o, n]) => `| ${o} | ${n} | CC0 1.0 (domínio público) | ${o.startsWith('Kenney') ? 'https://kenney.nl/assets (category: Audio)' : o.startsWith('Freesound') ? 'https://freesound.org/s/' + o.match(/#(\d+)/)[1] + '/' : 'ferramentas/montar-sons.mjs (FFmpeg)'} |`).join('\n')}
 
 Kenney (www.kenney.nl) não exige crédito, mas agradecer é bem-vindo.
 Para trazer sons de outros bancos, use só licença CC0 ou equivalente e registre aqui (ver docs/INSTRUCOES.md, seção Som).
