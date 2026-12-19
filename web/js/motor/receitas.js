@@ -23,7 +23,8 @@ const COM_CORES = new Set(['terreno', 'montanhas', 'rocha']);
 /** Material PBR a partir da definição da receita. */
 export function criarMaterial(nome, d = {}) {
   if (d.textura || d.listras) { const t = materialTexturizado(nome, d); if (t) return t; }
-  const m = new THREE.MeshPhysicalMaterial({
+  // node material: a chuva (chuva.js) troca cor, rugosidade e verniz por nós
+  const m = new THREE.MeshPhysicalNodeMaterial({
     name: nome,
     color: new THREE.Color(d.cor || '#808080'),
     roughness: d.rugosidade ?? 0.5,

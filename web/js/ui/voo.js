@@ -12,7 +12,7 @@ const TECLAS = new Set(['w', 'a', 's', 'd', 'q', 'e', 'shift', 'alt']);
 export function criarVoo({ cena, viewport, aoMudar = () => {}, sairDaCameraShot = () => {} }) {
   const cam = cena.camera, ctl = cena.controles;
   const apertadas = new Set();
-  let ativo = false, velocidade = 8, arrastando = false, ultimo = null, tAnterior = 0, distOrbita = 10;
+  let ativo = false, velocidade = 8, arrastando = false, ultimo = null, tAnterior = 0, distOrbita = 10, acel = 0;
   const euler = new THREE.Euler(0, 0, 0, 'YXZ');
   const v = new THREE.Vector3(), frente = new THREE.Vector3(), direita = new THREE.Vector3();
 
@@ -35,8 +35,12 @@ export function criarVoo({ cena, viewport, aoMudar = () => {}, sairDaCameraShot 
     sairDaCameraShot();
     ativo = true;
     distOrbita = cam.position.distanceTo(ctl.target) || 10;
-    // velocidade inicial proporcional à distância de trabalho: perto anda devagar, longe anda rápido
-    velocidade = THREE.MathUtils.clamp(distOrbita * 0.8, 1.5, 120);
+    // velocidade inicial pela distância REAL até o que está no centro da tela (não pelo alvo da órbita,
+    // que pode estar a 100 m): perto de um personagem anda devagar, num plano aberto anda rápido
+    const p = cena.profundidade?.(new THREE.Vector2(0, 0));
+    const d = p ? cam.position.distanceTo(p) : distOrbita;
+    velocidade = THREE.MathUtils.clamp(d * 0.5, 0.4, 60);
+    cena.vooAtivo = true; acel = 0;
     ctl.enabled = false;
     euler.setFromQuaternion(cam.quaternion);
     tAnterior = performance.now();
@@ -45,7 +49,7 @@ export function criarVoo({ cena, viewport, aoMudar = () => {}, sairDaCameraShot 
   }
   function desligar() {
     if (!ativo) return;
-    ativo = false; apertadas.clear(); arrastando = false;
+    ativo = false; apertadas.clear(); arrastando = false; cena.vooAtivo = false;
     cam.getWorldDirection(frente);
     ctl.target.copy(cam.position).addScaledVector(frente, Math.min(distOrbita, 50));
     ctl.enabled = true; ctl.update();
@@ -67,8 +71,10 @@ export function criarVoo({ cena, viewport, aoMudar = () => {}, sairDaCameraShot 
     if (apertadas.has('a')) v.sub(direita);
     if (apertadas.has('e')) v.y += 1;
     if (apertadas.has('q')) v.y -= 1;
-    if (v.lengthSq() === 0) return;
-    const mult = apertadas.has('shift') ? 4 : apertadas.has('alt') ? 0.25 : 1;
+    if (v.lengthSq() === 0) { acel = 0; return; }
+    // arranque suave: 0 a 100% em ~0,35 s (toque curto = ajuste fino, segurar = cruzeiro)
+    acel = Math.min(1, acel + dt / 0.35);
+    const mult = (apertadas.has('shift') ? 4 : apertadas.has('alt') ? 0.25 : 1) * (0.15 + 0.85 * acel * acel);
     cam.position.addScaledVector(v.normalize(), velocidade * mult * dt);
     cam.updateMatrixWorld();
     cena.sujo = true;

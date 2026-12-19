@@ -38,8 +38,19 @@ export function criarUniforms() {
     baseNuvem: uniform(650), topoNuvem: uniform(2200), densidadeNuvem: uniform(0.012), absorcao: uniform(1.0),
     nuvensNoCeu: uniform(1), invProj: uniform(new THREE.Matrix4()), camMundo: uniform(new THREE.Matrix4()),
     ventoNuvemM: uniform(300), solDir: uniform(new THREE.Vector3(-0.4, 0.75, -0.5)), luzSol: uniform(0.75),
+    // chuva: umidade acumulada das superfícies (0..1) e clarão de relâmpago (0..~3)
+    molhado: uniform(0), relampago: uniform(0),
   };
 }
+
+/** As 4 luzes que acendem a chuva (escolhidas a cada quadro perto da câmera, em chuva.js). */
+export const luzesChuva = Array.from({ length: 4 }, () => ({ pos: uniform(new THREE.Vector3(0, -999, 0)), cor: uniform(new THREE.Color(0, 0, 0)) }));
+/** Brilho extra das gotas pelas luzes próximas: contraluz da chuva. */
+const brilhoLuzesChuva = (p) => {
+  let s = vec3(0);
+  for (const l of luzesChuva) { const d = length(p.sub(l.pos)); s = s.add(l.cor.mul(float(1).div(d.mul(d).mul(0.35).add(1)))); }
+  return s;
+};
 
 /** Densidade da nuvem num ponto do mundo (metros). */
 function densidadeEm(U, p, oit) {
@@ -84,7 +95,8 @@ function marcharNuvens(U, dir, origem, tMax, jit, passos) {
         const sombra = exp(d1.mul(90).add(d2.mul(210)).mul(U.absorcao).negate());
         const h = clamp(p.y.sub(U.baseNuvem).div(U.topoNuvem.sub(U.baseNuvem)), 0, 1);
         const amb = mix(U.nuvemEscura.mul(0.7), U.nuvemClara.mul(0.8), smoothstep(0.0, 1.0, h));
-        const c0 = amb.mul(0.6).add(U.nuvemClara.mul(sombra).mul(U.luzSol));
+        // relâmpago: a nuvem acende por dentro (mais na base, onde o raio passa)
+        const c0 = amb.mul(0.6).add(U.nuvemClara.mul(sombra).mul(U.luzSol)).add(vec3(0.8, 0.85, 1.0).mul(U.relampago).mul(float(1).sub(h).mul(0.8).add(0.2)));
         // perspectiva aérea por amostra: nuvem longe se funde ao horizonte
         const c = mix(c0, U.horizonte, float(1).sub(exp(t.mul(-0.00007))).mul(0.8));
         const dT = exp(d.mul(passo).mul(U.absorcao).negate());
@@ -107,7 +119,7 @@ export function criarCeu(U, passos = 40) {
   mat.colorNode = Fn(() => {
     const dir = normalize(positionLocal).toVar();
     const y = dir.y;
-    const ceu = mix(U.horizonte, U.zenite, smoothstep(0.0, 0.55, y));
+    const ceu = mix(U.horizonte, U.zenite, smoothstep(0.0, 0.55, y)).add(vec3(0.75, 0.8, 0.95).mul(U.relampago).mul(0.35));
     const cor = vec3(ceu).toVar();
     If(U.nuvensNoCeu.greaterThan(0.5), () => {
       // jitter pela direção quantizada (≈ por pixel): o mesmo material roda no path tracer (compute)
@@ -150,11 +162,14 @@ export function criarChuva(U, n = 26000) {
     const pos = p.add(direita.mul(local.x)).add(vec3(0, local.y, 0)).add(incl);
     return visivel.select(pos, vec3(0, -1000, 0));
   })();
-  mat.colorNode = vec3(0.78, 0.82, 0.86);
+  // cor: base fria + luzes próximas (a gota perto do refletor vira um risco aceso) + clarão do relâmpago
+  const acesa = Fn(() => brilhoLuzesChuva(positionWorld))();
+  mat.colorNode = vec3(0.62, 0.67, 0.72).add(acesa).add(vec3(0.8, 0.85, 1).mul(U.relampago));
   mat.opacityNode = Fn(() => {
     const dist = length(positionWorld.sub(U.camPos));
     const pontas = float(1).sub(abs(uv().y.mul(2).sub(1))); // risco mais forte no meio
-    return float(0.32).mul(pontas).mul(float(1).sub(smoothstep(8, 23, dist))).mul(smoothstep(0.4, 1.2, dist));
+    const luz = clamp(dot(acesa, vec3(0.3, 0.5, 0.2)), 0, 1);
+    return float(0.26).add(luz.mul(0.45)).add(U.relampago.mul(0.2)).mul(pontas).mul(float(1).sub(smoothstep(8, 23, dist))).mul(smoothstep(0.4, 1.2, dist));
   })();
   const m = new THREE.InstancedMesh(geo, mat, n);
   m.name = '__chuva'; m.frustumCulled = false; m.renderOrder = 5;

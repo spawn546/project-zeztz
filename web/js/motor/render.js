@@ -1,6 +1,7 @@
 // Motores de imagem: raster (sempre disponível) e path tracing opcional (WebGPU), com qualidade
 // configurável. Também captura quadros em PNG para tickets, MCP e a fila de render.
 import * as THREE from 'three';
+import { U } from './atmosfera.js';
 import { mapasClassicos } from './texturas.js';
 
 export const CONFIG_PATH = [
@@ -96,7 +97,7 @@ export class Motor {
           // mapas reais (UV em metros gravado na malha); terreno: cor por vértice + normal da terra ladrilhada
           const mapas = terreno ? (() => { const x = mapasClassicos({ textura: def?.texturas?.terra || def?.texturas?.grama }); return { normalMap: x.normalMap }; })() : mapasClassicos(def);
           const sub = new THREE.MeshStandardMaterial({
-            color: mapas.map && o.geometry.attributes.uv ? (m.color?.clone() || new THREE.Color(1, 1, 1)) : cor, roughness: m.roughness ?? 0.8, metalness: m.metalness ?? 0, side: m.side,
+            color: mapas.map && o.geometry.attributes.uv ? (m.color?.clone() || new THREE.Color(1, 1, 1)) : cor, roughness: (m.roughness ?? 0.8) * (1 - 0.65 * (U.molhado?.value || 0)), metalness: m.metalness ?? 0, side: m.side,
             vertexColors: !!o.geometry.attributes.color && (m.vertexColors || terreno),
             emissive: m.emissive?.clone() || new THREE.Color(0), emissiveIntensity: m.emissiveIntensity ?? 1,
             transparent: false, alphaTest: m.alphaTest || 0,

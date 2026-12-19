@@ -24,6 +24,7 @@ import Revisao from './ui/area-revisao.js';
 import { analisarSons, sugerirSons } from './motor/sons.js';
 import Render from './ui/area-render.js';
 import { criarVoo } from './ui/voo.js';
+import { instalarNavegacao } from './motor/navegacao.js';
 import { carregarCatalogoTexturas } from './motor/texturas.js';
 import { definirBiblioteca } from './motor/receitas.js';
 import { carregarAlturas } from './motor/relevo.js';
@@ -492,6 +493,7 @@ async function iniciar() {
   iniciarDivisores(() => { cena.redimensionar(); atualizarMoldura(ctx); });
   cena.aoRedimensionar = () => atualizarMoldura(ctx);
   const voo = criarVoo({ cena, viewport: $('#viewport'), sairDaCameraShot: () => { if (cena.usarCameraShot || cena.pilotando) alternarCameraShot(false); } });
+  instalarNavegacao(cena, { sairDaCameraShot: () => { if (cena.usarCameraShot || cena.pilotando) alternarCameraShot(false); } });
   window.__estudio = { cena, motor, estado, ctx, THREE, voo };
   montarAreas();
   montarBarraViewport();

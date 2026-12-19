@@ -12,6 +12,8 @@ import { avaliarShot } from './animacao.js';
 import { definirContexto } from './ossos.js';
 import { alturaTerreno } from './natureza.js';
 import { U, criarCeu, criarChuva, aplicarAmbiente, valorNoQuadro, criarPipeline, criarUniformsPos, aplicarPos } from './atmosfera.js';
+import { molharInstancia, criarRespingos, escolherLuzesChuva, umidadeNoQuadro } from './chuva.js';
+import { criarEfeitos, criarCone, atualizarCone, animarLuz } from './efeitos.js';
 
 const rad = THREE.MathUtils.degToRad;
 const AZUL = 0x5aa9ff;
@@ -111,6 +113,9 @@ export class Cena {
     // atmosfera: céu de nuvens e chuva (ligados pelo ambiente do shot)
     this.ceu = criarCeu(U); this.ceu.visible = false;
     this.chuva = criarChuva(U); this.chuva.visible = false;
+    // chuva que o mundo sente: respingos no chão e nos personagens; efeitos (relâmpago, feixe, faíscas, fumaça)
+    this.respingos = criarRespingos(); this.respingos.grupo.visible = false; this.cena.add(this.respingos.grupo);
+    this.efeitos = criarEfeitos(this);
     this.fps = 24;
     this.grade.material.transparent = true; this.grade.material.opacity = 0.6;
     this.ajudantes.add(this.grade);
@@ -234,7 +239,7 @@ export class Cena {
     if (previa?.esqueleto) this.ajudantes.remove(previa.esqueleto);
     if (previa?.juntas) this.ajudantes.remove(previa.juntas);
     for (const inst of this.instancias.values()) { this.cena.remove(inst.raiz); if (inst.esqueleto) this.ajudantes.remove(inst.esqueleto); if (inst.juntas) this.ajudantes.remove(inst.juntas); }
-    for (const l of this.luzes.values()) { this.cena.remove(l.luz); if (l.luz.target) this.cena.remove(l.luz.target); this.ajudantes.remove(l.gizmo); }
+    for (const l of this.luzes.values()) { this.cena.remove(l.luz); if (l.luz.target) this.cena.remove(l.luz.target); this.ajudantes.remove(l.gizmo); if (l.cone) this.cena.remove(l.cone.cone); }
     this.instancias.clear(); this.luzes.clear(); this.cena.fog = null;
     this.transform.detach();
   }
@@ -265,7 +270,11 @@ export class Cena {
       this.instancias.set(a.nome, inst);
     }
     this.prepararChao();
+    // chuva no shot: todos os materiais ganham umidade (poças só no cenário) e os personagens recebem respingos
+    this._umidade = new Map();
+    if (shot.ambiente?.chuva != null) { for (const inst of this.instancias.values()) molharInstancia(inst); this.respingos.prepararCorpos(this.instancias); }
     this.montarLuzes(luzes[shot.luz?.rig], shot.overrides || [], shot.luzes_extras || []);
+    this.efeitos.prepararShot(shot);
     this.aplicarOverridesMateriais(shot.overrides || []);
     const cam = shot.camera || {};
     if (cam.lente_mm) this.cameraShot.setFocalLength(cam.lente_mm);
@@ -418,6 +427,7 @@ export class Cena {
     this.ajudantes.add(gizmo);
     this.cena.add(l);
     const reg = { luz: l, gizmo, def: d, base, extra };
+    if (l.isSpotLight && d.volume) { reg.cone = criarCone(l, d); this.cena.add(reg.cone.cone); }
     this.luzes.set(d.nome, reg);
     this.mirarLuz(reg, d.alvo);
     return reg;
@@ -474,6 +484,15 @@ export class Cena {
     avaliarShot(this.shot, q, this.instancias, this.cameraShotDados);
     U.tempo.value = q / (this.fps || 24); U.quadro.value = q;
     U.chuva.value = valorNoQuadro(this.shot.ambiente?.chuva, q, 0);
+    const amb = this.shot.ambiente || {};
+    if (amb.chuva != null) {
+      const qi = Math.round(q);
+      if (!this._umidade.has(qi)) this._umidade.set(qi, umidadeNoQuadro((x) => valorNoQuadro(amb.chuva, x, 0), qi, this.fps || 24, amb.molhado_inicial ?? 0));
+      U.molhado.value = this._umidade.get(qi);
+    } else U.molhado.value = 0;
+    const t = q / (this.fps || 24);
+    for (const reg of this.luzes.values()) { animarLuz(reg, t); atualizarCone(reg); }
+    this.efeitos.atualizar(this.shot, q, this.instancias, this.cameraAtiva);
     this.cameraShot.position.fromArray(this.cameraShotDados.pos);
     this.cameraShot.lookAt(new THREE.Vector3(...this.cameraShotDados.alvo));
     this.cameraShot.updateMatrixWorld();
@@ -621,6 +640,11 @@ export class Cena {
     U.invProj.value.copy(this.cameraAtiva.projectionMatrixInverse); U.camMundo.value.copy(this.cameraAtiva.matrixWorld);
     U.nuvensNoCeu.value = this.posLigado ? 0 : 1;
     this.ceu.position.copy(this.cameraAtiva.position);
+    if (this.chuva.visible && U.chuva.value > 0.01) {
+      this.cameraAtiva.updateMatrixWorld();
+      this.respingos.atualizar(U.tempo.value, this.cameraAtiva, this.solo, U.chuva.value);
+      escolherLuzesChuva(this.luzes, this.cameraAtiva);
+    } else this.respingos.grupo.visible = false;
     if (this.posLigado) {
       // o loop é nosso (não setAnimationLoop): avança o quadro dos nós para o pass renderizar de novo
       r._nodes?.nodeFrame?.update();

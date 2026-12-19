@@ -17,17 +17,21 @@ export function runner(humanoide) {
   const J = (n) => mul(HUM.find((o) => o.nome === n).pos, H);
   const { passos, p, par } = Construtor();
   const NV = 'marinho', NA = 'marinho_armadura', LA = 'laranja', TE = 'teal', CR = 'creme', CO = 'couro', ME = 'metal', BO = 'borracha';
-  const casca = (nome, sup, t, ang, osso, o = {}) => ({ nome, tipo: 'casca', ...sup, t, ang, espessura: o.e ?? 0.014, afastamento: o.af ?? 0.004, chanfro: o.ch ?? 0.005, facetas: o.f ?? [6, 6], cortes: o.cortes ?? [0.06, 0.06, 0.06, 0.06], quina: o.quina ?? 35, material: o.m ?? CR, osso });
+  // tecido da jaqueta: facetas finas e quina alta (sombreado liso); armaduras passam f e quina próprios
+  const casca = (nome, sup, t, ang, osso, o = {}) => ({ nome, tipo: 'casca', ...sup, t, ang, espessura: o.e ?? 0.014, afastamento: o.af ?? 0.004, chanfro: o.ch ?? 0.005, facetas: o.f ?? [10, 14], cortes: o.cortes ?? [0.06, 0.06, 0.06, 0.06], quina: o.quina ?? 70, material: o.m ?? CR, osso });
+  // traje contínuo: lofts com vínculo suave (pesos por meia-junta) para quadril, ombro, cotovelo e joelho dobrarem sem abrir fresta
+  const SUAVE = (ossos, extra = {}) => ({ vinculo: 'suave', ossos, ...extra });
   const decal = (nome, sup, t, ang, osso, m, af = 0.02) => casca(nome, sup, t, ang, osso, { af, e: 0.003, ch: 0.001, f: [1, 1], cortes: [0, 0, 0, 0], m });
   const membro = (o) => ({ ...o, ang: [180 - o.ang[1], 180 - o.ang[0]] });
   const faixa = (nome, sup, t, osso, m = CO, af = 0.012, e = 0.012) => ({ nome, tipo: 'casca', ...sup, t, ang: [0, 360], espessura: e, afastamento: af, chanfro: 0.003, facetas: [1, 24], cortes: [0, 0, 0, 0], quina: 40, material: m, osso });
 
   // ======================= TRONCO (θ: 0 = +X/esquerda, 90 = frente, 180 = -X, 270 = costas)
   const TORSO = { ref: [0, 0, 1], secoes: [
-    { c: [0, 0.84, 0.0], r: [0.165, 0.115] }, { c: [0, 0.96, 0.0], r: [0.155, 0.11] }, { c: [0, 1.1, 0.0], r: [0.16, 0.115], q: 0.1 },
-    { c: [0, 1.24, 0.005], r: [0.185, 0.128], q: 0.2 }, { c: [0, 1.37, 0.0], r: [0.205, 0.132], q: 0.25 }, { c: [0, 1.46, -0.005], r: [0.17, 0.115], q: 0.15 }, { c: [0, 1.51, -0.01], r: [0.075, 0.065] }] };
-  p({ nome: 'quadril_corpo', tipo: 'loft', ref: [0, 0, 1], secoes: TORSO.secoes.slice(0, 3), segmentos: 32, osso: 'quadril', material: NV });
-  p({ nome: 'torso_corpo', tipo: 'loft', ref: [0, 0, 1], secoes: TORSO.secoes.slice(2), segmentos: 32, osso: 'peito', material: NV });
+    { c: [0, 0.84, 0.0], r: [0.155, 0.112] }, { c: [0, 0.96, -0.005], r: [0.165, 0.118], d: [0, -0.006] }, { c: [0, 1.1, 0.0], r: [0.148, 0.106], q: 0.05 },
+    { c: [0, 1.24, 0.008], r: [0.182, 0.128], q: 0.12 }, { c: [0, 1.37, 0.004], r: [0.212, 0.136], q: 0.18 }, { c: [0, 1.46, -0.005], r: [0.178, 0.118], q: 0.12 }, { c: [0, 1.51, -0.01], r: [0.078, 0.066] }] };
+  p({ nome: 'torso_corpo', tipo: 'loft', ref: [0, 0, 1], secoes: TORSO.secoes, segmentos: 40, aneis: 48, osso: 'coluna', material: NV, ...SUAVE(['quadril', 'coluna', 'peito'], { rigidez: 3 }) });
+  // virilha: fecha a base do tronco entre as coxas
+  p({ nome: 'virilha', tipo: 'loft', ref: [0, 0, 1], secoes: [{ c: [0, 0.9, 0.0], r: [0.12, 0.1] }, { c: [0, 0.8, 0.005], r: [0.085, 0.08] }, { c: [0, 0.75, 0.005], r: [0.03, 0.04] }], segmentos: 24, osso: 'quadril', material: NV });
   // jaqueta: painéis (t: 0 quadril, .33 cintura, .5 abdômen, .67 peito, .83 ombros, 1 base do pescoço)
   par(casca('jaq_laranja_esq', TORSO, [0.66, 0.9], [12, 84], 'peito', { m: LA, e: 0.02, cortes: [0.15, 0.3, 0.05, 0.05] }));
   par(casca('jaq_creme_esq', TORSO, [0.56, 0.66], [30, 86], 'peito', { m: CR, cortes: [0.2, 0.1, 0, 0] }));
@@ -114,7 +118,8 @@ export function runner(humanoide) {
   // ======================= BRAÇOS (esquerdo; o direito espelha, exceto as cores de trás)
   const OM = J('ombro_esq'), B = J('braco_esq'), A = J('antebraco_esq'), M = J('mao_esq');
   const BR = { ref: [0, 0, 1], secoes: [{ c: add(B, [-0.02, 0.06, 0]), r: [0.07, 0.072] }, { c: lerp(B, A, 0.5), r: [0.062, 0.064] }, { c: add(A, [0, 0.01, 0]), r: [0.055, 0.057] }] };
-  par({ nome: 'braco_esq', tipo: 'loft', ...BR, osso: 'braco_esq', material: NV });
+  // manga contínua do ombro (dentro do tronco) ao cotovelo, com deltoide
+  par({ nome: 'braco_esq', tipo: 'loft', ref: [0, 0, 1], secoes: [{ c: add(B, [-0.06, 0.07, 0]), r: [0.075, 0.085] }, ...BR.secoes], segmentos: 28, aneis: 32, osso: 'braco_esq', material: NV, ...SUAVE(['ombro_esq', 'braco_esq']) });
   // ombreira acolchoada segmentada laranja
   const OMB = { ref: [0, 0, 1], secoes: [{ c: add(B, [-0.045, 0.085, 0]), r: [0.05, 0.075] }, { c: add(B, [-0.01, 0.04, 0]), r: [0.075, 0.08] }, { c: add(B, [0.0, -0.03, 0]), r: [0.074, 0.076] }, { c: add(B, [0.0, -0.09, 0]), r: [0.068, 0.07] }] };
   for (const [i, t] of [[0, [0.0, 0.4]], [1, [0.3, 0.7]], [2, [0.6, 1.0]]]) {
@@ -126,6 +131,8 @@ export function runner(humanoide) {
   p(membro(casca('braco_tras_dir', { ref: [0, 0, 1], secoes: BR.secoes.map((s) => ({ ...s, c: [-s.c[0], s.c[1], s.c[2]] })) }, [0.25, 0.75], [220, 320], 'braco_dir', { m: TE, e: 0.02, af: 0.006 })));
   par(faixa('braco_tira_esq', BR, [0.55, 0.62], 'braco_esq', CO, 0.006));
   par({ nome: 'cotovelo_esq', tipo: 'esfera', raio: 0.05, pos: r3(add(A, [0, 0, -0.02])), material: 'escuro', osso: 'antebraco_esq' });
+  // manga de baixo: começa acima do cotovelo e dobra junto
+  par({ nome: 'manga_cotovelo_esq', tipo: 'loft', ref: [0, 0, 1], secoes: [{ c: add(A, [0, 0.08, 0]), r: [0.057, 0.059] }, { c: add(A, [0, 0.0, 0]), r: [0.056, 0.058] }, { c: add(A, [0, -0.06, 0]), r: [0.053, 0.054] }], segmentos: 24, aneis: 20, osso: 'antebraco_esq', material: NV, ...SUAVE(['braco_esq', 'antebraco_esq']) });
   // antebraço robótico creme/preto
   const AB = { ref: [0, 0, 1], secoes: [{ c: add(A, [0, -0.01, 0]), r: [0.055, 0.056] }, { c: lerp(A, M, 0.5), r: [0.05, 0.05], q: 0.25 }, { c: add(M, [0, 0.05, 0]), r: [0.042, 0.042], q: 0.3 }] };
   par({ nome: 'antebraco_esq', tipo: 'loft', ...AB, osso: 'antebraco_esq', material: 'escuro' });
@@ -146,7 +153,8 @@ export function runner(humanoide) {
   // ======================= PERNAS (θ: 0 = +X/fora no esquerdo, 90 = frente)
   const CX = J('coxa_esq'), CN = J('canela_esq'), PE = J('pe_esq');
   const COXA = { ref: [0, 0, 1], secoes: [{ c: add(CX, [-0.01, 0.06, 0]), r: [0.1, 0.105] }, { c: lerp(CX, CN, 0.45), r: [0.085, 0.09] }, { c: add(CN, [0, 0.02, 0]), r: [0.068, 0.072] }] };
-  par({ nome: 'coxa_esq', tipo: 'loft', ...COXA, osso: 'coxa_esq', material: NV });
+  // coxa contínua: nasce dentro da bacia (glúteo e quadril) e desce até o joelho
+  par({ nome: 'coxa_esq', tipo: 'loft', ref: [0, 0, 1], secoes: [{ c: add(CX, [-0.03, 0.12, -0.01]), r: [0.118, 0.12] }, { c: add(CX, [-0.01, 0.04, -0.008]), r: [0.112, 0.118], d: [0, -0.01] }, ...COXA.secoes.slice(1)], segmentos: 32, aneis: 40, osso: 'coxa_esq', material: NV, ...SUAVE(['quadril', 'coxa_esq']) });
   par(membro(casca('coxa_creme_esq', COXA, [0.1, 0.92], [5, 62], 'coxa_esq', { m: CR, cortes: [0.1, 0.3, 0.05, 0.2] })));
   par(membro(decal('coxa_texto_esq', COXA, [0.3, 0.42], [30, 36], 'coxa_esq', 'escuro', 0.008)));
   par(membro(decal('coxa_chevron_esq', COXA, [0.72, 0.76], [75, 105], 'coxa_esq', LA)));
@@ -155,7 +163,7 @@ export function runner(humanoide) {
   par({ nome: 'coxa_bolsa_esq', tipo: 'caixa_arredondada', tamanho: [0.045, 0.12, 0.08], raio: 0.012, pos: r3(add(lerp(CX, CN, 0.25), [0.1, 0, 0.0])), material: 'escuro', osso: 'coxa_esq' });
   par({ nome: 'coxa_cabo_esq', tipo: 'tubo', pontos: [add(CX, [0.1, -0.05, -0.04]), add(lerp(CX, CN, 0.7), [0.09, 0, -0.05]), add(CN, [0.08, -0.08, -0.04])].map(r3), raio: 0.007, material: BO, osso: 'coxa_esq' });
   const CA = { ref: [0, 0, 1], secoes: [{ c: add(CN, [0, 0.02, 0]), r: [0.066, 0.07] }, { c: lerp(CN, PE, 0.35), r: [0.062, 0.068] }, { c: add(PE, [0, 0.07, -0.01]), r: [0.05, 0.052] }] };
-  par({ nome: 'canela_esq', tipo: 'loft', ...CA, osso: 'canela_esq', material: NV });
+  par({ nome: 'canela_esq', tipo: 'loft', ref: [0, 0, 1], secoes: [{ c: add(CN, [0, 0.09, 0]), r: [0.072, 0.076] }, ...CA.secoes], segmentos: 28, aneis: 32, osso: 'canela_esq', material: NV, ...SUAVE(['coxa_esq', 'canela_esq']) });
   par(membro(casca('joelheira_esq', CA, [0.0, 0.2], [30, 150], 'canela_esq', { m: NA, e: 0.03, af: 0.008, ch: 0.01, f: [3, 5], cortes: [0.25, 0.25, 0.25, 0.25], quina: 40 })));
   par(membro(casca('caneleira_esq', CA, [0.22, 0.85], [25, 155], 'canela_esq', { m: NA, e: 0.022, af: 0.006, f: [4, 6], cortes: [0.15, 0.15, 0.05, 0.05] })));
   par(membro(decal('caneleira_chevron_esq', CA, [0.36, 0.4], [78, 102], 'canela_esq', LA, 0.03)));
