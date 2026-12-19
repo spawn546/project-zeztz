@@ -85,3 +85,9 @@
   3. Gerador de modelo 3D local integrado (Hunyuan3D 2mini + UniRig): a geração roda dentro do app, com o resultado isolado num visualizador que gira em todos os ângulos.
   4. Monitor de desempenho dentro do app: lista o que está roubando processamento e permite fechar antes de rodar os modelos locais.
   5. Novo showcase "RED PROTOCOL" (roteiro de 19 shots, 4 min, 9:16, 30 fps; referências em Área de Trabalho/RED PROTOCOL), com o gato frajola_rigged.blend como easter egg. Árbitro muito crítico olhando o preview, com comparativos e análise quadro a quadro dos trechos de risco. Chamar o usuário a cada 1 minuto de animação pronta e quando os modelos 3D locais estiverem prontos.
+- [feito] 2026-12-19: migrar o projeto inteiro para o SSD (C:\Estudio-3D, junção em D:\Estudio-3D). Itens 1 a 4 acima feitos; gerador testado (drone Scout, 76 s, 4,4 GB VRAM).
+- [em andamento] 2026-12-19: textura do modelo gerado "horrível": melhorar a malha gerada ou testar outro modelo. Foco na animação RED PROTOCOL.
+- [planejado] 2026-12-19: movimento a partir de vídeo de referência (usuário manda um vídeo de acrobacia e vira animação no rig), e procurar modelos de movimento 3D (vídeo e texto para movimento).
+- [planejado] 2026-12-19: assistente de setup de projeto passo a passo (imagens, texturas, prompt, vídeos de referência), alimentável depois.
+- [planejado] 2026-12-19: chat dentro do app para falar com o Claude e ver as ações dele na interface.
+- [anotado] 2026-12-19: quando pedir "o que você criou" da UI, mandar as capturas e arquivos crus, sem montar artefato (o usuário vai gerar o layout).
