@@ -59,8 +59,10 @@ class Visualizador {
     m.traverse((o) => {
       if (!o.isMesh) return;
       o.castShadow = o.receiveShadow = true;
-      const temCor = !!o.geometry.attributes.color;
-      o.userData.matCor = new THREE.MeshStandardMaterial({ vertexColors: temCor, color: temCor ? '#ffffff' : '#b9bec7', roughness: 0.55, metalness: 0.05 });
+      const temCor = !!o.geometry.attributes.color || !!o.material?.map;
+      // textura assada (gerador novo) vence as cores de vértice
+      const mapa = o.material?.map || null;
+      o.userData.matCor = new THREE.MeshStandardMaterial({ map: mapa, vertexColors: temCor && !mapa, color: mapa || temCor ? '#ffffff' : '#b9bec7', roughness: 0.7, metalness: 0.05 });
       o.userData.matBarro = new THREE.MeshStandardMaterial({ color: '#c9ccd2', roughness: 0.6 });
       o.material = o.userData.matCor; o.userData.temCor = temCor;
       faces += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; vertices += o.geometry.attributes.position.count;

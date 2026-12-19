@@ -26,8 +26,8 @@
     "partes": 6
   },
   "vram_pico_mb": 5635,
-  "duracao_s": 115.1,
-  "criado": 1797714218,
+  "duracao_s": 144.1,
+  "criado": 1797715476,
   "eixos": {
     "frente": "+Z",
     "direita": "-X",
@@ -47,6 +47,8 @@
     "esquerda"
   ],
   "cobertura": 0.753,
+  "textura": "2048x2048",
+  "texels_com_vista": 0.797,
   "partes": [
     {
       "nome": "parte_0",

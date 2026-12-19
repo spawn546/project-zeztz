@@ -35,15 +35,18 @@ def recorte_alfa(rgba):
     return (x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, y1 - y0) + 1
 
 
-def projetar(v, eixo, caixa):
-    """Posição em pixels de cada vértice na imagem da vista, mais a profundidade (para a câmera)."""
+def projetar(v, eixo, caixa, ref=None):
+    """Posição em pixels de cada ponto na imagem da vista, mais a profundidade (para a câmera).
+    O enquadramento vem dos vértices da malha (ref), como o modelo normaliza cada vista."""
     import numpy as np
+    ref = v if ref is None else ref
     c, r = (np.array(x, float) for x in EIXOS[eixo])
+    ur, yr = ref @ r, ref[:, 1]
     u, y, z = v @ r, v[:, 1], v @ c
-    esc = max(np.ptp(u), np.ptp(y)) + 1e-6
+    esc = max(np.ptp(ur), np.ptp(yr)) + 1e-6
     cx, cy, lado = caixa
-    px = cx + (u - (u.min() + u.max()) / 2) / esc * lado
-    py = cy + ((y.min() + y.max()) / 2 - y) / esc * lado
+    px = cx + (u - (ur.min() + ur.max()) / 2) / esc * lado
+    py = cy + ((yr.min() + yr.max()) / 2 - y) / esc * lado
     return px, py, z
 
 
@@ -121,11 +124,80 @@ def colorir(malha, vistas):
     c = cor / 255
     lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
     malha.metadata['cor_srgb'] = cor
+    malha.metadata['_proj'] = (vistas, eixos, caixas, pesos_vista)
     malha.visual.vertex_colors = np.c_[np.round(lin * 255), np.full(len(v), 255)].astype(np.uint8)
     return {'eixos': eixos, 'iou_silhueta': notas, 'vistas': list(eixos), 'cobertura': round(float(ok.mean()), 3)}
 
 
-def separar_partes(malha, k):
+def assar_textura(malha, res=2048):
+    """Textura de verdade: abre UV (xatlas), e cada texel busca a cor nas vistas onde aparece.
+    Visibilidade por vista com mapa de triângulos (pintor), peso pelo ângulo; quando as vistas
+    discordam no brilho, a mais escura vence (reflexo pintado na ilustração muda com a vista)."""
+    import numpy as np, trimesh, xatlas
+    from PIL import Image, ImageDraw
+    from scipy import ndimage
+    vistas, eixos, caixas, pesos_vista = malha.metadata['_proj']
+    v = np.asarray(malha.vertices, float); f = np.asarray(malha.faces)
+    vmap, f2, uv = xatlas.parametrize(v.astype(np.float32), f.astype(np.uint32))
+    v2, n2 = v[vmap], np.asarray(malha.vertex_normals)[vmap]
+    # 1) qual triângulo cobre cada texel (y da imagem para baixo; UV do glTF exportado pelo trimesh vira)
+    P = np.c_[uv[:, 0] * res, (1 - uv[:, 1]) * res]
+    tri = Image.new('I', (res, res), -1); d = ImageDraw.Draw(tri)
+    for t, (a, b, c) in enumerate(f2):
+        d.polygon([tuple(P[a]), tuple(P[b]), tuple(P[c])], fill=t, outline=t)
+    ids = np.asarray(tri, dtype=np.int64)
+    ty, tx = np.nonzero(ids >= 0); t = ids[ty, tx]
+    # baricêntricas do centro do texel
+    A, B, C = P[f2[t, 0]], P[f2[t, 1]], P[f2[t, 2]]
+    q = np.c_[tx + 0.5, ty + 0.5]
+    v0, v1, vq = B - A, C - A, q - A
+    den = v0[:, 0] * v1[:, 1] - v1[:, 0] * v0[:, 1]; den[np.abs(den) < 1e-12] = 1e-12
+    l1 = (vq[:, 0] * v1[:, 1] - v1[:, 0] * vq[:, 1]) / den
+    l2 = (v0[:, 0] * vq[:, 1] - vq[:, 0] * v0[:, 1]) / den
+    bc = np.clip(np.c_[1 - l1 - l2, l1, l2], 0, 1); bc /= bc.sum(1, keepdims=True)
+    pos = np.einsum('ni,nij->nj', bc, v2[f2[t]])
+    nor = np.einsum('ni,nij->nj', bc, n2[f2[t]]); nor /= np.linalg.norm(nor, axis=1, keepdims=True) + 1e-9
+    # 2) cor de cada vista onde o texel aparece
+    cols, ws = [], []
+    for k, e in eixos.items():
+        rgba = vistas[k]; H, W = rgba.shape[:2]
+        fx, fy, fz = projetar(v2, e, caixas[k], ref=v)
+        prof = Image.new('I', (W, H), -1); dd = ImageDraw.Draw(prof)
+        zf = fz[f2].mean(1)
+        for i in np.argsort(zf):  # do fundo para a frente: fica o mais perto da câmera
+            a, b, c = f2[i]
+            dd.polygon([(fx[a], fy[a]), (fx[b], fy[b]), (fx[c], fy[c])], fill=int(i))
+        vis_id = np.asarray(prof, dtype=np.int64)
+        px, py, pz = projetar(pos, e, caixas[k], ref=v)
+        ix, iy = np.clip(px.astype(int), 0, W - 1), np.clip(py.astype(int), 0, H - 1)
+        frente_id = vis_id[iy, ix]
+        zvis = np.where(frente_id >= 0, zf[np.maximum(frente_id, 0)], -np.inf)
+        visivel = (pz >= zvis - 0.012 * np.ptp(fz)) & (rgba[iy, ix, 3] > 160)
+        olha = np.clip(nor @ np.array(EIXOS[e][0], float), 0, 1)
+        w = visivel * olha ** 4 * pesos_vista.get(k, 1.0)
+        cols.append(rgba[iy, ix, :3].astype(float)); ws.append(w)
+    cols, ws = np.stack(cols), np.stack(ws)  # (vistas, texels, 3), (vistas, texels)
+    lum = cols @ np.array([0.2126, 0.7152, 0.0722])
+    lmin = np.where(ws > 0.05 * ws.max(0, keepdims=True), lum, np.inf).min(0)
+    ws = ws * np.exp(-np.clip(lum - lmin, 0, None) / 28.0)
+    tot = ws.sum(0)
+    cor = (cols * ws[..., None]).sum(0) / np.maximum(tot, 1e-9)[:, None]
+    # sem vista nenhuma: cor dos vértices (já preenchida pelo vizinho mais próximo)
+    cv = np.asarray(malha.metadata['cor_srgb'], float)[vmap]
+    sem = tot < 1e-4
+    cor[sem] = np.einsum('ni,nij->nj', bc[sem], cv[f2[t[sem]]])
+    img = np.zeros((res, res, 3), float); img[ty, tx] = cor
+    # 3) estende as bordas das ilhas de UV (sem costura escura no mipmap)
+    vazio = ids < 0
+    _, (iy2, ix2) = ndimage.distance_transform_edt(vazio, return_indices=True)
+    img = img[iy2, ix2]
+    textura = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+    mat = trimesh.visual.material.PBRMaterial(baseColorTexture=textura, roughnessFactor=0.72, metallicFactor=0.05)
+    nova = trimesh.Trimesh(v2, f2, process=False, visual=trimesh.visual.TextureVisuals(uv=uv, material=mat))
+    return nova, textura, {'textura': f'{res}x{res}', 'texels_com_vista': round(float(1 - sem.mean()), 3)}
+
+
+def separar_partes(malha, k, alvo=None):
     """Agrupa as cores em k tons e divide a malha por tom: cada parte vira um material
     trocável no app (metal branco, carbono, luz vermelha...)."""
     import numpy as np, trimesh
@@ -146,7 +218,7 @@ def separar_partes(malha, k):
         f = np.nonzero(rot == i)[0]
         if not len(f):
             continue
-        sub = malha.submesh([f], append=True)
+        sub = (alvo if alvo is not None else malha).submesh([f], append=True)
         nome = f'parte_{n}'
         cena.add_geometry(sub, node_name=nome, geom_name=nome)
         c = (np.clip(centros[i], 0, 1) * 255).astype(int)
@@ -159,6 +231,7 @@ def main():
     ap.add_argument('--imagem', required=True)
     ap.add_argument('--esquerda'); ap.add_argument('--costas'); ap.add_argument('--direita')
     ap.add_argument('--partes', type=int, default=0)
+    ap.add_argument('--textura', type=int, default=2048, help='lado da textura assada; 0 = só cor nos vértices')
     ap.add_argument('--saida', required=True)
     ap.add_argument('--nome', required=True)
     ap.add_argument('--passos', type=int, default=8)
@@ -229,10 +302,17 @@ def main():
         info = colorir(malha, vistas) or {}
 
     saida = malha
+    if not a.sem_cor and 'eixos' in info and a.textura:
+        diga(fase='assando a textura', progresso=0.91)
+        saida, textura, extra = assar_textura(malha, a.textura)
+        textura.save(os.path.join(a.saida, 'textura.png'))
+        info.update(extra)
     if a.partes and not a.sem_cor and 'eixos' in info:
-        diga(fase='separando as partes por cor', progresso=0.94)
-        saida, info['partes'] = separar_partes(malha, a.partes)
+        diga(fase='separando as partes por cor', progresso=0.96)
+        saida, info['partes'] = separar_partes(malha, a.partes, alvo=saida)
 
+    for k in ('_proj', 'cor_srgb'):  # só uso interno, não vai para o arquivo
+        malha.metadata.pop(k, None)
     glb = os.path.join(a.saida, f'{a.nome}.glb')
     saida.export(glb)
     b = malha.bounds

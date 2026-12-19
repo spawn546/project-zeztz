@@ -81,3 +81,10 @@ Rampa de velocidade em função da distância (v → 0 quando s → alvo) é um 
 - Correção: projeto inteiro migrado para C:\Estudio-3D (SSD), junção D:\Estudio-3D aponta para lá; .ckpt duplicados apagados, carga por safetensors.
 - Resultado: drone Scout em 76,5 s, pico de 4,4 GB de VRAM (cabe na RTX 5060 8 GB).
 - Também: NumPy 2 removeu ndarray.ptp (usar np.ptp); onnxruntime-gpu sem cuDNN roda a remoção de fundo na CPU (funciona, só mais lento). Arquivos .blend de terceiros ficam fora do repositório (projetos/*/fontes/).
+
+## #53 · 2026-12-19 · Gerador: textura assada por vistas (padrão)
+- Problema: cor só nos vértices (45 mil pontos) virava mancha; cor gravada em sRGB no COLOR_0 (o glTF espera linear) deixava tudo desbotado.
+- Correção, agora padrão para todo modelo gerado: UV com xatlas, textura 2048 assada a partir de cada vista (mapa de triângulos por vista para saber o que está escondido, peso pelo ângulo, a vista mais escura vence quando discordam, o que apaga reflexos pintados da ilustração), bordas das ilhas estendidas. Lado sem vista usa o oposto espelhado. Cor de vértice linear como reserva.
+- Hunyuan3D-2mv (frente/esquerda/costas/direita) entra quando há mais de uma vista; o FlashVDM dele usa a VAE turbo do repositório Hunyuan3D-2 (precisa baixar à parte).
+- Operator: 144 s, 5,5 GB de VRAM, 80% dos texels com vista real.
+- Melhorar depois: atlas muito fragmentado (malha de marching cubes); remalhar antes de abrir UV deixaria a textura mais limpa e leve.
