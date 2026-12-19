@@ -472,3 +472,7 @@ body[data-area="gerador"] .vp-voo, body[data-area="gerador"] .vp-voo-hud { displ
 .lateral .alternador { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .lateral .alternador button { padding: 0 4px; overflow: hidden; text-overflow: ellipsis; }
 .lateral .alternador button { font-size: 10.5px; letter-spacing: 0; }
+.ger-vistas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.ger-solta.peq { min-height: 64px; padding: 4px; position: relative; font-size: 11px; }
+.ger-solta.peq img { max-height: 56px; }
+.ger-tirar { position: absolute; top: 2px; right: 2px; padding: 0 6px; }

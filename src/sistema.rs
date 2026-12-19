@@ -298,6 +298,10 @@ pub struct Pedido {
     passos: Option<u32>, octree: Option<u32>, semente: Option<u64>, faces: Option<u32>,
     #[serde(default = "verdadeiro")] remover_fundo: bool,
     #[serde(default = "verdadeiro")] cor: bool,
+    /// vistas extras em base64 para o modo multivista (Hunyuan3D-2mv): esquerda, costas, direita
+    #[serde(default)] vistas: std::collections::HashMap<String, String>,
+    /// separa a malha em N partes por cor (cada uma vira um material trocável); 0 = não separa
+    #[serde(default)] partes: u32,
 }
 fn verdadeiro() -> bool { true }
 
@@ -324,6 +328,17 @@ pub async fn gerar(State(e): State<E>, Json(p): Json<Pedido>) -> Response {
     } else if let Some(c) = p.imagem.as_deref().and_then(|c| crate::caminhos::dentro(&e.proj(), c)).filter(|c| c.exists()) {
         let _ = std::fs::copy(c, &entrada);
     } else { return erro(StatusCode::BAD_REQUEST, "mande imagem_b64 ou imagem (caminho no projeto)") }
+    let mut extras = Vec::new();
+    for (k, b) in &p.vistas {
+        if !["esquerda", "costas", "direita"].contains(&k.as_str()) { return erro(StatusCode::BAD_REQUEST, format!("vista desconhecida: {k} (use esquerda, costas, direita)")) }
+        let b = b.split_once("base64,").map(|x| x.1).unwrap_or(b);
+        let arq = saida.join(format!("{k}.png"));
+        match base64::engine::general_purpose::STANDARD.decode(b) { Ok(bytes) => { let _ = std::fs::write(&arq, bytes); } Err(_) => return erro(StatusCode::BAD_REQUEST, format!("vista {k}: base64 inválido")) }
+        extras.push((k.clone(), arq));
+    }
+    if !extras.is_empty() && !motores(&e).join("pesos/tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv-turbo/config.yaml").exists() {
+        return erro(StatusCode::PRECONDITION_FAILED, "modo multivista precisa dos pesos Hunyuan3D-2mv: rode bash ferramentas/gerador3d/instalar.sh")
+    }
 
     let script = e.raiz.join("ferramentas/gerador3d/gerar.py");
     let mut cmd = tokio::process::Command::new(python(&e));
@@ -332,6 +347,8 @@ pub async fn gerar(State(e): State<E>, Json(p): Json<Pedido>) -> Response {
         .arg("--semente").arg(p.semente.unwrap_or(1234).to_string()).arg("--faces").arg(p.faces.unwrap_or(40000).to_string());
     if !p.remover_fundo { cmd.arg("--sem-remover-fundo"); }
     if !p.cor { cmd.arg("--sem-cor"); }
+    for (k, arq) in &extras { cmd.arg(format!("--{k}")).arg(arq); }
+    if p.partes > 0 { cmd.arg("--partes").arg(p.partes.min(12).to_string()); }
     cmd.env("HF_HOME", motores(&e).join("hf")).env("HY3DGEN_MODELS", motores(&e).join("pesos")).env("HF_HUB_OFFLINE", "1").env("PYTHONIOENCODING", "utf-8")
         .env("U2NET_HOME", motores(&e).join("u2net")).current_dir(motores(&e).join("Hunyuan3D-2"))
         .stdout(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).kill_on_drop(false);

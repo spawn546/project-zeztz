@@ -1,4 +1,5 @@
-"""Gerador 3D local do Project Zeztz: imagem -> malha GLB com Hunyuan3D 2mini (turbo + FlashVDM).
+"""Gerador 3D local do Project Zeztz: 1 a 4 vistas -> malha GLB com Hunyuan3D (2mini para uma imagem,
+2mv para frente/esquerda/costas/direita; turbo + FlashVDM).
 
 Chamado pelo servidor (POST /api/gerador). Cada linha JSON no stdout atualiza a tela do app;
 as barras do tqdm (stderr) viram o progresso da fase atual.
@@ -17,75 +18,147 @@ def diga(**k):
     print(json.dumps(k, ensure_ascii=False), flush=True)
 
 
-def silhueta_por_eixo(v, mascara, n=96):
-    """Testa as 4 vistas horizontais (+Z, -Z, +X, -X), com e sem espelho, e devolve a que mais
-    se parece com a máscara da imagem (IoU)."""
+# direção da câmera (do objeto para a câmera) e vetor "direita" da imagem, com Y para cima.
+# Visto de +Z, a direita da imagem é +X (sistema destro do glTF): nunca espelha.
+EIXOS = {'+Z': ((0, 0, 1), (1, 0, 0)), '-Z': ((0, 0, -1), (-1, 0, 0)), '+X': ((1, 0, 0), (0, 0, -1)), '-X': ((-1, 0, 0), (0, 0, 1))}
+OPOSTO = {'+Z': '-Z', '-Z': '+Z', '+X': '-X', '-X': '+X'}
+
+
+def recorte_alfa(rgba):
+    """Caixa quadrada em volta do objeto (como o modelo normaliza cada vista)."""
     import numpy as np
-    from PIL import Image
-
-    m = np.asarray(Image.fromarray(mascara).resize((n, n), Image.BILINEAR)) > 127
-    melhor = None
-    for eixo, (iu, sinal) in {'+Z': (0, 1), '-Z': (0, -1), '+X': (2, -1), '-X': (2, 1)}.items():
-        u = v[:, iu] * sinal
-        y = v[:, 1]
-        for espelho in (False, True):
-            uu = -u if espelho else u
-            lo_u, hi_u = uu.min(), uu.max()
-            lo_y, hi_y = y.min(), y.max()
-            esc = max(hi_u - lo_u, hi_y - lo_y) + 1e-6
-            cu = ((uu - (lo_u + hi_u) / 2) / esc + 0.5) * (n - 1)
-            cy = ((hi_y + lo_y) / 2 - y) / esc * (n - 1) + (n - 1) / 2
-            g = np.zeros((n, n), bool)
-            g[np.clip(cy.astype(int), 0, n - 1), np.clip(cu.astype(int), 0, n - 1)] = True
-            inter = (g & m).sum()
-            uni = (g | m).sum() + 1
-            iou = inter / uni
-            if melhor is None or iou > melhor[0]:
-                melhor = (iou, eixo, iu, sinal, espelho)
-    return melhor
-
-
-def colorir(malha, img_rgba):
-    import numpy as np
-
-    rgba = np.asarray(img_rgba.convert('RGBA'))
     a = rgba[:, :, 3]
     ys, xs = np.nonzero(a > 127)
     if len(xs) < 10:
         return None
-    # recorte quadrado em torno do objeto, como a malha é normalizada
     x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
-    lado = max(x1 - x0, y1 - y0) + 1
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    v = np.asarray(malha.vertices)
-    iou, eixo, iu, sinal, espelho = silhueta_por_eixo(v, a[int(max(cy - lado / 2, 0)):int(cy + lado / 2) + 1, int(max(cx - lado / 2, 0)):int(cx + lado / 2) + 1])
-    u = v[:, iu] * sinal * (-1 if espelho else 1)
-    y = v[:, 1]
-    lo_u, hi_u, lo_y, hi_y = u.min(), u.max(), y.min(), y.max()
-    esc = max(hi_u - lo_u, hi_y - lo_y) + 1e-6
-    px = cx + (u - (lo_u + hi_u) / 2) / esc * lado
-    py = cy + ((hi_y + lo_y) / 2 - y) / esc * lado
-    H, W = a.shape
-    px = np.clip(px.astype(int), 0, W - 1)
-    py = np.clip(py.astype(int), 0, H - 1)
-    cor = rgba[py, px].astype(np.float32)
-    # pixel transparente (borda): puxa a cor média do objeto
-    media = rgba[a > 127][:, :3].mean(0)
-    transp = cor[:, 3] < 128
-    cor[transp, :3] = media
-    # lado de trás e laterais escurecem um pouco: a imagem só mostra a frente
-    n = np.asarray(malha.vertex_normals)
-    frente = n[:, iu] * sinal * (1 if not espelho else 1)
-    fator = np.clip(0.72 + 0.28 * np.clip(frente, 0, 1), 0.72, 1.0)
-    cor[:, :3] *= fator[:, None]
-    cor[:, 3] = 255
-    malha.visual.vertex_colors = cor.astype(np.uint8)
-    return {'eixo_frente': eixo, 'espelho': bool(espelho), 'iou_silhueta': round(float(iou), 3)}
+    return (x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, y1 - y0) + 1
+
+
+def projetar(v, eixo, caixa):
+    """Posição em pixels de cada vértice na imagem da vista, mais a profundidade (para a câmera)."""
+    import numpy as np
+    c, r = (np.array(x, float) for x in EIXOS[eixo])
+    u, y, z = v @ r, v[:, 1], v @ c
+    esc = max(np.ptp(u), np.ptp(y)) + 1e-6
+    cx, cy, lado = caixa
+    px = cx + (u - (u.min() + u.max()) / 2) / esc * lado
+    py = cy + ((y.min() + y.max()) / 2 - y) / esc * lado
+    return px, py, z
+
+
+def iou(v, eixo, rgba, caixa, n=96):
+    import numpy as np
+    px, py, _ = projetar(v, eixo, caixa)
+    cx, cy, lado = caixa
+    gx = np.clip(((px - cx) / lado + 0.5) * (n - 1), 0, n - 1).astype(int)
+    gy = np.clip(((py - cy) / lado + 0.5) * (n - 1), 0, n - 1).astype(int)
+    g = np.zeros((n, n), bool); g[gy, gx] = True
+    from PIL import Image
+    x0, y0 = int(cx - lado / 2), int(cy - lado / 2)
+    a = Image.fromarray(rgba[:, :, 3]).crop((x0, y0, x0 + int(lado), y0 + int(lado))).resize((n, n), Image.BILINEAR)
+    m = np.asarray(a) > 127
+    return (g & m).sum() / ((g | m).sum() + 1)
+
+
+def achar_eixos(v, vistas):
+    """Frente pela silhueta; costas oposta; laterais pelas duas direções que sobram."""
+    import itertools
+    caixas = {k: recorte_alfa(x) for k, x in vistas.items()}
+    notas = {k: {e: iou(v, e, vistas[k], caixas[k]) for e in EIXOS} for k in vistas if caixas[k]}
+    if 'frente' not in notas:
+        return {}, {}, caixas
+    lados = [k for k in ('esquerda', 'direita') if k in notas]
+    melhor = None
+    for f in EIXOS:
+        sobra = [e for e in EIXOS if e not in (f, OPOSTO[f])]
+        for perm in itertools.permutations(sobra, len(lados)):
+            esc = {'frente': f, **dict(zip(lados, perm))}
+            if 'costas' in notas: esc['costas'] = OPOSTO[f]
+            t = sum(notas[k][e] for k, e in esc.items())
+            if melhor is None or t > melhor[0]: melhor = (t, esc)
+    esc = melhor[1]
+    return esc, {k: round(float(notas[k][e]), 3) for k, e in esc.items()}, caixas
+
+
+def colorir(malha, vistas):
+    """Mistura as vistas por vértice: cada uma pesa pelo quanto a face olha para a câmera dela,
+    e só onde o vértice não está escondido atrás de outra parte (z-buffer simples)."""
+    import numpy as np
+    v = np.asarray(malha.vertices); nrm = np.asarray(malha.vertex_normals)
+    vistas = {k: np.asarray(x.convert('RGBA')) for k, x in vistas.items()}
+    eixos, notas, caixas = achar_eixos(v, vistas)
+    if not eixos:
+        return None
+    # personagem quase simétrico: sem vista de um lado, usa a do outro espelhada (peso menor)
+    pesos_vista = {'frente': 1.6}
+    for lado, outro in (('esquerda', 'direita'), ('direita', 'esquerda')):
+        if outro in eixos and lado not in eixos:
+            vistas[lado] = vistas[outro][:, ::-1].copy(); caixas[lado] = recorte_alfa(vistas[lado])
+            eixos[lado] = OPOSTO[eixos[outro]]; pesos_vista[lado] = 0.6; notas[lado] = 'espelhada'
+    soma = np.zeros((len(v), 3)); peso = np.zeros(len(v))
+    for k, e in eixos.items():
+        rgba = vistas[k]; H, W = rgba.shape[:2]
+        px, py, z = projetar(v, e, caixas[k])
+        ix, iy = np.clip(px.astype(int), 0, W - 1), np.clip(py.astype(int), 0, H - 1)
+        # z-buffer numa grade grossa: vértice visível se está perto do mais próximo da câmera
+        n = 160; cx, cy, lado = caixas[k]
+        gx = np.clip(((px - cx) / lado + 0.5) * (n - 1), 0, n - 1).astype(int)
+        gy = np.clip(((py - cy) / lado + 0.5) * (n - 1), 0, n - 1).astype(int)
+        zb = np.full((n, n), -np.inf); np.maximum.at(zb, (gy, gx), z)
+        vis = z >= zb[gy, gx] - 0.03 * np.ptp(z)
+        olha = np.clip(nrm @ np.array(EIXOS[e][0], float), 0, 1)
+        w = vis * (olha ** 3) * (rgba[iy, ix, 3] > 127) * pesos_vista.get(k, 1.0)
+        soma += rgba[iy, ix, :3] * w[:, None]; peso += w
+    cor = np.zeros((len(v), 3))
+    ok = peso > 1e-4
+    cor[ok] = soma[ok] / peso[ok, None]
+    if (~ok).any() and ok.any():  # sem vista: copia do vizinho colorido mais próximo
+        from scipy.spatial import cKDTree
+        _, j = cKDTree(v[ok]).query(v[~ok])
+        cor[~ok] = cor[ok][j]
+    # o glTF guarda COLOR_0 em espaço linear: converte do sRGB da imagem (senão tudo sai desbotado)
+    c = cor / 255
+    lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    malha.metadata['cor_srgb'] = cor
+    malha.visual.vertex_colors = np.c_[np.round(lin * 255), np.full(len(v), 255)].astype(np.uint8)
+    return {'eixos': eixos, 'iou_silhueta': notas, 'vistas': list(eixos), 'cobertura': round(float(ok.mean()), 3)}
+
+
+def separar_partes(malha, k):
+    """Agrupa as cores em k tons e divide a malha por tom: cada parte vira um material
+    trocável no app (metal branco, carbono, luz vermelha...)."""
+    import numpy as np, trimesh
+    from scipy.cluster.vq import kmeans2
+    cv = np.asarray(malha.metadata.get('cor_srgb', np.asarray(malha.visual.vertex_colors)[:, :3]), float) / 255
+    cf = cv[malha.faces].mean(1)
+    np.random.seed(7)
+    centros, rot = kmeans2(cf, k, minit='++', seed=7)
+    # suaviza: cada face fica com o rótulo mais comum entre ela e as vizinhas (tira salpicos)
+    viz = malha.face_adjacency
+    for _ in range(3):
+        votos = np.zeros((len(cf), k)); votos[np.arange(len(cf)), rot] += 1.5
+        np.add.at(votos, (viz[:, 0], rot[viz[:, 1]]), 1); np.add.at(votos, (viz[:, 1], rot[viz[:, 0]]), 1)
+        rot = votos.argmax(1)
+    cena, partes = trimesh.Scene(), []
+    ordem = np.argsort([-(rot == i).sum() for i in range(k)])
+    for n, i in enumerate(ordem):
+        f = np.nonzero(rot == i)[0]
+        if not len(f):
+            continue
+        sub = malha.submesh([f], append=True)
+        nome = f'parte_{n}'
+        cena.add_geometry(sub, node_name=nome, geom_name=nome)
+        c = (np.clip(centros[i], 0, 1) * 255).astype(int)
+        partes.append({'nome': nome, 'cor': '#%02x%02x%02x' % tuple(c), 'faces': int(len(f))})
+    return cena, partes
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--imagem', required=True)
+    ap.add_argument('--esquerda'); ap.add_argument('--costas'); ap.add_argument('--direita')
+    ap.add_argument('--partes', type=int, default=0)
     ap.add_argument('--saida', required=True)
     ap.add_argument('--nome', required=True)
     ap.add_argument('--passos', type=int, default=8)
@@ -97,28 +170,43 @@ def main():
     a = ap.parse_args()
     t0 = time.time()
 
-    diga(fase='preparando a imagem', progresso=0.03)
+    diga(fase='preparando as imagens', progresso=0.03)
     from PIL import Image
-    img = Image.open(a.imagem)
-    tem_alfa = img.mode == 'RGBA' and img.getchannel('A').getextrema()[0] < 250
-    img = img.convert('RGBA')
-    if not a.sem_remover_fundo and not tem_alfa:
-        diga(fase='removendo o fundo', progresso=0.06)
-        from hy3dgen.rembg import BackgroundRemover
-        img = BackgroundRemover()(img.convert('RGB'))
-    img.save(os.path.join(a.saida, 'entrada-sem-fundo.png'))
+    caminhos = {'frente': a.imagem, 'esquerda': a.esquerda, 'costas': a.costas, 'direita': a.direita}
+    vistas = {}
+    for k, c in caminhos.items():
+        if not c:
+            continue
+        img = Image.open(c)
+        tem_alfa = img.mode == 'RGBA' and img.getchannel('A').getextrema()[0] < 250
+        img = img.convert('RGBA')
+        if not a.sem_remover_fundo and not tem_alfa:
+            diga(fase=f'removendo o fundo ({k})', progresso=0.06)
+            from hy3dgen.rembg import BackgroundRemover
+            img = BackgroundRemover()(img.convert('RGB'))
+        img.save(os.path.join(a.saida, 'entrada-sem-fundo.png' if k == 'frente' else f'{k}-sem-fundo.png'))
+        vistas[k] = img
+    multi = len(vistas) > 1
 
     diga(fase='carregando o modelo na placa', progresso=0.12)
     import torch
     from hy3dgen.shapegen import (DegenerateFaceRemover, FaceReducer, FloaterRemover,
                                   Hunyuan3DDiTFlowMatchingPipeline)
     torch.cuda.reset_peak_memory_stats()
-    pipe = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(
-        'tencent/Hunyuan3D-2mini', subfolder='hunyuan3d-dit-v2-mini-turbo', use_safetensors=True, device='cuda')
+    if multi:
+        motor = 'Hunyuan3D-2mv turbo (FlashVDM)'
+        pipe = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(
+            'tencent/Hunyuan3D-2mv', subfolder='hunyuan3d-dit-v2-mv-turbo', use_safetensors=True, device='cuda')
+        entrada = {{'frente': 'front', 'esquerda': 'left', 'costas': 'back', 'direita': 'right'}[k]: x for k, x in vistas.items()}
+    else:
+        motor = 'Hunyuan3D-2mini turbo (FlashVDM)'
+        pipe = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(
+            'tencent/Hunyuan3D-2mini', subfolder='hunyuan3d-dit-v2-mini-turbo', use_safetensors=True, device='cuda')
+        entrada = vistas['frente']
     pipe.enable_flashvdm(mc_algo='mc')
 
     diga(fase='gerando a forma (difusão)', progresso=0.25)
-    malha = pipe(image=img, num_inference_steps=a.passos, octree_resolution=a.octree, num_chunks=8000,
+    malha = pipe(image=entrada, num_inference_steps=a.passos, octree_resolution=a.octree, num_chunks=8000,
                  generator=torch.manual_seed(a.semente), output_type='trimesh')[0]
     pico = torch.cuda.max_memory_allocated() / 2**20
     del pipe
@@ -130,24 +218,29 @@ def main():
     if len(malha.faces) > a.faces:
         malha = FaceReducer()(malha, max_facenum=a.faces)
 
-    info = {}
-    if not a.sem_cor:
-        diga(fase='projetando a cor da imagem', progresso=0.9)
-        info = colorir(malha, img) or {}
-
     # chão em y=0 e altura 1 (o app escala depois)
     import numpy as np
     v = np.asarray(malha.vertices)
     malha.vertices = (v - [(v[:, 0].min() + v[:, 0].max()) / 2, v[:, 1].min(), (v[:, 2].min() + v[:, 2].max()) / 2]) / max(np.ptp(v[:, 1]), 1e-6)
 
+    info = {}
+    if not a.sem_cor:
+        diga(fase='projetando a cor das vistas', progresso=0.88)
+        info = colorir(malha, vistas) or {}
+
+    saida = malha
+    if a.partes and not a.sem_cor and 'eixos' in info:
+        diga(fase='separando as partes por cor', progresso=0.94)
+        saida, info['partes'] = separar_partes(malha, a.partes)
+
     glb = os.path.join(a.saida, f'{a.nome}.glb')
-    malha.export(glb)
+    saida.export(glb)
     b = malha.bounds
     meta = {
         'nome': a.nome, 'glb': f'{a.nome}.glb', 'entrada': 'entrada.png', 'entrada_sem_fundo': 'entrada-sem-fundo.png',
-        'motor': 'Hunyuan3D-2mini turbo (FlashVDM)', 'faces': int(len(malha.faces)), 'vertices': int(len(malha.vertices)),
+        'motor': motor, 'faces': int(len(malha.faces)), 'vertices': int(len(malha.vertices)),
         'caixa': [list(map(float, b[0])), list(map(float, b[1]))],
-        'parametros': {'passos': a.passos, 'octree': a.octree, 'semente': a.semente, 'faces_max': a.faces},
+        'parametros': {'passos': a.passos, 'octree': a.octree, 'semente': a.semente, 'faces_max': a.faces, 'partes': a.partes},
         'vram_pico_mb': round(pico), 'duracao_s': round(time.time() - t0, 1), 'criado': int(time.time()), **info,
     }
     with open(os.path.join(a.saida, 'meta.json'), 'w', encoding='utf-8') as f:

@@ -1,0 +1,82 @@
+{
+  "nome": "haze-operator",
+  "glb": "haze-operator.glb",
+  "entrada": "entrada.png",
+  "entrada_sem_fundo": "entrada-sem-fundo.png",
+  "motor": "Hunyuan3D-2mv turbo (FlashVDM)",
+  "faces": 90000,
+  "vertices": 44996,
+  "caixa": [
+    [
+      -0.1768814221049025,
+      0.0,
+      -0.10529538625440565
+    ],
+    [
+      0.1768814221049025,
+      1.0,
+      0.10529538625440565
+    ]
+  ],
+  "parametros": {
+    "passos": 10,
+    "octree": 384,
+    "semente": 1234,
+    "faces_max": 90000,
+    "partes": 6
+  },
+  "vram_pico_mb": 5635,
+  "duracao_s": 115.1,
+  "criado": 1797714218,
+  "eixos": {
+    "frente": "+Z",
+    "direita": "-X",
+    "costas": "-Z",
+    "esquerda": "+X"
+  },
+  "iou_silhueta": {
+    "frente": 0.808,
+    "direita": 0.803,
+    "costas": 0.762,
+    "esquerda": "espelhada"
+  },
+  "vistas": [
+    "frente",
+    "direita",
+    "costas",
+    "esquerda"
+  ],
+  "cobertura": 0.753,
+  "partes": [
+    {
+      "nome": "parte_0",
+      "cor": "#252126",
+      "faces": 33330
+    },
+    {
+      "nome": "parte_1",
+      "cor": "#131216",
+      "faces": 25878
+    },
+    {
+      "nome": "parte_2",
+      "cor": "#393038",
+      "faces": 12527
+    },
+    {
+      "nome": "parte_3",
+      "cor": "#644d59",
+      "faces": 6510
+    },
+    {
+      "nome": "parte_4",
+      "cor": "#b4abb2",
+      "faces": 6429
+    },
+    {
+      "nome": "parte_5",
+      "cor": "#937680",
+      "faces": 5326
+    }
+  ]
+}

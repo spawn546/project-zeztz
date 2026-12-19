@@ -48,11 +48,14 @@ function importar(p, materiais, grupo, partes) {
   g.userData = { passo: p.nome, tipo: 'importar', material: p.material, osso: p.osso || null };
   for (const m of malhas) {
     let mat;
-    if (p.material && materiais[p.material]) { mat = materiais[p.material]; if (m.cores && p.usar_cores !== false) { mat = mat.clone(); mat.vertexColors = true; } }
+    // gerados com partes: cada parte (parte_0, parte_1…) pode ter seu material PBR, sem as cores pintadas
+    const daParte = p.materiais_partes?.[m.nome];
+    if (daParte && materiais[daParte]) mat = materiais[daParte];
+    else if (p.material && materiais[p.material]) { mat = materiais[p.material]; if (m.cores && p.usar_cores !== false) { mat = mat.clone(); mat.vertexColors = true; } }
     else if (m.cores && p.usar_cores !== false) { mat = criarMaterial('importado', { cor: '#ffffff', rugosidade: p.rugosidade ?? 0.55, metalico: p.metalico ?? 0 }); mat.vertexColors = true; }
     else mat = m.material?.isMaterial ? m.material : materiais.__padrao;
     const me = new THREE.Mesh(m.geo, mat); me.name = `${p.nome}/${m.nome || 'malha'}`; me.castShadow = true; me.receiveShadow = true;
-    me.userData = { passo: p.nome, material: p.material, osso: p.osso || null, tipo: 'importar' };
+    me.userData = { passo: p.nome, material: daParte || p.material, osso: p.osso || null, tipo: 'importar' };
     g.add(me);
   }
   partes.set(p.nome, g); grupo.add(g);

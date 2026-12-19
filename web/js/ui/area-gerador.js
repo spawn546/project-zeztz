@@ -1,4 +1,4 @@
-// Área Gerar 3D: imagem → malha com o Hunyuan3D 2mini local (motores/), sem sair do app.
+// Área Gerar 3D: 1 a 4 vistas → malha com o Hunyuan3D local (2mini ou 2mv, em motores/), sem sair do app.
 // O resultado aparece isolado num visualizador próprio (estúdio neutro, órbita livre, giro automático,
 // malha de arame, vistas fixas). O monitor de desempenho mostra o que rouba CPU, RAM e placa e
 // fecha o que não for essencial antes de gerar.
@@ -87,7 +87,7 @@ export default {
     const palco = h('div.ger-palco'); vp.append(palco);
     const vis = new Visualizador(palco);
     window.__capturasEspelho = { ...(window.__capturasEspelho || {}), '.ger-tela': () => vis.capturar() };
-    const st = { qual: localStorage.getItem('zeztz.gerador.qual') || 'padrao', cat: 'props', nome: '', semente: 1234, fundo: true, cor: true, imagem: null, imagemNome: '',
+    const st = { qual: localStorage.getItem('zeztz.gerador.qual') || 'padrao', cat: 'props', nome: '', semente: 1234, fundo: true, cor: true, imagem: null, imagemNome: '', vistas: {}, partes: 0,
       inst: null, trabalho: null, modelos: [], atual: null, info: null, giro: false, desemp: null, fechando: new Set() };
     let vivo = true;
 
@@ -126,9 +126,10 @@ export default {
       desenharDesempenho();
     }
 
-    function escolherArquivo(f) {
+    function escolherArquivo(f, vista) {
       if (!f || !f.type.startsWith('image/')) return aviso('Escolha uma imagem PNG ou JPG', 'erro');
       const leitor = new FileReader();
+      if (vista) { leitor.onload = () => { st.vistas[vista] = leitor.result; desenharEsq(); }; return leitor.readAsDataURL(f); }
       leitor.onload = () => { st.imagem = leitor.result; st.imagemNome = f.name; if (!st.nome) st.nome = f.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40); desenharEsq(); };
       leitor.readAsDataURL(f);
     }
@@ -138,7 +139,7 @@ export default {
       if (!st.nome.trim()) return aviso('Dê um nome ao modelo', 'erro');
       const q = QUALIDADES.find((x) => x.id === st.qual);
       const r = await fetch('/api/gerador', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
-        imagem_b64: st.imagem, nome: st.nome, categoria: st.cat, passos: q.passos, octree: q.octree, faces: q.faces, semente: st.semente, remover_fundo: st.fundo, cor: st.cor }) }).then((x) => x.json());
+        imagem_b64: st.imagem, nome: st.nome, categoria: st.cat, passos: q.passos, octree: q.octree, faces: q.faces, semente: st.semente, remover_fundo: st.fundo, cor: st.cor, vistas: st.vistas, partes: st.partes }) }).then((x) => x.json());
       if (r.erro) return aviso(r.erro, 'erro');
       aviso('Geração iniciada na placa de vídeo', 'ok');
     }
@@ -146,8 +147,9 @@ export default {
     async function usarNaBiblioteca(m) {
       const cat = st.cat; const ref = `${cat}/${m.nome}`;
       const receita = { id: m.nome, tipo: { props: 'prop', personagens: 'personagem', cenarios: 'cenario' }[cat], versao: 1, origem: 'gerado',
-        descricao: `Gerado por IA (${m.motor}) a partir de uma imagem`, materiais: {},
-        passos: [{ nome: 'malha', tipo: 'importar', arquivo: `biblioteca/gerados/${m.nome}/${m.glb}`, escala: 1 }] };
+        descricao: `Gerado por IA (${m.motor}) a partir de ${m.vistas?.length > 1 ? m.vistas.length + ' vistas' : 'uma imagem'}`, materiais: {},
+        passos: [{ nome: 'malha', tipo: 'importar', arquivo: `biblioteca/gerados/${m.nome}/${m.glb}`, escala: 1,
+          ...(m.partes ? { materiais_partes: {}, partes_cores: Object.fromEntries(m.partes.map((x) => [x.nome, x.cor])) } : {}) }] };
       await ctx.api.escrever(`biblioteca/${ref}.json`, receita);
       aviso(`Na biblioteca como ${ref}. A cena recarrega com ele disponível em + Adicionar.`, 'ok', { fixo: true });
     }
@@ -200,7 +202,15 @@ export default {
             h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', hidden: true, onchange: (e) => escolherArquivo(e.target.files[0]) }),
             st.imagem ? h('img', { src: st.imagem, alt: 'Imagem de entrada' }) : h('span', 'Solte uma imagem aqui ou clique para escolher'),
             st.imagem && h('span.lbl', st.imagemNome)),
-          h('p.lbl', 'Melhor com um objeto só, inteiro, de frente ou 3/4, fundo liso. O fundo é removido sozinho.')),
+          h('div.ger-vistas', ['esquerda', 'costas', 'direita'].map((v) => h('label.ger-solta.peq' + (st.vistas[v] ? '.tem' : ''), {
+            dica: `Vista ${v} do mesmo objeto (opcional). Com mais de uma vista o gerador usa o Hunyuan3D-2mv, mais fiel em todos os lados`,
+            ondragover: (e) => { e.preventDefault(); e.currentTarget.classList.add('sobre'); }, ondragleave: (e) => e.currentTarget.classList.remove('sobre'),
+            ondrop: (e) => { e.preventDefault(); e.currentTarget.classList.remove('sobre'); escolherArquivo(e.dataTransfer.files[0], v); } },
+            h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', hidden: true, onchange: (e) => escolherArquivo(e.target.files[0], v) }),
+            st.vistas[v] ? h('img', { src: st.vistas[v], alt: `Vista ${v}` }) : null,
+            h('span.lbl', v[0].toUpperCase() + v.slice(1)),
+            st.vistas[v] && h('button.tb.peq.ger-tirar', { dica: 'Tirar esta vista', onclick: (e) => { e.preventDefault(); delete st.vistas[v]; desenharEsq(); } }, '×')))),
+          h('p.lbl', 'A grande é a frente. As outras vistas são opcionais: vistas retas (frente, lado, costas) da mesma pose melhoram a forma e a cor de todos os lados. Fundo liso; ele é removido sozinho.')),
         secao('Modelo', null,
           h('label.lbl', { for: 'ger-nome' }, 'Nome'),
           h('input.campo#ger-nome', { value: st.nome, maxlength: 40, placeholder: 'ex.: drone-scout', oninput: (e) => { st.nome = e.target.value; } }),
@@ -211,6 +221,9 @@ export default {
           h('div.linha', { style: { gap: '12px', flexWrap: 'wrap' } },
             h('label.linha', { dica: 'Remove o fundo da imagem antes de gerar (desligue se a imagem já for PNG transparente)' }, h('input', { type: 'checkbox', checked: st.fundo, onchange: (e) => { st.fundo = e.target.checked; } }), 'Remover fundo'),
             h('label.linha', { dica: 'Pinta a malha com as cores da imagem (projeção de frente)' }, h('input', { type: 'checkbox', checked: st.cor, onchange: (e) => { st.cor = e.target.checked; } }), 'Cor da imagem')),
+          h('label.lbl', { for: 'ger-partes' }, 'Separar em partes por cor'),
+          h('select.campo#ger-partes', { dica: 'Divide o modelo pelos tons principais; cada parte recebe um material PBR próprio na receita (metal, carbono, luz)', onchange: (e) => { st.partes = +e.target.value; } },
+            [[0, 'Não separar'], [3, '3 partes'], [4, '4 partes'], [6, '6 partes'], [8, '8 partes']].map(([n, t]) => h('option', { value: n, selected: st.partes === n }, t))),
           h('label.lbl', { for: 'ger-semente' }, 'Semente'),
           h('div.linha', h('input.campo.mono#ger-semente', { type: 'number', value: st.semente, style: { width: '110px' }, onchange: (e) => { st.semente = +e.target.value || 0; } }),
             h('button.tb.peq', { dica: 'Outra variação da mesma imagem', onclick: () => { st.semente = Math.floor(Math.random() * 99999); desenharEsq(); } }, 'Sortear'))),
@@ -236,7 +249,9 @@ export default {
           h('dl.ger-dados',
             [['Motor', st.atual.motor], ['Faces', fmt(st.atual.faces)], ['Vértices', fmt(st.atual.vertices)], ['Memória da placa (pico)', st.atual.vram_pico_mb ? `${(st.atual.vram_pico_mb / 1024).toFixed(2)} GB` : '–'],
               ['Tempo', `${st.atual.duracao_s ?? '–'} s`], ['Passos / octree', `${st.atual.parametros?.passos} / ${st.atual.parametros?.octree}`], ['Semente', st.atual.parametros?.semente],
-              ['Frente detectada', st.atual.eixo_frente ? `${st.atual.eixo_frente}${st.atual.espelho ? ' espelhado' : ''} (silhueta ${Math.round((st.atual.iou_silhueta || 0) * 100)}%)` : '–']]
+              ['Vistas', st.atual.eixos ? Object.entries(st.atual.iou_silhueta || {}).map(([k, v]) => `${k} ${typeof v === 'number' ? Math.round(v * 100) + '%' : v}`).join(' · ') : st.atual.eixo_frente ? `frente ${Math.round((st.atual.iou_silhueta || 0) * 100)}%` : '–'],
+              ['Cor cobre', st.atual.cobertura != null ? `${Math.round(st.atual.cobertura * 100)}% da malha` : '–'],
+              ['Partes', st.atual.partes ? st.atual.partes.length : 'não separado']]
               .map(([k, v]) => [h('dt.lbl', k), h('dd.mono', String(v ?? '–'))])),
           h('button.cta', { style: { width: '100%' }, dica: 'Cria a receita na biblioteca do projeto (tipo escolhido à esquerda) usando esta malha', onclick: () => usarNaBiblioteca(st.atual) }, 'Usar na biblioteca'),
           h('a.tb', { style: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '100%', marginTop: '6px' }, download: st.atual.glb, href: `/api/arquivo?caminho=${encodeURIComponent(`biblioteca/gerados/${st.atual.nome}/${st.atual.glb}`)}` }, 'Baixar GLB')));

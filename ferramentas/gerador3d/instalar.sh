@@ -36,7 +36,9 @@ passo "pesos Hunyuan3D-2mini (forma)"
 MW="$(cygpath -m "$M")"
 "$PY" - <<PY
 from huggingface_hub import snapshot_download
-snapshot_download("tencent/Hunyuan3D-2mini", local_dir=r"$MW/pesos/tencent/Hunyuan3D-2mini", allow_patterns=["hunyuan3d-dit-v2-mini-turbo/*", "hunyuan3d-vae-v2-mini-turbo/*", "*.json"])
+snapshot_download("tencent/Hunyuan3D-2mini", local_dir=r"$MW/pesos/tencent/Hunyuan3D-2mini", allow_patterns=["hunyuan3d-dit-v2-mini-turbo/config.yaml", "hunyuan3d-dit-v2-mini-turbo/*.safetensors", "hunyuan3d-vae-v2-mini-turbo/config.yaml", "hunyuan3d-vae-v2-mini-turbo/*.safetensors", "*.json"])
+snapshot_download("tencent/Hunyuan3D-2mv", local_dir=r"$MW/pesos/tencent/Hunyuan3D-2mv", allow_patterns=["hunyuan3d-dit-v2-mv-turbo/config.yaml", "hunyuan3d-dit-v2-mv-turbo/*.safetensors", "*.json"])
+snapshot_download("tencent/Hunyuan3D-2", local_dir=r"$MW/pesos/tencent/Hunyuan3D-2", allow_patterns=["hunyuan3d-vae-v2-0-turbo/config.yaml", "hunyuan3d-vae-v2-0-turbo/*.safetensors"])
 print("ok")
 PY
 
