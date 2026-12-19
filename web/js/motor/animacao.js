@@ -1,7 +1,7 @@
 // Avaliação determinística do shot no quadro q: camadas Base → Procedural → Correções.
 // Mesmo quadro, mesmo resultado: o render final e o preview sempre batem.
 import * as THREE from 'three';
-import { marcha, alcancar, aplicarLimites } from './ossos.js';
+import { marcha, alcancar, aplicarLimites, novaAvaliacao } from './ossos.js';
 
 const rad = THREE.MathUtils.degToRad;
 export const CAMADAS = ['base', 'procedural', 'correcoes'];
@@ -242,6 +242,7 @@ export const TIPOS_PROCEDURAL = Object.keys(PROCEDURAIS);
  * `camera`: { pos, alvo } é preenchido aqui para a câmera do shot.
  */
 export function avaliarShot(shot, q, instancias, camera) {
+  novaAvaliacao();
   const mudo = (c) => shot.camadas?.[c]?.mudo;
   // 1) repouso
   for (const inst of instancias.values()) {

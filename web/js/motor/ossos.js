@@ -19,6 +19,12 @@ const ctx = { fps: 24, solo: () => 0 };
 /** O estúdio informa fps e a função de chão (altura em x, z) ao carregar o shot. */
 export function definirContexto(c) { Object.assign(ctx, c); }
 
+// geração da avaliação: cada quadro avaliado ganha um número novo. Caches derivados do
+// procedural (chave do caminho, molas) são revalidados uma vez por quadro, não a cada consulta.
+let geracao = 0;
+export function novaAvaliacao() { geracao++; }
+const oculto = (o, nome, valor) => Object.defineProperty(o, nome, { value: valor, enumerable: false, configurable: true, writable: true });
+
 // ------------------------------------------------------------------ IK de duas juntas
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3();
 const _ac = new THREE.Vector3(), _ab = new THREE.Vector3(), _ba = new THREE.Vector3(), _bc = new THREE.Vector3(), _at = new THREE.Vector3();
@@ -149,7 +155,12 @@ function parametros(nome, p) {
 }
 
 // ------------------------------------------------------------------ caminho e distância
-const chaveDe = (p) => JSON.stringify([p.caminho, p.velocidade, p.de, p.ate, p.inicio_m, ctx.fps]);
+const chaveDe = (p) => {
+  if (p._chaveGer === geracao && p._chaveStr) return p._chaveStr;
+  const k = JSON.stringify([p.caminho, p.velocidade, p.de, p.ate, p.inicio_m, ctx.fps]);
+  oculto(p, '_chaveStr', k); oculto(p, '_chaveGer', geracao);
+  return k;
+};
 function curvaDe(p) {
   if (p._curva && p._curva.chave === chaveDe(p)) return p._curva;
   const pts = (p.caminho || [[0, 0], [0, 1]]).map((c) => (c.length === 3 ? new THREE.Vector3(c[0], 0, c[2]) : new THREE.Vector3(c[0], 0, c[1])));
@@ -219,15 +230,22 @@ function pataEm(p, perna, g, s, H, mancar) {
 }
 
 // ------------------------------------------------------------------ molas secundárias
-/** Simula molas de 2ª ordem para cauda e pescoço do quadro `de` até q (determinístico). */
+/**
+ * Simula molas de 2ª ordem para cauda e pescoço do quadro `de` até q (determinístico).
+ * A simulação fica guardada quadro a quadro: antes ela recomeçava do quadro `de` a cada
+ * quadro (custo quadrático, ~25 ms por personagem no fim de um shot longo).
+ */
 function molas(p, q, H) {
   const de = p.de ?? 0, n = Math.max(0, Math.floor(q) - de);
   const dt = 1 / ctx.fps;
   const rig = p.secundario ?? 1;
   const k = 60, c = 9; // rigidez e amortecimento (por segundo)
-  let yaw = 0, vyaw = 0, pit = 0, vpit = 0;
-  let yawAnt = null, vAnt = 0;
-  for (let i = 0; i <= n; i++) {
+  const chave = chaveDe(p) + '|' + rig;
+  let M = p._molas;
+  if (!M || M.chave !== chave) { M = { chave, yaw: [], pit: [], st: { yaw: 0, vyaw: 0, pit: 0, vpit: 0, yawAnt: null, vAnt: 0 } }; oculto(p, '_molas', M); }
+  if (M.yaw.length > n) return { yaw: M.yaw[n], pit: M.pit[n] };
+  let { yaw, vyaw, pit, vpit, yawAnt, vAnt } = M.st;
+  for (let i = M.yaw.length; i <= n; i++) {
     const qq = de + i;
     const s0 = distEm(p, qq - 1), s1 = distEm(p, qq);
     const y1 = poseNoCaminho(p, s1).yaw;
@@ -239,8 +257,10 @@ function molas(p, q, H) {
     const alvoPit = clamp(-acel * 0.03, -0.5, 0.5) * rig;
     vyaw += (k * (alvoYaw - yaw) - c * vyaw) * dt; yaw += vyaw * dt;
     vpit += (k * (alvoPit - pit) - c * vpit) * dt; pit += vpit * dt;
+    M.yaw.push(yaw); M.pit.push(pit);
   }
-  return { yaw, pit, vyaw, vpit };
+  M.st = { yaw, vyaw, pit, vpit, yawAnt, vAnt };
+  return { yaw: M.yaw[n], pit: M.pit[n] };
 }
 
 // ------------------------------------------------------------------ marcha

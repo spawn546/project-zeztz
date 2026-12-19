@@ -23,6 +23,8 @@ export class Motor {
     this.amostras = 0;
     this.inicio = 0;
     this.aoProgresso = () => {};
+    /** baixa a resolução só enquanto a câmera ou a reprodução se movem (desligável) */
+    this.previewAdaptativo = localStorage.getItem('zeztz.previewAdaptativo') !== '0';
   }
 
   get pathDisponivel() { return this.cena.webgpu; }
@@ -34,6 +36,11 @@ export class Motor {
       const { WebGPUPathTracer } = await import('/node_modules/three-gpu-pathtracer/src/webgpu/WebGPUPathTracer.js');
       const t = new WebGPUPathTracer(this.cena.renderer);
       t.renderDelay = 0; t.fadeDuration = 0; t.minSamples = 1;
+      // BVH das geometrias montado em workers paralelos (núcleos da CPU), sem travar a página
+      try {
+        const { GenerateMeshBVHWorker } = await import('/node_modules/three-mesh-bvh/src/workers/GenerateMeshBVHWorker.js');
+        t.setBVHWorker(GenerateMeshBVHWorker);
+      } catch (e) { console.warn('BVH em worker indisponível, monta na linha principal', e); }
       this.tracer = t;
       if (this.config.denoise) await this.ligarDenoise(true).catch((e) => console.warn('denoise indisponível', e));
       return t;
@@ -72,6 +79,8 @@ export class Motor {
    */
   trocarParaPath(ligar) {
     const c = this.cena.cena;
+    // lotes estáticos só no raster: o path tracer troca material peça por peça
+    this.cena.definirLotes?.(!ligar);
     if (ligar) {
       if (this._trocas) return;
       this._trocas = [];
@@ -152,13 +161,61 @@ export class Motor {
       this.aoProgresso({ amostras: this.amostras, alvo: this.config.amostras, segundos: passou, completo: this.tracer.complete || this.tracer.pause });
       return;
     }
-    if (c.sujo || c.extras > 0 || c.controles.autoRotate || c.controles.enableDamping) {
-      c.controles.update();
+    // só desenha quando algo mudou: antes o amortecimento da órbita fazia redesenhar a cena
+    // inteira 60x por segundo mesmo parada, ocupando GPU e CPU à toa
+    const mexeu = c.controles.update();
+    const agora = performance.now();
+    if (c.sujo || c.extras > 0 || mexeu) {
+      this.resolucaoAdaptativa(agora, true);
       c.desenharRaster(true);
+      this.medirGpu(agora);
       // o pós-processo (profundidade de campo) compila no primeiro uso: redesenha mais alguns quadros
       c.extras = c.sujo && c.posLigado ? 4 : Math.max(0, (c.extras || 0) - 1);
       c.sujo = false;
+      this.ultimoDesenho = agora;
+    } else this.resolucaoAdaptativa(agora, false);
+  }
+
+  /** Tempo de GPU por quadro (média móvel), medido quando a fila termina o trabalho enviado. */
+  medirGpu(t0) {
+    const fila = this.cena.renderer.backend?.device?.queue;
+    if (!fila?.onSubmittedWorkDone || this._medindo) return;
+    this._medindo = true;
+    fila.onSubmittedWorkDone().then(() => {
+      this._medindo = false;
+      const ms = performance.now() - t0;
+      this.msQuadro = this.msQuadro ? this.msQuadro * 0.8 + ms * 0.2 : ms;
+    });
+  }
+
+  /**
+   * Preview adaptativo: em movimento (órbita, voo, reprodução) baixa a resolução em degraus se o
+   * quadro passa de ~42 ms (abaixo de 24 fps); parado por 0,35 s, desenha um quadro na resolução cheia. O render
+   * final não passa por aqui (captura fixa a própria resolução).
+   */
+  resolucaoAdaptativa(agora, desenhando) {
+    const c = this.cena, r = c.renderer;
+    if (!this.previewAdaptativo) { if (this.escalaPreview !== 1) this.definirEscalaPreview(1); return; }
+    const DEGRAUS = [1, 0.85, 0.7, 0.55];
+    this.escalaPreview ??= 1; this._degrau ??= 0;
+    if (desenhando) {
+      const ms = this.msQuadro || 0;
+      if (ms > 42 && this._degrau < DEGRAUS.length - 1 && agora - (this._trocaEscala || 0) > 400) { this._degrau++; this._trocaEscala = agora; }
+      else if (ms && ms < 26 && this._degrau > 0 && agora - (this._trocaEscala || 0) > 1500) { this._degrau--; this._trocaEscala = agora; }
+      const alvo = DEGRAUS[this._degrau];
+      if (alvo !== this.escalaPreview) this.definirEscalaPreview(alvo);
+    } else if (this.escalaPreview !== 1 && agora - (this.ultimoDesenho || 0) > 350) {
+      // parado: quadro nítido na resolução cheia (o degrau fica guardado para o próximo movimento)
+      this.definirEscalaPreview(1); c.sujo = true;
     }
+    void r;
+  }
+
+  definirEscalaPreview(e) {
+    const c = this.cena;
+    this.escalaPreview = e;
+    c.renderer.setPixelRatio(Math.min(devicePixelRatio, 2) * e); // já redimensiona o canvas
+    this.aoEscalaPreview?.(e);
   }
 
   /**

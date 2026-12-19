@@ -33,6 +33,19 @@ pub struct Estado {
     pub pendentes: Mutex<HashMap<u64, oneshot::Sender<Value>>>,
     pub seq: AtomicU64,
     pub navegadores: AtomicUsize,
+    /// codificador de vídeo da placa NVIDIA (NVENC) disponível? detectado uma vez, em segundo plano
+    pub nvenc: tokio::sync::OnceCell<bool>,
+}
+
+/// Testa o NVENC com um clipe minúsculo: o ffmpeg-static lista h264_nvenc mesmo sem placa NVIDIA,
+/// então só uma codificação real diz se a GPU aceita.
+async fn tem_nvenc(e: &Estado) -> bool {
+    *e.nvenc.get_or_init(|| async {
+        let r = tokio::process::Command::new(&e.ffmpeg)
+            .args(["-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "color=black:s=256x256:d=0.2", "-c:v", "h264_nvenc", "-f", "null", "-"])
+            .output().await;
+        matches!(r, Ok(o) if o.status.success())
+    }).await
 }
 
 type E = Arc<Estado>;
@@ -54,8 +67,10 @@ pub async fn servir(porta: u16, projeto: &str) -> Result<()> {
         pendentes: Mutex::new(HashMap::new()),
         seq: AtomicU64::new(1),
         navegadores: AtomicUsize::new(0),
+        nvenc: tokio::sync::OnceCell::new(),
     });
     vigiar(estado.clone())?;
+    { let e = estado.clone(); tokio::spawn(async move { let ok = tem_nvenc(&e).await; println!("vídeo: {}", if ok { "NVENC (placa NVIDIA)" } else { "libx264 (CPU, todos os núcleos)" }); }); }
 
     let web = raiz.join("web");
     // no-cache: o navegador revalida JS/CSS a cada carga (ETag/Last-Modified), então código novo
@@ -112,7 +127,9 @@ fn vigiar(e: E) -> Result<()> {
 }
 
 async fn saude(State(e): State<E>) -> Json<Value> {
-    Json(json!({ "ok": true, "navegadores": e.navegadores.load(Ordering::SeqCst), "projeto": e.projeto.display().to_string(), "ffmpeg": e.ffmpeg.exists() || e.ffmpeg == Path::new("ffmpeg") }))
+    let nucleos = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
+    Json(json!({ "ok": true, "navegadores": e.navegadores.load(Ordering::SeqCst), "projeto": e.projeto.display().to_string(), "ffmpeg": e.ffmpeg.exists() || e.ffmpeg == Path::new("ffmpeg"),
+        "aceleracao": { "nvenc": e.nvenc.get().copied(), "nucleos": nucleos } }))
 }
 
 fn listar(base: &Path, pasta: &Path, saida: &mut Vec<String>) {
@@ -353,12 +370,19 @@ async fn render_finalizar(State(e): State<E>, Rota(job): Rota<String>, Json(f): 
     let mix = montar_mix(&e, &f, dur);
     let script = pasta.join("mix.txt");
     if let Some((_, filtro)) = &mix { if let Err(x) = std::fs::write(&script, filtro) { return erro(StatusCode::INTERNAL_SERVER_ERROR, format!("não gravou a mixagem: {x}")); } }
-    let mut saidas = vec![];
+    // MP4: NVENC na placa NVIDIA quando existe (QP 17 fixo: mesma qualidade e tamanho do x264 CRF 16
+    // medidos por SSIM contra os PNGs, ~15x mais rápido; VBR/CQ subcodifica a chuva e o grão);
+    // senão libx264 em todos os núcleos. Os formatos pedidos codificam em paralelo.
+    let nvenc = tem_nvenc(&e).await;
+    let nucleos = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4).to_string();
+    let bt709 = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"];
+    let mut tarefas = vec![];
     for fmt in f.formatos.clone().unwrap_or_else(|| vec!["mp4".into()]) {
-        let (ext, codec): (&str, Vec<&str>) = match fmt.as_str() {
-            "mp4" => ("mp4", vec!["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart"]),
-            "webm" => ("webm", vec!["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "28", "-pix_fmt", "yuv420p"]),
-            "prores" => ("mov", vec!["-c:v", "prores_ks", "-profile:v", "3", "-pix_fmt", "yuv422p10le"]),
+        let (ext, codec): (&str, Vec<String>) = match fmt.as_str() {
+            "mp4" if nvenc => ("mp4", ["-c:v", "h264_nvenc", "-preset", "p7", "-tune", "hq", "-rc", "constqp", "-qp", "17", "-profile:v", "high", "-spatial-aq", "1", "-temporal-aq", "1", "-bf", "3", "-pix_fmt", "yuv420p"].iter().chain(&bt709).chain(&["-movflags", "+faststart"]).map(|s| s.to_string()).collect()),
+            "mp4" => ("mp4", ["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-threads", "0", "-pix_fmt", "yuv420p"].iter().chain(&bt709).chain(&["-movflags", "+faststart"]).map(|s| s.to_string()).collect()),
+            "webm" => ("webm", ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "28", "-row-mt", "1", "-threads", nucleos.as_str(), "-deadline", "good", "-cpu-used", "2", "-pix_fmt", "yuv420p"].iter().map(|s| s.to_string()).collect()),
+            "prores" => ("mov", ["-c:v", "prores_ks", "-profile:v", "3", "-threads", "0", "-pix_fmt", "yuv422p10le"].iter().map(|s| s.to_string()).collect()),
             _ => continue,
         };
         let destino = e.projeto.join("saidas").join(format!("{nome}.{ext}"));
@@ -369,13 +393,18 @@ async fn render_finalizar(State(e): State<E>, Rota(job): Rota<String>, Json(f): 
                 .arg("-c:a").arg(match ext { "webm" => "libopus", "mov" => "pcm_s16le", _ => "aac" }).arg("-b:a").arg("192k");
         }
         cmd.args(&codec).arg(&destino);
-        match cmd.output().await {
-            Ok(o) if o.status.success() => saidas.push(json!({ "formato": fmt, "arquivo": destino.display().to_string() })),
+        let codificador = if ext == "mp4" && nvenc { "h264_nvenc" } else { codec.get(1).map(|s| s.as_str()).unwrap_or("") }.to_string();
+        tarefas.push(async move { (fmt, destino, codificador, cmd.output().await) });
+    }
+    let mut saidas = vec![];
+    for (fmt, destino, codificador, r) in futures_util::future::join_all(tarefas).await {
+        match r {
+            Ok(o) if o.status.success() => saidas.push(json!({ "formato": fmt, "arquivo": destino.display().to_string(), "codificador": codificador })),
             Ok(o) => return erro(StatusCode::INTERNAL_SERVER_ERROR, format!("ffmpeg falhou em {fmt}: {}", String::from_utf8_lossy(&o.stderr).lines().rev().take(4).collect::<Vec<_>>().join(" | "))),
             Err(x) => return erro(StatusCode::INTERNAL_SERVER_ERROR, format!("ffmpeg não abriu: {x}")),
         }
     }
-    Json(json!({ "ok": true, "saidas": saidas, "sons": f.sons.len(), "duracao_s": dur })).into_response()
+    Json(json!({ "ok": true, "saidas": saidas, "sons": f.sons.len(), "duracao_s": dur, "nvenc": nvenc })).into_response()
 }
 
 /// Catálogo da biblioteca de sons da aplicação (sons/catalogo.json).

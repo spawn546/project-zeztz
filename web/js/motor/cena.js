@@ -14,9 +14,29 @@ import { alturaTerreno } from './natureza.js';
 import { U, criarCeu, criarChuva, aplicarAmbiente, valorNoQuadro, criarPipeline, criarUniformsPos, aplicarPos } from './atmosfera.js';
 import { molharInstancia, criarRespingos, escolherLuzesChuva, umidadeNoQuadro } from './chuva.js';
 import { criarEfeitos, criarCone, atualizarCone, animarLuz } from './efeitos.js';
+import { criarLotes, aplicarLotes, pecaDoLote } from './lotes.js';
+import { acceleratedRaycast, MeshBVH } from 'three-mesh-bvh';
 
 const rad = THREE.MathUtils.degToRad;
 const AZUL = 0x5aa9ff;
+
+// Raio acelerado por BVH em toda malha estática com mais de 2.000 triângulos: seleção por clique,
+// zoom na direção do cursor, foco da câmera e consulta de chão deixam de testar triângulo por
+// triângulo. A BVH de seleção é "indirect" (não reordena o índice) e fica fora de boundsTree:
+// o path tracer só aceita a dele, direta, e a usa quando já existe.
+const raioPadrao = THREE.Mesh.prototype.raycast;
+THREE.Mesh.prototype.raycast = function (raio, hits) {
+  const g = this.geometry;
+  if (this.isSkinnedMesh || this.isInstancedMesh || this.isBatchedMesh || !g?.attributes?.position) return raioPadrao.call(this, raio, hits);
+  if (g.boundsTree) return acceleratedRaycast.call(this, raio, hits);
+  if (!g._bvhRaio) {
+    const tris = (g.index ? g.index.count : g.attributes.position.count) / 3;
+    if (tris < 2000) return raioPadrao.call(this, raio, hits);
+    Object.defineProperty(g, '_bvhRaio', { value: new MeshBVH(g, { indirect: true }), writable: true, configurable: true });
+  }
+  g.boundsTree = g._bvhRaio;
+  try { return acceleratedRaycast.call(this, raio, hits); } finally { g.boundsTree = null; }
+};
 
 export const MODOS_VISUAIS = [
   { id: 'sombreado', nome: 'Sombreado', dica: 'Materiais e luzes do shot' },
@@ -76,6 +96,10 @@ export class Cena {
     this.aoTransformar = () => {};
     this.sujo = true;
     this.xadrez = null;
+    /** lotes estáticos do cenário (lotes.js): ligados no raster, desligados no path tracing */
+    this.lotesLigados = true;
+    this.lotesBloqueados = false;
+    this.lotesProntos = Promise.resolve();
   }
 
   async iniciar() {
@@ -301,14 +325,36 @@ export class Cena {
     this.posU ||= criarUniformsPos(); aplicarPos(this.posU, shot.pos);
     this.aplicarVisual();
     this.sujo = true;
+    this.lotesProntos = this.prepararLotes(shot);
     return relatorio;
   }
+
+  /** Junta as peças estáticas dos cenários em lotes (workers em paralelo) e troca quando prontos. */
+  async prepararLotes(shot) {
+    const lista = [...this.instancias.values()];
+    try { await Promise.all(lista.map((i) => criarLotes(i))); } catch (e) { console.warn('lotes', e); }
+    if (this.shot !== shot) return;
+    this.atualizarLotes();
+  }
+
+  /** Lotes só no modo Sombreado com o shot inteiro: os outros modos trocam material por peça. */
+  atualizarLotes() {
+    const modo = this.isolar === 'luzes' ? 'argila' : this.modoVisual;
+    const ligado = this.lotesLigados && !this.lotesBloqueados && modo === 'sombreado' && this.isolar !== 'objeto' && !this.previa;
+    for (const inst of this.instancias.values()) aplicarLotes(inst, ligado);
+    this.sujo = true;
+  }
+
+  definirLotes(ligado) { this.lotesBloqueados = !ligado; this.atualizarLotes(); }
 
   /** Função de chão para pés e patas: terreno pela fórmula exata, peças marcadas "chao" por raycast. */
   prepararChao() {
     this.cena.updateMatrixWorld(true);
     const terrenos = [], pecas = [];
     this.cena.traverse((m) => { if (m.userData?.chao) (m.userData.terrenoDef ? terrenos : pecas).push(m); });
+    // raio contra o chão com BVH: sem ele cada consulta testava todos os triângulos (~10 ms na arena)
+    // e os respingos da chuva, com milhares de consultas, travavam a reprodução por segundos
+    // (a BVH nasce no primeiro raio: ver Mesh.prototype.raycast no topo do arquivo)
     const ray = new THREE.Raycaster(), v = new THREE.Vector3(), baixo = new THREE.Vector3(0, -1, 0), cache = new Map();
     const solo = (x, z) => {
       const k = `${Math.round(x * 20)},${Math.round(z * 20)}`;
@@ -317,7 +363,7 @@ export class Cena {
       for (const t of terrenos) { t.worldToLocal(v.set(x, 0, z)); const y = alturaTerreno(t.userData.terrenoDef, v.x, v.z); h = Math.max(h, t.localToWorld(v.set(v.x, y, v.z)).y); }
       if (pecas.length) { ray.set(v.set(x, 300, z), baixo); const hit = ray.intersectObjects(pecas, false)[0]; if (hit) h = Math.max(h, hit.point.y); }
       if (h === -Infinity) h = 0;
-      if (cache.size > 200000) cache.clear();
+      if (cache.size > 2000000) cache.clear();
       cache.set(k, h); return h;
     };
     this.solo = solo;
@@ -550,6 +596,7 @@ export class Cena {
       });
       if (inst.esqueleto) inst.esqueleto.visible = (this.modoVisual === 'ossos' || this.modoVisual === 'pesos') && vis;
     }
+    this.atualizarLotes();
     this.atualizarJuntas();
     this.controles.autoRotate = this.isolar === 'turntable';
     this.controles.autoRotateSpeed = 4;
@@ -592,6 +639,7 @@ export class Cena {
     this.cena.traverseVisible((o) => { if (o.isMesh) visiveis.push(o); });
     const h = this.raio.intersectObjects(visiveis, false)[0];
     if (!h) return this.selecionar(null);
+    if (h.object.userData.lote) h.object = pecaDoLote(h.object, h.faceIndex);
     let o = h.object, inst = null;
     while (o) { if (o.userData.instancia) { inst = o.userData.instancia; break; } o = o.parent; }
     const uv = h.uv ? [+h.uv.x.toFixed(3), +h.uv.y.toFixed(3)] : null;
@@ -652,6 +700,7 @@ export class Cena {
   /** Compila de uma vez os pipelines de tudo que pode aparecer no shot: sem isso cada material
    *  compila na primeira vez que entra em quadro e o render trava minutos no meio do shot. */
   async aquecer() {
+    await this.lotesProntos;
     const mexidos = [];
     this.cena.traverse((o) => {
       // luzes ficam como estão: mudar o conjunto de luzes recompila tudo de novo
