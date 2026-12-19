@@ -280,7 +280,7 @@ export class Cena {
       this.devolverLuz(l); this.ajudantes.remove(l.gizmo);
       if (l.cone) { this.cena.remove(l.cone.cone); if (!this.reservaCones.has(l.cone.chave)) this.reservaCones.set(l.cone.chave, []); this.reservaCones.get(l.cone.chave).push(l.cone); }
     }
-    this.instancias.clear(); this.luzes.clear();
+    this.instancias.clear(); this.luzes.clear(); this.blocosLonge = undefined;
     this.transform.detach();
   }
 
@@ -802,6 +802,24 @@ export class Cena {
     this.sujo = true;
   }
 
+  /**
+   * Blocos de vegetação miúda longe da câmera não entram no desenho (grama a 80 m some no pixel).
+   * Só no raster: o path tracer monta a cena inteira. Mudar visible de malha não recompila nada.
+   */
+  cortarPorDistancia(cam) {
+    if (this.blocosLonge === undefined || this.blocosLonge.cena !== this.cena.children.length) {
+      const lista = [];
+      this.cena.traverse((o) => { if (o.userData?.distMax) { o.geometry.boundingSphere || o.geometry.computeBoundingSphere(); lista.push(o); } });
+      this.blocosLonge = lista; lista.cena = this.cena.children.length;
+    }
+    const p = cam.position, c = new THREE.Vector3();
+    for (const o of this.blocosLonge) {
+      if (!o.boundingSphere) continue;
+      c.copy(o.boundingSphere.center).applyMatrix4(o.matrixWorld);
+      o.visible = c.distanceTo(p) - o.boundingSphere.radius < o.userData.distMax;
+    }
+  }
+
   desenharRaster(ajudantes = true) {
     const r = this.renderer;
     r.autoClear = true;
@@ -809,6 +827,7 @@ export class Cena {
     U.invProj.value.copy(this.cameraAtiva.projectionMatrixInverse); U.camMundo.value.copy(this.cameraAtiva.matrixWorld);
     U.nuvensNoCeu.value = this.posLigado ? 0 : 1;
     this.ceu.position.copy(this.cameraAtiva.position);
+    this.cortarPorDistancia(this.cameraAtiva);
     if (this.chuva.visible && U.chuva.value > 0.01) {
       this.cameraAtiva.updateMatrixWorld();
       this.respingos.atualizar(U.tempo.value, this.cameraAtiva, this.solo, U.chuva.value);

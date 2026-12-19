@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Brush, Evaluator, SUBTRACTION, ADDITION, INTERSECTION } from 'three-bvh-csg';
-import { terreno, montanhas, rocha, espalhar, espalharArvores } from './natureza.js';
+import { terreno, montanhas, rocha, espalhar, espalharArvores, emBlocos } from './natureza.js';
 import { aplicarRelevo } from './relevo.js';
 import { placa, loft, feixe, casca } from './modelagem.js';
 import { materialTexturizado, materialTerreno } from './texturas.js';
@@ -187,7 +187,7 @@ export function construir(receita, { ate = Infinity, ligados, profundidade = 0 }
       else if (p.tipo === 'espalhar') {
         const tdef = receita.passos.find((x) => x.tipo === 'terreno' && (!p.terreno || x.nome === p.terreno));
         const mr = (materiais[p.material] || criarMaterial('rocha', { cor: '#ffffff', rugosidade: 0.9 })).clone(); mr.vertexColors = true;
-        const im = p.forma === 'arvore' ? espalharArvores(p, tdef, criarMaterial('casca', { textura: p.textura_tronco || 'Bark014', repeticao_m: 1.2, cor: '#9a8f86' })) : espalhar(p, tdef, mr); im.name = p.nome; im.userData = { passo: p.nome, tipo: 'espalhar', material: p.material };
+        const im = p.forma === 'arvore' ? espalharArvores(p, tdef, criarMaterial('casca', { textura: p.textura_tronco || 'Bark014', repeticao_m: 1.2, cor: '#9a8f86' })) : emBlocos(espalhar(p, tdef, mr), p.forma === 'grama' || !p.forma ? 12 : 20, p.forma === 'grama' || !p.forma ? 75 : p.forma === 'pedrinha' ? 60 : 0); im.name = p.nome; im.userData = { passo: p.nome, tipo: 'espalhar', material: p.material };
         if (p.pos) im.position.set(...p.pos);
         partes.set(p.nome, im); grupo.add(im);
       }
@@ -195,7 +195,8 @@ export function construir(receita, { ate = Infinity, ligados, profundidade = 0 }
     } catch (e) { erros.push({ passo: i, nome: p.nome, erro: e.message }); }
   });
   let tris = 0;
-  grupo.traverse((o) => { if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+  const geoVistas = new Set(); // blocos de instâncias dividem a mesma geometria: conta uma vez
+  grupo.traverse((o) => { if (o.isMesh && !geoVistas.has(o.geometry)) { geoVistas.add(o.geometry); tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } });
   return { grupo, partes, materiais, erros, stats: { triangulos: Math.round(tris), partes: partes.size } };
 }
 

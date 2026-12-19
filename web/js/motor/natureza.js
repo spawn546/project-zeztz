@@ -264,7 +264,35 @@ export function materialGrama() {
   return m;
 }
 
-/** Espalha instâncias sobre o terreno. Devolve InstancedMesh. */
+/**
+ * Divide um InstancedMesh em blocos espaciais (células de `celula` metros no chão), cada um com sua
+ * esfera de limites: a GPU só recebe os blocos que a câmera (ou a luz da sombra) enxerga.
+ * Geometria e material são os mesmos: nenhum shader novo. Devolve um Group, ou o próprio mesh se for pequeno.
+ */
+export function emBlocos(im, celula = 16, distMax = 0) {
+  const n = im.count; if (n < 64) return im;
+  const m4 = new THREE.Matrix4(), p = new THREE.Vector3(), c = new THREE.Color();
+  const celulas = new Map();
+  for (let i = 0; i < n; i++) {
+    im.getMatrixAt(i, m4); p.setFromMatrixPosition(m4);
+    const k = `${Math.floor(p.x / celula)},${Math.floor(p.z / celula)}`;
+    if (!celulas.has(k)) celulas.set(k, []); celulas.get(k).push(i);
+  }
+  if (celulas.size < 2) return im;
+  const g = new THREE.Group();
+  for (const ids of celulas.values()) {
+    const b = new THREE.InstancedMesh(im.geometry, im.material, ids.length);
+    ids.forEach((i, j) => { im.getMatrixAt(i, m4); b.setMatrixAt(j, m4); if (im.instanceColor) { im.getColorAt(i, c); b.setColorAt(j, c); } });
+    b.instanceMatrix.needsUpdate = true; if (b.instanceColor) b.instanceColor.needsUpdate = true;
+    b.computeBoundingSphere(); b.computeBoundingBox?.();
+    b.castShadow = im.castShadow; b.receiveShadow = im.receiveShadow;
+    b.userData.bloco = true; if (distMax) b.userData.distMax = distMax;
+    g.add(b);
+  }
+  return g;
+}
+
+/** Espalha instâncias sobre o terreno. Devolve InstancedMesh (use emBlocos para culling por área). */
 export function espalhar(p, terrenoDef, materialPadrao) {
   const rnd = aleatorio(p.semente ?? 7);
   const forma = p.forma || 'grama';
@@ -405,7 +433,7 @@ export function espalharArvores(p, terrenoDef, materialTronco) {
       q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() * Math.PI * 2); s.set(esc, esc * (0.9 + rnd() * 0.2), esc); t.set(x, y - 0.15, z);
       m4.compose(t, q, s); tr.setMatrixAt(k, m4); cp.setMatrixAt(k, m4);
     });
-    for (const im of [tr, cp]) { im.castShadow = true; im.receiveShadow = true; im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere?.(); grupo.add(im); }
+    for (const im of [tr, cp]) { im.castShadow = true; im.receiveShadow = true; im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere?.(); grupo.add(emBlocos(im, 40)); }
   });
   return grupo;
 }
