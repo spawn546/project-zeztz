@@ -52,6 +52,7 @@ export function terreno(p) {
   const [W, D] = p.tamanho || [200, 200]; const R = p.resolucao ?? 256;
   const g = new THREE.PlaneGeometry(W, D, R, R); g.rotateX(-Math.PI / 2);
   const pos = g.attributes.position; const cores = new Float32Array(pos.count * 3);
+  const pesosA = new Float32Array(pos.count * 4), pesoNeve = new Float32Array(pos.count);
   const C = { grama: '#5e6a46', seca: '#7c7656', terra: '#4f473c', neve: '#d5dade', rocha: '#6c6a66', ...(p.cores || {}) };
   const cc = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, new THREE.Color(v)]));
   const s = p.semente ?? 1;
@@ -64,39 +65,76 @@ export function terreno(p) {
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i), y = pos.getY(i);
     const mancha = fbm(x * 0.08 + s, 2.7, z * 0.08 - s, 4) * 0.5 + 0.5;
-    c.copy(cc.grama).lerp(cc.seca, suave(0.45, 0.75, mancha));
+    const wSeca = suave(0.45, 0.75, mancha);
+    c.copy(cc.grama).lerp(cc.seca, wSeca);
     // terra batida perto dos caminhos e da borda das zonas planas
     let perto = Infinity; for (const pl of p.planos || []) perto = Math.min(perto, Math.abs(distZona(pl, x, z)));
-    c.lerp(cc.terra, (1 - suave(0, 2.5, perto)) * 0.55);
+    const wTerra = (1 - suave(0, 2.5, perto)) * 0.55;
+    c.lerp(cc.terra, wTerra);
     const inclinacao = 1 - n.getY(i);
-    c.lerp(cc.rocha, suave(0.18, 0.4, inclinacao));
+    const wRocha = suave(0.18, 0.4, inclinacao);
+    c.lerp(cc.rocha, wRocha);
     const neve = fbm(x * 0.05 - 11, s * 1.7, z * 0.05 + 4, 4) * 0.5 + 0.5 + y * 0.04;
-    c.lerp(cc.neve, suave(1 - (p.neve ?? 0.3), 1 - (p.neve ?? 0.3) + 0.08, neve) * (1 - suave(0.25, 0.5, inclinacao)));
+    const wNeve = suave(1 - (p.neve ?? 0.3), 1 - (p.neve ?? 0.3) + 0.08, neve) * (1 - suave(0.25, 0.5, inclinacao));
+    c.lerp(cc.neve, wNeve);
+    // os mesmos lerps como pesos de camada (somam 1) para o material com texturas
+    let pg = 1 - wSeca, ps = wSeca, pt = 0, pr = 0, pn = 0;
+    for (const [k, wv] of [['t', wTerra], ['r', wRocha], ['n', wNeve]]) { pg *= 1 - wv; ps *= 1 - wv; pt *= 1 - wv; pr *= 1 - wv; pn *= 1 - wv; if (k === 't') pt += wv; else if (k === 'r') pr += wv; else pn += wv; }
+    pesosA.set([pg, ps, pt, pr], i * 4); pesoNeve[i] = pn;
     cores.set([c.r, c.g, c.b], i * 3);
   }
   g.setAttribute('color', new THREE.BufferAttribute(cores, 3));
+  g.setAttribute('pesosA', new THREE.BufferAttribute(pesosA, 4)); g.setAttribute('pesoNeve', new THREE.BufferAttribute(pesoNeve, 1));
   return g;
+}
+
+/** Ruído "ridged" (cristas): 1-|ruído| acumulado, cada oitava pesada pela anterior, dá arestas e vales de erosão. */
+function cristas(x, z, s, oit = 7) {
+  let soma = 0, amp = 0.5, f = 1, peso = 1;
+  for (let i = 0; i < oit; i++) {
+    let v = 1 - Math.abs(perlin.noise(x * f + s * 13.1, z * f - s * 7.7, i * 1.7 + s));
+    v *= v; v *= peso; peso = Math.min(1, Math.max(0, v * 2));
+    soma += v * amp; amp *= 0.5; f *= 2.07;
+  }
+  return soma;
 }
 
 export function montanhas(p) {
   const [R0, R1] = p.raio || [350, 650]; const A = p.altura ?? 180, s = p.semente ?? 3;
-  const seg = 360, an = 40;
-  const g = new THREE.BufferGeometry(); const P = [], Cc = [], I = [];
-  const neve = new THREE.Color('#dfe3e6'), rocha = new THREE.Color('#5d6066'), base = new THREE.Color('#4c5246'), c = new THREE.Color();
+  const seg = p.segmentos ?? 900, an = p.aneis ?? 140;
+  const g = new THREE.BufferGeometry(); const P = new Float32Array((seg + 1) * (an + 1) * 3); const I = [];
+  let k = 0;
   for (let j = 0; j <= an; j++) for (let i = 0; i <= seg; i++) {
-    const t = i / seg * Math.PI * 2, r = R0 + (R1 - R0) * (j / an);
-    const k = Math.sin(Math.PI * (j / an)); // sobe e desce no meio do anel
-    const crista = 1 - Math.abs(perlin.noise(Math.cos(t) * 2.2 + s, Math.sin(t) * 2.2, j / an * 1.3));
-    const picos = Math.pow(Math.max(0, fbm(Math.cos(t) * (p.picos ?? 9) * 0.35 + s, Math.sin(t) * (p.picos ?? 9) * 0.35, j / an * 2, 5) * 0.5 + 0.55), 1.6);
-    const h = A * k * (0.35 + 0.9 * crista * picos);
-    P.push(Math.cos(t) * r, h - 8, Math.sin(t) * r);
-    const alto = h / A;
-    c.copy(base).lerp(rocha, suave(0.15, 0.35, alto)).lerp(neve, suave((p.neve ?? 0.55) - 0.08, (p.neve ?? 0.55) + 0.05, alto + perlin.noise(i * 0.15, j * 0.3, s) * 0.12));
-    Cc.push(c.r, c.g, c.b);
+    const t = i / seg * Math.PI * 2, u = j / an, r = R0 + (R1 - R0) * u;
+    const x = Math.cos(t) * r, z = Math.sin(t) * r;
+    // envelope: sobe do sopé, cristas no meio do anel, cai atrás; picos maiores agrupados
+    const env = Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.15)), 0.8);
+    const macico = Math.max(0, fbm(x * 0.0022 + s, s * 0.7, z * 0.0022 - s, 3) * 0.5 + 0.55);
+    const h = A * env * (0.25 + 1.1 * macico) * cristas(x * 0.0042, z * 0.0042, s) * 1.6;
+    P[k++] = x; P[k++] = h - 10; P[k++] = z;
   }
   for (let j = 0; j < an; j++) for (let i = 0; i < seg; i++) { const a = j * (seg + 1) + i, b = a + seg + 1; I.push(a, b, a + 1, b, b + 1, a + 1); }
-  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3));
-  g.setIndex(I); g.computeVertexNormals();
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals();
+  // cores (fallback sem texturas) e pesos de camada: grama no sopé, rocha nas encostas, neve no alto e no plano
+  const nn = g.attributes.normal, cnt = P.length / 3;
+  const cores = new Float32Array(cnt * 3), pesosA = new Float32Array(cnt * 4), pesoNeve = new Float32Array(cnt);
+  const cNeve = new THREE.Color('#e3e7ea'), cRocha = new THREE.Color('#5b5d62'), cBase = new THREE.Color('#4d5442'), c = new THREE.Color();
+  const lim = p.neve ?? 0.5;
+  for (let i = 0; i < cnt; i++) {
+    const x = P[i * 3], y = P[i * 3 + 1] + 10, z = P[i * 3 + 2], ny = nn.getY(i);
+    const alto = y / A, inc = 1 - ny;
+    const ru = perlin.noise(x * 0.02, y * 0.02, z * 0.02) * 0.12;
+    const wRocha = suave(0.06, 0.22, alto + ru) * 0.6 + suave(0.12, 0.35, inc) * 0.6;
+    // neve acumula no alto e em superfícies pouco inclinadas; escorre em faixas pelas ravinas
+    const wNeve = suave(lim - 0.1, lim + 0.05, alto + ru * 1.5 + (ny - 0.7) * 0.5) * (1 - suave(0.45, 0.7, inc));
+    const r = Math.min(1, wRocha);
+    let pg = 1 - r, pr = r, pn = 0; pg *= 1 - wNeve; pr *= 1 - wNeve; pn = wNeve;
+    pesosA.set([pg, 0, 0, pr], i * 4); pesoNeve[i] = pn;
+    c.copy(cBase).lerp(cRocha, r).lerp(cNeve, wNeve);
+    cores.set([c.r, c.g, c.b], i * 3);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(cores, 3));
+  g.setAttribute('pesosA', new THREE.BufferAttribute(pesosA, 4)); g.setAttribute('pesoNeve', new THREE.BufferAttribute(pesoNeve, 1));
   return g;
 }
 
@@ -164,6 +202,7 @@ export function materialGrama() {
     return p.add(vec3(U.vento.x, float(0), U.vento.y).mul(dobra)).sub(vec3(0, dobra.mul(0.25), 0));
   })();
   m.colorNode = vec3(mix(float(0.32), float(1.0), uv().y));
+  m.userData.corPath = '#7d8456';
   matGrama = m;
   return m;
 }

@@ -23,6 +23,8 @@ import Biblioteca from './ui/area-biblioteca.js';
 import Revisao from './ui/area-revisao.js';
 import { analisarSons, sugerirSons } from './motor/sons.js';
 import Render from './ui/area-render.js';
+import { criarVoo } from './ui/voo.js';
+import { carregarCatalogoTexturas } from './motor/texturas.js';
 
 const AREAS = [Animacao, Modelagem, Rig, Luz, Biblioteca, Revisao, Render];
 const $ = (s) => document.querySelector(s);
@@ -486,7 +488,8 @@ async function iniciar() {
   await cena.iniciar();
   iniciarDivisores(() => { cena.redimensionar(); atualizarMoldura(ctx); });
   cena.aoRedimensionar = () => atualizarMoldura(ctx);
-  window.__estudio = { cena, motor, estado, ctx, THREE };
+  const voo = criarVoo({ cena, viewport: $('#viewport'), sairDaCameraShot: () => { if (cena.usarCameraShot || cena.pilotando) alternarCameraShot(false); } });
+  window.__estudio = { cena, motor, estado, ctx, THREE, voo };
   montarAreas();
   montarBarraViewport();
   cena.aoSelecionar = (sel, extra) => { estado.selecao = sel; estado.ultimoClique = extra; emitir('selecao', { sel, extra }); };
@@ -525,6 +528,7 @@ async function iniciar() {
     else if (m.tipo === 'comando') tratarComando(m);
   }, (on) => { estado.conectado = on; statusClaude(); });
 
+  await carregarCatalogoTexturas();
   await carregarProjeto();
   await abrirShot(estado.shotCaminho);
   trocarArea(new URLSearchParams(location.search).get('area') || localStorage.getItem('estudio.area') || 'animacao');

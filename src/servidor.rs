@@ -71,6 +71,7 @@ pub async fn servir(porta: u16, projeto: &str) -> Result<()> {
         .route("/api/render/{job}/finalizar", post(render_finalizar))
         .route("/api/sons", get(catalogo_sons))
         .nest_service("/sons", ServeDir::new(raiz.join("sons")))
+        .nest_service("/texturas", ServeDir::new(raiz.join("texturas")))
         .route("/api/comando", post(comando))
         .route("/api/comando/{id}/resposta", post(resposta_comando))
         .route("/ws", get(ws))

@@ -5,6 +5,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Brush, Evaluator, SUBTRACTION, ADDITION, INTERSECTION } from 'three-bvh-csg';
 import { terreno, montanhas, rocha, espalhar } from './natureza.js';
+import { materialTexturizado, materialTerreno } from './texturas.js';
 
 const rad = THREE.MathUtils.degToRad;
 const avaliador = new Evaluator();
@@ -16,6 +17,7 @@ const COM_CORES = new Set(['terreno', 'montanhas', 'rocha']);
 
 /** Material PBR a partir da definição da receita. */
 export function criarMaterial(nome, d = {}) {
+  if (d.textura) { const t = materialTexturizado(nome, d); if (t) return t; }
   const m = new THREE.MeshPhysicalMaterial({
     name: nome,
     color: new THREE.Color(d.cor || '#808080'),
@@ -67,7 +69,8 @@ function malha(p, materiais, modoRig) {
   const g = geometria(p, (p.vinculo || modoRig) === 'suave');
   let mat = materiais[p.material] || materiais.__padrao;
   if (p.lado === 'dentro' || p.lado === 'duplo') { mat = mat.clone(); mat.side = p.lado === 'dentro' ? THREE.BackSide : THREE.DoubleSide; }
-  if (COM_CORES.has(p.tipo)) { mat = mat.clone(); mat.vertexColors = true; if (!p.material) mat.color.set('#ffffff'); }
+  if ((p.tipo === 'terreno' || p.tipo === 'montanhas') && p.texturas) { const mt = materialTerreno(p); if (mt) mat = mt; else { mat = mat.clone(); mat.vertexColors = true; } }
+  else if (COM_CORES.has(p.tipo)) { mat = mat.clone(); mat.vertexColors = true; if (!p.material) mat.color.set('#ffffff'); }
   const m = new THREE.Mesh(g, mat);
   m.name = p.nome;
   aplicarTransformacao(m, p);

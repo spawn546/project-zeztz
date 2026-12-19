@@ -1,7 +1,7 @@
 {
   "id": "tundra",
   "tipo": "cenario",
-  "versao": 1,
+  "versao": 2,
   "origem": "receita",
   "descricao": "Tundra fria aberta: campo de grama com manchas secas e neve derretendo, pedras, montanhas nevadas ao fundo. Caminho de grama pisada até a arena no centro.",
   "som": {
@@ -20,9 +20,10 @@
       "metalico": 0
     },
     "pedra": {
-      "cor": "#ffffff",
-      "rugosidade": 0.85,
-      "metalico": 0
+      "textura": "Rock030",
+      "repeticao_m": 1.2,
+      "cor": "#d8d8d4",
+      "rugosidade": 1
     }
   },
   "passos": [
@@ -37,7 +38,7 @@
       "resolucao": 320,
       "altura": 3.2,
       "semente": 4,
-      "neve": 0.14,
+      "neve": 0.16,
       "planos": [
         {
           "centro": [
@@ -79,7 +80,16 @@
         "neve": "#d3d8dc",
         "rocha": "#66655f"
       },
-      "frequencia": 0.022
+      "frequencia": 0.022,
+      "texturas": {
+        "grama": "Grass001",
+        "seca": "Grass001",
+        "terra": "Ground037",
+        "rocha": "Rock030",
+        "neve": "Snow015"
+      },
+      "repeticao_m": 2.5,
+      "tinta_seca": "#b9a878"
     },
     {
       "nome": "serra",
@@ -87,12 +97,21 @@
       "material": "serra",
       "raio": [
         380,
-        720
+        820
       ],
-      "altura": 210,
+      "altura": 140,
       "picos": 9,
       "semente": 5,
-      "neve": 0.45
+      "neve": 0.42,
+      "texturas": {
+        "grama": "Grass001",
+        "seca": "Grass001",
+        "terra": "Ground037",
+        "rocha": "Rock030",
+        "neve": "Snow015"
+      },
+      "repeticao_m": 14,
+      "relevo": 1.5
     },
     {
       "nome": "grama",

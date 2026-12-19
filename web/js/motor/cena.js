@@ -96,6 +96,12 @@ export class Cena {
     this.controles.target.set(0, 0.9, 0);
     this.controles.enableDamping = true;
     this.controles.maxDistance = 1500;
+    // órbita mais responsiva: zoom em direção ao cursor, passo maior e menos arrasto
+    this.controles.dampingFactor = 0.15;
+    this.controles.zoomSpeed = 1.6;
+    this.controles.zoomToCursor = true;
+    this.controles.panSpeed = 1.2;
+    this.controles.minDistance = 0.05;
     this.controles.addEventListener('change', () => { this.sujo = true; this.aoMoverCamera?.(); });
     this.controles.addEventListener('end', () => { if (this.pilotando) this.aoSoltarPiloto?.(); });
 
@@ -589,6 +595,8 @@ export class Cena {
     const r = this.renderer;
     r.autoClear = true;
     U.camPos.value.copy(this.cameraAtiva.position);
+    U.invProj.value.copy(this.cameraAtiva.projectionMatrixInverse); U.camMundo.value.copy(this.cameraAtiva.matrixWorld);
+    U.nuvensNoCeu.value = this.posLigado ? 0 : 1;
     this.ceu.position.copy(this.cameraAtiva.position);
     if (this.posLigado) {
       // o loop é nosso (não setAnimationLoop): avança o quadro dos nós para o pass renderizar de novo

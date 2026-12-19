@@ -1,0 +1,445 @@
+{
+  "Grass001": {
+    "id": "Grass001",
+    "categoria": "chao",
+    "uso": "grama escura e densa (campo)",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/Grass001/ao.jpg",
+      "cor": "ambientcg/Grass001/cor.jpg",
+      "altura": "ambientcg/Grass001/altura.jpg",
+      "normal": "ambientcg/Grass001/normal.jpg",
+      "rugosidade": "ambientcg/Grass001/rugosidade.jpg"
+    },
+    "tamanho_m": [
+      1.4,
+      1.4
+    ],
+    "tags": [
+      "cover",
+      "dark",
+      "dense",
+      "fresh",
+      "garden",
+      "grass",
+      "grass001",
+      "green",
+      "ground",
+      "lawn"
+    ],
+    "origem": "ambientCG Grass001",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Grass001"
+  },
+  "Ground037": {
+    "id": "Ground037",
+    "categoria": "chao",
+    "uso": "terra úmida (trilha, lama)",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/Ground037/ao.jpg",
+      "cor": "ambientcg/Ground037/cor.jpg",
+      "altura": "ambientcg/Ground037/altura.jpg",
+      "normal": "ambientcg/Ground037/normal.jpg",
+      "rugosidade": "ambientcg/Ground037/rugosidade.jpg"
+    },
+    "tamanho_m": [
+      2.1,
+      2.1
+    ],
+    "tags": [
+      "damp",
+      "earth",
+      "forest",
+      "grass",
+      "green",
+      "ground",
+      "moss",
+      "natural",
+      "overgrown",
+      "rough"
+    ],
+    "origem": "ambientCG Ground037",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Ground037"
+  },
+  "Snow015": {
+    "id": "Snow015",
+    "categoria": "chao",
+    "uso": "neve suja derretendo sobre grama",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/Snow015/ao.jpg",
+      "cor": "ambientcg/Snow015/cor.jpg",
+      "altura": "ambientcg/Snow015/altura.jpg",
+      "normal": "ambientcg/Snow015/normal.jpg",
+      "rugosidade": "ambientcg/Snow015/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "brown",
+      "cold",
+      "dirty",
+      "frozen",
+      "grass",
+      "green",
+      "ground",
+      "icy",
+      "melting",
+      "natural"
+    ],
+    "origem": "ambientCG Snow015",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Snow015"
+  },
+  "Rock030": {
+    "id": "Rock030",
+    "categoria": "pedra",
+    "uso": "rocha cinza de penhasco",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/Rock030/ao.jpg",
+      "cor": "ambientcg/Rock030/cor.jpg",
+      "altura": "ambientcg/Rock030/altura.jpg",
+      "normal": "ambientcg/Rock030/normal.jpg",
+      "rugosidade": "ambientcg/Rock030/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "cliff",
+      "grey",
+      "rock",
+      "stone",
+      "wall"
+    ],
+    "origem": "ambientCG Rock030",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Rock030"
+  },
+  "Concrete048": {
+    "id": "Concrete048",
+    "categoria": "construcao",
+    "uso": "piso de concreto (arena)",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/Concrete048/ao.jpg",
+      "cor": "ambientcg/Concrete048/cor.jpg",
+      "altura": "ambientcg/Concrete048/altura.jpg",
+      "metalico": "ambientcg/Concrete048/metalico.jpg",
+      "normal": "ambientcg/Concrete048/normal.jpg",
+      "rugosidade": "ambientcg/Concrete048/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "beige",
+      "clean",
+      "concrete",
+      "floor",
+      "grey",
+      "hard",
+      "indoor",
+      "industrial",
+      "layered",
+      "minimalist"
+    ],
+    "origem": "ambientCG Concrete048",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Concrete048"
+  },
+  "Concrete034": {
+    "id": "Concrete034",
+    "categoria": "construcao",
+    "uso": "concreto claro liso",
+    "resolucao": "2K",
+    "mapas": {
+      "cor": "ambientcg/Concrete034/cor.jpg",
+      "altura": "ambientcg/Concrete034/altura.jpg",
+      "normal": "ambientcg/Concrete034/normal.jpg",
+      "rugosidade": "ambientcg/Concrete034/rugosidade.jpg"
+    },
+    "tamanho_m": [
+      1.1,
+      0.55
+    ],
+    "tags": [
+      "concrete",
+      "grey",
+      "light",
+      "plaster",
+      "smooth"
+    ],
+    "origem": "ambientCG Concrete034",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Concrete034"
+  },
+  "PaintedMetal017": {
+    "id": "PaintedMetal017",
+    "categoria": "metal",
+    "uso": "metal pintado com faixa de perigo e ferrugem",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/PaintedMetal017/ao.jpg",
+      "cor": "ambientcg/PaintedMetal017/cor.jpg",
+      "altura": "ambientcg/PaintedMetal017/altura.jpg",
+      "metalico": "ambientcg/PaintedMetal017/metalico.jpg",
+      "normal": "ambientcg/PaintedMetal017/normal.jpg",
+      "rugosidade": "ambientcg/PaintedMetal017/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "danger",
+      "metal",
+      "painted",
+      "rust",
+      "sign",
+      "warning"
+    ],
+    "origem": "ambientCG PaintedMetal017",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=PaintedMetal017"
+  },
+  "PaintedMetal009": {
+    "id": "PaintedMetal009",
+    "categoria": "metal",
+    "uso": "metal pintado amarelo gasto",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/PaintedMetal009/ao.jpg",
+      "cor": "ambientcg/PaintedMetal009/cor.jpg",
+      "altura": "ambientcg/PaintedMetal009/altura.jpg",
+      "metalico": "ambientcg/PaintedMetal009/metalico.jpg",
+      "normal": "ambientcg/PaintedMetal009/normal.jpg",
+      "rugosidade": "ambientcg/PaintedMetal009/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "metal",
+      "painted",
+      "rust",
+      "yellow"
+    ],
+    "origem": "ambientCG PaintedMetal009",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=PaintedMetal009"
+  },
+  "MetalPlates006": {
+    "id": "MetalPlates006",
+    "categoria": "metal",
+    "uso": "placas metálicas rebitadas",
+    "resolucao": "2K",
+    "mapas": {
+      "cor": "ambientcg/MetalPlates006/cor.jpg",
+      "altura": "ambientcg/MetalPlates006/altura.jpg",
+      "metalico": "ambientcg/MetalPlates006/metalico.jpg",
+      "normal": "ambientcg/MetalPlates006/normal.jpg",
+      "rugosidade": "ambientcg/MetalPlates006/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "decoration",
+      "design",
+      "metal",
+      "plates"
+    ],
+    "origem": "ambientCG MetalPlates006",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=MetalPlates006"
+  },
+  "DiamondPlate008A": {
+    "id": "DiamondPlate008A",
+    "categoria": "metal",
+    "uso": "chapa xadrez antiderrapante",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/DiamondPlate008A/ao.jpg",
+      "cor": "ambientcg/DiamondPlate008A/cor.jpg",
+      "altura": "ambientcg/DiamondPlate008A/altura.jpg",
+      "metalico": "ambientcg/DiamondPlate008A/metalico.jpg",
+      "normal": "ambientcg/DiamondPlate008A/normal.jpg",
+      "rugosidade": "ambientcg/DiamondPlate008A/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "diamond",
+      "floor",
+      "industrial",
+      "metal",
+      "plate",
+      "tread"
+    ],
+    "origem": "ambientCG DiamondPlate008A",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=DiamondPlate008A"
+  },
+  "CorrugatedSteel005": {
+    "id": "CorrugatedSteel005",
+    "categoria": "metal",
+    "uso": "aço corrugado (contêiner, galpão)",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/CorrugatedSteel005/ao.jpg",
+      "cor": "ambientcg/CorrugatedSteel005/cor.jpg",
+      "altura": "ambientcg/CorrugatedSteel005/altura.jpg",
+      "metalico": "ambientcg/CorrugatedSteel005/metalico.jpg",
+      "normal": "ambientcg/CorrugatedSteel005/normal.jpg",
+      "rugosidade": "ambientcg/CorrugatedSteel005/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "bare",
+      "corrugated",
+      "metal",
+      "painted",
+      "steel"
+    ],
+    "origem": "ambientCG CorrugatedSteel005",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=CorrugatedSteel005"
+  },
+  "Rust004": {
+    "id": "Rust004",
+    "categoria": "metal",
+    "uso": "ferrugem",
+    "resolucao": "2K",
+    "mapas": {
+      "cor": "ambientcg/Rust004/cor.jpg",
+      "altura": "ambientcg/Rust004/altura.jpg",
+      "metalico": "ambientcg/Rust004/metalico.jpg",
+      "normal": "ambientcg/Rust004/normal.jpg",
+      "rugosidade": "ambientcg/Rust004/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "brown",
+      "industrial",
+      "old",
+      "rust",
+      "rusted",
+      "rusty"
+    ],
+    "origem": "ambientCG Rust004",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Rust004"
+  },
+  "Metal032": {
+    "id": "Metal032",
+    "categoria": "metal",
+    "uso": "metal cinza liso",
+    "resolucao": "2K",
+    "mapas": {
+      "cor": "ambientcg/Metal032/cor.jpg",
+      "altura": "ambientcg/Metal032/altura.jpg",
+      "metalico": "ambientcg/Metal032/metalico.jpg",
+      "normal": "ambientcg/Metal032/normal.jpg",
+      "rugosidade": "ambientcg/Metal032/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "grey",
+      "metal",
+      "smooth"
+    ],
+    "origem": "ambientCG Metal032",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Metal032"
+  },
+  "Metal016": {
+    "id": "Metal016",
+    "categoria": "metal",
+    "uso": "aço branco arranhado (blindagem)",
+    "resolucao": "2K",
+    "mapas": {
+      "cor": "ambientcg/Metal016/cor.jpg",
+      "altura": "ambientcg/Metal016/altura.jpg",
+      "metalico": "ambientcg/Metal016/metalico.jpg",
+      "normal": "ambientcg/Metal016/normal.jpg",
+      "rugosidade": "ambientcg/Metal016/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "light",
+      "metal",
+      "painted",
+      "rough",
+      "scratched",
+      "steel",
+      "white"
+    ],
+    "origem": "ambientCG Metal016",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Metal016"
+  },
+  "Plastic010": {
+    "id": "Plastic010",
+    "categoria": "sintetico",
+    "uso": "plástico branco liso",
+    "resolucao": "2K",
+    "mapas": {
+      "cor": "ambientcg/Plastic010/cor.jpg",
+      "altura": "ambientcg/Plastic010/altura.jpg",
+      "normal": "ambientcg/Plastic010/normal.jpg",
+      "rugosidade": "ambientcg/Plastic010/rugosidade.jpg"
+    },
+    "tamanho_m": null,
+    "tags": [
+      "plastic",
+      "smooth",
+      "white"
+    ],
+    "origem": "ambientCG Plastic010",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Plastic010"
+  },
+  "Fabric048": {
+    "id": "Fabric048",
+    "categoria": "tecido",
+    "uso": "tecido técnico de colete",
+    "resolucao": "2K",
+    "mapas": {
+      "ao": "ambientcg/Fabric048/ao.jpg",
+      "cor": "ambientcg/Fabric048/cor.jpg",
+      "altura": "ambientcg/Fabric048/altura.jpg",
+      "normal": "ambientcg/Fabric048/normal.jpg",
+      "rugosidade": "ambientcg/Fabric048/rugosidade.jpg"
+    },
+    "tamanho_m": [
+      0.4,
+      0.4
+    ],
+    "tags": [
+      "fabric",
+      "polyester",
+      "substance",
+      "vest",
+      "white"
+    ],
+    "origem": "ambientCG Fabric048",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Fabric048"
+  },
+  "Rubber004": {
+    "id": "Rubber004",
+    "categoria": "sintetico",
+    "uso": "borracha preta",
+    "resolucao": "2K",
+    "mapas": {
+      "cor": "ambientcg/Rubber004/cor.jpg",
+      "altura": "ambientcg/Rubber004/altura.jpg",
+      "normal": "ambientcg/Rubber004/normal.jpg",
+      "rugosidade": "ambientcg/Rubber004/rugosidade.jpg"
+    },
+    "tamanho_m": [
+      0.75,
+      0.75
+    ],
+    "tags": [
+      "black",
+      "floor",
+      "gym",
+      "rubber"
+    ],
+    "origem": "ambientCG Rubber004",
+    "licenca": "CC0 1.0",
+    "url": "https://ambientcg.com/view?id=Rubber004"
+  }
+}

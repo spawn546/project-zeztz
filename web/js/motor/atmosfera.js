@@ -11,7 +11,7 @@
 import * as THREE from 'three';
 import {
   Fn, uniform, vec2, vec3, vec4, float, positionLocal, positionWorld, cameraPosition, instanceIndex, hash, mod, mix,
-  smoothstep, normalize, max, min, abs, clamp, dot, uv, sin, exp, mx_fractal_noise_float, pass, renderOutput, screenUV, screenCoordinate, floor, length, pow, Loop, If, Break,
+  smoothstep, normalize, max, min, abs, clamp, dot, uv, sin, exp, mx_fractal_noise_float, pass, renderOutput, screenUV, screenCoordinate, floor, perspectiveDepthToViewZ, length, pow, Loop, If, Break,
 } from 'three/tsl';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { dof } from 'three/addons/tsl/display/DepthOfFieldNode.js';
@@ -36,69 +36,87 @@ export function criarUniforms() {
     vento: uniform(new THREE.Vector2(0.6, 0.25)),
     camPos: uniform(new THREE.Vector3()),
     baseNuvem: uniform(650), topoNuvem: uniform(2200), densidadeNuvem: uniform(0.012), absorcao: uniform(1.0),
+    nuvensNoCeu: uniform(1), invProj: uniform(new THREE.Matrix4()), camMundo: uniform(new THREE.Matrix4()),
     ventoNuvemM: uniform(300), solDir: uniform(new THREE.Vector3(-0.4, 0.75, -0.5)), luzSol: uniform(0.75),
   };
 }
 
+/** Densidade da nuvem num ponto do mundo (metros). */
+function densidadeEm(U, p, oit) {
+  const vento = vec3(U.velNuvem.x, 0, U.velNuvem.y).mul(U.tempo).mul(U.ventoNuvemM);
+  const q = p.add(vento);
+  const h = clamp(q.y.sub(U.baseNuvem).div(U.topoNuvem.sub(U.baseNuvem)), 0, 1);
+  // perfil vertical: base irregular e baixa, afina e arredonda no topo
+  const perfil = smoothstep(0.0, 0.12, h).mul(float(1).sub(smoothstep(0.55, 1.0, h)));
+  const forma = mx_fractal_noise_float(q.mul(U.escalaNuvem.mul(0.0016)), oit, 2.1, 0.5, 1.0).mul(0.5).add(0.5);
+  const detalhe = mx_fractal_noise_float(q.mul(U.escalaNuvem.mul(0.0075)).add(vec3(0, U.tempo.mul(0.02), 0)), 2, 2.0, 0.5, 1.0).mul(0.5).add(0.5);
+  const limiar = float(1).sub(U.cobertura);
+  const massa = clamp(forma.sub(limiar).div(float(1).sub(limiar)), 0, 1).mul(perfil);
+  const erodida = clamp(massa.sub(detalhe.mul(0.35).mul(float(1).sub(massa))), 0, 1);
+  return pow(erodida, 1.3).mul(U.densidadeNuvem);
+}
+
 /**
- * Domo do céu com NUVENS VOLUMÉTRICAS: raymarching numa camada de nuvem (base..topo em metros),
- * densidade por ruído fractal 3D, luz do sol atravessando a nuvem (marcha curta de sombra),
- * topos claros e barriga escura, perspectiva aérea no horizonte. U.passosNuvem controla a qualidade.
+ * Raymarching da camada de nuvens a partir de 'origem' na direção 'dir', até tMax (profundidade da cena).
+ * Precisa ser chamado dentro de um Fn. Devolve { luz, T } (cor espalhada e transmitância).
+ */
+function marcharNuvens(U, dir, origem, tMax, jit, passos) {
+  const T = float(1).toVar(), luz = vec3(0).toVar();
+  const y = dir.y;
+  const sobe = y.greaterThan(0.002), desce = y.lessThan(-0.002);
+  const dentro = origem.y.greaterThan(U.baseNuvem).and(origem.y.lessThan(U.topoNuvem));
+  // entrada e saída da camada (base..topo) pelo raio
+  const tb = U.baseNuvem.sub(origem.y).div(y), tt = U.topoNuvem.sub(origem.y).div(y);
+  const t0 = dentro.select(float(0), sobe.select(max(tb, 0), max(tt, 0))).toVar();
+  const t1 = dentro.select(sobe.select(tt, desce.select(tb, float(9000))), sobe.select(tt, tb)).toVar();
+  const ok = sobe.or(desce).or(dentro).and(t1.greaterThan(t0)).and(t0.lessThan(tMax));
+  If(ok, () => {
+    const L = min(min(t1, tMax).sub(t0), float(9000));
+    const passo = L.div(passos);
+    const sol = normalize(U.solDir);
+    Loop(passos, ({ i }) => {
+      const t = t0.add(passo.mul(float(i).add(jit)));
+      const p = origem.add(dir.mul(t));
+      const d = densidadeEm(U, p, 4);
+      If(d.greaterThan(0.002), () => {
+        const d1 = densidadeEm(U, p.add(sol.mul(90)), 2);
+        const d2 = densidadeEm(U, p.add(sol.mul(300)), 2);
+        const sombra = exp(d1.mul(90).add(d2.mul(210)).mul(U.absorcao).negate());
+        const h = clamp(p.y.sub(U.baseNuvem).div(U.topoNuvem.sub(U.baseNuvem)), 0, 1);
+        const amb = mix(U.nuvemEscura.mul(0.7), U.nuvemClara.mul(0.8), smoothstep(0.0, 1.0, h));
+        const c0 = amb.mul(0.6).add(U.nuvemClara.mul(sombra).mul(U.luzSol));
+        // perspectiva aérea por amostra: nuvem longe se funde ao horizonte
+        const c = mix(c0, U.horizonte, float(1).sub(exp(t.mul(-0.00007))).mul(0.8));
+        const dT = exp(d.mul(passo).mul(U.absorcao).negate());
+        luz.addAssign(c.mul(T.mul(float(1).sub(dT))));
+        T.mulAssign(dT);
+      });
+      If(T.lessThan(0.03), () => { Break(); });
+    });
+  });
+  return { luz, T };
+}
+
+/**
+ * Domo do céu: gradiente e, quando o pós não está ligado, as NUVENS VOLUMÉTRICAS por trás de tudo.
+ * Com o pós (câmera do shot), as nuvens são marchadas no pós com a profundidade da cena, então
+ * podem passar NA FRENTE das montanhas (U.nuvensNoCeu = 0).
  */
 export function criarCeu(U, passos = 40) {
   const mat = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, depthWrite: false, fog: false });
-  const densidadeEm = (p, oit) => {
-    const vento = vec3(U.velNuvem.x, 0, U.velNuvem.y).mul(U.tempo).mul(U.ventoNuvemM);
-    const q = p.add(vento);
-    const h = clamp(q.y.sub(U.baseNuvem).div(U.topoNuvem.sub(U.baseNuvem)), 0, 1);
-    // perfil vertical: base reta (cumulonimbo), afina e arredonda no topo
-    const perfil = smoothstep(0.0, 0.08, h).mul(float(1).sub(smoothstep(0.55, 1.0, h)));
-    const forma = mx_fractal_noise_float(q.mul(U.escalaNuvem.mul(0.0016)), oit, 2.1, 0.5, 1.0).mul(0.5).add(0.5);
-    const detalhe = mx_fractal_noise_float(q.mul(U.escalaNuvem.mul(0.0075)).add(vec3(0, U.tempo.mul(0.02), 0)), 2, 2.0, 0.5, 1.0).mul(0.5).add(0.5);
-    const limiar = float(1).sub(U.cobertura);
-    // remapeia acima do limiar: cria massas separadas com borda definida, erodidas pelo detalhe
-    const massa = clamp(forma.sub(limiar).div(float(1).sub(limiar)), 0, 1).mul(perfil);
-    const erodida = clamp(massa.sub(detalhe.mul(0.35).mul(float(1).sub(massa))), 0, 1);
-    return pow(erodida, 1.3).mul(U.densidadeNuvem);
-  };
   mat.colorNode = Fn(() => {
     const dir = normalize(positionLocal).toVar();
     const y = dir.y;
     const ceu = mix(U.horizonte, U.zenite, smoothstep(0.0, 0.55, y));
     const cor = vec3(ceu).toVar();
-    If(y.greaterThan(0.015), () => {
-      const t0 = U.baseNuvem.div(y), t1 = U.topoNuvem.div(y);
-      const L = min(t1.sub(t0), float(9000));
-      const passo = L.div(passos);
-      const jit = ruidoPixel(U, 1);
-      const T = float(1).toVar();
-      const luz = vec3(0).toVar();
-      const sol = normalize(U.solDir);
-      Loop(passos, ({ i }) => {
-        const t = t0.add(passo.mul(float(i).add(jit)));
-        const p = dir.mul(t);
-        const d = densidadeEm(p, 4);
-        If(d.greaterThan(0.002), () => {
-          // sombra: duas amostras na direção do sol
-          const d1 = densidadeEm(p.add(sol.mul(120)), 2);
-          const d2 = densidadeEm(p.add(sol.mul(380)), 2);
-          const sombra = exp(d1.mul(120).add(d2.mul(260)).mul(U.absorcao).negate());
-          const h = clamp(p.y.sub(U.baseNuvem).div(U.topoNuvem.sub(U.baseNuvem)), 0, 1);
-          // ambiente: barriga escura, topo recebe céu
-          const amb = mix(U.nuvemEscura.mul(0.7), U.nuvemClara.mul(0.8), smoothstep(0.0, 1.0, h));
-          const c = amb.mul(0.6).add(U.nuvemClara.mul(sombra).mul(U.luzSol));
-          const dT = exp(d.mul(passo).mul(U.absorcao).negate());
-          luz.addAssign(c.mul(T.mul(float(1).sub(dT))));
-          T.mulAssign(dT);
-        });
-        If(T.lessThan(0.03), () => { Break(); });
-      });
-      // perspectiva aérea: nuvens distantes somem no horizonte
-      const ar = float(1).sub(exp(t0.mul(-0.00012)));
-      const final = luz.add(ceu.mul(T));
-      cor.assign(mix(final, U.horizonte, ar));
+    If(U.nuvensNoCeu.greaterThan(0.5), () => {
+      // jitter pela direção quantizada (≈ por pixel): o mesmo material roda no path tracer (compute)
+      const qd = floor(dir.mul(2048));
+      const jit = hash(qd.x.add(qd.y.mul(4099)).add(qd.z.mul(7919)).add(U.quadro.mul(1543)));
+      const { luz, T } = marcharNuvens(U, dir, U.camPos, float(1e9), jit, passos);
+      cor.assign(luz.add(ceu.mul(T)));
     });
-    const neblina = float(1).sub(smoothstep(0.0, 0.12, y));
+    const neblina = float(1).sub(smoothstep(0.0, 0.1, y));
     return vec4(mix(cor, U.horizonte, neblina.mul(0.9)), 1);
   })();
   const m = new THREE.Mesh(new THREE.SphereGeometry(1500, 64, 32), mat);
@@ -174,6 +192,18 @@ export function criarPipeline(renderer, cena, cam, U, P) {
   const sp = pass(cena, cam);
   let cor = sp.getTextureNode();
   if (P.dof) cor = dof(cor, sp.getViewZNode(), P.dof.foco, P.dof.faixa, P.dof.bokeh);
+  // nuvens volumétricas compostas com a profundidade da cena (passam na frente das montanhas)
+  const viewZ = sp.getViewZNode();
+  const corCena = cor;
+  cor = Fn(() => {
+    const ndc = vec4(screenUV.x.mul(2).sub(1), float(1).sub(screenUV.y.mul(2)), 1, 1); // screenUV: origem no topo
+    const pv = U.invProj.mul(ndc); const dv = normalize(pv.xyz.div(pv.w));
+    const dir = normalize(U.camMundo.mul(vec4(dv, 0)).xyz);
+    const prof = viewZ.negate();
+    const tMax = prof.greaterThan(1400).select(float(1e9), prof.div(max(dv.z.negate(), 0.001)));
+    const { luz, T } = marcharNuvens(U, dir, U.camPos, tMax, ruidoPixel(U, 1), P.passosNuvem || 48);
+    return vec4(corCena.rgb.mul(T).add(luz), 1);
+  })();
   const b = bloom(cor, 0.25, 0.4, 0.85);
   P.bloomNo = b;
   const comBloom = cor.add(b.mul(P.bloom));

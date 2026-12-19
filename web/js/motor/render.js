@@ -63,10 +63,52 @@ export class Motor {
 
   reiniciarContagem() { this.amostras = 0; this.inicio = performance.now(); }
 
+  /**
+   * O path tracer só entende materiais clássicos: materiais de nós (texturas triplanares, terreno em camadas,
+   * grama com vento) viram substitutos clássicos com a cor média da textura, e céu/chuva saem da cena
+   * (o céu entra como ambiente). Desfeito ao voltar para o raster.
+   */
+  trocarParaPath(ligar) {
+    const c = this.cena.cena;
+    if (ligar) {
+      if (this._trocas) return;
+      this._trocas = [];
+      // ceuGradiente usa flipY=true (certo no raster); o path tracer lê a equiretangular sem flip: dá uma cópia sem flip
+      const env = c.environment;
+      if (env?.isDataTexture && env.flipY) {
+        this._envPath ||= new WeakMap();
+        let f = this._envPath.get(env);
+        if (!f) { f = env.clone(); f.flipY = false; f.needsUpdate = true; this._envPath.set(env, f); }
+        this._trocas.push([c, 'environment', env]); c.environment = f;
+      }
+      this._subs ||= new Map();
+      c.traverse((o) => {
+        if (o.userData?.atmosfera) { this._trocas.push([o, 'visible', o.visible]); o.visible = false; return; }
+        if (!o.isMesh || !o.material?.isNodeMaterial) return;
+        const m = o.material;
+        if (!this._subs.has(m)) {
+          const media = m.userData.mapaCor?.userData?.media;
+          const cor = new THREE.Color(m.userData.corPath || '#ffffff');
+          if (media) cor.copy(media).multiply(m.color || new THREE.Color(1, 1, 1)); else if (m.color && !m.userData.corPath) cor.copy(m.color);
+          this._subs.set(m, new THREE.MeshStandardMaterial({
+            color: cor, roughness: m.roughness ?? 0.8, metalness: m.metalness ?? 0, side: m.side,
+            vertexColors: !!o.geometry.attributes.color && (m.vertexColors || m.userData.textura === 'terreno'),
+          }));
+        }
+        this._trocas.push([o, 'material', m]); o.material = this._subs.get(m);
+      });
+    } else if (this._trocas) {
+      for (const [o, k, v] of this._trocas.reverse()) o[k] = v;
+      this._trocas = null; this.cena.sujo = true;
+    }
+  }
+
   async definirModo(m) {
+    if (m !== 'path') this.trocarParaPath(false);
     if (m === 'path') {
       await this.garantirTracer();
       this.aplicarConfig();
+      this.trocarParaPath(true);
       await this.tracer.setScene(this.cena.cena, this.cena.cameraAtiva);
       this.reiniciarContagem();
     }
@@ -77,7 +119,7 @@ export class Motor {
   /** Avisa o tracer do que mudou (chamado pela app). */
   async mudou(o = {}) {
     const t = this.tracer; if (!t || this.modo !== 'path') return;
-    if (o.cena) await t.setScene(this.cena.cena, this.cena.cameraAtiva);
+    if (o.cena) { this.trocarParaPath(false); this.trocarParaPath(true); await t.setScene(this.cena.cena, this.cena.cameraAtiva); }
     if (o.transformacoes) t.updateTransforms();
     if (o.materiais) t.updateMaterials();
     if (o.luzes) t.updateLights();
@@ -128,6 +170,7 @@ export class Motor {
       if (usar === 'path' && this.pathDisponivel) {
         await this.garantirTracer();
         this.aplicarConfig();
+        this.trocarParaPath(true);
         await this.tracer.setScene(c.cena, cam);
         this.tracer.renderScale = 1;
         const lim = (this.config.tempo_max_s || 600) * 1000, t0 = performance.now();
@@ -149,6 +192,7 @@ export class Motor {
       c.usarCameraShot = antes.shot;
       c.redimensionar();
       if (this.tracer && this.modo === 'path') { this.aplicarConfig(); await this.tracer.setScene(c.cena, c.cameraAtiva); }
+      else this.trocarParaPath(false);
       c.sujo = true;
     }
     return blob;

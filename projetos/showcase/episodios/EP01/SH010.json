@@ -11,7 +11,7 @@
     {
       "nome": "tundra",
       "ref": "cenarios/tundra",
-      "versao": 1
+      "versao": 2
     }
   ],
   "luz": {
@@ -46,12 +46,12 @@
       "horizonte": "#8a9096",
       "nuvem_clara": "#b4bac0",
       "nuvem_escura": "#2c3036",
-      "cobertura": 0.55,
+      "cobertura": 0.58,
       "escala": 1,
       "velocidade": 0.04,
-      "base": 650,
-      "topo": 2200,
-      "densidade": 0.03,
+      "base": 90,
+      "topo": 900,
+      "densidade": 0.035,
       "absorcao": 0.9,
       "luz_sol": 0.9,
       "sol": [
@@ -98,7 +98,7 @@
           "q": 0,
           "v": [
             2,
-            9,
+            7,
             40
           ],
           "i": "linear"
