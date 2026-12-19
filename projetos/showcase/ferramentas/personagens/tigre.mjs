@@ -3,6 +3,7 @@
 // cabos pretos, vértebras dorsais com brilho laranja, juntas em disco com anel laranja, visor escuro
 // com olhos ciano, presas, patas de quatro dedos com garras escuras e cauda segmentada com lâmina.
 import { r3, add, sub, mul, lerp, norm, cross, orientar, alinharY, C2, Construtor } from './util.mjs';
+import { superficieLoft } from '../../../../web/js/motor/modelagem.js';
 
 export const H = 1.15;
 
@@ -187,47 +188,79 @@ export function tigre() {
   }
   par(placa('pescoco_lado_esq', C2.chanf(0.16, 0.12, 0.035), [0.14, 0.98, 0.84], [1, 0.2, 0.15], [0, 1, 0], { e: 0.03, curvar: { raio: 0.2 }, osso: 'pescoco2', m: CR2 }));
 
-  // ======================= CABEÇA (referência: crânio facetado creme, faixa de visor, olhos ciano)
-  const C = J('cabeca'); // nuca
+  // ======================= CABEÇA v3 (feedback: "parece um castor"): crânio-elmo baixo e largo, focinho
+  // em cunha, sobrancelha pesada caindo para a frente, olhos em fenda inclinada, rosnado aberto com
+  // fileiras de dentes, sabres laterais (nada de dentes frontais), garganta com brasa, orelhas coladas para trás.
+  const C = J('cabeca');
   const h = (v) => r3(add(C, v));
   const CAB = { ref: [0, 1, 0], secoes: [
-    { c: h([0, 0.03, -0.06]), r: [0.15, 0.14] }, { c: h([0, 0.06, 0.1]), r: [0.2, 0.17], q: 0.35 }, { c: h([0, 0.04, 0.25]), r: [0.17, 0.13], q: 0.45 }, { c: h([0, 0.0, 0.38]), r: [0.12, 0.095], q: 0.55 }, { c: h([0, -0.02, 0.45]), r: [0.07, 0.06], q: 0.55 }] };
-  p({ nome: 'cranio', tipo: 'loft', ...CAB, segmentos: 24, osso: 'cabeca', material: ME });
-  // t: 0 nuca, .25 topo largo, .5 olhos, .75 focinho, 1 nariz
-  p(casca('cab_topo', CAB, [0.0, 0.5], [48, 132], 'cabeca', { f: [4, 4], cortes: [0.05, 0.05, 0.3, 0.3], e: 0.03 }));
-  p(casca('cab_testa', CAB, [0.5, 0.62], [62, 118], 'cabeca', { f: [2, 3], cortes: [0, 0, 0.2, 0.2], m: CR2, e: 0.028 }));
-  p(casca('cab_risco', CAB, [0.08, 0.42], [86, 94], 'cabeca', { af: 0.044, e: 0.006, ch: 0.002, f: [3, 1], cortes: [0, 0, 0, 0], m: ME }));
-  par(casca('cab_decal_esq', CAB, [0.36, 0.44], [112, 124], 'cabeca', { af: 0.044, e: 0.004, ch: 0.001, f: [1, 1], cortes: [0, 0, 0, 0], m: LA }));
-  par(casca('cab_lado_esq', CAB, [0.0, 0.5], [138, 215], 'cabeca', { f: [4, 4], cortes: [0.1, 0.35, 0.3, 0.05] }));
-  par(casca('cab_visor_esq', CAB, [0.42, 0.66], [112, 190], 'cabeca', { f: [3, 4], af: 0.02, e: 0.03, cortes: [0.3, 0.05, 0.05, 0.35], m: 'visor' }));
-  par(casca('cab_olho_esq', CAB, [0.5, 0.62], [128, 168], 'cabeca', { af: 0.052, e: 0.006, ch: 0.002, f: [2, 2], cortes: [0.45, 0, 0.1, 0.4], m: 'olho' }));
-  par(casca('cab_bochecha_esq', CAB, [0.55, 0.85], [175, 235], 'cabeca', { f: [3, 3], cortes: [0.3, 0.1, 0.05, 0.3], m: CR2 }));
-  p(casca('cab_focinho', CAB, [0.62, 1.0], [45, 135], 'cabeca', { f: [4, 4], cortes: [0.1, 0.1, 0.3, 0.3], e: 0.03 }));
-  // topo e testa
-  // faixa de visor escuro em volta dos olhos + olhos em fenda ciano
-  // bochechas facetadas, disco lateral com anel ciano
-  par({ nome: 'disco_face_esq', tipo: 'cilindro', raio: 0.048, altura: 0.04, pos: h([0.19, 0.07, 0.06]), rot: alinharY([1, 0, 0.1]), material: ME, osso: 'cabeca' });
-  par({ nome: 'disco_face_anel_esq', tipo: 'toro', raio: 0.033, espessura: 0.007, pos: h([0.211, 0.07, 0.062]), rot: orientar([1, 0, 0.1]), material: 'luz_ciano', osso: 'cabeca' });
-  // orelhas escuras triangulares com borda creme
-  par(placa('orelha_esq', C2.poli([[-0.06, -0.04], [0.06, -0.04], [0.0, 0.09]]), h([0.105, 0.23, 0.0]), [0.3, 0.2, 1], [0.35, 1, -0.2], { e: 0.03, ch: 0.008, m: ME, osso: 'cabeca' }));
-  par(placa('orelha_borda_esq', C2.poli([[-0.07, -0.05], [-0.045, -0.05], [0.0, 0.07], [0.0, 0.105]]), h([0.1, 0.232, -0.01]), [0.3, 0.2, 1], [0.35, 1, -0.2], { e: 0.035, ch: 0.008, osso: 'cabeca' }));
-  // focinho: placas creme (topo e lados), nariz escuro
-  p({ nome: 'nariz', tipo: 'caixa_arredondada', tamanho: [0.085, 0.05, 0.05], raio: 0.018, pos: h([0, 0.06, 0.525]), rot: [15, 0, 0], material: ME, osso: 'cabeca' });
-  par({ nome: 'narina_esq', tipo: 'esfera', raio: 0.012, pos: h([0.022, 0.05, 0.548]), material: 'metal_escuro', osso: 'cabeca' });
-  // maxila e dentes
-  p(placa('maxila', C2.trap(0.18, 0.14, 0.05), h([0, -0.04, 0.45]), [0, 0.1, 1], [0, 1, 0], { e: 0.03, m: ME, osso: 'cabeca' }));
-  for (let i = 0; i < 4; i++) par({ nome: 'dente_esq', tipo: 'cone', raio: 0.009, altura: 0.035, pos: h([0.018 + i * 0.022, -0.075, 0.49 - i * 0.035]), rot: [180, 0, 0], material: 'dente', osso: 'cabeca' });
-  par({ nome: 'presa_esq', tipo: 'loft', ref: [1, 0, 0], segmentos: 10, aneis: 12, osso: 'cabeca', material: 'dente', secoes: [
-    { c: h([0.06, -0.05, 0.46]), r: [0.017, 0.02] }, { c: h([0.062, -0.12, 0.47]), r: [0.012, 0.014] }, { c: h([0.058, -0.19, 0.455]), r: [0.001, 0.001] }] });
-  // mandíbula: escura, placa de queixo creme, dentes de baixo
+    { c: h([0, 0.02, -0.08]), r: [0.14, 0.12] }, { c: h([0, 0.05, 0.07]), r: [0.215, 0.15], q: 0.4 }, { c: h([0, 0.05, 0.2]), r: [0.18, 0.115], q: 0.55 },
+    { c: h([0, -0.025, 0.34]), r: [0.12, 0.072], q: 0.62 }, { c: h([0, -0.03, 0.45]), r: [0.08, 0.058], q: 0.6 }, { c: h([0, -0.05, 0.55]), r: [0.045, 0.038], q: 0.4 }] };
+  const SC = superficieLoft(CAB);
+  const sp = (t, th, off = 0) => SC.ponto(SC.quadro(t), (th * Math.PI) / 180, off).toArray();
+  const sn = (t, th) => norm(sub(sp(t, th, 0.01), sp(t, th, 0)));
+  p({ nome: 'cranio', tipo: 'loft', ...CAB, segmentos: 28, osso: 'cabeca', material: ME });
+  // t: 0 nuca, .2 bochechas largas, .4 sobrancelha, .6 início do focinho, .8 focinho, 1 nariz
+  p(casca('cab_topo', CAB, [0.0, 0.42], [52, 128], 'cabeca', { f: [4, 4], cortes: [0.05, 0.05, 0.25, 0.25], e: 0.03 }));
+  p(casca('cab_risco', CAB, [0.04, 0.4], [86, 94], 'cabeca', { af: 0.044, e: 0.006, ch: 0.002, f: [3, 1], cortes: [0, 0, 0, 0], m: ME }));
+  par(casca('cab_decal_esq', CAB, [0.22, 0.3], [108, 120], 'cabeca', { af: 0.044, e: 0.004, ch: 0.001, f: [1, 1], cortes: [0, 0, 0, 0], m: LA }));
+  par(casca('cab_lado_esq', CAB, [0.0, 0.38], [132, 222], 'cabeca', { f: [4, 4], cortes: [0.1, 0.35, 0.3, 0.05] }));
+  par(casca('cab_visor_esq', CAB, [0.33, 0.58], [112, 196], 'cabeca', { f: [3, 4], af: 0.02, e: 0.03, cortes: [0.25, 0.05, 0.05, 0.3], m: 'visor' }));
+  p(casca('cab_focinho', CAB, [0.69, 0.98], [50, 130], 'cabeca', { f: [4, 4], cortes: [0.1, 0.1, 0.3, 0.3], e: 0.03 }));
+  par(casca('cab_focinho_lado_esq', CAB, [0.58, 0.95], [136, 205], 'cabeca', { f: [3, 3], cortes: [0.3, 0.05, 0.05, 0.3], m: CR2 }));
+  // rugas de rosnado no dorso do focinho (cristas metálicas)
+  for (let i = 0; i < 3; i++) p(casca('cab_ruga', CAB, [0.7 + i * 0.07, 0.722 + i * 0.07], [64 + i * 4, 116 - i * 4], 'cabeca', { af: 0.044, e: 0.012, ch: 0.004, f: [1, 3], cortes: [0, 0, 0, 0], m: ME }));
+  // máscara frontal: faixa de visor escura atravessando a cara entre testa e focinho (lida de frente)
+  p(placa('mascara_visor', C2.chanf(0.29, 0.085, 0.03), h([0, 0.115, 0.35]), [0, 0.35, 1], [0, 1, 0], { e: 0.032, ch: 0.01, m: 'visor', curvar: { raio: 0.16, eixo: 'y' }, osso: 'cabeca' }));
+  // olhos: fendas inclinadas (canto interno baixo), brilho ciano com núcleo claro
+  {
+    const n = norm([0.45, 0.35, 1]), c = h([0.072, 0.12, 0.374]);
+    par(placa('olho_esq', C2.poli([[-0.045, -0.016], [0.04, 0.008], [0.044, 0.021], [-0.04, -0.004]]), c, n, [0, 1, 0], { e: 0.01, ch: 0.003, m: 'olho', osso: 'cabeca' }));
+    par(placa('olho_nucleo_esq', C2.poli([[-0.028, -0.007], [0.024, 0.006], [0.026, 0.013], [-0.024, 0.0]]), add(c, mul(n, 0.009)), n, [0, 1, 0], { e: 0.004, ch: 0.001, m: 'olho_nucleo', osso: 'cabeca' }));
+  }
+  // sobrancelhas em V: placas pesadas descendo para o centro, borda laranja
+  {
+    const n = norm([0.3, 0.75, 1]), c = h([0.075, 0.168, 0.34]);
+    par(placa('sobrancelha_esq', C2.poli([[-0.065, -0.022], [0.06, 0.014], [0.06, 0.04], [-0.065, 0.004]]), c, n, [0, 1, 0], { e: 0.034, ch: 0.01, osso: 'cabeca' }));
+    par(placa('sobrancelha_borda_esq', C2.poli([[-0.065, -0.022], [0.06, 0.014], [0.06, 0.022], [-0.065, -0.014]]), add(c, mul(n, 0.03)), n, [0, 1, 0], { e: 0.008, ch: 0.002, m: LA, osso: 'cabeca' }));
+  }
+  par({ nome: 'disco_face_esq', tipo: 'cilindro', raio: 0.046, altura: 0.04, pos: r3(sp(0.18, 182, 0.02)), rot: alinharY(sn(0.18, 182)), material: ME, osso: 'cabeca' });
+  par({ nome: 'disco_face_anel_esq', tipo: 'toro', raio: 0.032, espessura: 0.007, pos: r3(sp(0.18, 182, 0.042)), rot: orientar(sn(0.18, 182)), material: 'luz_ciano', osso: 'cabeca' });
+  // orelhas coladas para trás
+  par(placa('orelha_esq', C2.poli([[-0.055, -0.04], [0.055, -0.04], [0.0, 0.1]]), h([0.12, 0.17, -0.04]), [0.55, 0.75, -0.2], [0.1, 0.25, -1], { e: 0.028, ch: 0.008, m: ME, osso: 'cabeca' }));
+  par(placa('orelha_borda_esq', C2.poli([[-0.065, -0.05], [-0.042, -0.05], [0.0, 0.08], [0.0, 0.115]]), h([0.118, 0.172, -0.05]), [0.55, 0.75, -0.2], [0.1, 0.25, -1], { e: 0.034, ch: 0.008, osso: 'cabeca' }));
+  // nariz angular escuro com narinas em fenda
+  p(placa('nariz', C2.trap(0.07, 0.05, 0.04), h([0, -0.048, 0.556]), [0, 0.3, 1], [0, 1, 0], { e: 0.03, ch: 0.01, m: 'metal_escuro', osso: 'cabeca' }));
+  par({ nome: 'narina_esq', tipo: 'caixa', tamanho: [0.026, 0.008, 0.02], pos: h([0.015, -0.056, 0.572]), rot: [10, 0, -25], material: 'boca', osso: 'cabeca' });
+  // gengiva e fileira de dentes superiores (laterais), sabres longos atrás do focinho
+  par({ nome: 'gengiva_esq', tipo: 'tubo', pontos: [0.5, 0.62, 0.74, 0.86, 0.96].map((t) => r3(sp(t, 232, -0.012))), raio: 0.016, material: 'boca', osso: 'cabeca' });
+  for (let i = 0; i < 6; i++) {
+    const t = 0.56 + i * 0.075, b = sp(t, 236, -0.008), d = [0.15 - i * 0.02, -1, 0.1];
+    par({ nome: 'dente_esq', tipo: 'cone', raio: 0.009 + (i % 2) * 0.002, altura: 0.035 + (i % 2) * 0.012, pos: r3(add(b, mul(norm(d), 0.016))), rot: alinharY(d), material: 'dente', osso: 'cabeca' });
+  }
+  {
+    const b = sp(0.7, 226, -0.006);
+    par({ nome: 'sabre_esq', tipo: 'loft', ref: [1, 0, 0], segmentos: 10, aneis: 14, osso: 'cabeca', material: 'dente', secoes: [
+      { c: r3(add(b, [0, 0.01, 0])), r: [0.016, 0.02] }, { c: r3(add(b, [0.004, -0.07, -0.005])), r: [0.013, 0.016] }, { c: r3(add(b, [0.0, -0.14, -0.025])), r: [0.007, 0.009] }, { c: r3(add(b, [-0.006, -0.185, -0.05])), r: [0.001, 0.001] }] });
+  }
+  // céu da boca e garganta: vermelho escuro com brasa no fundo (o interior nunca fica vazado)
+  p({ nome: 'palato', tipo: 'loft', ref: [0, 1, 0], segmentos: 16, osso: 'cabeca', material: 'boca', secoes: [{ c: h([0, -0.06, 0.12]), r: [0.1, 0.05] }, { c: h([0, -0.065, 0.32]), r: [0.08, 0.035] }, { c: h([0, -0.07, 0.48]), r: [0.055, 0.025] }] });
+  p({ nome: 'garganta_brasa', tipo: 'esfera', raio: 0.05, pos: h([0, -0.11, 0.1]), material: 'brasa', osso: 'cabeca' });
+  // pistões da mandíbula (dobradiça biomecânica)
+  // mandíbula aberta em rosnado (~25°), placas creme, dentes inferiores e presas
   const M = J('mandibula');
   const mj = (v) => r3(add(M, v));
-  p({ nome: 'mandibula', tipo: 'loft', ref: [0, 1, 0], segmentos: 20, osso: 'mandibula', material: ME, secoes: [{ c: mj([0, 0.0, -0.02]), r: [0.12, 0.05] }, { c: mj([0, -0.02, 0.18]), r: [0.1, 0.045], q: 0.5 }, { c: mj([0, -0.02, 0.33]), r: [0.07, 0.04], q: 0.6 }] });
-  p(placa('queixo', C2.trap(0.12, 0.16, 0.08), mj([0, -0.05, 0.31]), [0, -0.3, 1], [0, 1, 0.3], { e: 0.035, osso: 'mandibula' }));
-  par(placa('mandibula_lado_esq', C2.chanf(0.22, 0.06, 0.02), mj([0.095, -0.02, 0.15]), [1, -0.2, 0.15], [0, 1, 0], { e: 0.03, osso: 'mandibula', m: CR2 }));
-  for (let i = 0; i < 3; i++) par({ nome: 'dente_inf_esq', tipo: 'cone', raio: 0.008, altura: 0.03, pos: mj([0.02 + i * 0.02, 0.03, 0.33 - i * 0.04]), material: 'dente', osso: 'mandibula' });
-  par({ nome: 'presa_inf_esq', tipo: 'loft', ref: [1, 0, 0], segmentos: 10, aneis: 10, osso: 'mandibula', material: 'dente', secoes: [{ c: mj([0.05, 0.02, 0.3]), r: [0.012, 0.014] }, { c: mj([0.052, 0.08, 0.305]), r: [0.001, 0.001] }] });
-  p({ nome: 'lingua', tipo: 'loft', ref: [0, 1, 0], segmentos: 14, osso: 'mandibula', material: 'boca', secoes: [{ c: mj([0, 0.025, 0.02]), r: [0.06, 0.02] }, { c: mj([0, 0.03, 0.25]), r: [0.045, 0.015] }] });
+  par({ nome: 'pistao_mand_esq', tipo: 'tubo', pontos: [h([0.13, -0.02, 0.04]), mj([0.115, -0.05, 0.1])], raio: 0.012, material: 'cromado', osso: 'cabeca' });
+  p({ nome: 'mandibula', tipo: 'loft', ref: [0, 1, 0], segmentos: 20, osso: 'mandibula', material: ME, secoes: [{ c: mj([0, 0.0, -0.03]), r: [0.13, 0.05] }, { c: mj([0, -0.07, 0.15]), r: [0.105, 0.045], q: 0.5 }, { c: mj([0, -0.15, 0.31]), r: [0.07, 0.038], q: 0.6 }] });
+  p({ nome: 'boca_inf', tipo: 'loft', ref: [0, 1, 0], segmentos: 16, osso: 'mandibula', material: 'boca', secoes: [{ c: mj([0, 0.035, -0.02]), r: [0.1, 0.03] }, { c: mj([0, -0.03, 0.15]), r: [0.08, 0.025] }, { c: mj([0, -0.1, 0.29]), r: [0.05, 0.02] }] });
+  p(placa('queixo', C2.trap(0.12, 0.15, 0.08), mj([0, -0.19, 0.29]), [0, -0.6, 0.8], [0, 0.8, 0.6], { e: 0.035, osso: 'mandibula' }));
+  par(placa('mandibula_lado_esq', C2.chanf(0.24, 0.06, 0.02), mj([0.1, -0.08, 0.14]), [1, -0.15, 0.1], [0, 0.85, 0.5], { e: 0.03, osso: 'mandibula', m: CR2 }));
+  for (let i = 0; i < 5; i++) {
+    const z = 0.27 - i * 0.045, y = -0.12 + i * 0.03, x = 0.045 + i * 0.012;
+    par({ nome: 'dente_inf_esq', tipo: 'cone', raio: 0.008 + (i % 2) * 0.002, altura: 0.03 + (i % 2) * 0.01, pos: mj([x, y + 0.03, z]), rot: alinharY([-0.1, 1, 0.35]), material: 'dente', osso: 'mandibula' });
+  }
+  par({ nome: 'presa_inf_esq', tipo: 'loft', ref: [1, 0, 0], segmentos: 10, aneis: 10, osso: 'mandibula', material: 'dente', secoes: [{ c: mj([0.05, -0.12, 0.29]), r: [0.013, 0.015] }, { c: mj([0.052, -0.06, 0.31]), r: [0.007, 0.008] }, { c: mj([0.048, -0.02, 0.32]), r: [0.001, 0.001] }] });
+  p({ nome: 'lingua', tipo: 'loft', ref: [0, 1, 0], segmentos: 14, osso: 'mandibula', material: 'boca', secoes: [{ c: mj([0, 0.02, 0.0]), r: [0.06, 0.02] }, { c: mj([0, -0.05, 0.16]), r: [0.05, 0.016] }, { c: mj([0, -0.1, 0.26]), r: [0.035, 0.012] }] });
 
   // ======================= CAUDA: segmentos creme e pretos alternados + lâmina
   const cau = ['cauda1', 'cauda2', 'cauda3', 'cauda4', 'cauda5', 'cauda6', 'cauda7'].map(J);
@@ -265,7 +298,8 @@ export function tigre() {
       dente: { cor: '#ebe4d4', rugosidade: 0.35 },
       boca: { cor: '#3a0e0c', rugosidade: 0.35, verniz: 0.8 },
       visor: { cor: '#0a0d11', rugosidade: 0.08, metalico: 0.5, verniz: 1 },
-      olho: { cor: '#05222a', emissivo: '#1fd8ff', intensidade_emissiva: 5 },
+      olho: { cor: '#03161c', emissivo: '#12c8ff', intensidade_emissiva: 7 },
+      olho_nucleo: { cor: '#e8fdff', emissivo: '#cff7ff', intensidade_emissiva: 10 },
       luz_ciano: { cor: '#05222a', emissivo: '#3fe6ff', intensidade_emissiva: 8 },
       brasa: { cor: '#2a0c00', emissivo: '#ff6a1a', intensidade_emissiva: 7 },
     },
