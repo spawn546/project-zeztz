@@ -1,0 +1,18 @@
+{
+  "id": "palco",
+  "tipo": "cenario",
+  "versao": 1,
+  "origem": "receita",
+  "descricao": "Palco neutro de teste: chão e fundo infinito, para validar animação sem distração.",
+  "materiais": {
+    "chao": { "cor": "#6f7279", "rugosidade": 0.75, "metalico": 0 },
+    "fundo": { "cor": "#5d6068", "rugosidade": 0.9, "metalico": 0 },
+    "marca": { "cor": "#c9a227", "rugosidade": 0.6, "metalico": 0 }
+  },
+  "passos": [
+    { "nome": "chao", "tipo": "caixa", "tamanho": [14, 0.04, 14], "pos": [0, -0.02, 0], "material": "chao" },
+    { "nome": "fundo", "tipo": "cilindro", "raio": 7, "altura": 6, "segmentos": 64, "pos": [0, 3, 0], "material": "fundo", "lado": "dentro" },
+    { "nome": "marca de partida", "tipo": "caixa", "tamanho": [0.6, 0.005, 0.04], "pos": [0, 0.003, -2.5], "material": "marca" },
+    { "nome": "marca de chegada", "tipo": "caixa", "tamanho": [0.6, 0.005, 0.04], "pos": [0, 0.003, 0.6], "material": "marca" }
+  ]
+}

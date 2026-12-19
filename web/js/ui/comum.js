@@ -65,8 +65,12 @@ export function secao(titulo, extra, ...corpo) {
 }
 
 export function aviso(msg, tipo = '') {
+  const pilha = document.getElementById('avisos');
+  // mesmo texto seguido não repete; no máximo 4 na tela
+  if (pilha.lastElementChild?.textContent === String(msg)) return;
+  while (pilha.childElementCount >= 4) pilha.firstElementChild.remove();
   const el = h('div.aviso-item' + (tipo ? '.' + tipo : ''), msg);
-  document.getElementById('avisos').append(el);
+  pilha.append(el);
   setTimeout(() => el.remove(), tipo === 'erro' ? 9000 : 4000);
 }
 

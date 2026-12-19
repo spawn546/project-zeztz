@@ -1,6 +1,7 @@
 // Área Animação: outliner (instâncias, peças, ossos, luzes, câmera), overrides com promover e
 // reverter, propriedades da seleção e a timeline.
 import { h, limpar, secao, campoSlider, campoVetor, campoCor, aviso } from './comum.js';
+import { apontarPara, excluirSelecao } from './cena-edicao.js';
 import { criarTimeline } from './timeline.js';
 import { clonar } from '../estado.js';
 
@@ -96,7 +97,19 @@ export function propriedadesLuz(ctx, raiz, nome) {
       d.tipo === 'spot' && campo('angulo', { rotulo: 'Abertura', unidade: '°', min: 2, max: 89, passo: 1, padrao: 30, dica: 'Ângulo do cone' }),
       d.tipo === 'spot' && campo('suavidade', { rotulo: 'Borda', min: 0, max: 1, passo: 0.01, padrao: 0.4, dica: 'Suavidade da borda do cone' }),
       d.tipo === 'spot' && campo('raio', { rotulo: 'Tamanho', unidade: 'm', min: 0, max: 2, passo: 0.01, padrao: 0.1, dica: 'Tamanho físico da fonte: sombra mais macia no path tracing' }),
-      campoVetor({ rotulo: 'Posição', valor: d.pos, dica: 'Também dá para arrastar o gizmo no viewport', aoMudar: (v) => ctx.definirOverride(alvo, 'pos', v, l.base.pos) })));
+      campoVetor({ rotulo: 'Posição', valor: d.pos, dica: 'Também dá para arrastar o gizmo no viewport (G)', aoMudar: (v) => ctx.definirOverride(alvo, 'pos', v, l.base.pos) }),
+      d.tipo !== 'ponto' && campoVetor({ rotulo: 'Aponta para', valor: d.alvo || [0, 0, 0], dica: 'Ponto para onde a luz aponta. Ou gire o gizmo no viewport (R)', aoMudar: (v) => ctx.definirOverride(alvo, 'alvo', v, l.base.alvo) }),
+      d.tipo !== 'ponto' && h('div.linha', h('span.rot', { dica: 'Aponta a luz para o centro de um objeto da cena' }, 'Mirar em'),
+        h('select.campo', { 'aria-label': 'Mirar a luz em', onchange: (e) => { if (e.target.value) apontarPara(ctx, nome, e.target.value); e.target.value = ''; } },
+          h('option', { value: '' }, 'escolha um objeto'), [...ctx.cena.instancias.keys()].filter((n) => n !== '__previa').map((n) => h('option', { value: n }, n)))),
+      d.tipo === 'area' && campo('largura', { rotulo: 'Largura', unidade: 'm', min: 0.1, max: 10, passo: 0.05, padrao: 1, dica: 'Largura do painel' }),
+      d.tipo === 'area' && campo('altura', { rotulo: 'Altura', unidade: 'm', min: 0.1, max: 10, passo: 0.05, padrao: 1, dica: 'Altura do painel' }),
+      l.luz.shadow && h('div.linha', h('span.rot', { dica: 'Projeta sombra (custa desempenho)' }, 'Sombra'), h('input', { type: 'checkbox', checked: !!d.sombra, 'aria-label': 'Sombra', onchange: (e) => ctx.definirOverride(alvo, 'sombra', e.target.checked, !!l.base.sombra) })),
+      h('div.linha', { style: { gap: '6px', marginTop: '4px' } },
+        h('button.tb', { dica: 'Mover a luz no viewport | G', onclick: () => { ctx.cena.transform.setMode('translate'); ctx.atualizarBarra(); } }, 'Mover'),
+        d.tipo !== 'ponto' && h('button.tb', { dica: 'Girar o gizmo no viewport aponta a luz | R', onclick: () => { ctx.cena.transform.setMode('rotate'); ctx.atualizarBarra(); } }, 'Girar'),
+        h('button.tb', { dica: l.extra ? 'Apaga esta luz do shot | Delete' : 'Tira esta luz deste shot (continua no rig de luz) | Delete', onclick: () => excluirSelecao(ctx) }, 'Excluir')),
+      l.extra && h('p.lbl', { style: { margin: '4px 0 0', lineHeight: 1.5 } }, 'Luz criada neste shot.')));
 }
 
 async function keyCameraDaVista(ctx) {

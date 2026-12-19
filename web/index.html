@@ -34,6 +34,8 @@
     <nav class="trilha mono" id="trilha" aria-label="Local"></nav>
     <nav class="areas" id="areas" aria-label="Áreas de trabalho"></nav>
     <div class="topo-dir">
+      <span class="salvo" id="salvo" data-dica="Tudo que você ajusta é salvo no projeto na hora. Ctrl+Z desfaz"></span>
+      <div class="tam-fonte" id="tam-fonte" role="group" aria-label="Tamanho do texto dos painéis" data-dica="Tamanho do texto dos painéis"><button data-fonte="12" aria-label="Texto pequeno">A</button><button data-fonte="13" aria-label="Texto normal">A</button><button data-fonte="15" aria-label="Texto grande">A</button></div>
       <div class="status-claude" id="status-claude" data-dica="Tickets abertos e o que Claude está fazendo"><span class="ponto"></span><span id="status-texto">conectando</span></div>
       <div class="alternador" role="group" aria-label="Motor do preview">
         <button id="motor-raster" data-dica="Preview rápido por rasterização">Raster</button>
@@ -59,6 +61,7 @@
 </div>
 <div id="camada-dicas" aria-hidden="true"></div>
 <div id="camada-tour"></div>
+<div id="notificacoes" aria-live="polite"></div>
 <div id="avisos" role="status" aria-live="polite"></div>
 <script type="module" src="/js/app.js"></script>
 </body>

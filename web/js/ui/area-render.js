@@ -1,6 +1,7 @@
 // Área Render: fila de shots do episódio, render quadro a quadro pela câmera do shot (raster ou
 // path tracing conforme o shot), FFmpeg no servidor para MP4/WebM/ProRes e montagem do episódio.
-import { h, limpar, secao, aviso } from './comum.js';
+import { h, limpar, secao, aviso, campoSlider } from './comum.js';
+import { clonar } from '../estado.js';
 import { exportarGLB } from '../motor/exportar.js';
 
 const RESOLUCOES = [[1280, 720, '720p'], [1920, 1080, '1080p'], [2560, 1440, '1440p'], [3840, 2160, '4K']];
@@ -26,6 +27,26 @@ export default {
     function duracao(s) { const [a, b] = s?.quadros || [0, 0]; return (b - a + 1) / (estado.manifesto.fps || 24); }
     const tc = (seg) => `${String(Math.floor(seg / 60)).padStart(2, '0')}:${String(Math.round(seg % 60)).padStart(2, '0')}`;
 
+    /** Trilha de áudio do shot aberto (voz, música, efeitos): entra no vídeo final. */
+    function secaoAudio() {
+      const s = estado.shot; const au = s?.audio || {};
+      const arquivos = estado.arquivos.filter((a) => /\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(a));
+      const gravar = async (muda) => { const n = clonar(estado.shot); n.audio = { ...n.audio, ...muda }; if (!n.audio.arquivo) delete n.audio; estado.shot = n; await ctx.salvar(estado.shotCaminho, n, 'áudio do shot'); desenhar(); };
+      const entrada = h('input', { type: 'file', accept: 'audio/*', style: { display: 'none' }, onchange: async (e) => {
+        const a = e.target.files[0]; if (!a) return;
+        const destino = `audio/${a.name.replace(/[^\w.\-]+/g, '_')}`;
+        await api.salvarBinario(destino, a); if (!estado.arquivos.includes(destino)) estado.arquivos.push(destino);
+        await gravar({ arquivo: destino }); aviso(`Áudio anexado ao ${s.id}`, 'ok');
+      } });
+      return secao(`Áudio do ${s?.id || 'shot'}`, null,
+        h('select.campo', { 'aria-label': 'Arquivo de áudio do shot', dica: 'Voz, música ou efeitos que entram no vídeo deste shot. Arquivos ficam na pasta audio do projeto', onchange: (e) => gravar({ arquivo: e.target.value || undefined }) },
+          h('option', { value: '' }, 'sem áudio'), arquivos.map((a) => h('option', { value: a, selected: a === au.arquivo }, a.replace('audio/', '')))),
+        h('button.tb', { dica: 'Envia um arquivo de áudio do seu computador para o projeto', onclick: () => entrada.click() }, 'Anexar áudio…'), entrada,
+        au.arquivo && campoSlider({ rotulo: 'Começa em', unidade: 's', min: 0, max: 120, passo: 0.1, valor: au.inicio_s || 0, dica: 'Pula o começo do arquivo: o shot usa o áudio a partir daqui', aoSoltar: (v) => gravar({ inicio_s: v }) }),
+        au.arquivo && campoSlider({ rotulo: 'Volume', min: 0, max: 2, passo: 0.05, valor: au.volume ?? 1, dica: '1 mantém o volume original', aoSoltar: (v) => gravar({ volume: v }) }),
+        au.arquivo && h('audio', { controls: true, src: `/api/arquivo?caminho=${encodeURIComponent(au.arquivo)}`, style: { width: '100%', height: '32px' } }));
+    }
+
     function desenhar() {
       const total = [...marcados].reduce((s, c) => s + duracao(shotsInfo[c]), 0);
       limpar(esq,
@@ -47,6 +68,7 @@ export default {
             h('input', { type: 'checkbox', checked: cfg.formatos.includes(f), onchange: (e) => { cfg.formatos = e.target.checked ? [...cfg.formatos, f] : cfg.formatos.filter((x) => x !== f); salvarCfg(); } }), n))),
           h('label.linha', { dica: 'Exporta também a cena com a animação em GLB, para abrir em qualquer visualizador', style: { fontSize: '12px' } },
             h('input', { type: 'checkbox', checked: cfg.glb, onchange: (e) => { cfg.glb = e.target.checked; salvarCfg(); } }), 'Arquivo da animação (GLB)')),
+        secaoAudio(),
         secao('Renderizar', null,
           h('button.cta', { disabled: rodando || !marcados.size, dica: 'Um vídeo por shot marcado, na pasta saidas do projeto', onclick: () => rodarFila(false) }, `Renderizar ${marcados.size} shot(s)`),
           h('button.tb', { disabled: rodando || marcados.size < 2, dica: 'Junta os shots marcados, em ordem, num vídeo só', onclick: () => rodarFila(true) }, 'Montar episódio'),
@@ -100,7 +122,9 @@ export default {
     async function finalizar(item, nome, passo) {
       item.status = 'codificando'; desenharBaixo();
       const fps = Math.round((estado.manifesto.fps || 24) / passo);
-      const r = await api.finalizarRender(item.nome, { fps, formatos: cfg.formatos.length ? cfg.formatos : ['mp4'], nome });
+      const au = nome.includes("_montagem_") ? estado.manifesto.audio_episodio : estado.shot?.audio;
+      const r = await api.finalizarRender(item.nome, { fps, formatos: cfg.formatos.length ? cfg.formatos : ['mp4'], nome, ...(au?.arquivo ? { audio: au.arquivo, audio_inicio: au.inicio_s || 0, audio_volume: au.volume ?? 1 } : {}) });
+      if (au?.arquivo) escrever(`áudio: ${au.arquivo}`);
       item.saidas = r.saidas; item.status = 'pronto';
       r.saidas.forEach((x) => escrever(`pronto: ${x.arquivo}`));
       return r;

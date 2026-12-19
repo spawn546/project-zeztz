@@ -98,9 +98,11 @@ export class Motor {
       this.aoProgresso({ amostras: this.amostras, alvo: this.config.amostras, segundos: passou, completo: this.tracer.complete || this.tracer.pause });
       return;
     }
-    if (c.sujo || c.controles.autoRotate || c.controles.enableDamping) {
+    if (c.sujo || c.extras > 0 || c.controles.autoRotate || c.controles.enableDamping) {
       c.controles.update();
       c.desenharRaster(true);
+      // o pós-processo (profundidade de campo) compila no primeiro uso: redesenha mais alguns quadros
+      c.extras = c.sujo && c.dofLigado ? 4 : Math.max(0, (c.extras || 0) - 1);
       c.sujo = false;
     }
   }
@@ -137,6 +139,7 @@ export class Motor {
         blob = await paraBlob(c.canvas);
       } else {
         c.desenharRaster(ajudantes);
+        if (c.dofLigado) { await new Promise((r) => requestAnimationFrame(r)); c.desenharRaster(ajudantes); }
         blob = await paraBlob(c.canvas);
       }
     } finally {

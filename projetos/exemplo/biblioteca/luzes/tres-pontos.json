@@ -1,0 +1,11 @@
+{
+  "id": "tres-pontos",
+  "versao": 1,
+  "descricao": "Três pontos neutro para avaliar forma e movimento.",
+  "ambiente": { "ceu": "#9aa6b8", "horizonte": "#5c6470", "chao": "#2a2c30", "intensidade": 0.6 },
+  "luzes": [
+    { "nome": "Key", "tipo": "spot", "pos": [3.2, 4.2, 3.4], "alvo": [0, 1, -0.6], "cor": "#fff1df", "intensidade": 260, "angulo": 38, "suavidade": 0.5, "raio": 0.3, "sombra": true },
+    { "nome": "Fill", "tipo": "area", "pos": [-3.5, 2.2, 2.5], "alvo": [0, 1, -0.6], "cor": "#cfe0ff", "intensidade": 3.5, "largura": 2, "altura": 1.5 },
+    { "nome": "Rim", "tipo": "spot", "pos": [-1.5, 3.5, -4.5], "alvo": [0, 1.2, -0.6], "cor": "#bfe3ff", "intensidade": 220, "angulo": 30, "suavidade": 0.4, "raio": 0.2, "sombra": false }
+  ]
+}

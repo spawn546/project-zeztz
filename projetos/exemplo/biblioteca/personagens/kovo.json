@@ -1,0 +1,450 @@
+{
+  "id": "kovo",
+  "tipo": "personagem",
+  "versao": 1,
+  "origem": "receita",
+  "descricao": "Robô humanoide de teste do pipeline de ossos: carcaça rígida e juntas de borracha com vínculo suave (cotovelos, joelhos, cintura e pescoço).",
+  "altura": 1.8,
+  "rig": {
+    "template": "humanoide",
+    "modo": "rigido"
+  },
+  "materiais": {
+    "carcaca": {
+      "cor": "#d8d9d4",
+      "rugosidade": 0.38,
+      "metalico": 0.05,
+      "verniz": 0.5
+    },
+    "estrutura": {
+      "cor": "#3b3f46",
+      "rugosidade": 0.5,
+      "metalico": 0.7
+    },
+    "borracha": {
+      "cor": "#1c1d20",
+      "rugosidade": 0.85,
+      "metalico": 0
+    },
+    "destaque": {
+      "cor": "#2f6fd6",
+      "rugosidade": 0.4,
+      "metalico": 0.1
+    },
+    "visor": {
+      "cor": "#07080a",
+      "rugosidade": 0.06,
+      "verniz": 1,
+      "emissivo": "#7fd4ff",
+      "intensidade_emissiva": 4
+    }
+  },
+  "passos": [
+    {
+      "nome": "pelve",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.34,
+        0.16,
+        0.22
+      ],
+      "raio": 0.05,
+      "pos": [
+        0,
+        0.88,
+        0
+      ],
+      "material": "estrutura",
+      "osso": "quadril"
+    },
+    {
+      "nome": "cintura",
+      "tipo": "cilindro",
+      "raio": 0.115,
+      "raio_topo": 0.11,
+      "altura": 0.2,
+      "pos": [
+        0,
+        1.02,
+        0
+      ],
+      "material": "borracha",
+      "osso": "coluna",
+      "vinculo": "suave",
+      "ossos": [
+        "quadril",
+        "coluna"
+      ]
+    },
+    {
+      "nome": "abdomen",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.3,
+        0.12,
+        0.2
+      ],
+      "raio": 0.04,
+      "pos": [
+        0,
+        1.13,
+        0
+      ],
+      "material": "carcaca",
+      "osso": "coluna"
+    },
+    {
+      "nome": "peito",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.46,
+        0.32,
+        0.27
+      ],
+      "raio": 0.09,
+      "pos": [
+        0,
+        1.34,
+        0
+      ],
+      "material": "carcaca",
+      "osso": "peito"
+    },
+    {
+      "nome": "faixa do peito",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.47,
+        0.05,
+        0.275
+      ],
+      "raio": 0.02,
+      "pos": [
+        0,
+        1.27,
+        0
+      ],
+      "material": "destaque",
+      "osso": "peito"
+    },
+    {
+      "nome": "luz do peito",
+      "tipo": "cilindro",
+      "raio": 0.035,
+      "altura": 0.02,
+      "pos": [
+        0,
+        1.38,
+        0.135
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "material": "visor",
+      "osso": "peito"
+    },
+    {
+      "nome": "mochila",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.3,
+        0.28,
+        0.1
+      ],
+      "raio": 0.03,
+      "pos": [
+        0,
+        1.33,
+        -0.17
+      ],
+      "material": "estrutura",
+      "osso": "peito"
+    },
+    {
+      "nome": "pescoco",
+      "tipo": "cilindro",
+      "raio": 0.045,
+      "altura": 0.12,
+      "pos": [
+        0,
+        1.54,
+        0
+      ],
+      "material": "borracha",
+      "osso": "pescoco",
+      "vinculo": "suave",
+      "ossos": [
+        "peito",
+        "pescoco"
+      ]
+    },
+    {
+      "nome": "cabeca",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.24,
+        0.24,
+        0.26
+      ],
+      "raio": 0.09,
+      "pos": [
+        0,
+        1.68,
+        0
+      ],
+      "material": "carcaca",
+      "osso": "cabeca"
+    },
+    {
+      "nome": "recorte do visor",
+      "tipo": "booleana",
+      "alvo": "cabeca",
+      "operacao": "subtrair",
+      "forma": {
+        "tipo": "caixa_arredondada",
+        "tamanho": [
+          0.2,
+          0.07,
+          0.12
+        ],
+        "raio": 0.03,
+        "pos": [
+          0,
+          1.7,
+          0.13
+        ]
+      }
+    },
+    {
+      "nome": "visor",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.19,
+        0.055,
+        0.04
+      ],
+      "raio": 0.02,
+      "pos": [
+        0,
+        1.7,
+        0.1
+      ],
+      "material": "visor",
+      "osso": "cabeca"
+    },
+    {
+      "nome": "antena",
+      "tipo": "cilindro",
+      "raio": 0.008,
+      "altura": 0.1,
+      "pos": [
+        0.07,
+        1.84,
+        -0.04
+      ],
+      "material": "estrutura",
+      "osso": "cabeca"
+    },
+    {
+      "nome": "ombreira_esq",
+      "tipo": "esfera",
+      "raio": 0.085,
+      "pos": [
+        0.31,
+        1.44,
+        0
+      ],
+      "material": "destaque",
+      "osso": "braco_esq"
+    },
+    {
+      "nome": "braco_esq",
+      "tipo": "capsula",
+      "raio": 0.055,
+      "comprimento": 0.13,
+      "pos": [
+        0.36,
+        1.29,
+        0
+      ],
+      "material": "carcaca",
+      "osso": "braco_esq"
+    },
+    {
+      "nome": "cotovelo_esq",
+      "tipo": "capsula",
+      "raio": 0.047,
+      "comprimento": 0.11,
+      "pos": [
+        0.36,
+        1.134,
+        0
+      ],
+      "material": "borracha",
+      "osso": "antebraco_esq",
+      "vinculo": "suave",
+      "ossos": [
+        "braco_esq",
+        "antebraco_esq"
+      ]
+    },
+    {
+      "nome": "antebraco_esq",
+      "tipo": "capsula",
+      "raio": 0.05,
+      "comprimento": 0.12,
+      "pos": [
+        0.36,
+        0.99,
+        0
+      ],
+      "material": "carcaca",
+      "osso": "antebraco_esq"
+    },
+    {
+      "nome": "mao_esq",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.06,
+        0.12,
+        0.09
+      ],
+      "raio": 0.025,
+      "pos": [
+        0.36,
+        0.82,
+        0
+      ],
+      "material": "estrutura",
+      "osso": "mao_esq"
+    },
+    {
+      "nome": "espelhar braços",
+      "tipo": "espelho",
+      "alvos": [
+        "ombreira_esq",
+        "braco_esq",
+        "cotovelo_esq",
+        "antebraco_esq",
+        "mao_esq"
+      ],
+      "eixo": "x",
+      "trocar": [
+        "_esq",
+        "_dir"
+      ]
+    },
+    {
+      "nome": "coxa_esq",
+      "tipo": "capsula",
+      "raio": 0.075,
+      "comprimento": 0.19,
+      "pos": [
+        0.135,
+        0.69,
+        0
+      ],
+      "material": "carcaca",
+      "osso": "coxa_esq"
+    },
+    {
+      "nome": "joelho_esq",
+      "tipo": "capsula",
+      "raio": 0.062,
+      "comprimento": 0.1,
+      "pos": [
+        0.135,
+        0.486,
+        0
+      ],
+      "material": "borracha",
+      "osso": "canela_esq",
+      "vinculo": "suave",
+      "ossos": [
+        "coxa_esq",
+        "canela_esq"
+      ]
+    },
+    {
+      "nome": "canela_esq",
+      "tipo": "capsula",
+      "raio": 0.065,
+      "comprimento": 0.21,
+      "pos": [
+        0.135,
+        0.295,
+        0
+      ],
+      "material": "carcaca",
+      "osso": "canela_esq"
+    },
+    {
+      "nome": "tornozelo_esq",
+      "tipo": "capsula",
+      "raio": 0.045,
+      "comprimento": 0.07,
+      "pos": [
+        0.135,
+        0.11,
+        0
+      ],
+      "material": "borracha",
+      "osso": "pe_esq",
+      "vinculo": "suave",
+      "ossos": [
+        "canela_esq",
+        "pe_esq"
+      ]
+    },
+    {
+      "nome": "pe_esq",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.12,
+        0.08,
+        0.26
+      ],
+      "raio": 0.03,
+      "pos": [
+        0.135,
+        0.04,
+        0.05
+      ],
+      "material": "estrutura",
+      "osso": "pe_esq"
+    },
+    {
+      "nome": "espelhar pernas",
+      "tipo": "espelho",
+      "alvos": [
+        "coxa_esq",
+        "joelho_esq",
+        "canela_esq",
+        "tornozelo_esq",
+        "pe_esq"
+      ],
+      "eixo": "x",
+      "trocar": [
+        "_esq",
+        "_dir"
+      ]
+    }
+  ],
+  "expostos": [
+    {
+      "passo": "peito",
+      "campo": "tamanho.0",
+      "rotulo": "Largura do peito",
+      "min": 0.36,
+      "max": 0.6,
+      "unidade": "m"
+    },
+    {
+      "material": "destaque",
+      "campo": "cor",
+      "rotulo": "Cor de destaque"
+    }
+  ]
+}

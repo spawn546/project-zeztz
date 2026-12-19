@@ -11,6 +11,10 @@ import { exportarGLB } from './motor/exportar.js';
 import { validarAsset } from './motor/validador.js';
 import { testarTodas } from './motor/rig.js';
 import * as Bandeja from './ui/bandeja.js';
+import { atualizarNotificacoes, indicadorSalvo } from './ui/notificacoes.js';
+import { menuAdicionar, excluirSelecao } from './ui/cena-edicao.js';
+import { montarPainelCamera, atualizarMoldura } from './ui/camera.js';
+import { iniciarDivisores } from './ui/divisores.js';
 import Animacao from './ui/area-animacao.js';
 import Modelagem from './ui/area-modelagem.js';
 import Rig from './ui/area-rig.js';
@@ -26,14 +30,20 @@ const escritos = new Map(); // caminho → texto que nós mesmos gravamos (ignor
 const cena = new Cena($('#tela'));
 const motor = new Motor(cena);
 let area = null;
+let salvoUI = null;
 
 // ---------------- dados do projeto ----------------
 async function carregarProjeto() {
   const p = await api.projeto();
   estado.manifesto = p.manifesto || {};
   estado.arquivos = p.arquivos || [];
-  estado.assets = {}; estado.rigs = {}; estado.luzes = {};
-  const lib = estado.arquivos.filter((a) => a.startsWith('biblioteca/') && a.endsWith('.json'));
+  estado.assets = {}; estado.rigs = {}; estado.luzes = {}; estado.versoes = {};
+  const lib = estado.arquivos.filter((a) => a.startsWith('biblioteca/') && a.endsWith('.json') && !a.startsWith('biblioteca/_versoes/'));
+  // cópias congeladas de cada versão publicada: biblioteca/_versoes/<ref>/v<N>.json
+  await Promise.all(estado.arquivos.filter((a) => a.startsWith('biblioteca/_versoes/')).map(async (a) => {
+    const m = a.match(/^biblioteca\/_versoes\/(.+)\/v(\d+)\.json$/); if (!m) return;
+    const j = await api.ler(a).catch(() => null); if (j) (estado.versoes[m[1]] ||= {})[+m[2]] = j;
+  }));
   await Promise.all(lib.map(async (a) => {
     const ref = a.slice('biblioteca/'.length, -5);
     const j = await api.ler(a).catch(() => null);
@@ -82,7 +92,9 @@ async function salvar(caminho, valor, descricao = 'ajuste', quem = 'você') {
   const antes = await api.ler(caminho).then((v) => JSON.stringify(v, null, 2)).catch(() => null);
   if (antes === texto) return;
   escritos.set(caminho, texto);
-  await api.escrever(caminho, texto);
+  salvoUI?.salvando();
+  try { await api.escrever(caminho, texto); } catch (e) { salvoUI?.erro(e.message); aviso('Não salvou: ' + e.message, 'erro'); throw e; }
+  salvoUI?.salvo(descricao);
   estado.ajustes.push({ caminho, antes, depois: texto, descricao, quem, em: Date.now() });
   estado.refazer = [];
   emitir('ajustes');
@@ -109,7 +121,9 @@ async function aplicarArquivoExterno(caminho, texto) {
   const v = texto != null ? JSON.parse(texto) : await api.ler(caminho).catch(() => null);
   if (!v) return;
   if (caminho === estado.shotCaminho) { estado.shot = v; montarCena(); }
-  else if (caminho.startsWith('biblioteca/')) {
+  else if (caminho.startsWith('biblioteca/_versoes/')) {
+    const m = caminho.match(/^biblioteca\/_versoes\/(.+)\/v(\d+)\.json$/); if (m) (estado.versoes[m[1]] ||= {})[+m[2]] = v;
+  } else if (caminho.startsWith('biblioteca/')) {
     const ref = caminho.slice(11, -5);
     if (ref.startsWith('rigs/')) estado.rigs[v.id || ref.slice(5)] = v;
     else if (ref.startsWith('luzes/')) estado.luzes[ref] = v;
@@ -134,6 +148,12 @@ function preverOverride(alvo, campo, valor) {
 
 async function definirOverride(alvo, campo, valor, original) {
   const s = clonar(estado.shot);
+  const reg = alvo.startsWith('luz:') && cena.luzes.get(alvo.slice(4));
+  if (reg?.extra) { // luz criada neste shot: não é override, é a própria luz
+    const l = s.luzes_extras.find((x) => x.nome === reg.def.nome); l[campo] = valor;
+    preverOverride(alvo, campo, valor); estado.shot = s;
+    await salvar(estado.shotCaminho, s, `luz ${reg.def.nome} ${campo}`); emitir('overrides'); return;
+  }
   s.overrides ||= [];
   const i = s.overrides.findIndex((o) => o.alvo === alvo && o.campo === campo);
   const o = { alvo, campo, valor, original: i >= 0 ? s.overrides[i].original : original, quem: 'você', em: Date.now() };
@@ -244,14 +264,16 @@ function montarBarraViewport() {
     MODOS_VISUAIS.map((m) => h('option', { value: m.id }, m.nome)));
   const iso = h('select.campo', { 'aria-label': 'Isolamento', dica: 'Mostra só parte da cena para testar luz, modelo ou animação', onchange: (e) => { cena.definirIsolamento(e.target.value); motor.mudou({ cena: true }); } },
     ISOLAMENTOS.map((m) => h('option', { value: m.id }, m.nome)));
-  limpar(b,
+  const add = h('button.tb.destaque', { id: 'btn-adicionar', dica: 'Adicionar luz, forma ou asset da biblioteca na cena | Shift+A', onclick: (e) => menuAdicionar(ctx, e.currentTarget) }, '+ Adicionar');
+  limpar(b, add, h('span.sep'),
     modoT('translate', 'Mover', 'Move o objeto selecionado | G'), modoT('rotate', 'Girar', 'Gira o objeto ou osso selecionado | R'), modoT('scale', 'Escalar', 'Escala o objeto selecionado | S'),
     h('span.sep'), vis, iso,
-    h('button.tb', { id: 'btn-camshot', dica: 'Olhar pela câmera do shot (o que vai para o render) | C', onclick: () => alternarCameraShot() }, 'Câmera do shot'),
+    h('button.tb', { id: 'btn-camshot', dica: 'Olhar pela câmera do shot: lente, foco, abertura e profundidade de campo | C', onclick: () => alternarCameraShot() }, 'Câmera do shot'),
     h('button.tb', { dica: 'Enquadra a seleção, ou a cena toda | F', onclick: () => cena.enquadrar() }, 'Enquadrar'),
     h('span.sep'),
     h('button.tb', { 'aria-label': 'Desfazer', dica: 'Desfaz o último ajuste, seu ou de Claude | Ctrl+Z', onclick: desfazer }, '↶'),
     h('button.tb', { 'aria-label': 'Refazer', dica: 'Refaz | Ctrl+Shift+Z', onclick: refazer }, '↷'),
+    h('button.tb', { 'aria-label': 'Excluir seleção', dica: 'Exclui a luz ou o objeto selecionado do shot | Delete', onclick: () => excluirSelecao(ctx) }, 'Excluir'),
     h('span', { style: { flex: 1 } }),
     h('button.tb', { id: 'btn-bandeja', dica: 'Pedir uma mudança a Claude sobre o ponto clicado: textura, forma, luz ou animação | T', onclick: () => Bandeja.alternar(ctx) }, 'Bandeja'));
   atualizarBarra();
@@ -266,13 +288,33 @@ function atualizarBarra() {
   $('#btn-bandeja')?.setAttribute('aria-pressed', String(Bandeja.aberta()));
 }
 
-function alternarCameraShot(on = !cena.usarCameraShot) {
+function alternarCameraShot(on = !(cena.usarCameraShot || cena.pilotando)) {
+  if (cena.pilotando) cena.pilotar(false);
   cena.usarCameraShot = on;
   cena.transform.camera = cena.cameraAtiva;
   cena.controles.enabled = !on;
   cena.sujo = true;
   motor.mudou({ camera: true });
   atualizarBarra();
+  montarPainelCamera(ctx);
+}
+
+/** Grava a vista atual (pilotando) como key da câmera do shot no quadro atual. */
+async function gravarCamera(desc = 'câmera') {
+  const n = clonar(estado.shot); const q = estado.quadro;
+  const put = (prop, v) => {
+    let t = n.trilhas.find((x) => x.alvo === 'camera' && x.prop === prop && (x.camada || 'base') === 'base');
+    if (!t) { t = { alvo: 'camera', prop, camada: 'base', keys: [] }; n.trilhas.push(t); }
+    if (t.travada) throw new Error('trilha da câmera travada');
+    const i = t.keys.findIndex((k) => k.q === q); const k = { q, v: v.map((x) => +x.toFixed(3)), i: 'suave' };
+    i >= 0 ? (t.keys[i] = { ...t.keys[i], v: k.v }) : t.keys.push(k); t.keys.sort((a, b) => a.q - b.q);
+    return t.keys.length;
+  };
+  let nk;
+  try { nk = put('pos', cena.camera.position.toArray()); put('alvo', cena.controles.target.toArray()); } catch (e) { return aviso(e.message, 'erro'); }
+  estado.shot = n; cena.shot = n; cena.irQuadro(q);
+  await salvar(estado.shotCaminho, n, `${desc} q${q}`);
+  return nk;
 }
 
 async function definirMotor(m) {
@@ -290,7 +332,7 @@ function atualizarInfo() {
     h('span', `quadro ${q} · ${tc}`),
     h('span', `${st.triangulos.toLocaleString('pt-BR')} tris`),
     h('span', motor.modo === 'path' ? `path · ${motor.tracer?.complete ? 'pronto' : `${motor.amostras}/${motor.config.amostras}`}` : `raster · ${st.webgpu ? 'WebGPU' : 'WebGL2'}`),
-    cena.usarCameraShot && h('span', 'câmera do shot'));
+    cena.pilotando ? h('span.ao-vivo', 'pilotando a câmera') : cena.usarCameraShot && h('span', 'câmera do shot'));
 }
 
 function statusClaude() {
@@ -340,11 +382,28 @@ const COMANDOS = {
   },
   async testar_rig(a) {
     const inst = cena.instancias.get(a.asset); if (!inst?.ossos) throw new Error('instância sem rig: ' + a.asset);
-    const r = testarTodas(inst.raiz, inst.ossos, inst.template);
+    const r = testarTodas(inst.raiz, inst.ossos, inst.template, inst.suaves || []);
     cena.irQuadro(estado.quadro);
     return r;
   },
   async renderizar_shot(a) { trocarArea('render'); return ctx.renderizarShot(a); },
+  /** Câmera do shot: lente, foco, abertura e profundidade de campo; olhar ou pilotar. */
+  async camera(a = {}) {
+    const n = clonar(estado.shot); n.camera = { ...n.camera };
+    for (const k of ['lente_mm', 'foco_m', 'abertura', 'dof']) if (a[k] !== undefined) n.camera[k] = a[k];
+    estado.shot = n; cena.shot = n; if (a.lente_mm) cena.definirLente(a.lente_mm);
+    await salvar(estado.shotCaminho, n, 'câmera (Claude)', 'claude');
+    if (a.ver !== undefined) alternarCameraShot(!!a.ver);
+    return { camera: n.camera, profundidade: cena.parametrosDof(n.camera) };
+  },
+  /** Adiciona uma luz ao shot: { tipo: ponto|spot|area|direcional, pos, alvo, cor, intensidade, nome }. */
+  async adicionar_luz(a = {}) {
+    const n = clonar(estado.shot); n.luzes_extras ||= [];
+    const nome = a.nome || `${a.tipo || 'ponto'}_${n.luzes_extras.length + 1}`;
+    n.luzes_extras.push({ tipo: 'ponto', intensidade: 40, cor: '#ffffff', pos: [0, 3, 2], ...a, nome });
+    estado.shot = n; montarCena(); await salvar(estado.shotCaminho, n, `luz ${nome} (Claude)`, 'claude');
+    return { luzes: [...cena.luzes.keys()] };
+  },
   async exportar_glb(a = {}) {
     const bin = await exportarGLB(cena, estado.shot, { animacao: a.animacao !== false, fps: estado.manifesto.fps || 24 });
     const nome = `${estado.shot.episodio || 'EP'}_${estado.shot.id}.glb`;
@@ -366,8 +425,8 @@ async function tratarComando(m) {
 const ctx = {
   estado, cena, motor, api, ouvir, emitir, salvar, desfazer, refazer, irQuadro, tocar, abrirShot, montarCena,
   definirOverride, preverOverride, reverterOverride, promoverOverride, lerOverride, definirMotor, alternarCameraShot, trocarArea,
-  atualizarBarra, recarregarProjeto: async () => { await carregarProjeto(); await abrirShot(estado.shotCaminho); },
-  async atualizarTickets() { estado.tickets = await api.tickets().catch(() => estado.tickets); statusClaude(); emitir('tickets'); },
+  atualizarBarra, gravarCamera, recarregarProjeto: async () => { await carregarProjeto(); await abrirShot(estado.shotCaminho); },
+  async atualizarTickets() { estado.tickets = await api.tickets().catch(() => estado.tickets); statusClaude(); atualizarNotificacoes(ctx, estado.tickets); emitir('tickets'); },
   renderizarShot: null, // definido pela área Render
 };
 
@@ -379,6 +438,8 @@ function teclado(e) {
   else if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? refazer() : desfazer(); }
   else if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); refazer(); }
   else if (e.ctrlKey || e.metaKey || e.altKey) return;
+  else if (e.shiftKey && k === 'a') { e.preventDefault(); menuAdicionar(ctx, $('#btn-adicionar')); }
+  else if (k === 'delete') excluirSelecao(ctx);
   else if (k === ' ') { e.preventDefault(); tocar(); }
   else if (k === 'arrowright') irQuadro(estado.quadro + (e.shiftKey ? 10 : 1));
   else if (k === 'arrowleft') irQuadro(estado.quadro - (e.shiftKey ? 10 : 1));
@@ -396,16 +457,24 @@ function teclado(e) {
 // ---------------- início ----------------
 async function iniciar() {
   iniciarDicas();
+  salvoUI = indicadorSalvo();
   await cena.iniciar();
+  iniciarDivisores(() => { cena.redimensionar(); atualizarMoldura(ctx); });
+  cena.aoRedimensionar = () => atualizarMoldura(ctx);
   window.__estudio = { cena, motor, estado, ctx, THREE };
   montarAreas();
   montarBarraViewport();
   cena.aoSelecionar = (sel, extra) => { estado.selecao = sel; estado.ultimoClique = extra; emitir('selecao', { sel, extra }); };
   cena.aoMoverCamera = () => { if (motor.modo === 'path') motor.mudou({ camera: true }); };
+  cena.aoSoltarPiloto = async () => { const n = await gravarCamera('pilotar câmera'); if (n === 1) aviso('Câmera fixada aqui. Mude de quadro e mova de novo para animar.', 'ok'); else if (n) aviso(`Key de câmera no quadro ${estado.quadro}`, 'ok'); };
   cena.aoMudarLuz = () => { if (motor.modo === 'path') motor.mudou({ luzes: true }); };
   cena.aoTransformar = (obj, modo) => {
     const s = estado.selecao;
-    if (s?.tipo === 'luz') return definirOverride(`luz:${s.nome}`, 'pos', obj.position.toArray().map((v) => +v.toFixed(3)), cena.luzes.get(s.nome).base.pos);
+    if (s?.tipo === 'luz') {
+      const reg = cena.luzes.get(s.nome);
+      if (modo === 'rotate') return definirOverride(`luz:${s.nome}`, 'alvo', cena.alvoDoGizmo(reg), reg.base.alvo);
+      return definirOverride(`luz:${s.nome}`, 'pos', obj.position.toArray().map((v) => +v.toFixed(3)), reg.base.pos);
+    }
     emitir('transformou', { obj, modo });
   };
   motor.aoProgresso = () => {};
@@ -416,10 +485,12 @@ async function iniciar() {
   $('#status-claude').onclick = () => trocarArea('revisao');
   $('#status-claude').style.cursor = 'pointer';
   addEventListener('keydown', teclado);
+  ouvir('quadro', () => { if (cena.pilotando) cena.sincronizarPiloto(); });
   ouvir('tique', () => { if (performance.now() - (atualizarInfo.t || 0) > 120) { atualizarInfo.t = performance.now(); atualizarInfo(); Bandeja.desenharPinos(ctx); } });
 
   conectar(async (m) => {
     if (m.tipo === 'arquivo') {
+      if (!/\.[a-z0-9]+$/i.test(m.caminho) || m.caminho.startsWith('tickets/')) return; // pasta, ou ticket (tem popup próprio)
       const texto = await api.ler(m.caminho).then((v) => JSON.stringify(v, null, 2)).catch(() => null);
       if (texto != null && escritos.get(m.caminho) === texto) return; // eco da nossa própria escrita
       if (!estado.arquivos.includes(m.caminho)) estado.arquivos.push(m.caminho);

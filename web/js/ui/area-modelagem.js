@@ -142,7 +142,16 @@ export default {
       n.passos.splice(sel + 1, 0, p); sel++; gravar(n, `adicionar ${nome}`);
     }
     function novoMaterial() { const n = clonar(receita()); n.materiais ||= {}; let k = 1; while (n.materiais['material_' + k]) k++; n.materiais['material_' + k] = { cor: '#9a9ca3', rugosidade: 0.5, metalico: 0 }; gravar(n, 'novo material'); }
-    function publicar() { const n = clonar(receita()); n.versao = (n.versao || 1) + 1; (n.changelog ||= []).push({ versao: n.versao, em: new Date().toISOString().slice(0, 10), quem: 'você' }); gravar(n, `publicar v${n.versao}`); aviso(`${ref} publicado na v${n.versao}`); }
+    async function publicar() {
+      const antiga = clonar(receita());
+      const n = clonar(receita()); n.versao = (n.versao || 1) + 1; (n.changelog ||= []).push({ versao: n.versao, em: new Date().toISOString().slice(0, 10), quem: 'você' });
+      // congela a versão anterior: shots travados nela continuam iguais
+      const v = antiga.versao || 1;
+      if (!estado.versoes?.[ref]?.[v]) { await ctx.salvar(`biblioteca/_versoes/${ref}/v${v}.json`, antiga, `congelar ${ref} v${v}`); (estado.versoes[ref] ||= {})[v] = antiga; }
+      await ctx.salvar(`biblioteca/_versoes/${ref}/v${n.versao}.json`, n, `congelar ${ref} v${n.versao}`); (estado.versoes[ref] ||= {})[n.versao] = n;
+      gravar(n, `publicar v${n.versao}`);
+      aviso(`${ref} publicado na v${n.versao}. Shots travados em v${v} continuam iguais até você atualizar na Biblioteca.`, 'ok');
+    }
 
     const offs = [
       ctx.ouvir('arquivo', (c) => { if (c === caminho()) { previa(); desenhar(); } }),

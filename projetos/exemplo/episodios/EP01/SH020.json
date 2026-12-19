@@ -1,0 +1,319 @@
+{
+  "id": "SH020",
+  "episodio": "EP01",
+  "descricao": "Teste do pipeline de ossos: Kovo anda até a marca, acena, agacha, pula e sai correndo. Juntas de borracha com vínculo suave.",
+  "quadros": [
+    0,
+    312
+  ],
+  "portao": "animacao",
+  "assets": [
+    {
+      "nome": "palco",
+      "ref": "cenarios/palco",
+      "versao": 1
+    },
+    {
+      "nome": "kovo",
+      "ref": "personagens/kovo",
+      "versao": 1,
+      "pos": [
+        0,
+        0,
+        -2.5
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "luz": {
+    "rig": "luzes/tres-pontos",
+    "modo": "realtime"
+  },
+  "render": {
+    "motor": "raster",
+    "preset": "Rascunho"
+  },
+  "camadas": {
+    "base": {
+      "mudo": false
+    },
+    "procedural": {
+      "mudo": false
+    },
+    "correcoes": {
+      "mudo": false
+    }
+  },
+  "camera": {
+    "lente_mm": 35,
+    "foco_m": 5.2,
+    "abertura": 2.8,
+    "dof": true
+  },
+  "ambiente": {
+    "nevoa": {
+      "densidade": 0.03,
+      "cor": "#4a5260"
+    }
+  },
+  "trilhas": [
+    {
+      "alvo": "kovo",
+      "prop": "pos",
+      "camada": "base",
+      "keys": [
+        {
+          "q": 0,
+          "v": [
+            0,
+            0,
+            -2.5
+          ],
+          "i": "linear"
+        },
+        {
+          "q": 24,
+          "v": [
+            0,
+            0,
+            -2.5
+          ],
+          "i": "linear"
+        },
+        {
+          "q": 120,
+          "v": [
+            0,
+            0,
+            0.6
+          ],
+          "i": "suave"
+        },
+        {
+          "q": 262,
+          "v": [
+            0,
+            0,
+            0.6
+          ],
+          "i": "linear"
+        },
+        {
+          "q": 312,
+          "v": [
+            3.6,
+            0,
+            1.4
+          ],
+          "i": "entrada"
+        }
+      ]
+    },
+    {
+      "alvo": "kovo",
+      "prop": "rot",
+      "camada": "base",
+      "keys": [
+        {
+          "q": 0,
+          "v": [
+            0,
+            0,
+            0
+          ],
+          "i": "linear"
+        },
+        {
+          "q": 256,
+          "v": [
+            0,
+            0,
+            0
+          ],
+          "i": "linear"
+        },
+        {
+          "q": 268,
+          "v": [
+            0,
+            78,
+            0
+          ],
+          "i": "suave"
+        }
+      ]
+    },
+    {
+      "alvo": "camera",
+      "prop": "pos",
+      "camada": "base",
+      "keys": [
+        {
+          "q": 0,
+          "v": [
+            1.6,
+            1.55,
+            5.6
+          ],
+          "i": "linear"
+        },
+        {
+          "q": 150,
+          "v": [
+            0.9,
+            1.4,
+            4.9
+          ],
+          "i": "suave"
+        },
+        {
+          "q": 312,
+          "v": [
+            -0.4,
+            1.5,
+            5.4
+          ],
+          "i": "suave"
+        }
+      ]
+    },
+    {
+      "alvo": "camera",
+      "prop": "alvo",
+      "camada": "base",
+      "keys": [
+        {
+          "q": 0,
+          "v": [
+            0,
+            1,
+            -1.5
+          ],
+          "i": "linear"
+        },
+        {
+          "q": 120,
+          "v": [
+            0,
+            1,
+            0.5
+          ],
+          "i": "suave"
+        },
+        {
+          "q": 262,
+          "v": [
+            0,
+            1,
+            0.6
+          ],
+          "i": "linear"
+        },
+        {
+          "q": 312,
+          "v": [
+            2.6,
+            1,
+            1.2
+          ],
+          "i": "suave"
+        }
+      ]
+    }
+  ],
+  "procedurais": [
+    {
+      "tipo": "respirar",
+      "alvo": "kovo",
+      "de": 0,
+      "ate": 312,
+      "periodo": 60,
+      "amplitude": 2
+    },
+    {
+      "tipo": "andar",
+      "alvo": "kovo",
+      "de": 24,
+      "ate": 124,
+      "ciclo": 26,
+      "passada": 30,
+      "balanco": 20,
+      "quique": 0.02
+    },
+    {
+      "tipo": "olhar_para",
+      "alvo": "kovo",
+      "de": 124,
+      "ate": 176,
+      "ponto": [
+        1.6,
+        1.5,
+        5.6
+      ],
+      "entrada": 10
+    },
+    {
+      "tipo": "acenar",
+      "alvo": "kovo",
+      "de": 128,
+      "ate": 176,
+      "lado": "dir",
+      "ciclo": 12,
+      "amplitude": 25
+    },
+    {
+      "tipo": "agachar",
+      "alvo": "kovo",
+      "de": 180,
+      "ate": 222,
+      "profundidade": 0.55,
+      "entrada": 12
+    },
+    {
+      "tipo": "pular",
+      "alvo": "kovo",
+      "de": 224,
+      "ate": 256,
+      "altura": 0.45,
+      "agachar": 0.3
+    },
+    {
+      "tipo": "correr",
+      "alvo": "kovo",
+      "de": 262,
+      "ate": 312,
+      "ciclo": 14,
+      "passada": 45,
+      "balanco": 40,
+      "inclinacao": 12,
+      "entrada": 6
+    }
+  ],
+  "marcadores": [
+    {
+      "q": 24,
+      "texto": "começa a andar"
+    },
+    {
+      "q": 128,
+      "texto": "acena para a câmera"
+    },
+    {
+      "q": 180,
+      "texto": "agacha (IK nos pés)"
+    },
+    {
+      "q": 224,
+      "texto": "pula"
+    },
+    {
+      "q": 262,
+      "texto": "vira e corre"
+    }
+  ],
+  "overrides": []
+}

@@ -134,7 +134,8 @@ async fn ler_arquivo(State(e): State<E>, Query(q): Query<Cam>) -> Response {
     let Some(p) = dentro(&e.projeto, &q.caminho) else { return erro(StatusCode::BAD_REQUEST, "caminho inválido") };
     match tokio::fs::read(&p).await {
         Ok(b) => {
-            let tipo = if q.caminho.ends_with(".json") { "application/json" } else if q.caminho.ends_with(".png") { "image/png" } else { "application/octet-stream" };
+            let ext = q.caminho.rsplit('.').next().unwrap_or("").to_ascii_lowercase();
+            let tipo = match ext.as_str() { "json" => "application/json", "png" => "image/png", "jpg" | "jpeg" => "image/jpeg", "mp3" => "audio/mpeg", "wav" => "audio/wav", "ogg" => "audio/ogg", "m4a" | "aac" => "audio/aac", "flac" => "audio/flac", "mp4" => "video/mp4", "webm" => "video/webm", _ => "application/octet-stream" };
             ([("content-type", tipo), ("cache-control", "no-store")], b).into_response()
         }
         Err(_) => erro(StatusCode::NOT_FOUND, "arquivo não existe"),
@@ -255,7 +256,7 @@ async fn render_quadro(State(e): State<E>, Rota((job, n)): Rota<(String, u32)>, 
 }
 
 #[derive(Deserialize)]
-struct Finalizar { fps: Option<u32>, formatos: Option<Vec<String>>, audio: Option<String>, nome: Option<String> }
+struct Finalizar { fps: Option<u32>, formatos: Option<Vec<String>>, audio: Option<String>, audio_inicio: Option<f64>, audio_volume: Option<f64>, nome: Option<String> }
 
 /// Junta os PNGs do job com FFmpeg nos formatos pedidos (mp4, webm, prores).
 async fn render_finalizar(State(e): State<E>, Rota(job): Rota<String>, Json(f): Json<Finalizar>) -> Response {
@@ -275,7 +276,14 @@ async fn render_finalizar(State(e): State<E>, Rota(job): Rota<String>, Json(f): 
         let destino = e.projeto.join("saidas").join(format!("{nome}.{ext}"));
         let mut cmd = tokio::process::Command::new(&e.ffmpeg);
         cmd.arg("-y").arg("-framerate").arg(&fps).arg("-i").arg(pasta.join("q_%05d.png"));
-        if let Some(a) = &audio { cmd.arg("-i").arg(a).arg("-c:a").arg(if ext == "webm" { "libopus" } else { "aac" }).arg("-shortest"); }
+        if let Some(a) = &audio {
+            // trilha do shot: começa em audio_inicio s do arquivo, com volume, e completa com silêncio
+            // se for mais curta (o vídeo nunca é cortado pelo áudio)
+            if let Some(ini) = f.audio_inicio.filter(|x| *x > 0.0) { cmd.arg("-ss").arg(format!("{ini:.3}")); }
+            cmd.arg("-i").arg(a).arg("-map").arg("0:v").arg("-map").arg("1:a")
+                .arg("-af").arg(format!("volume={:.3},apad", f.audio_volume.unwrap_or(1.0)))
+                .arg("-c:a").arg(if ext == "webm" { "libopus" } else { "aac" }).arg("-b:a").arg("192k").arg("-shortest");
+        }
         cmd.args(&codec).arg(&destino);
         match cmd.output().await {
             Ok(o) if o.status.success() => saidas.push(json!({ "formato": fmt, "arquivo": destino.display().to_string() })),

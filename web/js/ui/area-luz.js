@@ -1,10 +1,12 @@
 // Área Luz: isolamento para testar luz, luzes do rig com overrides, motor do shot e a qualidade
 // do path tracing (presets ou próprio: amostras, rebatidas, resolução, fireflies, tempo).
-import { h, limpar, secao, campoSlider, aviso } from './comum.js';
+import * as THREE from 'three';
+import { h, limpar, secao, campoSlider, campoCor, aviso } from './comum.js';
 import { propriedadesLuz, listaOverrides } from './area-animacao.js';
 import { ISOLAMENTOS } from '../motor/cena.js';
 import { CONFIG_PATH } from '../motor/render.js';
 import { clonar } from '../estado.js';
+import { adicionarLuz, ICONES } from './cena-edicao.js';
 
 export default {
   id: 'luz', nome: 'Luz', dica: 'Luzes, isolamento do set ou do personagem e qualidade do path tracing',
@@ -41,17 +43,30 @@ export default {
       return s;
     }
 
+    function secaoNevoa() {
+      const nv = estado.shot?.ambiente?.nevoa || { densidade: 0, cor: '#5a6470' };
+      const aplicar = (n) => { cena.cena.fog = n.densidade > 0 ? new THREE.FogExp2(new THREE.Color(n.cor), n.densidade) : null; cena.sujo = true; };
+      const gravar = async (campo, v) => { const n = clonar(estado.shot); n.ambiente = { ...n.ambiente, nevoa: { ...nv, ...(n.ambiente?.nevoa || {}), [campo]: v } }; estado.shot = n; aplicar(n.ambiente.nevoa); await ctx.salvar(estado.shotCaminho, n, 'névoa'); };
+      return secao('Névoa e atmosfera', null,
+        campoSlider({ rotulo: 'Densidade', min: 0, max: 0.3, passo: 0.002, valor: nv.densidade, dica: 'Névoa que engole o fundo e dá profundidade. 0 desliga', aoMudar: (v) => aplicar({ ...nv, densidade: v }), aoSoltar: (v) => gravar('densidade', v) }),
+        campoCor({ rotulo: 'Cor', valor: nv.cor, dica: 'Cor da névoa: puxe para a cor da luz principal', aoMudar: (v) => aplicar({ ...nv, cor: v }), aoSoltar: (v) => gravar('cor', v) }));
+    }
+
     function desenhar() {
       const lista = [...cena.luzes.values()];
       const modoShot = estado.shot?.render?.motor || 'raster';
       limpar(esq,
         secao('Isolamento', null, h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' } },
           ISOLAMENTOS.map((i) => h('button.tb', { 'aria-pressed': String(cena.isolar === i.id), dica: i.dica, onclick: () => { cena.definirIsolamento(i.id); motor.mudou({ cena: true }); desenhar(); } }, i.nome)))),
+        secao('Adicionar luz', null, h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' } },
+          [['ponto', 'Ponto', 'Lâmpada para todos os lados'], ['spot', 'Spot', 'Cone com direção: key, rim, refletor'], ['area', 'Área', 'Painel de luz macia'], ['direcional', 'Sol', 'Luz paralela e distante']].map(([t, n, dc]) =>
+            h('button.tb', { dica: dc + '. Entra perto do centro da vista, apontando para ele', style: { justifyContent: 'flex-start', gap: '6px' }, onclick: () => adicionarLuz(ctx, t) }, h('span.icone-menu', { html: ICONES[t] }), n)))),
         secao(`Luzes (${lista.length})`, h('span.etiqueta', { style: { color: 'var(--fraco)' } }, estado.shot?.luz?.rig),
           h('div.arvore', { style: { padding: 0 } }, lista.map((l) => h('div.linha', { style: { gap: '2px' } },
             h('input', { type: 'checkbox', checked: l.def.ligada !== false, 'aria-label': `${l.def.nome} ligada`, dica: 'Liga ou desliga (override do shot)', onchange: (e) => ctx.definirOverride(`luz:${l.def.nome}`, 'ligada', e.target.checked, true) }),
             h('button.no' + (estado.selecao?.nome === l.def.nome ? '.sel' : ''), { onclick: () => cena.selecionar({ tipo: 'luz', nome: l.def.nome }), dica: 'Selecione e arraste o gizmo no viewport' },
-              h('i', { style: { width: '10px', height: '10px', borderRadius: '50%', background: l.def.cor, flex: 'none' } }), h('span', l.def.nome), h('span.tipo', l.def.tipo)))))),
+              h('i', { style: { width: '10px', height: '10px', borderRadius: '50%', background: l.def.cor, flex: 'none' } }), h('span', l.def.nome), h('span.tipo', l.extra ? `${l.def.tipo} · shot` : l.def.tipo)))))),
+        secaoNevoa(),
         secao('Motor deste shot', null,
           h('div.alternador', { role: 'group', 'aria-label': 'Motor do render final' },
             h('button', { 'aria-pressed': String(modoShot === 'raster'), dica: 'Render final por raster: segundos por quadro, sombras e reflexos aproximados', onclick: () => { gravarRender({ motor: 'raster' }); ctx.definirMotor('raster'); desenhar(); } }, 'Raster'),

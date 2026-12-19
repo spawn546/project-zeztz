@@ -75,6 +75,128 @@ const PROCEDURAIS = {
     b.quaternion.slerp(b.quaternion.clone().multiply(alvoQ), peso);
   },
 };
+
+const suaviza = (t) => t * t * (3 - 2 * t);
+const somar = (o, peso) => (n, x = 0, y = 0, z = 0) => { const b = o.get(n); if (b) { b.rotation.x += rad(x) * peso; b.rotation.y += rad(y) * peso; b.rotation.z += rad(z) * peso; } };
+
+/**
+ * IK de dois ossos (coxa → canela → pé) no plano sagital: põe o tornozelo no ponto pedido
+ * (em coordenadas de mundo) dobrando o joelho para a frente, e deixa o pé paralelo ao chão.
+ */
+export function ikPerna(ossos, lado, alvoMundo, peso = 1) {
+  const coxa = ossos.get(`coxa_${lado}`), canela = ossos.get(`canela_${lado}`), pe = ossos.get(`pe_${lado}`);
+  if (!coxa || !canela || !pe || peso <= 0) return;
+  const L1 = canela.position.length(), L2 = pe.position.length();
+  coxa.parent.updateMatrixWorld(true);
+  const H = coxa.getWorldPosition(new THREE.Vector3());
+  const v = alvoMundo.clone().sub(H);
+  const inv = coxa.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+  v.applyQuaternion(inv);
+  const d = Math.min(Math.hypot(v.y, v.z), L1 + L2 - 1e-4);
+  const joelho = Math.acos(THREE.MathUtils.clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1));
+  const alfa = Math.acos(THREE.MathUtils.clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1));
+  const base = Math.atan2(v.z, -v.y);
+  const rCoxa = -(base + alfa), rCanela = Math.PI - joelho;
+  coxa.rotation.x += (rCoxa - coxa.rotation.x) * peso;
+  canela.rotation.x += (rCanela - canela.rotation.x) * peso;
+  pe.rotation.x += (-(coxa.rotation.x + canela.rotation.x) - pe.rotation.x) * peso;
+}
+
+/** Baixa o quadril em `descida` metros mantendo os pés onde estavam (IK nas duas pernas). */
+function descerComPesPlantados(alvo, descida, peso = 1) {
+  const o = alvo.ossos, quadril = o.get('quadril');
+  if (!quadril) return;
+  alvo.raiz.updateMatrixWorld(true);
+  const pes = ['esq', 'dir'].map((l) => o.get(`pe_${l}`)?.getWorldPosition(new THREE.Vector3()));
+  quadril.position.y -= descida;
+  ['esq', 'dir'].forEach((l, i) => pes[i] && ikPerna(o, l, pes[i], peso));
+}
+
+const comprimentoPerna = (o) => (o.get('canela_esq')?.position.length() || 0.2) + (o.get('pe_esq')?.position.length() || 0.2);
+
+Object.assign(PROCEDURAIS, {
+  /** Corrida: ciclo curto, passada e braços maiores, tronco inclinado, fase aérea. */
+  correr(p, q, alvo) {
+    const peso = rampa(q, p.de, p.ate, p.entrada || 6);
+    if (!peso || !alvo.ossos) return;
+    const fase = ((q - p.de) / (p.ciclo || 14)) * Math.PI * 2;
+    const s = Math.sin(fase), c = Math.cos(fase);
+    const add = somar(alvo.ossos, peso);
+    const pass = p.passada ?? 45;
+    add('coxa_esq', -s * pass - 10); add('coxa_dir', s * pass - 10);
+    add('canela_esq', (0.5 + Math.max(0, c)) * pass * 1.4); add('canela_dir', (0.5 + Math.max(0, -c)) * pass * 1.4);
+    add('pe_esq', s * 15); add('pe_dir', -s * 15);
+    add('braco_esq', s * (p.balanco ?? 40)); add('braco_dir', -s * (p.balanco ?? 40));
+    add('antebraco_esq', -75); add('antebraco_dir', -75);
+    add('coluna', p.inclinacao ?? 12, s * 8, 0);
+    add('cabeca', -(p.inclinacao ?? 12) * 0.6);
+    const quadril = alvo.ossos.get('quadril');
+    if (quadril) quadril.position.y = alvo.quadrilY + (Math.abs(Math.cos(fase)) * (p.quique ?? 0.05) - 0.03) * peso;
+  },
+
+  /** Pulo no lugar: antecipação (agacha com IK), impulso, ar, aterrissagem e recuperação. */
+  pular(p, q, alvo) {
+    if (q < p.de || q > p.ate || !alvo.ossos) return;
+    const t = (q - p.de) / (p.ate - p.de || 1);
+    const o = alvo.ossos, add = somar(o, 1);
+    const fundo = comprimentoPerna(o) * (p.agachar ?? 0.35);
+    const fases = [[0, 0.3, 'antecipa'], [0.3, 0.4, 'impulso'], [0.4, 0.75, 'ar'], [0.75, 0.85, 'pouso'], [0.85, 1, 'volta']];
+    const [a, b, nome] = fases.find(([x, y]) => t >= x && t <= y) || fases[4];
+    const u = suaviza((t - a) / (b - a));
+    if (nome === 'antecipa' || nome === 'impulso' || nome === 'pouso' || nome === 'volta') {
+      const d = nome === 'antecipa' ? u : nome === 'impulso' ? 1 - u : nome === 'pouso' ? u * 0.8 : 0.8 * (1 - u);
+      add('coluna', 20 * d); add('braco_esq', 40 * d); add('braco_dir', 40 * d);
+      if (nome === 'impulso') { add('braco_esq', -150 * u); add('braco_dir', -150 * u); }
+      descerComPesPlantados(alvo, fundo * d);
+    } else {
+      const arco = Math.sin(u * Math.PI);
+      const quadril = o.get('quadril');
+      if (quadril) quadril.position.y += arco * (p.altura ?? 0.4);
+      add('braco_esq', -150 * (1 - u) + 20 * u); add('braco_dir', -150 * (1 - u) + 20 * u);
+      add('coxa_esq', -35 * arco); add('coxa_dir', -35 * arco);
+      add('canela_esq', 60 * arco); add('canela_dir', 60 * arco);
+      add('pe_esq', -15 * arco); add('pe_dir', -15 * arco);
+    }
+  },
+
+  /** Agachar e manter: quadril desce, pés plantados por IK, tronco compensa. */
+  agachar(p, q, alvo) {
+    const peso = rampa(q, p.de, p.ate, p.entrada || 12);
+    if (!peso || !alvo.ossos) return;
+    const prof = (p.profundidade ?? 0.5) * peso;
+    const add = somar(alvo.ossos, 1);
+    add('coluna', 25 * prof); add('cabeca', -15 * prof);
+    add('braco_esq', -45 * prof); add('braco_dir', -45 * prof);
+    add('antebraco_esq', -30 * prof); add('antebraco_dir', -30 * prof);
+    descerComPesPlantados(alvo, comprimentoPerna(alvo.ossos) * 0.7 * prof);
+  },
+
+  /** Acenar: levanta o braço e balança o antebraço. */
+  acenar(p, q, alvo) {
+    const peso = rampa(q, p.de, p.ate, p.entrada || 8);
+    if (!peso || !alvo.ossos) return;
+    const lado = p.lado || 'dir', sinal = lado === 'esq' ? 1 : -1;
+    const add = somar(alvo.ossos, peso);
+    const onda = Math.sin(((q - p.de) / (p.ciclo || 12)) * Math.PI * 2);
+    add(`braco_${lado}`, -10, 0, sinal * 150);
+    add(`antebraco_${lado}`, 0, 0, sinal * onda * (p.amplitude ?? 25));
+    add(`mao_${lado}`, 0, 0, sinal * onda * 10);
+    add('coluna', 0, 0, -sinal * 4);
+    add('cabeca', 0, -sinal * 10, sinal * 4);
+  },
+});
+
+/** Parâmetros padrão de cada procedural (o editor da timeline usa para criar). */
+export const PADROES_PROCEDURAL = {
+  andar: { ciclo: 24, passada: 28, balanco: 18, quique: 0.02 },
+  correr: { ciclo: 14, passada: 45, balanco: 40, inclinacao: 12, quique: 0.05 },
+  pular: { altura: 0.4, agachar: 0.35 },
+  agachar: { profundidade: 0.5, entrada: 12 },
+  acenar: { lado: 'dir', ciclo: 12, amplitude: 25 },
+  respirar: { periodo: 60, amplitude: 2 },
+  olhar_para: { ponto: [0, 1.5, 3], entrada: 12 },
+};
+
 export const TIPOS_PROCEDURAL = Object.keys(PROCEDURAIS);
 
 /**

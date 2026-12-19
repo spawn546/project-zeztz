@@ -10,3 +10,11 @@
 | 2026-12-18 | Isolar só o set ou só um objeto e testar luz (fixa ou path tracing) | feito: 6 isolamentos e motor por shot |
 | 2026-12-18 | Descrição em hover para cada função e tutorial de interface no início | feito: dicas próprias em camada fixa e tour geral e por área (Ajuda, F1) |
 | 2026-12-18 | Backend sempre em Rust | feito: servidor axum e MCP em Rust |
+| 2026-12-18 | Path tracing: teste fica para depois | adiado a pedido |
+| 2026-12-18 | Implementar os bones (pipeline e skinning) | feito: peças rígidas presas ao osso, peças macias com pesos automáticos, meia junta que segura volume, checagem de volume e colisão orientada |
+| 2026-12-18 | Editar e ajustar os ossos dos modelos | feito: área Rig, aba Ossos (mover junta, espelhar, osso filho, remover, voltar ao padrão, vínculo por peça) e aba Pesos (pincel somar, tirar, suavizar) |
+| 2026-12-18 | Redimensionar partes da interface | feito: divisores arrastáveis nos painéis e na timeline, duplo clique volta ao padrão, 3 tamanhos de texto |
+| 2026-12-18 | Feedback claro de pedidos: iniciado, devolvido, executando, em fila | feito: popups por ticket (na fila com posição, devolvido, Claude começou, pronto para revisar, aprovado) e indicador salvo/salvando |
+| 2026-12-18 | Teste com robô humanoide para validar animação e ossos | feito: robô Kovo, shot SH020 (andar, acenar, agachar com IK, pular, correr), vídeo em saidas/EP01_SH020.mp4 |
+| 2026-12-18 | Girar luzes, adicionar luzes e objetos de cenário, interface amigável | feito: gizmo de luz com mover/girar, "Mirar em", botão + Adicionar (Shift+A) com luzes, formas e itens da biblioteca, Excluir, névoa |
+| 2026-12-18 | Ver pela câmera, ajustar vendo por ela, abertura e profundidade de campo | feito: Olhar/Pilotar, lente, abertura f/1.4 a f/16, foco por clique ou seleção, faixa nítida, moldura com terços, DOF no viewport e no render |

@@ -1,7 +1,7 @@
 // Timeline: dope sheet e editor de curvas em canvas, com camadas, mudo/solo/trava por trilha,
 // procedurais como barras e marcadores. Arrastar key muda o quadro; nas curvas, o valor.
 import { h, limpar, aviso } from './comum.js';
-import { avaliarTrilha, CAMADAS, ROTULO_CAMADA, colocarKey } from '../motor/animacao.js';
+import { avaliarTrilha, CAMADAS, ROTULO_CAMADA, colocarKey, TIPOS_PROCEDURAL, PADROES_PROCEDURAL } from '../motor/animacao.js';
 import { clonar } from '../estado.js';
 
 const LINHA = 28, REGUA = 24;
@@ -33,9 +33,27 @@ export function criarTimeline(ctx, raiz) {
       h('span.sep'), btModo,
       h('span.sep'), h('span.lbl', 'Camada'), camadaNova, mudos,
       h('span', { style: { flex: 1 } }),
+      h('select.campo', { 'aria-label': 'Adicionar movimento procedural', dica: 'Adiciona um movimento pronto (andar, correr, pular, agachar, acenar) ao personagem selecionado, começando no quadro atual. Arraste a barra para ajustar',
+        onchange: (e) => { const t = e.target.value; e.target.value = ''; if (t) adicionarProcedural(t); } },
+        h('option', { value: '' }, '+ Movimento'), TIPOS_PROCEDURAL.map((t) => h('option', { value: t }, t.replace('_', ' ')))),
       h('button.tb', { dica: 'Grava key da seleção no quadro atual, na camada escolhida | K', onclick: () => inserirKey() }, 'Inserir key'),
       h('button.tb', { dica: 'Apaga a key selecionada | Delete', onclick: () => apagarKey() }, 'Apagar key')),
     corpo);
+
+  async function adicionarProcedural(tipo) {
+    const n = clonar(estado.shot);
+    const comOssos = [...ctx.cena.instancias.values()].filter((i) => i.ossos && i.nome !== '__previa');
+    const sel = estado.selecao?.instancia;
+    const alvo = comOssos.find((i) => i.nome === sel)?.nome || comOssos[0]?.nome;
+    if (!alvo) return aviso('Nenhum personagem com rig neste shot');
+    const de = estado.quadro, dur = { pular: 30, acenar: 48, agachar: 60 }[tipo] || 96;
+    const ate = Math.min(de + dur, n.quadros[1]);
+    (n.procedurais ||= []).push({ tipo, alvo, de, ate, ...clonar(PADROES_PROCEDURAL[tipo] || {}) });
+    estado.shot = n; ctx.irQuadro(estado.quadro);
+    await ctx.salvar(estado.shotCaminho, n, `procedural ${tipo}`);
+    aviso(`${tipo} em ${alvo}, quadros ${de} a ${ate}`, 'ok');
+    desenharTudo();
+  }
 
   const linhas = () => {
     const s = estado.shot; if (!s) return [];

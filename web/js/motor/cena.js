@@ -5,7 +5,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { RectAreaLightTexturesLib } from 'three/addons/lights/RectAreaLightTexturesLib.js';
 import { construir } from './receitas.js';
-import { criarEsqueleto, vincularRigido } from './rig.js';
+import { pass, uniform } from 'three/tsl';
+import { dof } from 'three/addons/tsl/display/DepthOfFieldNode.js';
+import { montarRig, volumesRepouso, pesoDoOsso } from './rig.js';
 import { avaliarShot } from './animacao.js';
 
 const rad = THREE.MathUtils.degToRad;
@@ -17,7 +19,8 @@ export const MODOS_VISUAIS = [
   { id: 'arame', nome: 'Arame', dica: 'Só as arestas: densidade da malha e topologia' },
   { id: 'normais', nome: 'Normais', dica: 'Cores pela direção da superfície: acha faces invertidas e quinas duras' },
   { id: 'xadrez', nome: 'UV', dica: 'Xadrez sobre o UV: estica ou comprime onde a textura vai distorcer' },
-  { id: 'ossos', nome: 'Ossos', dica: 'Mostra o esqueleto por cima do modelo' },
+  { id: 'ossos', nome: 'Ossos', dica: 'Mostra o esqueleto e as juntas: clique numa junta para selecionar o osso' },
+  { id: 'pesos', nome: 'Pesos', dica: 'Cor do quanto cada ponto segue o osso selecionado: azul nada, verde metade, vermelho tudo' },
 ];
 export const ISOLAMENTOS = [
   { id: 'tudo', nome: 'Tudo', dica: 'Cena completa' },
@@ -90,6 +93,7 @@ export class Cena {
     this.controles.target.set(0, 0.9, 0);
     this.controles.enableDamping = true;
     this.controles.addEventListener('change', () => { this.sujo = true; this.aoMoverCamera?.(); });
+    this.controles.addEventListener('end', () => { if (this.pilotando) this.aoSoltarPiloto?.(); });
 
     this.grade = new THREE.GridHelper(20, 40, 0x3a3d44, 0x24262b);
     this.grade.material.transparent = true; this.grade.material.opacity = 0.6;
@@ -111,8 +115,14 @@ export class Cena {
     this.transform.addEventListener('change', () => {
       const o = this.transform.object;
       const l = o?.userData.luz && this.luzes.get(o.userData.luz);
-      if (l && this.transform.dragging) { l.luz.position.copy(o.position); this.aoMudarLuz?.(); }
-      this.sujo = true; this.atualizarCaixaSel();
+      if (l && this.transform.dragging) {
+        l.luz.position.copy(o.position);
+        if (this.transform.mode === 'rotate') { const a = this.alvoDoGizmo(l); if (l.luz.target) { l.luz.target.position.fromArray(a); l.luz.target.updateMatrixWorld(); } else l.luz.lookAt(new THREE.Vector3(...a)); }
+        else if (l.def.alvo && l.luz.target) o.lookAt(new THREE.Vector3(...l.def.alvo));
+        else if (l.def.alvo) l.luz.lookAt(new THREE.Vector3(...l.def.alvo));
+        this.aoMudarLuz?.();
+      }
+      this.sujo = true; this.atualizarCaixaSel(); this.atualizarJuntas();
     });
     this.ajudantes.add(this.transform.getHelper());
 
@@ -138,48 +148,96 @@ export class Cena {
     this.aoRedimensionar?.();
   }
 
+  // ---------- câmera do shot: pilotar e profundidade de campo ----------
+  /** Pilotar: a câmera de trabalho assume a câmera do shot; soltar o mouse grava key. */
+  pilotar(on) {
+    this.pilotando = on;
+    if (on) { this.usarCameraShot = false; this.sincronizarPiloto(); }
+    this.transform.camera = this.cameraAtiva;
+    this.controles.enabled = true;
+    this.sujo = true;
+  }
+
+  sincronizarPiloto() {
+    this.camera.position.copy(this.cameraShot.position);
+    this.controles.target.fromArray(this.cameraShotDados.alvo);
+    this.camera.fov = this.cameraShot.fov; this.camera.updateProjectionMatrix();
+    this.controles.update();
+    this.sujo = true;
+  }
+
+  /** Lente em mm (sensor full frame de 36 mm) nas duas câmeras quando pilotando. */
+  definirLente(mm) {
+    this.cameraShot.setFocalLength(mm);
+    if (this.pilotando) { this.camera.fov = this.cameraShot.fov; this.camera.updateProjectionMatrix(); }
+    this.sujo = true;
+  }
+
+  /** Converte lente, abertura (f/N) e distância de foco em parâmetros do nó de DOF. */
+  parametrosDof(cam = this.shot?.camera || {}) {
+    const f = (cam.lente_mm || 50) / 1000, N = cam.abertura || 4, s = Math.max(cam.foco_m || 4, 0.05), coc = 0.00003;
+    const H = (f * f) / (N * coc) + f;
+    const perto = (s * (H - f)) / (H + s - 2 * f);
+    const longe = s < H ? (s * (H - f)) / (H - s) : Infinity;
+    const faixa = Math.min(Number.isFinite(longe) ? (longe - perto) * 1.5 : 60, 60);
+    return { foco: s, faixa: Math.max(faixa, 0.03), bokeh: Math.min(Math.max(((cam.lente_mm || 50) / N) / 8, 0.4), 10), perto, longe };
+  }
+
+  get dofLigado() { return !!this.shot?.camera?.dof && (this.usarCameraShot || this.pilotando); }
+
+  pipelineDof(cam) {
+    this.dofU ||= { foco: uniform(4), faixa: uniform(1), bokeh: uniform(2) };
+    this.pipes ||= new Map();
+    if (!this.pipes.has(cam)) {
+      const sp = pass(this.cena, cam);
+      const p = new THREE.RenderPipeline(this.renderer);
+      p.outputNode = dof(sp.getTextureNode(), sp.getViewZNode(), this.dofU.foco, this.dofU.faixa, this.dofU.bokeh);
+      this.pipes.set(cam, p);
+    }
+    const d = this.parametrosDof();
+    this.dofU.foco.value = d.foco; this.dofU.faixa.value = d.faixa; this.dofU.bokeh.value = d.bokeh;
+    return this.pipes.get(cam);
+  }
+
   get cameraAtiva() { return this.usarCameraShot ? this.cameraShot : this.camera; }
 
   limpar() {
     const previa = this.previa;
     this.previa = null;
     if (previa?.esqueleto) this.ajudantes.remove(previa.esqueleto);
-    for (const inst of this.instancias.values()) { this.cena.remove(inst.raiz); if (inst.esqueleto) this.ajudantes.remove(inst.esqueleto); }
+    if (previa?.juntas) this.ajudantes.remove(previa.juntas);
+    for (const inst of this.instancias.values()) { this.cena.remove(inst.raiz); if (inst.esqueleto) this.ajudantes.remove(inst.esqueleto); if (inst.juntas) this.ajudantes.remove(inst.juntas); }
     for (const l of this.luzes.values()) { this.cena.remove(l.luz); if (l.luz.target) this.cena.remove(l.luz.target); this.ajudantes.remove(l.gizmo); }
-    this.instancias.clear(); this.luzes.clear();
+    this.instancias.clear(); this.luzes.clear(); this.cena.fog = null;
     this.transform.detach();
   }
 
   /** Monta o shot: instancia assets pelas receitas, aplica rigs e o rig de luz, com overrides. */
-  carregarShot(shot, { assets, rigs, luzes }) {
+  carregarShot(shot, { assets, rigs, luzes, versoes = {} }) {
     this.limpar();
     this.shot = shot;
     const relatorio = { erros: [], assets: {} };
     for (const a of shot.assets || []) {
-      const receita = assets[a.ref];
+      // usa a cópia congelada da versão travada no shot, se existir
+      const receita = (a.versao != null && versoes[a.ref]?.[a.versao]) || assets[a.ref];
       if (!receita) { relatorio.erros.push(`asset ${a.ref} não encontrado`); continue; }
       const { grupo, partes, erros, stats, materiais } = construir(receita);
       grupo.name = a.nome;
       grupo.userData = { ...grupo.userData, instancia: a.nome, ref: a.ref };
       const inst = { nome: a.nome, ref: a.ref, raiz: grupo, partes, materiais, receita, base: { pos: a.pos || [0, 0, 0], rot: a.rot || [0, 0, 0] } };
       if (receita.rig?.template && rigs[receita.rig.template]) {
-        const tpl = rigs[receita.rig.template];
-        const { raiz, ossos } = criarEsqueleto(tpl, receita.altura || 1, partes);
-        const v = vincularRigido(grupo, raiz, partes);
-        inst.ossos = ossos; inst.template = tpl; inst.quadrilY = ossos.get('quadril')?.position.y ?? 0;
+        const v = this.aplicarRig(inst, rigs[receita.rig.template]);
         if (v.semOsso.length) relatorio.erros.push(`${a.nome}: peças sem osso ${v.semOsso.join(', ')}`);
-        inst.esqueleto = new THREE.SkeletonHelper(grupo); inst.esqueleto.visible = false;
-        inst.esqueleto.material.color = new THREE.Color(0xf2c94c); inst.esqueleto.material.depthTest = false;
-        this.ajudantes.add(inst.esqueleto);
       }
       erros.forEach((e) => relatorio.erros.push(`${a.nome} passo ${e.passo + 1} (${e.nome}): ${e.erro}`));
       relatorio.assets[a.nome] = stats;
       grupo.position.fromArray(inst.base.pos);
       grupo.rotation.set(...inst.base.rot.map(rad));
+      if (a.escala != null) Array.isArray(a.escala) ? grupo.scale.fromArray(a.escala) : grupo.scale.setScalar(a.escala);
       this.cena.add(grupo);
       this.instancias.set(a.nome, inst);
     }
-    this.montarLuzes(luzes[shot.luz?.rig], shot.overrides || []);
+    this.montarLuzes(luzes[shot.luz?.rig], shot.overrides || [], shot.luzes_extras || []);
     this.aplicarOverridesMateriais(shot.overrides || []);
     const cam = shot.camera || {};
     if (cam.lente_mm) this.cameraShot.setFocalLength(cam.lente_mm);
@@ -198,15 +256,7 @@ export class Cena {
     grupo.userData.instancia = '__previa';
     const inst = { nome: '__previa', ref: receita.id, raiz: grupo, partes, materiais, receita, erros, stats, base: { pos: [0, 0, 0], rot: [0, 0, 0] } };
     const tpl = receita.rig?.template && rigs[receita.rig.template];
-    if (comRig && tpl && ate == null) {
-      const { raiz, ossos } = criarEsqueleto(tpl, receita.altura || 1, partes);
-      vincularRigido(grupo, raiz, partes);
-      inst.ossos = ossos; inst.template = tpl; inst.quadrilY = ossos.get('quadril')?.position.y ?? 0;
-      inst.esqueleto = new THREE.SkeletonHelper(grupo);
-      inst.esqueleto.material.color = new THREE.Color(0xf2c94c); inst.esqueleto.material.depthTest = false;
-      inst.esqueleto.visible = this.modoVisual === 'ossos';
-      this.ajudantes.add(inst.esqueleto);
-    }
+    if (comRig && tpl && ate == null) this.aplicarRig(inst, tpl);
     for (const i of this.instancias.values()) i.raiz.visible = false;
     this.cena.add(grupo);
     this.previa = inst;
@@ -221,46 +271,120 @@ export class Cena {
     const p = this.previa; if (!p) return;
     this.cena.remove(p.raiz);
     if (p.esqueleto) this.ajudantes.remove(p.esqueleto);
+    if (p.juntas) this.ajudantes.remove(p.juntas);
     this.instancias.delete('__previa');
     if (this.selecao?.instancia === '__previa') this.selecionar(null);
     this.previa = null;
     this.aplicarVisual();
   }
 
-  montarLuzes(rig, overrides) {
-    if (!rig) return;
-    this.rigLuz = rig;
-    const amb = rig.ambiente || { ceu: '#808080', horizonte: '#404040', chao: '#202020', intensidade: 0.5 };
+  /** Monta o rig (rígido ou suave) e o ajudante de esqueleto de uma instância. */
+  aplicarRig(inst, tpl) {
+    const r = montarRig(inst.raiz, inst.partes, inst.receita, tpl);
+    volumesRepouso(r.suaves);
+    Object.assign(inst, { ossos: r.ossos, esqueletoObj: r.esqueleto, suaves: r.suaves, mundoOssos: r.mundo, listaOssos: r.lista, template: tpl, quadrilY: r.ossos.get('quadril')?.position.y ?? 0 });
+    inst.esqueleto = new THREE.SkeletonHelper(inst.raiz);
+    inst.esqueleto.material.depthTest = false; inst.esqueleto.material.transparent = true;
+    inst.esqueleto.visible = this.modoVisual === 'ossos' || this.modoVisual === 'pesos';
+    this.ajudantes.add(inst.esqueleto);
+    // juntas clicáveis: uma esfera por osso, para selecionar e editar no viewport
+    inst.juntas = new THREE.Group(); inst.juntas.visible = false;
+    for (const b of r.ossos.values()) {
+      const j = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), new THREE.MeshBasicMaterial({ color: b.userData.extra ? 0x9ac7a0 : 0xf2c94c, depthTest: false, transparent: true }));
+      j.renderOrder = 20; j.userData = { junta: b.name, instancia: inst.nome }; inst.juntas.add(j);
+    }
+    this.ajudantes.add(inst.juntas);
+    return r;
+  }
+
+  atualizarJuntas() {
+    for (const inst of this.instancias.values()) {
+      if (!inst.juntas) continue;
+      inst.juntas.visible = (this.modoVisual === 'ossos' || this.modoVisual === 'pesos') && inst.raiz.visible;
+      if (!inst.juntas.visible) continue;
+      for (const j of inst.juntas.children) {
+        inst.ossos.get(j.userData.junta).getWorldPosition(j.position);
+        const sel = this.selecao?.tipo === 'osso' && this.selecao.instancia === inst.nome && this.selecao.osso === j.userData.junta;
+        j.material.color.set(sel ? 0x5aa9ff : j.userData.extra ? 0x9ac7a0 : 0xf2c94c);
+        j.scale.setScalar(sel ? 1.6 : 1);
+      }
+    }
+  }
+
+  montarLuzes(rig, overrides, extras = []) {
+    this.rigLuz = rig || { luzes: [] };
+    const amb = rig?.ambiente || { ceu: '#808080', horizonte: '#404040', chao: '#202020', intensidade: 0.5 };
     this.cena.environment = ceuGradiente(amb);
     this.cena.background = new THREE.Color(amb.horizonte).multiplyScalar(0.6);
+    const nev = this.shot?.ambiente?.nevoa;
+    this.cena.fog = nev && nev.densidade > 0 ? new THREE.FogExp2(new THREE.Color(nev.cor || amb.horizonte), nev.densidade) : null;
     const ov = (nome) => Object.fromEntries(overrides.filter((o) => o.alvo === `luz:${nome}`).map((o) => [o.campo, o.valor]));
-    for (const d0 of rig.luzes || []) {
-      const d = { ...d0, ...ov(d0.nome) };
-      let l;
-      if (d.tipo === 'spot') {
-        l = new THREE.SpotLight(d.cor, d.intensidade, d.alcance || 0, rad(d.angulo || 30), d.suavidade ?? 0.4, 2);
-        l.radius = d.raio ?? 0.1;
-        this.cena.add(l.target);
-      } else if (d.tipo === 'area') {
-        l = new THREE.RectAreaLight(d.cor, d.intensidade, d.largura || 1, d.altura || 1);
-      } else if (d.tipo === 'direcional') {
-        l = new THREE.DirectionalLight(d.cor, d.intensidade); this.cena.add(l.target);
-      } else {
-        l = new THREE.PointLight(d.cor, d.intensidade, d.alcance || 0, 2);
-      }
-      l.name = d.nome;
-      l.position.fromArray(d.pos);
-      if (d.alvo) { if (l.target) l.target.position.fromArray(d.alvo); else l.lookAt(new THREE.Vector3(...d.alvo)); }
-      if (d.sombra && l.shadow) { l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -0.0004; l.shadow.normalBias = 0.02; }
-      l.visible = d.ligada !== false;
-      const gizmo = new THREE.Mesh(new THREE.OctahedronGeometry(0.12), new THREE.MeshBasicMaterial({ color: new THREE.Color(d.cor), wireframe: true }));
-      gizmo.position.copy(l.position);
-      gizmo.userData = { luz: d.nome };
-      gizmo.name = `gizmo:${d.nome}`;
-      this.ajudantes.add(gizmo);
-      this.cena.add(l);
-      this.luzes.set(d.nome, { luz: l, gizmo, def: d, base: d0 });
+    const todas = [...(rig?.luzes || []).map((d) => ({ d, extra: false })), ...extras.map((d) => ({ d, extra: true }))];
+    for (const { d: d0, extra } of todas) {
+      const d = { ...d0, ...(extra ? {} : ov(d0.nome)) };
+      if (d.removida) continue;
+      this.criarLuz(d, d0, extra);
     }
+  }
+
+  criarLuz(d, base = d, extra = false) {
+    let l;
+    if (d.tipo === 'spot') {
+      l = new THREE.SpotLight(d.cor, d.intensidade, d.alcance || 0, rad(d.angulo || 30), d.suavidade ?? 0.4, 2);
+      l.radius = d.raio ?? 0.1;
+      this.cena.add(l.target);
+    } else if (d.tipo === 'area') {
+      l = new THREE.RectAreaLight(d.cor, d.intensidade, d.largura || 1, d.altura || 1);
+    } else if (d.tipo === 'direcional') {
+      l = new THREE.DirectionalLight(d.cor, d.intensidade); this.cena.add(l.target);
+    } else {
+      l = new THREE.PointLight(d.cor, d.intensidade, d.alcance || 0, 2);
+    }
+    l.name = d.nome;
+    l.position.fromArray(d.pos);
+    if (d.sombra && l.shadow) { l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -0.0004; l.shadow.normalBias = 0.02; }
+    l.visible = d.ligada !== false;
+    // gizmo: losango + seta que mostra para onde a luz aponta (girar o gizmo gira a luz)
+    const gizmo = new THREE.Group();
+    gizmo.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.12), new THREE.MeshBasicMaterial({ color: new THREE.Color(d.cor), wireframe: true })));
+    if (d.tipo !== 'ponto') {
+      const seta = new THREE.Group();
+      const haste = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.5, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(d.cor) }));
+      haste.rotation.x = Math.PI / 2; haste.position.z = 0.25;
+      const ponta = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.1, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(d.cor) }));
+      ponta.rotation.x = Math.PI / 2; ponta.position.z = 0.55;
+      seta.add(haste, ponta); gizmo.add(seta);
+      if (d.tipo === 'area') {
+        const quadro = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(d.largura || 1, d.altura || 1)), new THREE.LineBasicMaterial({ color: new THREE.Color(d.cor) }));
+        gizmo.add(quadro);
+      }
+    }
+    gizmo.traverse((o) => { o.userData.luz = d.nome; });
+    gizmo.position.copy(l.position);
+    gizmo.name = `gizmo:${d.nome}`;
+    this.ajudantes.add(gizmo);
+    this.cena.add(l);
+    const reg = { luz: l, gizmo, def: d, base, extra };
+    this.luzes.set(d.nome, reg);
+    this.mirarLuz(reg, d.alvo);
+    return reg;
+  }
+
+  /** Aponta a luz (e o gizmo) para um ponto. */
+  mirarLuz(reg, alvo) {
+    const { luz: l, gizmo } = reg;
+    if (!alvo || reg.def.tipo === 'ponto') return;
+    const t = new THREE.Vector3(...alvo);
+    if (l.target) { l.target.position.copy(t); l.target.updateMatrixWorld(); }
+    else l.lookAt(t);
+    gizmo.lookAt(t);
+  }
+
+  /** Converte a orientação do gizmo (eixo +Z) num ponto alvo, mantendo a distância anterior. */
+  alvoDoGizmo(reg) {
+    const dist = reg.def.alvo ? new THREE.Vector3(...reg.def.alvo).distanceTo(reg.gizmo.position) : 3;
+    const dir = new THREE.Vector3(0, 0, 1).applyQuaternion(reg.gizmo.quaternion);
+    return reg.gizmo.position.clone().addScaledVector(dir, Math.max(dist, 0.5)).toArray().map((v) => +v.toFixed(3));
   }
 
   aplicarOverridesMateriais(overrides) {
@@ -276,13 +400,16 @@ export class Cena {
     const l = this.luzes.get(nome); if (!l) return;
     l.def[campo] = valor;
     const L = l.luz;
-    if (campo === 'pos') { L.position.fromArray(valor); l.gizmo.position.fromArray(valor); }
-    else if (campo === 'alvo' && L.target) L.target.position.fromArray(valor);
+    if (campo === 'pos') { L.position.fromArray(valor); l.gizmo.position.fromArray(valor); this.mirarLuz(l, l.def.alvo); }
+    else if (campo === 'alvo') this.mirarLuz(l, valor);
     else if (campo === 'intensidade') L.intensity = valor;
-    else if (campo === 'cor') { L.color.set(valor); l.gizmo.material.color.set(valor); }
+    else if (campo === 'cor') { L.color.set(valor); l.gizmo.traverse((o) => o.material?.color?.set(valor)); }
     else if (campo === 'angulo' && L.isSpotLight) L.angle = rad(valor);
     else if (campo === 'suavidade' && L.isSpotLight) L.penumbra = valor;
     else if (campo === 'raio' && L.isSpotLight) L.radius = valor;
+    else if (campo === 'largura' && L.isRectAreaLight) L.width = valor;
+    else if (campo === 'altura' && L.isRectAreaLight) L.height = valor;
+    else if (campo === 'sombra' && L.shadow) L.castShadow = valor;
     else if (campo === 'ligada') L.visible = valor;
     this.sujo = true;
     this.aoMudarLuz?.();
@@ -299,6 +426,7 @@ export class Cena {
     this.cameraGizmo.fov = this.cameraShot.fov; this.cameraGizmo.updateProjectionMatrix(); this.cameraGizmo.updateMatrixWorld();
     this.gizmoCam.update();
     this.atualizarCaixaSel();
+    this.atualizarJuntas();
     this.sujo = true;
   }
 
@@ -326,12 +454,13 @@ export class Cena {
       inst.raiz.traverse((o) => {
         if (!o.isMesh) return;
         if (!o.userData.matOriginal) o.userData.matOriginal = o.material;
-        o.material = modo === 'argila' ? this.argila : modo === 'arame' ? this.arame : modo === 'normais' ? this.normais : modo === 'xadrez' ? this.xadrez : o.userData.matOriginal;
+        o.material = modo === 'pesos' ? this.materialPeso(inst, o) : modo === 'argila' ? this.argila : modo === 'arame' ? this.arame : modo === 'normais' ? this.normais : modo === 'xadrez' ? this.xadrez : o.userData.matOriginal;
         if (this.isolar === 'objeto' && sel?.parte && vis) o.visible = o.name === sel.parte || o.userData.osso == null;
         else o.visible = true;
       });
-      if (inst.esqueleto) inst.esqueleto.visible = this.modoVisual === 'ossos' && vis;
+      if (inst.esqueleto) inst.esqueleto.visible = (this.modoVisual === 'ossos' || this.modoVisual === 'pesos') && vis;
     }
+    this.atualizarJuntas();
     this.controles.autoRotate = this.isolar === 'turntable';
     this.controles.autoRotateSpeed = 4;
     this.grade.visible = this.isolar !== 'luzes';
@@ -339,14 +468,36 @@ export class Cena {
     this.aoMudarVisual?.();
   }
 
+  /** Material do modo Pesos: rampa azul → verde → vermelho do osso selecionado. */
+  materialPeso(inst, o) {
+    if (!this.pesoMats) this.pesoMats = { vert: new THREE.MeshBasicMaterial({ vertexColors: true }), cheio: new THREE.MeshBasicMaterial({ color: 0xe5484d }), nada: new THREE.MeshBasicMaterial({ color: 0x1b2a5c }) };
+    const osso = this.selecao?.tipo === 'osso' && this.selecao.instancia === inst.nome ? this.selecao.osso : null;
+    if (!o.isSkinnedMesh) return o.userData.osso && o.userData.osso === osso ? this.pesoMats.cheio : this.pesoMats.nada;
+    const idx = osso ? inst.esqueletoObj.bones.findIndex((b) => b.name === osso) : -1;
+    const w = idx >= 0 ? pesoDoOsso(o, idx) : new Float32Array(o.geometry.attributes.position.count);
+    const cor = new Float32Array(w.length * 3);
+    const azul = new THREE.Color(0x1b2a5c), verde = new THREE.Color(0x3ccf6e), verm = new THREE.Color(0xe5484d), t = new THREE.Color();
+    for (let i = 0; i < w.length; i++) {
+      const v = w[i];
+      if (v < 0.5) t.copy(azul).lerp(verde, v * 2); else t.copy(verde).lerp(verm, (v - 0.5) * 2);
+      cor[i * 3] = t.r; cor[i * 3 + 1] = t.g; cor[i * 3 + 2] = t.b;
+    }
+    o.geometry.setAttribute('color', new THREE.BufferAttribute(cor, 3));
+    return this.pesoMats.vert;
+  }
+
   // ---------- seleção ----------
   clicar(e) {
     const r = this.canvas.getBoundingClientRect();
     const p = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     this.raio.setFromCamera(p, this.cameraAtiva);
+    const juntas = [...this.instancias.values()].filter((i) => i.juntas?.visible).flatMap((i) => i.juntas.children);
+    const hj = juntas.length && this.raio.intersectObjects(juntas, false)[0];
+    if (hj) return this.selecionar({ tipo: 'osso', instancia: hj.object.userData.instancia, osso: hj.object.userData.junta });
     const gizmos = [...this.luzes.values()].map((l) => l.gizmo);
-    const hg = this.raio.intersectObjects(gizmos, false)[0];
+    const hg = this.raio.intersectObjects(gizmos, true)[0];
     if (hg) return this.selecionar({ tipo: 'luz', nome: hg.object.userData.luz }, { ponto: hg.point });
+    if (this.aoClicarPincel?.(this.raio)) return;
     const visiveis = [];
     this.cena.traverseVisible((o) => { if (o.isMesh) visiveis.push(o); });
     const h = this.raio.intersectObjects(visiveis, false)[0];
@@ -361,10 +512,11 @@ export class Cena {
     this.selecao = sel;
     this.transform.detach();
     if (sel?.tipo === 'luz') this.transform.attach(this.luzes.get(sel.nome).gizmo);
-    else if (sel?.tipo === 'osso') { const b = this.instancias.get(sel.instancia)?.ossos?.get(sel.osso); if (b) { this.transform.attach(b); this.transform.setMode('rotate'); } }
+    else if (sel?.tipo === 'osso') { const b = this.instancias.get(sel.instancia)?.ossos?.get(sel.osso); if (b) { this.transform.attach(b); if (!this.editandoOssos) this.transform.setMode('rotate'); } }
     else if (sel?.instancia) this.transform.attach(this.instancias.get(sel.instancia).raiz);
     this.atualizarCaixaSel();
-    if (this.isolar === 'objeto') this.aplicarVisual();
+    if (this.isolar === 'objeto' || this.modoVisual === 'pesos') this.aplicarVisual();
+    this.atualizarJuntas();
     this.sujo = true;
     this.aoSelecionar(sel, extra);
   }
@@ -406,11 +558,20 @@ export class Cena {
   desenharRaster(ajudantes = true) {
     const r = this.renderer;
     r.autoClear = true;
-    r.render(this.cena, this.cameraAtiva);
-    if (ajudantes) {
+    if (this.dofLigado) {
+      // o loop é nosso (não setAnimationLoop): avança o quadro dos nós para o pass renderizar de novo
+      r._nodes?.nodeFrame?.update();
+      this.pipelineDof(this.cameraAtiva).render();
+    }
+    else r.render(this.cena, this.cameraAtiva);
+    // com profundidade de campo o quadro é o final: desenhar ajudantes por cima trava a apresentação no WebGPU
+    if (ajudantes && !this.dofLigado) {
       r.autoClear = false;
-      this.gizmoCam.visible = !this.usarCameraShot;
+      this.gizmoCam.visible = !this.usarCameraShot && !this.pilotando;
+      const gradeAntes = this.grade.visible;
+      if (this.usarCameraShot || this.pilotando) this.grade.visible = false; // pela câmera, vê só o quadro final
       r.render(this.ajudantes, this.cameraAtiva);
+      this.grade.visible = gradeAntes;
       r.autoClear = true;
     }
   }

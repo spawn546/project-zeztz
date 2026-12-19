@@ -28,18 +28,20 @@ export function criarMaterial(nome, d = {}) {
   return m;
 }
 
-function geometria(p) {
+function geometria(p, suave) {
   const t = p.tamanho || [1, 1, 1];
+  // peças suaves precisam de anéis ao longo do comprimento para dobrar bonito
+  const aneis = (comp) => p.segmentos_altura ?? (suave ? Math.max(2, Math.round(comp / 0.02)) : 1);
   switch (p.tipo) {
     case 'caixa': return new THREE.BoxGeometry(t[0], t[1], t[2]);
     case 'caixa_arredondada': {
       const r = Math.min(p.raio ?? 0.05, Math.min(...t) / 2 - 1e-4);
       return new RoundedBoxGeometry(t[0], t[1], t[2], p.segmentos ?? 4, r);
     }
-    case 'cilindro': return new THREE.CylinderGeometry(p.raio_topo ?? p.raio ?? 0.5, p.raio ?? 0.5, p.altura ?? 1, p.segmentos ?? 32);
+    case 'cilindro': return new THREE.CylinderGeometry(p.raio_topo ?? p.raio ?? 0.5, p.raio ?? 0.5, p.altura ?? 1, p.segmentos ?? 32, aneis(p.altura ?? 1), !!p.aberto || p.lado === 'dentro');
     case 'cone': return new THREE.ConeGeometry(p.raio ?? 0.5, p.altura ?? 1, p.segmentos ?? 32);
     case 'esfera': return new THREE.SphereGeometry(p.raio ?? 0.5, p.segmentos ?? 32, Math.round((p.segmentos ?? 32) * 0.75));
-    case 'capsula': return new THREE.CapsuleGeometry(p.raio ?? 0.1, p.comprimento ?? 0.3, 8, 24);
+    case 'capsula': return new THREE.CapsuleGeometry(p.raio ?? 0.1, p.comprimento ?? 0.3, 8, 24, aneis(p.comprimento ?? 0.3));
     case 'toro': return new THREE.TorusGeometry(p.raio ?? 0.5, p.espessura ?? 0.1, 16, 48);
     case 'tubo': {
       const curva = new THREE.CatmullRomCurve3(p.pontos.map((v) => new THREE.Vector3(...v)), false, 'catmullrom', 0.3);
@@ -56,14 +58,15 @@ function aplicarTransformacao(obj, p) {
   if (p.escala) Array.isArray(p.escala) ? obj.scale.set(...p.escala) : obj.scale.setScalar(p.escala);
 }
 
-function malha(p, materiais) {
-  const g = geometria(p);
-  const mat = materiais[p.material] || materiais.__padrao;
+function malha(p, materiais, modoRig) {
+  const g = geometria(p, (p.vinculo || modoRig) === 'suave');
+  let mat = materiais[p.material] || materiais.__padrao;
+  if (p.lado === 'dentro' || p.lado === 'duplo') { mat = mat.clone(); mat.side = p.lado === 'dentro' ? THREE.BackSide : THREE.DoubleSide; }
   const m = new THREE.Mesh(g, mat);
   m.name = p.nome;
   aplicarTransformacao(m, p);
-  m.castShadow = true; m.receiveShadow = true;
-  m.userData = { passo: p.nome, material: p.material, osso: p.osso || null, tipo: p.tipo };
+  m.castShadow = p.lado !== 'dentro'; m.receiveShadow = true;
+  m.userData = { passo: p.nome, material: p.material, osso: p.osso || null, tipo: p.tipo, vinculo: p.vinculo || null, ossos: p.ossos || null, rigidez: p.rigidez || null, preservar_volume: p.preservar_volume ?? null, inflar: p.inflar ?? null };
   return m;
 }
 
@@ -94,7 +97,8 @@ function espelho(passo, partes, grupo) {
     const c = o.clone();
     c.geometry = o.geometry.clone();
     c.name = passo.trocar ? trocarNome(o.name, passo.trocar) : o.name + '_espelho';
-    c.userData = { ...o.userData, passo: c.name, osso: o.userData.osso && passo.trocar ? trocarNome(o.userData.osso, passo.trocar) : o.userData.osso, origem: passo.nome };
+    const troca = (n) => (n && passo.trocar ? trocarNome(n, passo.trocar) : n);
+    c.userData = { ...o.userData, passo: c.name, osso: troca(o.userData.osso), ossos: o.userData.ossos ? o.userData.ossos.map(troca) : null, origem: passo.nome, espelhoDe: o.name };
     const p = c.position.toArray(); p[eixo] = -p[eixo]; c.position.fromArray(p);
     if (eixo === 0) { c.rotation.y = -c.rotation.y; c.rotation.z = -c.rotation.z; }
     partes.set(c.name, c); grupo.add(c);
@@ -134,7 +138,7 @@ export function construir(receita, { ate = Infinity, ligados } = {}) {
       if (p.tipo === 'booleana') booleana(p, partes, materiais);
       else if (p.tipo === 'espelho') espelho(p, partes, grupo);
       else if (p.tipo === 'array') array(p, partes, grupo);
-      else { const m = malha(p, materiais); partes.set(p.nome, m); grupo.add(m); }
+      else { const m = malha(p, materiais, receita.rig?.modo); partes.set(p.nome, m); grupo.add(m); }
     } catch (e) { erros.push({ passo: i, nome: p.nome, erro: e.message }); }
   });
   let tris = 0;

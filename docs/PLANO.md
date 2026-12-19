@@ -25,10 +25,17 @@ sem Blender; Tripo ou malha pronta só quando o usuário quiser acelerar.
 versionadas), `episodios/EPxx/SHxxx.json` (assets com versão travada, trilhas, procedurais,
 overrides, portão), `tickets/`, `saidas/`.
 
+## Feito nesta rodada (2026-12-18)
+- Skinning: peças macias com pesos automáticos, meia junta contra perda de volume, pincel de pesos, edição de ossos.
+- IK analítico de pernas, procedurais correr, pular, agachar e acenar.
+- Névoa (FogExp2) no raster, luzes giráveis e extras por shot, + Adicionar.
+- Câmera do shot: pilotar, lente, abertura, foco e DOF (viewport e render).
+- Áudio por shot no render (arquivo, início, volume); cópias congeladas ao publicar versão.
+- Popups de pedido, indicador de salvo, painéis redimensionáveis.
+
 ## Próximos passos
-1. Pesos suaves (skinning) para personagens orgânicos, com pincel de pesos.
-2. IK de pernas e braços, e mais procedurais (correr, pular, segurar objeto).
+1. Teste do path tracing (adiado a pedido), incluindo névoa volumétrica nele.
+2. IK de braços e segurar objeto.
 3. SDF para malha (marching cubes) e scatter na modelagem.
 4. Golden frames por asset e comparação automática entre versões.
-5. Volumetria (névoa) no path tracing e no raster.
-6. Áudio por shot (ElevenLabs) na montagem.
+5. Áudio gerado (voz e música) e mixagem de várias trilhas por shot.
