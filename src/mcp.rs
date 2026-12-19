@@ -74,7 +74,7 @@ fn ferramentas() -> Value {
             "categoria": { "type": "string", "description": "passo, impacto, servo, whoosh, ambiente, roupa, objeto, motor, scifi, explosao, interface" },
             "busca": { "type": "string", "description": "Texto em id ou tags, ex.: metal, robo, concreto, loop." }
         }), &[]) },
-        { "name": "estudio_comando", "description": "Comando direto ao estúdio aberto: estado_cena, selecionar {objeto}, isolar {modo}, modo_visual {modo}, ir_quadro {quadro}, abrir {caminho}, validar {asset}, testar_rig {asset, pose}, camera {lente_mm, foco_m, abertura, dof, ver}, adicionar_luz {tipo, pos, alvo, cor, intensidade}, analisar_sons {}, aplicar_sons {sons}, renderizar_shot {passo, resolucao}, exportar_glb {}, recarregar {}. Siga a seção Som das instruções para analisar_sons e aplicar_sons.", "inputSchema": obj(json!({ "nome": { "type": "string" }, "args": { "type": "object" } }), &["nome"]) }
+        { "name": "estudio_comando", "description": "Comando direto ao estúdio aberto: estado_cena, selecionar {objeto}, isolar {modo}, modo_visual {modo}, ir_quadro {quadro}, abrir {caminho}, validar {asset}, testar_rig {asset, pose}, camera {lente_mm, foco_m, abertura, dof, ver}, adicionar_luz {tipo, pos, alvo, cor, intensidade}, analisar_sons {}, aplicar_sons {sons}, medir_estalos {de, ate, limite, limite_camera} (trancos na animação: rode depois de mexer em movimento), renderizar_shot {passo, resolucao}, exportar_glb {}, recarregar {}. Siga a seção Som das instruções para analisar_sons e aplicar_sons.", "inputSchema": obj(json!({ "nome": { "type": "string" }, "args": { "type": "object" } }), &["nome"]) }
     ])
 }
 

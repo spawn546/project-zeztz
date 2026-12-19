@@ -107,3 +107,6 @@ Só use quando o usuário pedir um visual de câmera ou de filme. Fica em `shot.
 - Tudo é guiado pelo tempo do shot: o mesmo quadro sai igual sempre. Trocar valores não recompila shader.
 - Exemplo: `"vfx": { "preset": "bodycam", "tremor": { "amp": 0.015 }, "hud": { "unidade": "UNIDADE 12" } }`.
 - Confira com estudio_capturar pela câmera do shot. Na interface fica em Render, seção VFX.
+
+## Movimento (estalos)
+Depois de mexer em animação, rode `estudio_comando medir_estalos {}` (ou `{de, ate, limite}`). Ele passa por todos os quadros do shot e lista onde um osso ou a câmera muda de giro de repente (mais de 25 graus por quadro nos ossos, 8 na câmera): IK que vira, pé que recua, passada brusca. Use `piores_quadros` para ir direto ao problema com estudio_capturar. Galope e corrida muito rápidos têm estalos naturais nas pernas; corrija os que aparecem isolados ou em ossos que deviam estar parados. Na interface fica em Revisão, seção Movimento.

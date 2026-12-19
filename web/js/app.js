@@ -9,6 +9,7 @@ import { h, limpar, aviso, iniciarDicas } from './ui/comum.js';
 import { abrirTour, primeiraVez } from './ui/tour.js';
 import { exportarGLB } from './motor/exportar.js';
 import { validarAsset } from './motor/validador.js';
+import { medirEstalos } from './motor/movimento.js';
 import { testarTodas } from './motor/rig.js';
 import * as Bandeja from './ui/bandeja.js';
 import { atualizarNotificacoes, indicadorSalvo } from './ui/notificacoes.js';
@@ -490,6 +491,13 @@ const COMANDOS = {
     await salvar(estado.shotCaminho, n, 'câmera (Claude)', 'claude');
     if (a.ver !== undefined) alternarCameraShot(!!a.ver);
     return { camera: n.camera, profundidade: cena.parametrosDof(n.camera) };
+  },
+  /** Acha estalos (trancos) na animação: ossos e câmera que mudam de giro de repente. */
+  async medir_estalos(a = {}) {
+    const qAntes = estado.quadro;
+    const r = await medirEstalos(cena, { de: a.de, ate: a.ate, limite: a.limite ?? 25, limiteCam: a.limite_camera ?? 8 });
+    irQuadro(qAntes);
+    return { de: r.de, ate: r.ate, limite: r.limite, total: r.total, piores_quadros: r.quadros.slice(0, 20), por_osso: r.porAlvo.slice(0, 30), amostra: r.estalos.slice(0, 40) };
   },
   /** Lê a animação do shot e devolve os eventos sonoros e a sugestão de sons (não grava). */
   async analisar_sons(a = {}) {

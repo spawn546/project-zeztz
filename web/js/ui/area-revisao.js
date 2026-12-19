@@ -3,6 +3,7 @@
 import { h, limpar, secao, aviso } from './comum.js';
 import { blobParaBase64 } from '../motor/render.js';
 import { clonar } from '../estado.js';
+import { medirEstalos } from '../motor/movimento.js';
 
 export const PORTOES = [
   { id: 'animatic', nome: 'Animatic', dica: 'Tempo e enquadramentos aprovados' },
@@ -22,6 +23,39 @@ export default {
     const { estado, cena, api } = ctx;
     const esq = document.getElementById('lateral-esq'), dir = document.getElementById('lateral-dir');
     let filtro = 'pendentes', depoisUrl = null;
+    // medição de estalos por shot (some quando o shot muda de arquivo)
+    let medicao = null, medindo = null;
+
+    function secaoMovimento() {
+      const s = estado.shot; if (!s) return null;
+      const m = medicao?.caminho === estado.shotCaminho && medicao.texto === JSON.stringify(s) ? medicao.r : null;
+      const desatualizada = medicao?.caminho === estado.shotCaminho && !m;
+      const bt = h('button.tb', { disabled: !!medindo, dica: 'Passa por todos os quadros do shot e acha estalos: ossos ou câmera que mudam de giro de repente (IK que vira, pé que recua, passada brusca)', onclick: medir },
+        medindo ? `Medindo… ${Math.round(medindo * 100)}%` : m ? 'Medir de novo' : 'Medir estalos');
+      const corpo = [bt];
+      if (desatualizada) corpo.push(h('p.vazio', { style: { padding: 0 } }, 'O shot mudou depois da última medição.'));
+      if (m) {
+        corpo.push(h('div.linha', { style: { justifyContent: 'space-between' } },
+          h('span', { style: { fontSize: '12.5px' } }, m.total ? `${m.total} estalos em ${m.quadros.length} quadros` : 'Nenhum estalo'),
+          h('span.etiqueta', { style: { color: 'var(--texto2)' } }, `acima de ${m.limite}°/quadro`)));
+        if (m.quadros.length) corpo.push(h('label.lbl', 'Piores quadros'), h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '4px' } },
+          m.quadros.slice(0, 16).map(({ q, n }) => h('button.tb', { dica: `${n} estalos neste quadro: ir até ele`, onclick: () => ctx.irQuadro(q) }, `q${q} · ${n}`))));
+        if (m.porAlvo.length) corpo.push(h('label.lbl', 'Por osso'), h('div', { style: { display: 'flex', flexDirection: 'column', gap: '2px' } },
+          m.porAlvo.slice(0, 12).map((g) => h('button.pop-item', { style: { flexDirection: 'row', justifyContent: 'space-between', width: '100%' }, dica: `Pior salto de ${g.pior}° no quadro ${g.q}: ir até ele`, onclick: () => ctx.irQuadro(g.q) },
+            h('span.mono', { style: { fontSize: '12px' } }, g.alvo), h('span.etiqueta', `${g.n}× · pior ${g.pior}° em q${g.q}`)))));
+      }
+      return secao(`Movimento do ${s.id}`, m ? h('span.etiqueta', { style: { color: m.total ? 'var(--ruim)' : 'var(--ok)' } }, m.total ? 'estalos' : 'limpo') : null, ...corpo);
+    }
+    async function medir() {
+      if (medindo) return;
+      const caminho = estado.shotCaminho, texto = JSON.stringify(estado.shot), qAntes = estado.quadro;
+      medindo = 0.001; desenhar();
+      try {
+        const r = await medirEstalos(cena, { aoProgresso: (f) => { medindo = Math.max(0.001, f); const b = dir.querySelector('[data-medindo]'); if (b) b.textContent = `Medindo… ${Math.round(f * 100)}%`; } });
+        medicao = { caminho, texto, r };
+      } catch (e) { aviso('Não mediu: ' + e.message, 'erro'); }
+      medindo = null; ctx.irQuadro(qAntes); desenhar();
+    }
 
     function desenhar() {
       const ts = estado.tickets.slice().sort((a, b) => b.id - a.id);
@@ -44,7 +78,8 @@ export default {
       const portoes = secao(`Portões do ${s?.id || 'shot'}`, null,
         h('div', { style: { display: 'flex', gap: '4px' } }, PORTOES.map((p, i) => h('div', { dica: p.dica, style: { flex: 1, textAlign: 'center', fontSize: '11px', padding: '6px 0', borderRadius: '5px', background: i < idx ? '#1d3324' : i === idx ? 'var(--sel-fundo)' : '#1f2024', color: i < idx ? 'var(--ok)' : i === idx ? 'var(--sel-texto)' : 'var(--fraco)' } }, p.nome))),
         idx < PORTOES.length - 1 && h('button.tb', { dica: 'Aprova o portão atual e libera o próximo', onclick: () => avancarPortao(idx) }, `Aprovar ${PORTOES[idx]?.nome || 'Animatic'}`));
-      if (!t) return limpar(dir, portoes);
+      const mov = secaoMovimento(); mov?.querySelector('button.tb')?.setAttribute('data-medindo', '');
+      if (!t) return limpar(dir, portoes, mov);
       const antes = `/api/tickets/${t.id}/captura`;
       const comp = h('div', { style: { position: 'relative', borderRadius: '6px', overflow: 'hidden', background: '#0c0d0f', aspectRatio: '16/9', userSelect: 'none' } });
       if (t.captura) {
@@ -80,7 +115,7 @@ export default {
             h('button.cta', { disabled: !['aguardando', 'aberto', 'devolvido'].includes(t.status), dica: t.arbitro && !t.arbitro.ok ? 'O árbitro reprovou um critério: aprovar mesmo assim fica registrado' : 'Fecha o ticket como aprovado', onclick: () => decidir(t, 'aprovado', comentario.value) }, t.arbitro && !t.arbitro.ok ? 'Aprovar mesmo assim' : 'Aprovar'),
             h('button.tb', { dica: 'Devolve para Claude com seu comentário', onclick: () => { if (!comentario.value.trim()) { aviso('Escreva o que ainda está errado'); comentario.focus(); return; } decidir(t, 'devolvido', comentario.value); } }, 'Devolver'),
             h('button.tb', { dica: 'Fecha sem aplicar', onclick: () => decidir(t, 'fechado', comentario.value) }, 'Fechar'))),
-        portoes);
+        portoes, mov);
     }
 
     async function irParaTicket(t) {
