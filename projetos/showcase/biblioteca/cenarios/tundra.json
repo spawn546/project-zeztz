@@ -1,7 +1,7 @@
 {
   "id": "tundra",
   "tipo": "cenario",
-  "versao": 3,
+  "versao": 4,
   "origem": "receita",
   "descricao": "Tundra fria aberta: campo de grama com manchas secas e neve derretendo, pedras, montanhas nevadas ao fundo. Caminho de grama pisada até a arena no centro.",
   "som": {
@@ -35,7 +35,7 @@
         420,
         420
       ],
-      "resolucao": 320,
+      "resolucao": 300,
       "altura": 3.2,
       "semente": 4,
       "neve": 0.16,
@@ -89,7 +89,18 @@
         "neve": "Snow010A"
       },
       "repeticao_m": 2.5,
-      "tinta_seca": "#b9a878"
+      "tinta_seca": "#b9a878",
+      "foco": {
+        "x": [
+          -30,
+          30
+        ],
+        "z": [
+          -32,
+          104
+        ],
+        "espacamento_m": 0.18
+      }
     },
     {
       "nome": "serra",

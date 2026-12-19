@@ -122,4 +122,25 @@ export function materialTerreno(def) {
   return m;
 }
 
+/** Mapas clássicos (UV) da textura, para o substituto do path tracer. Listras viram uma CanvasTexture. */
+export function mapasClassicos(d) {
+  const o = {};
+  const c = catalogoTexturas[d?.textura];
+  if (d?.listras) {
+    const L = d.listras, cv = document.createElement('canvas'); cv.width = cv.height = 256;
+    const g = cv.getContext('2d'); g.fillStyle = L.cores?.[1] || '#1b1b1b'; g.fillRect(0, 0, 256, 256);
+    // faixas retas (ladrilham) e o ângulo vai no transform da textura
+    g.fillStyle = L.cores?.[0] || '#e07a1f'; for (let x = 0; x < 256; x += 64) g.fillRect(x, 0, 32, 256);
+    const ct = new THREE.CanvasTexture(cv); ct.colorSpace = THREE.SRGBColorSpace; ct.wrapS = ct.wrapT = THREE.RepeatWrapping;
+    // período das faixas = 2 × largura (m); UV está em unidades de repeticao_m
+    const rep = d.repeticao_m ?? 2, k = rep / (2 * (L.largura_m ?? 0.15)) / 4;
+    ct.repeat.set(k, k); ct.center.set(0.5, 0.5); ct.rotation = ((90 - (L.angulo ?? 45)) * Math.PI) / 180; o.map = ct;
+  } else if (c?.mapas.cor) o.map = tex(c.mapas.cor, true);
+  if (c?.mapas.normal) o.normalMap = tex(c.mapas.normal);
+  if (c?.mapas.rugosidade) o.roughnessMap = tex(c.mapas.rugosidade);
+  if (c?.mapas.metalico) o.metalnessMap = tex(c.mapas.metalico);
+  if (c?.mapas.opacidade) o.alphaMap = tex(c.mapas.opacidade);
+  return o;
+}
+
 void vec2; void vec4; void normalWorld;

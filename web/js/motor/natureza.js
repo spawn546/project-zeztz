@@ -11,6 +11,7 @@
 //     area: { centro: [x,z], raio } | { tamanho: [w,d] }, quantidade, escala: [min,max], semente,
 //     excluir: [zonas como em planos], cores: ["#..", "#.."], ruido: 0..1 (agrupa em manchas) }
 import * as THREE from 'three';
+import { amostraAltura, temAltura } from './relevo.js';
 import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Fn, vec3, float, positionLocal, uv, sin, mix, mx_noise_float } from 'three/tsl';
@@ -48,9 +49,42 @@ export function alturaTerreno(p, x, z) {
   return h;
 }
 
+/**
+ * Coordenadas 1D graduadas: espaçamento fino dentro da faixa de foco, crescendo suavemente até o
+ * espaçamento grosso fora dela (tesselação adaptativa sem rachaduras: a malha continua uma grade).
+ */
+function eixoGraduado(min, max, foco, fino, grosso) {
+  const xs = [min]; let x = min;
+  const dist = (v) => (foco ? Math.max(foco[0] - v, 0, v - foco[1]) : Infinity);
+  while (x < max) {
+    const d = dist(x);
+    const passo = fino + (grosso - fino) * Math.min(1, d / 18) ** 1.4;
+    x = Math.min(max, x + passo); xs.push(x);
+  }
+  return xs;
+}
+
+/** Grade XZ (indexada) com UV em metros / repetição. */
+function grade(xs, zs, rep) {
+  const nx = xs.length, nz = zs.length;
+  const pos = new Float32Array(nx * nz * 3), uv = new Float32Array(nx * nz * 2);
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const k = j * nx + i; pos.set([xs[i], 0, zs[j]], k * 3); uv.set([xs[i] / rep, -zs[j] / rep], k * 2); }
+  const idx = new Uint32Array((nx - 1) * (nz - 1) * 6);
+  let o = 0;
+  for (let j = 0; j < nz - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1; idx.set([a, c, b, b, c, d], o); o += 6; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  return g;
+}
+
 export function terreno(p) {
   const [W, D] = p.tamanho || [200, 200]; const R = p.resolucao ?? 256;
-  const g = new THREE.PlaneGeometry(W, D, R, R); g.rotateX(-Math.PI / 2);
+  let g;
+  if (p.foco) {
+    const f = p.foco, fino = f.espacamento_m ?? 0.2, grosso = Math.max(W, D) / R;
+    g = grade(eixoGraduado(-W / 2, W / 2, f.x, fino, grosso), eixoGraduado(-D / 2, D / 2, f.z, fino, grosso), p.repeticao_m ?? 3);
+  } else { g = new THREE.PlaneGeometry(W, D, R, R); g.rotateX(-Math.PI / 2); }
   const pos = g.attributes.position; const cores = new Float32Array(pos.count * 3);
   const pesosA = new Float32Array(pos.count * 4), pesoNeve = new Float32Array(pos.count);
   const C = { grama: '#5e6a46', seca: '#7c7656', terra: '#4f473c', neve: '#d5dade', rocha: '#6c6a66', ...(p.cores || {}) };
@@ -85,7 +119,30 @@ export function terreno(p) {
   }
   g.setAttribute('color', new THREE.BufferAttribute(cores, 3));
   g.setAttribute('pesosA', new THREE.BufferAttribute(pesosA, 4)); g.setAttribute('pesoNeve', new THREE.BufferAttribute(pesoNeve, 1));
+  if (p.texturas && p.relevo_geo !== false) relevoTerreno(g, p, pesosA, pesoNeve);
   return g;
+}
+
+/** Relevo das camadas na geometria: cada camada empurra pela própria altura, ponderada pelo peso dela. */
+function relevoTerreno(g, p, pesosA, pesoNeve) {
+  const T = p.texturas, rep = p.repeticao_m ?? 3;
+  const camadas = ['grama', 'seca', 'terra', 'rocha', 'neve'].map((k) => T[k] || T.grama);
+  if (!camadas.some(temAltura)) return;
+  const amp = { ...{ grama: 0.03, seca: 0.03, terra: 0.06, rocha: 0.22, neve: 0.05 }, ...(p.deslocamento_camadas || {}) };
+  const amps = ['grama', 'seca', 'terra', 'rocha', 'neve'].map((k) => amp[k]);
+  const pos = g.attributes.position, idx = g.index?.array;
+  // espaçamento local por vértice (para o nível da pirâmide): distância ao vizinho da grade
+  const esp = new Float32Array(pos.count).fill(1);
+  if (idx) for (let i = 0; i < idx.length; i += 3) { const a = idx[i], b = idx[i + 2]; const d = Math.hypot(pos.getX(a) - pos.getX(b), pos.getZ(a) - pos.getZ(b)); esp[a] = Math.min(esp[a] === 1 ? d : esp[a], d); }
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    const nivel = Math.max(0, Math.min(6, Math.floor(Math.log2(Math.max(1, (esp[i] / rep) * 512 / 1.5)))));
+    const ws = [pesosA[i * 4], pesosA[i * 4 + 1], pesosA[i * 4 + 2], pesosA[i * 4 + 3], pesoNeve[i]];
+    let h = 0;
+    for (let k = 0; k < 5; k++) if (ws[k] > 0.02) h += ws[k] * amostraAltura(camadas[k], x / rep, -z / rep, nivel) * 2 * amps[k];
+    pos.setY(i, pos.getY(i) + h);
+  }
+  g.computeVertexNormals();
 }
 
 /** Ruído "ridged" (cristas): 1-|ruído| acumulado, cada oitava pesada pela anterior, dá arestas e vales de erosão. */

@@ -26,6 +26,7 @@ import Render from './ui/area-render.js';
 import { criarVoo } from './ui/voo.js';
 import { carregarCatalogoTexturas } from './motor/texturas.js';
 import { definirBiblioteca } from './motor/receitas.js';
+import { carregarAlturas } from './motor/relevo.js';
 
 const AREAS = [Animacao, Modelagem, Rig, Luz, Biblioteca, Revisao, Render];
 const $ = (s) => document.querySelector(s);
@@ -531,6 +532,7 @@ async function iniciar() {
   }, (on) => { estado.conectado = on; statusClaude(); });
 
   await carregarCatalogoTexturas();
+  await carregarAlturas();
   await carregarProjeto();
   await abrirShot(estado.shotCaminho);
   trocarArea(new URLSearchParams(location.search).get('area') || localStorage.getItem('estudio.area') || 'animacao');

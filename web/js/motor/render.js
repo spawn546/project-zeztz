@@ -1,6 +1,7 @@
 // Motores de imagem: raster (sempre disponível) e path tracing opcional (WebGPU), com qualidade
 // configurável. Também captura quadros em PNG para tickets, MCP e a fila de render.
 import * as THREE from 'three';
+import { mapasClassicos } from './texturas.js';
 
 export const CONFIG_PATH = [
   { id: 'amostras', nome: 'Amostras por pixel', min: 1, max: 4096, passo: 1, dica: 'Raios por pixel antes de parar. Mais amostras, menos ruído e mais tempo' },
@@ -90,10 +91,20 @@ export class Motor {
           const media = m.userData.mapaCor?.userData?.media;
           const cor = new THREE.Color(m.userData.corPath || '#ffffff');
           if (media) cor.copy(media).multiply(m.color || new THREE.Color(1, 1, 1)); else if (m.color && !m.userData.corPath) cor.copy(m.color);
-          this._subs.set(m, new THREE.MeshStandardMaterial({
-            color: cor, roughness: m.roughness ?? 0.8, metalness: m.metalness ?? 0, side: m.side,
-            vertexColors: !!o.geometry.attributes.color && (m.vertexColors || m.userData.textura === 'terreno'),
-          }));
+          const def = m.userData.def;
+          const terreno = m.userData.textura === 'terreno';
+          // mapas reais (UV em metros gravado na malha); terreno: cor por vértice + normal da terra ladrilhada
+          const mapas = terreno ? (() => { const x = mapasClassicos({ textura: def?.texturas?.terra || def?.texturas?.grama }); return { normalMap: x.normalMap }; })() : mapasClassicos(def);
+          const sub = new THREE.MeshStandardMaterial({
+            color: mapas.map && o.geometry.attributes.uv ? (m.color?.clone() || new THREE.Color(1, 1, 1)) : cor, roughness: m.roughness ?? 0.8, metalness: m.metalness ?? 0, side: m.side,
+            vertexColors: !!o.geometry.attributes.color && (m.vertexColors || terreno),
+            emissive: m.emissive?.clone() || new THREE.Color(0), emissiveIntensity: m.emissiveIntensity ?? 1,
+            transparent: false, alphaTest: m.alphaTest || 0,
+          });
+          if (o.geometry.attributes.uv) Object.assign(sub, mapas);
+          if (mapas.alphaMap && o.geometry.attributes.uv) sub.alphaTest = 0.5;
+          if (def?.listras && sub.map) sub.color.set(1, 1, 1);
+          this._subs.set(m, sub);
         }
         this._trocas.push([o, 'material', m]); o.material = this._subs.get(m);
       });

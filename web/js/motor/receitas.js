@@ -5,6 +5,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Brush, Evaluator, SUBTRACTION, ADDITION, INTERSECTION } from 'three-bvh-csg';
 import { terreno, montanhas, rocha, espalhar, espalharArvores } from './natureza.js';
+import { aplicarRelevo } from './relevo.js';
 import { materialTexturizado, materialTerreno } from './texturas.js';
 
 const rad = THREE.MathUtils.degToRad;
@@ -68,9 +69,20 @@ function aplicarTransformacao(obj, p) {
   if (p.escala) Array.isArray(p.escala) ? obj.scale.set(...p.escala) : obj.scale.setScalar(p.escala);
 }
 
+// geometrias já tesseladas e deslocadas: cópias de um kit (muros, contêineres) reusam a mesma
+const cacheGeo = new Map();
 function malha(p, materiais, modoRig) {
-  const g = geometria(p, (p.vinculo || modoRig) === 'suave');
   let mat = materiais[p.material] || materiais.__padrao;
+  const def = mat.userData?.def;
+  const comRelevo = def?.textura && p.tipo !== 'terreno' && p.tipo !== 'montanhas' && p.relevo !== false;
+  let g;
+  if (comRelevo) {
+    const { pos, rot, escala, nome, osso, ossos, vinculo, ...forma } = p;
+    const k = JSON.stringify([forma, def, (p.vinculo || modoRig) === 'suave']);
+    g = cacheGeo.get(k);
+    if (!g) { g = aplicarRelevo(geometria(p, (p.vinculo || modoRig) === 'suave'), def); if (cacheGeo.size > 3000) cacheGeo.clear(); cacheGeo.set(k, g); }
+    void pos; void rot; void escala; void nome; void osso; void ossos; void vinculo;
+  } else g = geometria(p, (p.vinculo || modoRig) === 'suave');
   if (p.lado === 'dentro' || p.lado === 'duplo') { mat = mat.clone(); mat.side = p.lado === 'dentro' ? THREE.BackSide : THREE.DoubleSide; }
   if ((p.tipo === 'terreno' || p.tipo === 'montanhas') && p.texturas) { const mt = materialTerreno(p); if (mt) mat = mt; else { mat = mat.clone(); mat.vertexColors = true; } }
   else if (COM_CORES.has(p.tipo)) { mat = mat.clone(); mat.vertexColors = true; if (!p.material) mat.color.set('#ffffff'); }
