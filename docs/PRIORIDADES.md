@@ -25,6 +25,6 @@ A ordem é a prioridade de implementação. O status é atualizado conforme o sh
 | 18 | Música só por arquivo | Geração de trilha pelo Assistente (ACE-Step) e mixagem de várias trilhas por shot | em andamento (showcase) |
 | 19 | Sem física | **Motor de física** com Rapier (Rust/WASM, local): colisores das receitas, fratura, explosões, ragdoll pelo esqueleto, simulação gravada em keyframes, impactos viram eventos de som | pendente (próximo grande módulo) |
 | 20 | Path tracing não testado a fundo; sem névoa volumétrica nele | Teste completo e volumetria | pendente (adiado a pedido) |
-| 21 | Ajudantes somem com profundidade de campo ligada (limite do WebGPU) | Compor ajudantes num passe próprio | pendente |
+| 21 | Ajudantes somem com profundidade de campo ligada (limite do WebGPU) | Compor ajudantes num passe próprio | feito 2026-12-19: passe de ajudantes dentro do pipeline de pós, composto depois da graduação e do VFX (sem grade) |
 | 22 | SDF e marching cubes na modelagem | Formas orgânicas fundidas (músculos, rochas) | pendente |
 | 23 | Golden frames por asset | Comparação automática entre versões | pendente |

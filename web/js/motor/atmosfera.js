@@ -10,6 +10,7 @@
 // shot.pos (pós): { bloom, bloom_raio, bloom_limiar, exposicao, contraste, saturacao, temperatura, sombras [r,g,b], vinheta, grao }
 import * as THREE from 'three';
 import {
+  sRGBTransferOETF,
   Fn, uniform, vec2, vec3, vec4, float, positionLocal, positionWorld, cameraPosition, instanceIndex, hash, mod, mix,
   smoothstep, normalize, max, min, abs, clamp, dot, uv, sin, exp, mx_fractal_noise_float, pass, renderOutput, screenUV, screenCoordinate, floor, perspectiveDepthToViewZ, length, pow, Loop, If, Break,
 } from 'three/tsl';
@@ -238,7 +239,17 @@ export function criarPipeline(renderer, cena, cam, U, P) {
     return vec4(clamp(c3.mul(vin).add(g), 0, 1), 1);
   })();
   // módulo de VFX: só quando o shot pede (lente, LUT, tremor, ruído de sensor, HUD)
-  pipe.outputNode = P.vfx ? estagioVfx(graduada, P.vfx, U) : graduada;
+  const final = P.vfx ? estagioVfx(graduada, P.vfx, U) : graduada;
+  // ajudantes (gizmo, esqueleto, alças, câmera) num passe próprio, compostos por cima do quadro final:
+  // sem desfoque, sem graduação e sem VFX. Desenhar a cena de ajudantes depois do pipeline trava a
+  // apresentação no WebGPU; dentro do pipeline é um passe a mais na mesma renderização.
+  if (P.ajudantes) {
+    const tex = pass(P.ajudantes.cena, cam).getTextureNode();
+    pipe.outputNode = Fn(() => {
+      const a = clamp(tex.a.mul(P.ajudantes.mostrar), 0, 1);
+      return vec4(mix(final.rgb, sRGBTransferOETF(tex.rgb), a), 1);
+    })();
+  } else pipe.outputNode = final;
   return pipe;
 }
 

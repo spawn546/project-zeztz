@@ -119,6 +119,7 @@ export class Cena {
     // Desligável: localStorage zeztz.luzDinamica = 0
     if (localStorage.getItem('zeztz.luzDinamica') !== '0') r.lighting = new DynamicLighting({ maxPointLights: 32, maxSpotLights: 32, maxDirectionalLights: 4 });
     r.toneMapping = THREE.AgXToneMapping;
+    r.setClearColor(0x000000, 0); // passes sem fundo (ajudantes) saem com alfa 0 fora dos objetos; a cena tem fundo próprio
     r.toneMappingExposure = 1;
     r.shadowMap.enabled = true;
     r.shadowMap.type = THREE.PCFShadowMap;
@@ -259,7 +260,7 @@ export class Cena {
     this.posU ||= criarUniformsPos();
     this.pipes ||= new Map();
     const chave = cam.uuid + (this.dofLigado ? ':dof' : '') + (this.vfxLigado ? ':vfx' : '');
-    if (!this.pipes.has(chave)) this.pipes.set(chave, criarPipeline(this.renderer, this.cena, cam, U, { ...this.posU, dof: this.dofLigado ? this.posU.dof : null, vfx: this.vfxLigado ? (this.vfxU ||= criarUniformsVfx()) : null }));
+    if (!this.pipes.has(chave)) this.pipes.set(chave, criarPipeline(this.renderer, this.cena, cam, U, { ...this.posU, dof: this.dofLigado ? this.posU.dof : null, vfx: this.vfxLigado ? (this.vfxU ||= criarUniformsVfx()) : null, ajudantes: { cena: this.ajudantes, mostrar: (this.posU.mostrarAjudantes ||= uniform(1)) } }));
     if (this.dofLigado) { const d = this.parametrosDof(); this.posU.dof.foco.value = d.foco; this.posU.dof.faixa.value = d.faixa; this.posU.dof.bokeh.value = d.bokeh; }
     return this.pipes.get(chave);
   }
@@ -929,10 +930,16 @@ export class Cena {
       // o loop é nosso (não setAnimationLoop): avança o quadro dos nós para o pass renderizar de novo
       r._nodes?.nodeFrame?.update();
       if (this.vfxLigado && this.vfxU) { const tam = r.getDrawingBufferSize(new THREE.Vector2()); atualizarVfx(this.vfxU, { cam: this.cameraAtiva, tempo: U.tempo.value, largura: tam.x, altura: tam.y }); }
-      this.pipelinePos(this.cameraAtiva).render();
+      // ajudantes vão num passe do próprio pipeline (sem grade: ela não tem a profundidade da cena ali)
+      const pipe = this.pipelinePos(this.cameraAtiva);
+      const gradeAntes = this.grade.visible, visAntes = this.ajudantes.visible;
+      this.grade.visible = false; this.ajudantes.visible = ajudantes;
+      this.gizmoCam.visible = !this.usarCameraShot && !this.pilotando;
+      this.posU.mostrarAjudantes.value = ajudantes ? 1 : 0;
+      pipe.render();
+      this.grade.visible = gradeAntes; this.ajudantes.visible = visAntes;
     }
     else r.render(this.cena, this.cameraAtiva);
-    // com profundidade de campo o quadro é o final: desenhar ajudantes por cima trava a apresentação no WebGPU
     if (ajudantes && !this.posLigado) {
       r.autoClear = false;
       this.gizmoCam.visible = !this.usarCameraShot && !this.pilotando;
