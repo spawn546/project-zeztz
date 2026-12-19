@@ -447,11 +447,12 @@ export function arvoreFolhosa(semente = 1, altura = 9) {
   const galho = (de, dir, comp, raio, nivel) => {
     const ate = de.clone().addScaledVector(dir, comp);
     segmento(de, ate, raio, raio * 0.6);
-    if (nivel >= 2) { cachos.push(ate); return; }
+    if (nivel >= 3) { cachos.push(ate); return; }
+    if (nivel >= 1) cachos.push(de.clone().lerp(ate, 0.6));
     const n = 2 + Math.floor(rnd() * 2);
     for (let i = 0; i < n; i++) {
       const nd = dir.clone().add(new THREE.Vector3((rnd() - 0.5) * 1.3, 0.35 + rnd() * 0.4, (rnd() - 0.5) * 1.3)).normalize();
-      galho(ate, nd, comp * (0.6 + rnd() * 0.2), raio * 0.6, nivel + 1);
+      galho(ate, nd, comp * (0.62 + rnd() * 0.18), raio * 0.62, nivel + 1);
     }
   };
   const principais = 3 + Math.floor(rnd() * 2), gir = rnd() * 6.28;
@@ -462,9 +463,9 @@ export function arvoreFolhosa(semente = 1, altura = 9) {
   const base = new THREE.PlaneGeometry(1, 1);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3();
   for (const c of cachos) {
-    const tam = H * (0.2 + rnd() * 0.08);
-    for (let k = 0; k < 3; k++) {
-      e.set((rnd() - 0.5) * 0.6, (k / 3) * Math.PI + rnd() * 0.3, (rnd() - 0.5) * 0.6); q.setFromEuler(e);
+    const tam = H * (0.24 + rnd() * 0.1);
+    for (let k = 0; k < 4; k++) {
+      e.set((rnd() - 0.5) * 0.9, (k / 4) * Math.PI + rnd() * 0.3, (rnd() - 0.5) * 0.9); q.setFromEuler(e);
       sc.set(tam, tam * 0.85, 1);
       const g = base.clone(); g.applyMatrix4(m4.compose(c.clone().add(new THREE.Vector3(0, tam * 0.15, 0)), q, sc)); cartoes.push(g);
     }
@@ -482,8 +483,8 @@ function texturaFolhas(cores) {
   const chave = cores.join(); if (texFolhas.has(chave)) return texFolhas.get(chave);
   const W = 256, cv = document.createElement('canvas'); cv.width = cv.height = W;
   const g = cv.getContext('2d'), rnd = aleatorio(31);
-  for (let i = 0; i < 520; i++) {
-    const a = rnd() * 6.28, r = Math.sqrt(rnd()) * W * 0.44, x = W / 2 + Math.cos(a) * r, y = W / 2 + Math.sin(a) * r * 0.9;
+  for (let i = 0; i < 1400; i++) {
+    const a = rnd() * 6.28, r = Math.pow(rnd(), 0.7) * W * 0.47, x = W / 2 + Math.cos(a) * r, y = W / 2 + Math.sin(a) * r * 0.9;
     g.save(); g.translate(x, y); g.rotate(rnd() * 6.28); g.fillStyle = cores[Math.floor(rnd() * cores.length)]; g.globalAlpha = 0.9;
     g.beginPath(); g.ellipse(0, 0, 3 + rnd() * 4, 1.6 + rnd() * 2, 0, 0, 7); g.fill(); g.restore();
   }

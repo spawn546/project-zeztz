@@ -1,0 +1,324 @@
+{
+ "id": "predio_ruina",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Bloco monumental de pedra em ruína: três andares recuados, janelas quentes, H azul luminoso, topo quebrado",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Rock030",
+   "repeticao_m": 2.2,
+   "cor": "#a89f93",
+   "rugosidade": 1
+  },
+  "pedra_escura": {
+   "textura": "Rock030",
+   "repeticao_m": 1.6,
+   "cor": "#5f5a55",
+   "rugosidade": 1
+  },
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "azul": {
+   "cor": "#06101e",
+   "emissivo": "#3d7bff",
+   "intensidade_emissiva": 2.6,
+   "rugosidade": 0.3
+  },
+  "janela_quente": {
+   "cor": "#2a1206",
+   "emissivo": "#ff8a3a",
+   "intensidade_emissiva": 2.4,
+   "rugosidade": 0.5
+  },
+  "vermelho_fraco": {
+   "cor": "#300808",
+   "emissivo": "#ff3322",
+   "intensidade_emissiva": 1.2,
+   "rugosidade": 0.4
+  }
+ },
+ "passos": [
+  {
+   "nome": "base",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    18,
+    8,
+    12
+   ],
+   "raio": 0.2,
+   "pos": [
+    0,
+    4,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "meio",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    14,
+    8,
+    10
+   ],
+   "raio": 0.2,
+   "pos": [
+    -1,
+    12,
+    -0.5
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "topo",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    8,
+    6,
+    8
+   ],
+   "raio": 0.2,
+   "pos": [
+    -3,
+    19,
+    -1
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "quebra",
+   "tipo": "rocha",
+   "raio": 3,
+   "achatar": 0.5,
+   "rugosidade": 0.6,
+   "semente": 17,
+   "pos": [
+    4,
+    16.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "portico",
+   "tipo": "caixa",
+   "tamanho": [
+    5,
+    5.4,
+    1.2
+   ],
+   "pos": [
+    3.5,
+    2.7,
+    5.6
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "painel_h",
+   "tipo": "caixa",
+   "tamanho": [
+    4,
+    4,
+    0.3
+   ],
+   "pos": [
+    3.5,
+    3,
+    6.2
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "h_azul_h1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5599999999999999,
+    2.8,
+    0.08
+   ],
+   "pos": [
+    2.912,
+    3,
+    6.4
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "h_azul_h2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5599999999999999,
+    2.8,
+    0.08
+   ],
+   "pos": [
+    4.088,
+    3,
+    6.4
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "h_azul_h3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6160000000000001,
+    0.5599999999999999,
+    0.08
+   ],
+   "pos": [
+    3.5,
+    3,
+    6.4
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "janela_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1,
+    2.2,
+    0.1
+   ],
+   "pos": [
+    -6,
+    12,
+    4.55
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "janela_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1,
+    2.2,
+    0.1
+   ],
+   "pos": [
+    -3,
+    12,
+    4.55
+   ],
+   "material": "janela_quente"
+  },
+  {
+   "nome": "janela_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1,
+    2.2,
+    0.1
+   ],
+   "pos": [
+    0,
+    12,
+    4.55
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "fresta_0",
+   "tipo": "caixa",
+   "tamanho": [
+    0.4,
+    2.8,
+    0.1
+   ],
+   "pos": [
+    -5,
+    5,
+    6.05
+   ],
+   "material": "janela_quente"
+  },
+  {
+   "nome": "fresta_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.4,
+    2.8,
+    0.1
+   ],
+   "pos": [
+    -1,
+    5,
+    6.05
+   ],
+   "material": "janela_quente"
+  },
+  {
+   "nome": "fresta_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.4,
+    2.8,
+    0.1
+   ],
+   "pos": [
+    3,
+    5,
+    6.05
+   ],
+   "material": "janela_quente"
+  },
+  {
+   "nome": "h_gravado_h1",
+   "tipo": "caixa",
+   "tamanho": [
+    1,
+    5,
+    0.12
+   ],
+   "pos": [
+    -2.05,
+    13.5,
+    4.56
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "h_gravado_h2",
+   "tipo": "caixa",
+   "tamanho": [
+    1,
+    5,
+    0.12
+   ],
+   "pos": [
+    0.05,
+    13.5,
+    4.56
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "h_gravado_h3",
+   "tipo": "caixa",
+   "tamanho": [
+    1.1,
+    1,
+    0.12
+   ],
+   "pos": [
+    -1,
+    13.5,
+    4.56
+   ],
+   "material": "pedra_escura"
+  }
+ ]
+}

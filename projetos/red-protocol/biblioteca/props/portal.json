@@ -3,16 +3,22 @@
  "tipo": "prop",
  "versao": 1,
  "origem": "receita",
- "descricao": "Portal circular monumental: anel de pedra de 26 m, anel tecnológico interno com luz vermelha e azul",
+ "descricao": "Portal norte (planta 1 + capa): dois arcos concêntricos de 25 m partidos no topo, anel central de 12 m, torre-agulha de 46 m com feixe vermelho até o céu, plataforma com escadas",
  "som": {
   "corpo": "objeto",
   "material": "pedra"
  },
  "materiais": {
   "pedra": {
-   "textura": "Concrete034",
-   "repeticao_m": 3,
-   "cor": "#d9d3c6",
+   "textura": "Rock030",
+   "repeticao_m": 2.2,
+   "cor": "#a89f93",
+   "rugosidade": 1
+  },
+  "pedra_escura": {
+   "textura": "Rock030",
+   "repeticao_m": 1.6,
+   "cor": "#5f5a55",
    "rugosidade": 1
   },
   "grafite": {
@@ -40,156 +46,219 @@
    "cor": "#8a8e94",
    "metalico": 0.8,
    "rugosidade": 0.45
+  },
+  "feixe": {
+   "cor": "#200000",
+   "emissivo": "#ff2b2b",
+   "intensidade_emissiva": 9,
+   "rugosidade": 1
   }
  },
  "passos": [
   {
-   "nome": "anel_pedra",
+   "nome": "arco_ext_o",
    "tipo": "toro",
-   "raio": 12.5,
-   "espessura": 1.5,
+   "raio": 25,
+   "espessura": 1.6,
+   "arco": 84,
    "pos": [
     0,
-    14,
+    2,
     0
+   ],
+   "rot": [
+    0,
+    0,
+    93
    ],
    "escala": [
     1,
     1,
-    1.6
+    2.2
    ],
    "material": "pedra"
   },
   {
-   "nome": "anel_tec",
+   "nome": "arco_ext_l",
    "tipo": "toro",
-   "raio": 11.1,
-   "espessura": 0.45,
+   "raio": 25,
+   "espessura": 1.6,
+   "arco": 84,
    "pos": [
     0,
-    14,
+    2,
     0
+   ],
+   "rot": [
+    0,
+    0,
+    3
    ],
    "escala": [
     1,
     1,
-    2.4
+    2.2
    ],
-   "material": "grafite"
+   "material": "pedra"
   },
   {
-   "nome": "luz_vermelha",
+   "nome": "arco_ext_luz_o",
    "tipo": "toro",
-   "raio": 10.7,
-   "espessura": 0.09,
+   "raio": 23.6,
+   "espessura": 0.12,
+   "arco": 82,
    "pos": [
     0,
-    14,
-    0.25
+    2,
+    1.6
+   ],
+   "rot": [
+    0,
+    0,
+    94
    ],
    "material": "vermelho"
   },
   {
-   "nome": "luz_azul",
+   "nome": "arco_ext_luz_l",
    "tipo": "toro",
-   "raio": 10.7,
-   "espessura": 0.06,
+   "raio": 23.6,
+   "espessura": 0.12,
+   "arco": 82,
    "pos": [
     0,
-    14,
-    -0.25
+    2,
+    1.6
+   ],
+   "rot": [
+    0,
+    0,
+    4
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "arco_int",
+   "tipo": "toro",
+   "raio": 19,
+   "espessura": 0.9,
+   "arco": 180,
+   "pos": [
+    0,
+    2,
+    -6
+   ],
+   "escala": [
+    1,
+    1,
+    3
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "arco_int_luz",
+   "tipo": "toro",
+   "raio": 18.2,
+   "espessura": 0.08,
+   "arco": 180,
+   "pos": [
+    0,
+    2,
+    -4.6
    ],
    "material": "azul"
   },
   {
-   "nome": "base",
-   "tipo": "caixa_arredondada",
-   "tamanho": [
-    12,
-    2.2,
-    6
-   ],
-   "raio": 0.1,
-   "pos": [
-    0,
-    1.1,
-    0
-   ],
-   "material": "pedra"
-  },
-  {
-   "nome": "escora_e",
-   "tipo": "caixa_arredondada",
-   "tamanho": [
-    3,
-    9,
-    4
-   ],
-   "raio": 0.1,
-   "pos": [
-    -11.5,
-    4.5,
-    0
-   ],
-   "rot": [
-    0,
-    0,
-    -12
-   ],
-   "material": "pedra"
-  },
-  {
-   "nome": "escora_d",
-   "tipo": "caixa_arredondada",
-   "tamanho": [
-    3,
-    9,
-    4
-   ],
-   "raio": 0.1,
-   "pos": [
-    11.5,
-    4.5,
-    0
-   ],
-   "rot": [
-    0,
-    0,
-    12
-   ],
-   "material": "pedra"
-  },
-  {
-   "nome": "trava_0",
+   "nome": "costela_0",
    "tipo": "caixa",
    "tamanho": [
-    1.2,
-    0.8,
-    2.6
+    1.4,
+    3.6,
+    3.4
    ],
    "pos": [
-    12.5,
-    14,
+    23.492,
+    10.551,
     0
    ],
    "rot": [
     0,
     0,
-    0
+    -70
    ],
    "material": "metal"
   },
   {
-   "nome": "trava_1",
+   "nome": "costela_1",
    "tipo": "caixa",
    "tamanho": [
-    1.2,
-    0.8,
-    2.6
+    1.4,
+    3.6,
+    3.4
    ],
    "pos": [
-    8.839,
-    22.839,
+    17.678,
+    19.678,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "costela_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.4,
+    3.6,
+    3.4
+   ],
+   "pos": [
+    8.551,
+    25.492,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "costela_3",
+   "tipo": "caixa",
+   "tamanho": [
+    1.4,
+    3.6,
+    3.4
+   ],
+   "pos": [
+    -8.551,
+    25.492,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "costela_4",
+   "tipo": "caixa",
+   "tamanho": [
+    1.4,
+    3.6,
+    3.4
+   ],
+   "pos": [
+    -17.678,
+    19.678,
     0
    ],
    "rot": [
@@ -200,124 +269,366 @@
    "material": "metal"
   },
   {
-   "nome": "trava_2",
+   "nome": "costela_5",
    "tipo": "caixa",
    "tamanho": [
-    1.2,
-    0.8,
-    2.6
+    1.4,
+    3.6,
+    3.4
    ],
    "pos": [
-    0,
-    26.5,
+    -23.492,
+    10.551,
     0
    ],
    "rot": [
     0,
     0,
-    90
+    70
    ],
    "material": "metal"
   },
   {
-   "nome": "trava_3",
-   "tipo": "caixa",
-   "tamanho": [
-    1.2,
-    0.8,
-    2.6
-   ],
+   "nome": "anel",
+   "tipo": "toro",
+   "raio": 6.5,
+   "espessura": 1.1,
    "pos": [
-    -8.839,
-    22.839,
-    0
-   ],
-   "rot": [
     0,
-    0,
-    135
+    13,
+    -2
    ],
-   "material": "metal"
+   "escala": [
+    1,
+    1,
+    1.8
+   ],
+   "material": "pedra_escura"
   },
   {
-   "nome": "trava_4",
-   "tipo": "caixa",
-   "tamanho": [
-    1.2,
-    0.8,
-    2.6
-   ],
+   "nome": "anel_luz",
+   "tipo": "toro",
+   "raio": 5.5,
+   "espessura": 0.1,
    "pos": [
-    -12.5,
+    0,
+    13,
+    -1
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "agulha_base",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    7,
     14,
-    0
+    7
    ],
-   "rot": [
+   "raio": 0.2,
+   "pos": [
     0,
-    0,
-    180
+    7,
+    -14
    ],
-   "material": "metal"
+   "material": "pedra_escura"
   },
   {
-   "nome": "trava_5",
+   "nome": "agulha",
+   "tipo": "cilindro",
+   "raio_topo": 1.2,
+   "raio_base": 3.2,
+   "altura": 34,
+   "segmentos": 8,
+   "pos": [
+    0,
+    31,
+    -14
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "agulha_faixas",
+   "tipo": "cilindro",
+   "raio_topo": 1.9,
+   "raio_base": 2.4,
+   "altura": 1.2,
+   "segmentos": 8,
+   "pos": [
+    0,
+    36,
+    -14
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "feixe",
+   "tipo": "cilindro",
+   "raio": 0.35,
+   "altura": 420,
+   "segmentos": 12,
+   "pos": [
+    0,
+    258,
+    -14
+   ],
+   "material": "feixe"
+  },
+  {
+   "nome": "plataforma",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    44,
+    3,
+    16
+   ],
+   "raio": 0.15,
+   "pos": [
+    0,
+    1.5,
+    -4
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_0",
    "tipo": "caixa",
    "tamanho": [
-    1.2,
-    0.8,
-    2.6
+    9,
+    0.3,
+    0.6
    ],
    "pos": [
-    -8.839,
-    5.161,
-    0
-   ],
-   "rot": [
     0,
-    0,
-    225
+    0.15,
+    7.4
    ],
-   "material": "metal"
+   "material": "pedra"
   },
   {
-   "nome": "trava_6",
+   "nome": "escada_1",
    "tipo": "caixa",
    "tamanho": [
+    9,
+    0.6,
+    0.6
+   ],
+   "pos": [
+    0,
+    0.3,
+    6.8
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_2",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
+    0.8999999999999999,
+    0.6
+   ],
+   "pos": [
+    0,
+    0.45,
+    6.2
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_3",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
     1.2,
-    0.8,
+    0.6
+   ],
+   "pos": [
+    0,
+    0.6,
+    5.6
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_4",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
+    1.5,
+    0.6
+   ],
+   "pos": [
+    0,
+    0.75,
+    5
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_5",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
+    1.7999999999999998,
+    0.6
+   ],
+   "pos": [
+    0,
+    0.9,
+    4.4
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_6",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
+    2.1,
+    0.6
+   ],
+   "pos": [
+    0,
+    1.05,
+    3.8
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_7",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
+    2.4,
+    0.6
+   ],
+   "pos": [
+    0,
+    1.2,
+    3.2
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_8",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
+    2.6999999999999997,
+    0.6
+   ],
+   "pos": [
+    0,
+    1.35,
     2.6
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_9",
+   "tipo": "caixa",
+   "tamanho": [
+    9,
+    3,
+    0.6
    ],
    "pos": [
     0,
     1.5,
-    0
+    2
    ],
-   "rot": [
-    0,
-    0,
-    270
-   ],
-   "material": "metal"
+   "material": "pedra"
   },
   {
-   "nome": "trava_7",
+   "nome": "luz_plat_0_0",
    "tipo": "caixa",
    "tamanho": [
-    1.2,
-    0.8,
-    2.6
+    0.5,
+    0.5,
+    0.06
    ],
    "pos": [
-    8.839,
-    5.161,
-    0
+    -20,
+    2.2,
+    4.04
    ],
-   "rot": [
-    0,
-    0,
-    315
+   "material": "vermelho"
+  },
+  {
+   "nome": "luz_plat_0_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.5,
+    0.06
    ],
-   "material": "metal"
+   "pos": [
+    -16,
+    2.2,
+    4.04
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "luz_plat_0_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.5,
+    0.06
+   ],
+   "pos": [
+    -12,
+    2.2,
+    4.04
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "luz_plat_1_0",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.5,
+    0.06
+   ],
+   "pos": [
+    12,
+    2.2,
+    4.04
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "luz_plat_1_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.5,
+    0.06
+   ],
+   "pos": [
+    16,
+    2.2,
+    4.04
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "luz_plat_1_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    0.5,
+    0.06
+   ],
+   "pos": [
+    20,
+    2.2,
+    4.04
+   ],
+   "material": "vermelho"
   }
  ]
 }

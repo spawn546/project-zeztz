@@ -3,16 +3,16 @@
  "tipo": "prop",
  "versao": 1,
  "origem": "receita",
- "descricao": "Ponte de pedra e metal partida no meio, sobre um braço do lago",
+ "descricao": "Ponte antiga de pedra partida no meio, sobre a ravina que sai do lago",
  "som": {
   "corpo": "objeto",
   "material": "pedra"
  },
  "materiais": {
   "pedra": {
-   "textura": "Concrete034",
-   "repeticao_m": 3,
-   "cor": "#d9d3c6",
+   "textura": "Rock030",
+   "repeticao_m": 2.2,
+   "cor": "#a89f93",
    "rugosidade": 1
   },
   "grafite": {

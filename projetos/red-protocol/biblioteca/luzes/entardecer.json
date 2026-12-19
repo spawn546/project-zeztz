@@ -1,10 +1,66 @@
 {
-  "id": "entardecer",
-  "versao": 1,
-  "descricao": "Entardecer (roteiro 3.1/3.2): sol baixo e laranja a oeste, céu roxo e azul enchendo as sombras, contraluz rosado.",
-  "ambiente": { "ceu": "#6a5a8a", "horizonte": "#e0875a", "chao": "#2a2426", "intensidade": 0.55 },
-  "luzes": [
-    { "nome": "Sol baixo", "tipo": "direcional", "pos": [-70, 11, -30], "alvo": [0, 0, 0], "cor": "#ff9a5a", "intensidade": 3.2, "sombra": true },
-    { "nome": "Céu roxo (preenchimento)", "tipo": "area", "pos": [30, 22, 25], "alvo": [0, 1, 0], "cor": "#7d6ab8", "intensidade": 0.9, "largura": 40, "altura": 40 }
-  ]
+ "id": "entardecer",
+ "versao": 2,
+ "descricao": "Entardecer da capa: sol baixo atrás do portal (contraluz laranja), céu roxo enchendo as sombras, rosa nas bordas.",
+ "ambiente": {
+  "ceu": "#7a5aa8",
+  "horizonte": "#e07a6a",
+  "chao": "#2a2030",
+  "intensidade": 0.7
+ },
+ "luzes": [
+  {
+   "nome": "Sol baixo (contraluz)",
+   "tipo": "direcional",
+   "pos": [
+    -28,
+    9,
+    -80
+   ],
+   "alvo": [
+    0,
+    0,
+    0
+   ],
+   "cor": "#ff8a4a",
+   "intensidade": 3.4,
+   "sombra": true
+  },
+  {
+   "nome": "Céu roxo (preenchimento)",
+   "tipo": "area",
+   "pos": [
+    -30,
+    26,
+    40
+   ],
+   "alvo": [
+    0,
+    2,
+    -10
+   ],
+   "cor": "#8a70d0",
+   "intensidade": 1.3,
+   "largura": 60,
+   "altura": 60
+  },
+  {
+   "nome": "Rebate rosa",
+   "tipo": "area",
+   "pos": [
+    50,
+    10,
+    10
+   ],
+   "alvo": [
+    0,
+    2,
+    0
+   ],
+   "cor": "#ff7aa0",
+   "intensidade": 0.5,
+   "largura": 30,
+   "altura": 30
+  }
+ ]
 }

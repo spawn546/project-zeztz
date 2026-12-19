@@ -1,0 +1,403 @@
+{
+ "id": "fortaleza",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Fortaleza oeste em ruína: torre quadrada com ameias, muros partidos, dois arcos e escada",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Rock030",
+   "repeticao_m": 2.2,
+   "cor": "#a89f93",
+   "rugosidade": 1
+  },
+  "pedra_escura": {
+   "textura": "Rock030",
+   "repeticao_m": 1.6,
+   "cor": "#5f5a55",
+   "rugosidade": 1
+  },
+  "vermelho_fraco": {
+   "cor": "#300808",
+   "emissivo": "#ff3322",
+   "intensidade_emissiva": 1.2,
+   "rugosidade": 0.4
+  }
+ },
+ "passos": [
+  {
+   "nome": "torre",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    9,
+    16,
+    9
+   ],
+   "raio": 0.15,
+   "pos": [
+    0,
+    8,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "ameia_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    1.4,
+    1.6
+   ],
+   "pos": [
+    -3.6,
+    16.7,
+    -3.6
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "ameia_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    1.4,
+    1.6
+   ],
+   "pos": [
+    0,
+    16.7,
+    -3.6
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "ameia_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    1.4,
+    1.6
+   ],
+   "pos": [
+    3.6,
+    16.7,
+    -3.6
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "ameia_3",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    1.4,
+    1.6
+   ],
+   "pos": [
+    -3.6,
+    16.7,
+    3.6
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "ameia_4",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    1.4,
+    1.6
+   ],
+   "pos": [
+    0,
+    16.7,
+    3.6
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "ameia_5",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    1.4,
+    1.6
+   ],
+   "pos": [
+    3.6,
+    16.7,
+    3.6
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "ameia_6",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    1.4,
+    1.6
+   ],
+   "pos": [
+    -3.6,
+    16.7,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "ameia_7",
+   "tipo": "caixa",
+   "tamanho": [
+    1.6,
+    1.4,
+    1.6
+   ],
+   "pos": [
+    3.6,
+    16.7,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "buraco",
+   "tipo": "rocha",
+   "raio": 2,
+   "achatar": 0.8,
+   "semente": 23,
+   "pos": [
+    4.2,
+    11,
+    1
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "janela",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    2,
+    0.1
+   ],
+   "pos": [
+    -1.5,
+    9,
+    4.55
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "muro_n",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    16,
+    7,
+    1.6
+   ],
+   "raio": 0.1,
+   "pos": [
+    11,
+    3.5,
+    -4
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "muro_n_quebra",
+   "tipo": "rocha",
+   "raio": 2.4,
+   "achatar": 0.5,
+   "semente": 29,
+   "pos": [
+    18,
+    6.5,
+    -4
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "muro_s",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    10,
+    4.5,
+    1.6
+   ],
+   "raio": 0.1,
+   "pos": [
+    9,
+    2.25,
+    9
+   ],
+   "rot": [
+    0,
+    -15,
+    4
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "arco_1",
+   "tipo": "toro",
+   "raio": 2.6,
+   "espessura": 0.7,
+   "arco": 180,
+   "pos": [
+    8,
+    7,
+    -4
+   ],
+   "escala": [
+    1,
+    1,
+    2.3
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "arco_2",
+   "tipo": "toro",
+   "raio": 2.6,
+   "espessura": 0.7,
+   "arco": 140,
+   "pos": [
+    14,
+    7,
+    -4
+   ],
+   "escala": [
+    1,
+    1,
+    2.3
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "degrau_0",
+   "tipo": "caixa",
+   "tamanho": [
+    3.2,
+    0.45,
+    1
+   ],
+   "pos": [
+    5.5,
+    0.225,
+    4.5
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "degrau_1",
+   "tipo": "caixa",
+   "tamanho": [
+    3.2,
+    0.9,
+    1
+   ],
+   "pos": [
+    5.5,
+    0.45,
+    5.4
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "degrau_2",
+   "tipo": "caixa",
+   "tamanho": [
+    3.2,
+    1.35,
+    1
+   ],
+   "pos": [
+    5.5,
+    0.675,
+    6.3
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "degrau_3",
+   "tipo": "caixa",
+   "tamanho": [
+    3.2,
+    1.8,
+    1
+   ],
+   "pos": [
+    5.5,
+    0.9,
+    7.2
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "degrau_4",
+   "tipo": "caixa",
+   "tamanho": [
+    3.2,
+    2.25,
+    1
+   ],
+   "pos": [
+    5.5,
+    1.125,
+    8.1
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "degrau_5",
+   "tipo": "caixa",
+   "tamanho": [
+    3.2,
+    2.7,
+    1
+   ],
+   "pos": [
+    5.5,
+    1.35,
+    9
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "degrau_6",
+   "tipo": "caixa",
+   "tamanho": [
+    3.2,
+    3.15,
+    1
+   ],
+   "pos": [
+    5.5,
+    1.575,
+    9.9
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "degrau_7",
+   "tipo": "caixa",
+   "tamanho": [
+    3.2,
+    3.6,
+    1
+   ],
+   "pos": [
+    5.5,
+    1.8,
+    10.8
+   ],
+   "material": "pedra_escura"
+  }
+ ]
+}

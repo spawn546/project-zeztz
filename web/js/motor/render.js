@@ -247,7 +247,7 @@ export class Motor {
         const lim = (this.config.tempo_max_s || 600) * 1000, t0 = performance.now();
         while (!this.tracer.complete && performance.now() - t0 < lim) {
           this.tracer.renderSample();
-          await new Promise((r) => requestAnimationFrame(r));
+          await quadroOuTempo();
         }
         this.tracer.renderSample();
         blob = await paraBlob(c.canvas);
@@ -256,7 +256,7 @@ export class Motor {
         // espera a GPU, redesenha e tenta de novo
         for (let tent = 1; ; tent++) {
           c.desenharRaster(ajudantes);
-          if (c.posLigado) { await new Promise((r) => requestAnimationFrame(r)); c.desenharRaster(ajudantes); }
+          if (c.posLigado) { await quadroOuTempo(); c.desenharRaster(ajudantes); }
           try { blob = await paraBlob(c.canvas); break; } catch (err) {
             console.warn('[captura] tentativa', tent, err.message);
             if (tent >= 4) throw err;
@@ -293,4 +293,9 @@ export async function blobParaBase64(blob) {
   const buf = new Uint8Array(await blob.arrayBuffer());
   let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
   return btoa(s);
+}
+
+/** Um quadro do navegador, ou 100 ms se a aba estiver escondida (lá o requestAnimationFrame para). */
+function quadroOuTempo() {
+  return new Promise((r) => { const t = setTimeout(r, 100); requestAnimationFrame(() => { clearTimeout(t); r(); }); });
 }

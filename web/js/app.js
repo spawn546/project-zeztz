@@ -502,7 +502,7 @@ const COMANDOS = {
   async espelho(a = {}) {
     const { espelho } = await import('./espelho.js');
     const vp = document.getElementById('tela').getBoundingClientRect();
-    return espelho(a, { capturarViewport: async () => blobParaBase64(await motor.capturar({ largura: Math.max(240, Math.round(Math.min(vp.width, cena.usarCameraShot ? vp.height * (cena.proporcao || 1) : vp.width) * (a.escala || 1))), camera: cena.usarCameraShot ? 'shot' : 'trabalho', ajudantes: true })) });
+    return espelho(a, { capturarViewport: async () => blobParaBase64(await motor.capturar({ largura: Math.max(240, Math.round(Math.min(vp.width, cena.usarCameraShot ? vp.height * (cena.proporcao || 1) : vp.width) * (a.escala || 1))), camera: cena.usarCameraShot ? 'shot' : 'trabalho', ajudantes: !cena.usarCameraShot })) });
   },
   /** Age numa referência do espelho: clicar, digitar, escolher, marcar, rolar, arrastar, tecla, passar. */
   async interagir(a = {}) { const { interagir } = await import('./espelho.js'); return interagir(a); },
@@ -680,7 +680,8 @@ async function iniciar() {
   if (primeiraVez() && !new URLSearchParams(location.search).has('semtour')) abrirTour('animacao', { intro: true });
 }
 
-const quadro = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+// um quadro para a tela de carga aparecer; com a aba escondida o rAF para, então 100 ms bastam
+const quadro = () => new Promise((r) => { const t = setTimeout(r, 100); requestAnimationFrame(() => { clearTimeout(t); setTimeout(r, 0); }); });
 
 /** Tela de carregamento: etapa atual e barra; some quando a cena está pronta para o primeiro quadro. */
 const carga = (() => {

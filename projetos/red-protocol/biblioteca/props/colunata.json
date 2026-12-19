@@ -3,16 +3,22 @@
  "tipo": "prop",
  "versao": 1,
  "origem": "receita",
- "descricao": "Colunata tecnológica: duas fileiras de colunas, vigas de grafite com painéis luminosos",
+ "descricao": "Colunata leste em L: passarela de pedra a 3 m sobre colunas, pilones de energia azul e violeta, escada",
  "som": {
   "corpo": "objeto",
   "material": "pedra"
  },
  "materiais": {
   "pedra": {
-   "textura": "Concrete034",
-   "repeticao_m": 3,
-   "cor": "#d9d3c6",
+   "textura": "Rock030",
+   "repeticao_m": 2.2,
+   "cor": "#a89f93",
+   "rugosidade": 1
+  },
+  "pedra_escura": {
+   "textura": "Rock030",
+   "repeticao_m": 1.6,
+   "cor": "#5f5a55",
    "rugosidade": 1
   },
   "grafite": {
@@ -33,17 +39,58 @@
    "emissivo": "#3d7bff",
    "intensidade_emissiva": 2.6,
    "rugosidade": 0.3
+  },
+  "violeta": {
+   "cor": "#0e0618",
+   "emissivo": "#8a4dff",
+   "intensidade_emissiva": 2.2,
+   "rugosidade": 0.3
   }
  },
  "passos": [
+  {
+   "nome": "deck_a",
+   "tipo": "caixa",
+   "tamanho": [
+    7,
+    0.8,
+    34
+   ],
+   "pos": [
+    0,
+    3,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "deck_b",
+   "tipo": "caixa",
+   "tamanho": [
+    24,
+    0.8,
+    7
+   ],
+   "pos": [
+    -8.5,
+    3,
+    -20.5
+   ],
+   "material": "pedra"
+  },
   {
    "nome": "col_o_0",
    "tipo": "incluir",
    "ref": "props/coluna",
    "pos": [
-    -4,
+    -3.2,
     0,
-    -12
+    -15
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
    ]
   },
   {
@@ -51,9 +98,14 @@
    "tipo": "incluir",
    "ref": "props/coluna",
    "pos": [
-    4,
+    3.2,
     0,
-    -12
+    -15
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
    ]
   },
   {
@@ -61,9 +113,14 @@
    "tipo": "incluir",
    "ref": "props/coluna",
    "pos": [
-    -4,
+    -3.2,
     0,
-    -6
+    -9
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
    ]
   },
   {
@@ -71,9 +128,14 @@
    "tipo": "incluir",
    "ref": "props/coluna",
    "pos": [
-    4,
+    3.2,
     0,
-    -6
+    -9
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
    ]
   },
   {
@@ -81,9 +143,14 @@
    "tipo": "incluir",
    "ref": "props/coluna",
    "pos": [
-    -4,
+    -3.2,
     0,
-    0
+    -3
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
    ]
   },
   {
@@ -91,9 +158,14 @@
    "tipo": "incluir",
    "ref": "props/coluna",
    "pos": [
-    4,
+    3.2,
     0,
-    0
+    -3
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
    ]
   },
   {
@@ -101,9 +173,14 @@
    "tipo": "incluir",
    "ref": "props/coluna",
    "pos": [
-    -4,
+    -3.2,
     0,
-    6
+    3
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
    ]
   },
   {
@@ -111,9 +188,14 @@
    "tipo": "incluir",
    "ref": "props/coluna",
    "pos": [
-    4,
+    3.2,
     0,
-    6
+    3
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
    ]
   },
   {
@@ -121,9 +203,14 @@
    "tipo": "incluir",
    "ref": "props/coluna",
    "pos": [
-    -4,
+    -3.2,
     0,
-    12
+    9
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
    ]
   },
   {
@@ -131,130 +218,363 @@
    "tipo": "incluir",
    "ref": "props/coluna",
    "pos": [
-    4,
+    3.2,
     0,
-    12
+    9
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
    ]
   },
   {
-   "nome": "viga_o",
-   "tipo": "caixa",
-   "tamanho": [
-    1.2,
-    0.9,
-    26
+   "nome": "col_o_5",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    -3.2,
+    0,
+    15
    ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  {
+   "nome": "col_l_5",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    3.2,
+    0,
+    15
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  {
+   "nome": "col_b_0",
+   "tipo": "incluir",
+   "ref": "props/coluna",
    "pos": [
     -4,
-    10,
+    0,
+    -23.5
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  {
+   "nome": "col_b_1",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    -10,
+    0,
+    -23.5
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  {
+   "nome": "col_b_2",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    -16,
+    0,
+    -23.5
+   ],
+   "escala": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  {
+   "nome": "viga",
+   "tipo": "caixa",
+   "tamanho": [
+    0.8,
+    0.7,
+    34
+   ],
+   "pos": [
+    3.2,
+    6.9,
     0
    ],
    "material": "grafite"
   },
   {
-   "nome": "viga_l",
-   "tipo": "caixa",
-   "tamanho": [
-    1.2,
-    0.9,
-    26
-   ],
-   "pos": [
-    4,
-    10,
-    0
-   ],
-   "material": "grafite"
-  },
-  {
-   "nome": "travessa_0",
-   "tipo": "caixa",
-   "tamanho": [
-    9,
-    0.5,
-    0.6
-   ],
-   "pos": [
-    0,
-    10.2,
-    -9
-   ],
-   "material": "grafite"
-  },
-  {
-   "nome": "travessa_1",
-   "tipo": "caixa",
-   "tamanho": [
-    9,
-    0.5,
-    0.6
-   ],
-   "pos": [
-    0,
-    10.2,
-    -3
-   ],
-   "material": "grafite"
-  },
-  {
-   "nome": "travessa_2",
-   "tipo": "caixa",
-   "tamanho": [
-    9,
-    0.5,
-    0.6
-   ],
-   "pos": [
-    0,
-    10.2,
-    3
-   ],
-   "material": "grafite"
-  },
-  {
-   "nome": "travessa_3",
-   "tipo": "caixa",
-   "tamanho": [
-    9,
-    0.5,
-    0.6
-   ],
-   "pos": [
-    0,
-    10.2,
-    9
-   ],
-   "material": "grafite"
-  },
-  {
-   "nome": "painel_o",
+   "nome": "viga_luz",
    "tipo": "caixa",
    "tamanho": [
     0.05,
-    0.35,
-    24
+    0.25,
+    32
    ],
    "pos": [
-    -3.37,
-    9.8,
+    2.78,
+    6.9,
     0
    ],
    "material": "vermelho"
   },
   {
-   "nome": "painel_l",
+   "nome": "pilone_0",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.9,
+    4,
+    0.9
+   ],
+   "raio": 0.1,
+   "pos": [
+    -2.4,
+    5.4,
+    -12
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "pilone_luz_0",
    "tipo": "caixa",
    "tamanho": [
-    0.05,
-    0.35,
-    24
+    0.2,
+    3.2,
+    0.95
    ],
    "pos": [
-    3.37,
-    9.8,
-    0
+    -2.4,
+    5.4,
+    -12
    ],
    "material": "azul"
+  },
+  {
+   "nome": "pilone_1",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.9,
+    4,
+    0.9
+   ],
+   "raio": 0.1,
+   "pos": [
+    -2.4,
+    5.4,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "pilone_luz_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.2,
+    3.2,
+    0.95
+   ],
+   "pos": [
+    -2.4,
+    5.4,
+    0
+   ],
+   "material": "violeta"
+  },
+  {
+   "nome": "pilone_2",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.9,
+    4,
+    0.9
+   ],
+   "raio": 0.1,
+   "pos": [
+    -2.4,
+    5.4,
+    12
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "pilone_luz_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.2,
+    3.2,
+    0.95
+   ],
+   "pos": [
+    -2.4,
+    5.4,
+    12
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "escada_0",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    2.7,
+    4
+   ],
+   "pos": [
+    -3.8,
+    1.35,
+    10
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    2.4,
+    4
+   ],
+   "pos": [
+    -4.4,
+    1.2,
+    10
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    2.1,
+    4
+   ],
+   "pos": [
+    -5,
+    1.05,
+    10
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    1.8,
+    4
+   ],
+   "pos": [
+    -5.6,
+    0.9,
+    10
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_4",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    1.5,
+    4
+   ],
+   "pos": [
+    -6.2,
+    0.75,
+    10
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_5",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    1.2000000000000002,
+    4
+   ],
+   "pos": [
+    -6.8,
+    0.6,
+    10
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_6",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    0.8999999999999999,
+    4
+   ],
+   "pos": [
+    -7.4,
+    0.45,
+    10
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_7",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    0.6000000000000001,
+    4
+   ],
+   "pos": [
+    -8,
+    0.3,
+    10
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_8",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    0.30000000000000027,
+    4
+   ],
+   "pos": [
+    -8.6,
+    0.15,
+    10
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_9",
+   "tipo": "caixa",
+   "tamanho": [
+    0.6,
+    0,
+    4
+   ],
+   "pos": [
+    -9.2,
+    0,
+    10
+   ],
+   "material": "pedra"
   }
  ]
 }

@@ -1,0 +1,334 @@
+{
+ "id": "aqueduto",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Aqueduto/arcada de 6 vãos sobre pilares, passarela no topo com faixa de luz violeta",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Rock030",
+   "repeticao_m": 2.2,
+   "cor": "#a89f93",
+   "rugosidade": 1
+  },
+  "pedra_escura": {
+   "textura": "Rock030",
+   "repeticao_m": 1.6,
+   "cor": "#5f5a55",
+   "rugosidade": 1
+  },
+  "violeta": {
+   "cor": "#0e0618",
+   "emissivo": "#8a4dff",
+   "intensidade_emissiva": 2.2,
+   "rugosidade": 0.3
+  },
+  "janela_quente": {
+   "cor": "#2a1206",
+   "emissivo": "#ff8a3a",
+   "intensidade_emissiva": 2.4,
+   "rugosidade": 0.5
+  }
+ },
+ "passos": [
+  {
+   "nome": "pilar_0",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.8,
+    11,
+    2.6
+   ],
+   "raio": 0.08,
+   "pos": [
+    -21,
+    5.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_1",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.8,
+    11,
+    2.6
+   ],
+   "raio": 0.08,
+   "pos": [
+    -14,
+    5.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_2",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.8,
+    11,
+    2.6
+   ],
+   "raio": 0.08,
+   "pos": [
+    -7,
+    5.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_3",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.8,
+    11,
+    2.6
+   ],
+   "raio": 0.08,
+   "pos": [
+    0,
+    5.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_4",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.8,
+    11,
+    2.6
+   ],
+   "raio": 0.08,
+   "pos": [
+    7,
+    5.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_5",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.8,
+    11,
+    2.6
+   ],
+   "raio": 0.08,
+   "pos": [
+    14,
+    5.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_6",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.8,
+    11,
+    2.6
+   ],
+   "raio": 0.08,
+   "pos": [
+    21,
+    5.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "volta_0",
+   "tipo": "toro",
+   "raio": 2.6,
+   "espessura": 0.6,
+   "arco": 180,
+   "pos": [
+    -17.5,
+    11,
+    0
+   ],
+   "escala": [
+    1,
+    1,
+    2.2
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "volta_1",
+   "tipo": "toro",
+   "raio": 2.6,
+   "espessura": 0.6,
+   "arco": 180,
+   "pos": [
+    -10.5,
+    11,
+    0
+   ],
+   "escala": [
+    1,
+    1,
+    2.2
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "volta_2",
+   "tipo": "toro",
+   "raio": 2.6,
+   "espessura": 0.6,
+   "arco": 180,
+   "pos": [
+    -3.5,
+    11,
+    0
+   ],
+   "escala": [
+    1,
+    1,
+    2.2
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "volta_3",
+   "tipo": "toro",
+   "raio": 2.6,
+   "espessura": 0.6,
+   "arco": 180,
+   "pos": [
+    3.5,
+    11,
+    0
+   ],
+   "escala": [
+    1,
+    1,
+    2.2
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "volta_4",
+   "tipo": "toro",
+   "raio": 2.6,
+   "espessura": 0.6,
+   "arco": 180,
+   "pos": [
+    10.5,
+    11,
+    0
+   ],
+   "escala": [
+    1,
+    1,
+    2.2
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "volta_5",
+   "tipo": "toro",
+   "raio": 2.6,
+   "espessura": 0.6,
+   "arco": 180,
+   "pos": [
+    17.5,
+    11,
+    0
+   ],
+   "escala": [
+    1,
+    1,
+    2.2
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "tabuleiro",
+   "tipo": "caixa",
+   "tamanho": [
+    46,
+    1.6,
+    3.2
+   ],
+   "pos": [
+    0,
+    14.4,
+    0
+   ],
+   "material": "pedra_escura"
+  },
+  {
+   "nome": "faixa",
+   "tipo": "caixa",
+   "tamanho": [
+    44,
+    0.2,
+    0.06
+   ],
+   "pos": [
+    0,
+    13.4,
+    1.63
+   ],
+   "material": "violeta"
+  },
+  {
+   "nome": "lume_1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    1.2,
+    0.1
+   ],
+   "pos": [
+    -14,
+    8,
+    1.35
+   ],
+   "material": "janela_quente"
+  },
+  {
+   "nome": "lume_3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    1.2,
+    0.1
+   ],
+   "pos": [
+    0,
+    8,
+    1.35
+   ],
+   "material": "janela_quente"
+  },
+  {
+   "nome": "lume_5",
+   "tipo": "caixa",
+   "tamanho": [
+    0.5,
+    1.2,
+    0.1
+   ],
+   "pos": [
+    14,
+    8,
+    1.35
+   ],
+   "material": "janela_quente"
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 {
  "id": "arena",
  "tipo": "cenario",
- "versao": 1,
+ "versao": 2,
  "origem": "receita",
- "descricao": "Arena do RED PROTOCOL (140 × 140 m): ruínas antigas tomadas por tecnologia, portal circular ao norte, lago a oeste, plataforma central com o Red Core, ponte quebrada, plataforma elevada, entardecer.",
+ "descricao": "Arena do RED PROTOCOL pela capa e pela planta: portal norte de arcos concêntricos com torre-agulha e feixe vermelho, prédios monumentais com H, aqueduto, colunata em L, fortaleza oeste, lago com ravina e ponte, pátio sul, vegetação densa, planeta e naves no céu do entardecer.",
  "som": {
   "piso": "pedra",
   "ambiente": "externo_vento"
@@ -21,8 +21,8 @@
   },
   "pedra": {
    "textura": "Rock030",
-   "repeticao_m": 2.5,
-   "cor": "#8f8a82",
+   "repeticao_m": 1.6,
+   "cor": "#5f5a55",
    "rugosidade": 1
   }
  },
@@ -32,13 +32,13 @@
    "tipo": "terreno",
    "material": "chao",
    "tamanho": [
-    220,
-    220
+    240,
+    240
    ],
-   "resolucao": 320,
-   "altura": 2.2,
+   "resolucao": 360,
+   "altura": 2.6,
    "semente": 9,
-   "frequencia": 0.02,
+   "frequencia": 0.022,
    "neve": 0,
    "planos": [
     {
@@ -57,7 +57,34 @@
      ],
      "raio": 15,
      "borda": 9,
-     "altura": -1.6
+     "altura": -1.8
+    },
+    {
+     "caminho": [
+      [
+       -26,
+       31
+      ],
+      [
+       -12,
+       32
+      ],
+      [
+       0,
+       33
+      ],
+      [
+       12,
+       31
+      ],
+      [
+       24,
+       34
+      ]
+     ],
+     "largura": 4,
+     "borda": 5,
+     "altura": -6
     },
     {
      "caminho": [
@@ -71,7 +98,18 @@
       ],
       [
        0,
-       24
+       38
+      ]
+     ],
+     "largura": 6,
+     "borda": 5,
+     "altura": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       27
       ],
       [
        0,
@@ -79,7 +117,7 @@
       ]
      ],
      "largura": 6,
-     "borda": 6,
+     "borda": 4,
      "altura": 0
     },
     {
@@ -90,11 +128,7 @@
       ],
       [
        0,
-       -38
-      ],
-      [
-       0,
-       -50
+       -40
       ]
      ],
      "largura": 10,
@@ -104,16 +138,12 @@
     {
      "caminho": [
       [
-       18,
-       -4
+       16,
+       -6
       ],
       [
-       32,
+       30,
        -10
-      ],
-      [
-       40,
-       -12
       ]
      ],
      "largura": 7,
@@ -134,7 +164,7 @@
       -25,
       -10
      ],
-     "raio": 10,
+     "raio": 12,
      "borda": 8,
      "altura": 0.3
     },
@@ -143,17 +173,26 @@
       -50,
       -30
      ],
-     "raio": 9,
+     "raio": 12,
      "borda": 7,
      "altura": 0.6
+    },
+    {
+     "centro": [
+      0,
+      -60
+     ],
+     "raio": 26,
+     "borda": 10,
+     "altura": 0
     }
    ],
    "cores": {
-    "grama": "#4d5a36",
-    "seca": "#6e6444",
-    "terra": "#3f362e",
+    "grama": "#3f5230",
+    "seca": "#6a6342",
+    "terra": "#3a322b",
     "neve": "#d3d8dc",
-    "rocha": "#6a645c"
+    "rocha": "#5e5952"
    },
    "texturas": {
     "grama": "Grass001",
@@ -168,11 +207,11 @@
    "tipo": "montanhas",
    "material": "serra",
    "raio": [
-    260,
-    520
+    200,
+    420
    ],
-   "altura": 110,
-   "picos": 8,
+   "altura": 90,
+   "picos": 10,
    "semente": 3,
    "neve": 0
   },
@@ -187,12 +226,12 @@
     19,
     13
    ],
-   "nivel": -0.45,
+   "nivel": -0.5,
    "semente": 5,
-   "cor_raso": "#40626a",
-   "cor_fundo": "#0a1820",
-   "transparencia": 0.35,
-   "ondas": 0.45,
+   "cor_raso": "#3a5a66",
+   "cor_fundo": "#081520",
+   "transparencia": 0.3,
+   "ondas": 0.35,
    "escala_ondas": 3.2
   },
   {
@@ -202,7 +241,7 @@
    "pos": [
     0,
     0,
-    -55
+    -58
    ],
    "rot": [
     0,
@@ -215,14 +254,19 @@
    "tipo": "incluir",
    "ref": "props/arco",
    "pos": [
-    -17,
+    -30,
     0,
-    -50
+    -52
    ],
    "rot": [
     0,
-    10,
+    25,
     0
+   ],
+   "escala": [
+    1.3,
+    1.3,
+    1.3
    ]
   },
   {
@@ -230,28 +274,173 @@
    "tipo": "incluir",
    "ref": "props/arco",
    "pos": [
-    17,
+    30,
+    0,
+    -52
+   ],
+   "rot": [
+    0,
+    -25,
+    0
+   ],
+   "escala": [
+    1.3,
+    1.3,
+    1.3
+   ]
+  },
+  {
+   "nome": "estandarte_p1",
+   "tipo": "incluir",
+   "ref": "props/estandarte",
+   "pos": [
+    -11,
+    3,
+    -49.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "nome": "estandarte_p2",
+   "tipo": "incluir",
+   "ref": "props/estandarte",
+   "pos": [
+    11,
+    3,
+    -49.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "nome": "predio_ne",
+   "tipo": "incluir",
+   "ref": "props/predio_ruina",
+   "pos": [
+    34,
     0,
     -50
    ],
    "rot": [
     0,
-    -10,
+    -30,
+    0
+   ],
+   "escala": [
+    1.4,
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "nome": "predio_no",
+   "tipo": "incluir",
+   "ref": "props/predio_ruina",
+   "pos": [
+    -36,
+    0,
+    -54
+   ],
+   "rot": [
+    0,
+    35,
+    0
+   ],
+   "escala": [
+    1.2,
+    1.3,
+    1.2
+   ]
+  },
+  {
+   "nome": "predio_l",
+   "tipo": "incluir",
+   "ref": "props/predio_ruina",
+   "pos": [
+    62,
+    0,
+    -20
+   ],
+   "rot": [
+    0,
+    -80,
+    0
+   ],
+   "escala": [
+    1.3,
+    1.6,
+    1.3
+   ]
+  },
+  {
+   "nome": "estandarte_pr1",
+   "tipo": "incluir",
+   "ref": "props/estandarte",
+   "pos": [
+    37,
+    6,
+    -40
+   ],
+   "rot": [
+    0,
+    -30,
     0
    ]
   },
   {
-   "nome": "escadaria_portal",
+   "nome": "aqueduto",
    "tipo": "incluir",
-   "ref": "props/escadaria",
+   "ref": "props/aqueduto",
    "pos": [
+    58,
     0,
-    0,
-    -46.5
+    12
    ],
    "rot": [
     0,
+    -95,
+    0
+   ]
+  },
+  {
+   "nome": "aqueduto_2",
+   "tipo": "incluir",
+   "ref": "props/aqueduto",
+   "pos": [
+    44,
     0,
+    -40
+   ],
+   "rot": [
+    0,
+    -40,
+    0
+   ],
+   "escala": [
+    1,
+    1.2,
+    1
+   ]
+  },
+  {
+   "nome": "fortaleza",
+   "tipo": "incluir",
+   "ref": "props/fortaleza",
+   "pos": [
+    -34,
+    0.3,
+    -12
+   ],
+   "rot": [
+    0,
+    10,
     0
    ]
   },
@@ -271,13 +460,88 @@
    ]
   },
   {
+   "nome": "ruina_muro_1",
+   "tipo": "incluir",
+   "ref": "props/muro_quebrado",
+   "pos": [
+    -20,
+    0.3,
+    -18
+   ],
+   "rot": [
+    0,
+    12,
+    0
+   ]
+  },
+  {
+   "nome": "ruina_col_1",
+   "tipo": "incluir",
+   "ref": "props/coluna_quebrada",
+   "pos": [
+    -18,
+    0.3,
+    -6
+   ],
+   "rot": [
+    0,
+    40,
+    0
+   ]
+  },
+  {
+   "nome": "ruina_col_3",
+   "tipo": "incluir",
+   "ref": "props/coluna_quebrada",
+   "pos": [
+    -26,
+    0.3,
+    4
+   ],
+   "rot": [
+    0,
+    160,
+    0
+   ]
+  },
+  {
+   "nome": "estandarte_f",
+   "tipo": "incluir",
+   "ref": "props/estandarte",
+   "pos": [
+    -29.5,
+    6,
+    -7.6
+   ],
+   "rot": [
+    0,
+    10,
+    0
+   ]
+  },
+  {
    "nome": "colunata",
    "tipo": "incluir",
    "ref": "props/colunata",
    "pos": [
-    40,
+    46,
     0,
-    -12
+    -4
+   ],
+   "rot": [
+    0,
+    -10,
+    0
+   ]
+  },
+  {
+   "nome": "coluna_fratura",
+   "tipo": "incluir",
+   "ref": "props/coluna",
+   "pos": [
+    24,
+    0,
+    -6
    ],
    "rot": [
     0,
@@ -341,7 +605,7 @@
    ],
    "rot": [
     0,
-    0,
+    90,
     0
    ]
   },
@@ -361,232 +625,17 @@
    ]
   },
   {
-   "nome": "ruina_muro_1",
+   "nome": "portao_sul",
    "tipo": "incluir",
-   "ref": "props/muro_quebrado",
+   "ref": "props/portao_sul",
    "pos": [
-    -27,
-    0.3,
-    -14
-   ],
-   "rot": [
     0,
-    12,
-    0
-   ]
-  },
-  {
-   "nome": "ruina_muro_2",
-   "tipo": "incluir",
-   "ref": "props/muro_quebrado",
-   "pos": [
-    -21,
-    0.3,
-    -5
-   ],
-   "rot": [
     0,
-    -70,
-    0
-   ]
-  },
-  {
-   "nome": "ruina_arco",
-   "tipo": "incluir",
-   "ref": "props/arco",
-   "pos": [
-    -30,
-    0.3,
-    -4
-   ],
-   "rot": [
-    0,
-    80,
-    0
-   ],
-   "escala": [
-    0.8,
-    0.8,
-    0.8
-   ]
-  },
-  {
-   "nome": "ruina_col_1",
-   "tipo": "incluir",
-   "ref": "props/coluna_quebrada",
-   "pos": [
-    -18,
-    0.3,
-    -15
-   ],
-   "rot": [
-    0,
-    40,
-    0
-   ]
-  },
-  {
-   "nome": "ruina_col_2",
-   "tipo": "incluir",
-   "ref": "props/coluna",
-   "pos": [
-    -33,
-    0.3,
-    -12
+    62
    ],
    "rot": [
     0,
     0,
-    0
-   ]
-  },
-  {
-   "nome": "ruina_col_3",
-   "tipo": "incluir",
-   "ref": "props/coluna_quebrada",
-   "pos": [
-    -24,
-    0.3,
-    2
-   ],
-   "rot": [
-    0,
-    160,
-    0
-   ]
-  },
-  {
-   "nome": "coluna_fratura",
-   "tipo": "incluir",
-   "ref": "props/coluna",
-   "pos": [
-    24,
-    0,
-    -6
-   ],
-   "rot": [
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "nome": "anel_col_0",
-   "tipo": "incluir",
-   "ref": "props/coluna",
-   "pos": [
-    20.785,
-    0,
-    12
-   ],
-   "rot": [
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "nome": "anel_col_1",
-   "tipo": "incluir",
-   "ref": "props/coluna_quebrada",
-   "pos": [
-    6.729,
-    0,
-    25.114
-   ],
-   "rot": [
-    0,
-    12,
-    0
-   ]
-  },
-  {
-   "nome": "anel_col_2",
-   "tipo": "incluir",
-   "ref": "props/coluna",
-   "pos": [
-    -10.143,
-    0,
-    21.751
-   ],
-   "rot": [
-    0,
-    16,
-    0
-   ]
-  },
-  {
-   "nome": "anel_col_3",
-   "tipo": "incluir",
-   "ref": "props/coluna",
-   "pos": [
-    -24.432,
-    0,
-    8.893
-   ],
-   "rot": [
-    0,
-    28,
-    0
-   ]
-  },
-  {
-   "nome": "anel_col_4",
-   "tipo": "incluir",
-   "ref": "props/coluna_quebrada",
-   "pos": [
-    -21.751,
-    0,
-    -10.143
-   ],
-   "rot": [
-    0,
-    2,
-    0
-   ]
-  },
-  {
-   "nome": "anel_col_5",
-   "tipo": "incluir",
-   "ref": "props/coluna",
-   "pos": [
-    -8.893,
-    0,
-    -24.432
-   ],
-   "rot": [
-    0,
-    77,
-    0
-   ]
-  },
-  {
-   "nome": "anel_col_6",
-   "tipo": "incluir",
-   "ref": "props/coluna",
-   "pos": [
-    10.143,
-    0,
-    -21.751
-   ],
-   "rot": [
-    0,
-    56,
-    0
-   ]
-  },
-  {
-   "nome": "anel_col_7",
-   "tipo": "incluir",
-   "ref": "props/coluna_quebrada",
-   "pos": [
-    23.564,
-    0,
-    -10.988
-   ],
-   "rot": [
-    0,
-    25,
     0
    ]
   },
@@ -597,7 +646,7 @@
    "pos": [
     -12,
     0,
-    -30
+    -32
    ],
    "rot": [
     0,
@@ -612,7 +661,7 @@
    "pos": [
     14,
     0,
-    -32
+    -34
    ],
    "rot": [
     0,
@@ -625,9 +674,9 @@
    "tipo": "incluir",
    "ref": "props/torre_luz",
    "pos": [
-    -22,
+    -24,
     0,
-    22
+    26
    ],
    "rot": [
     0,
@@ -672,7 +721,7 @@
    "pos": [
     -30,
     0.3,
-    -18
+    -2
    ],
    "rot": [
     0,
@@ -700,9 +749,9 @@
    "tipo": "incluir",
    "ref": "props/estrutura_suspensa",
    "pos": [
-    -8,
-    22,
-    -54
+    -9,
+    24,
+    -56
    ],
    "rot": [
     0,
@@ -715,9 +764,9 @@
    "tipo": "incluir",
    "ref": "props/estrutura_suspensa",
    "pos": [
-    9,
-    19,
-    -53
+    10,
+    21,
+    -55
    ],
    "rot": [
     0,
@@ -730,9 +779,9 @@
    "tipo": "incluir",
    "ref": "props/estrutura_suspensa",
    "pos": [
-    40,
-    15,
-    -12
+    46,
+    16,
+    -4
    ],
    "rot": [
     0,
@@ -741,26 +790,316 @@
    ]
   },
   {
+   "nome": "planeta",
+   "tipo": "incluir",
+   "ref": "props/planeta",
+   "pos": [
+    420,
+    260,
+    -620
+   ],
+   "rot": [
+    0,
+    -35,
+    120
+   ]
+  },
+  {
+   "nome": "nave_1",
+   "tipo": "incluir",
+   "ref": "props/nave",
+   "pos": [
+    40,
+    70,
+    -190
+   ],
+   "rot": [
+    0,
+    160,
+    -4
+   ],
+   "escala": [
+    1.4,
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "nome": "nave_2",
+   "tipo": "incluir",
+   "ref": "props/nave",
+   "pos": [
+    120,
+    78,
+    -160
+   ],
+   "rot": [
+    0,
+    170,
+    -2
+   ],
+   "escala": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "nome": "silhueta_0",
+   "tipo": "incluir",
+   "ref": "props/torre_destruida",
+   "pos": [
+    -110,
+    -2,
+    -95
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "escala": [
+    2.4,
+    3.12,
+    2.4
+   ]
+  },
+  {
+   "nome": "silhueta_1",
+   "tipo": "incluir",
+   "ref": "props/predio_ruina",
+   "pos": [
+    -40,
+    -2,
+    -130
+   ],
+   "rot": [
+    0,
+    46,
+    0
+   ],
+   "escala": [
+    2.8,
+    3.6399999999999997,
+    2.8
+   ]
+  },
+  {
+   "nome": "silhueta_2",
+   "tipo": "incluir",
+   "ref": "props/torre_destruida",
+   "pos": [
+    70,
+    -2,
+    -120
+   ],
+   "rot": [
+    0,
+    65,
+    0
+   ],
+   "escala": [
+    2.2,
+    2.8600000000000003,
+    2.2
+   ]
+  },
+  {
+   "nome": "silhueta_3",
+   "tipo": "incluir",
+   "ref": "props/predio_ruina",
+   "pos": [
+    125,
+    -2,
+    -40
+   ],
+   "rot": [
+    0,
+    114,
+    0
+   ],
+   "escala": [
+    2.6,
+    3.3800000000000003,
+    2.6
+   ]
+  },
+  {
+   "nome": "silhueta_4",
+   "tipo": "incluir",
+   "ref": "props/torre_destruida",
+   "pos": [
+    -130,
+    -2,
+    10
+   ],
+   "rot": [
+    0,
+    8,
+    0
+   ],
+   "escala": [
+    2.3,
+    2.9899999999999998,
+    2.3
+   ]
+  },
+  {
+   "nome": "silhueta_5",
+   "tipo": "incluir",
+   "ref": "props/predio_ruina",
+   "pos": [
+    110,
+    -2,
+    70
+   ],
+   "rot": [
+    0,
+    310,
+    0
+   ],
+   "escala": [
+    2,
+    2.6,
+    2
+   ]
+  },
+  {
+   "nome": "pedra_grande_0",
+   "tipo": "rocha",
+   "raio": 3.2,
+   "achatar": 0.62,
+   "rugosidade": 0.45,
+   "semente": 51,
+   "pos": [
+    -60,
+    0.04000000000000015,
+    30
+   ],
+   "rot": [
+    0,
+    47,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pedra_grande_1",
+   "tipo": "rocha",
+   "raio": 2.4,
+   "achatar": 0.62,
+   "rugosidade": 0.45,
+   "semente": 52,
+   "pos": [
+    -58,
+    -0.12,
+    8
+   ],
+   "rot": [
+    0,
+    94,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pedra_grande_2",
+   "tipo": "rocha",
+   "raio": 2,
+   "achatar": 0.62,
+   "rugosidade": 0.45,
+   "semente": 53,
+   "pos": [
+    -26,
+    -0.19999999999999996,
+    28
+   ],
+   "rot": [
+    0,
+    141,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pedra_grande_3",
+   "tipo": "rocha",
+   "raio": 2.6,
+   "achatar": 0.62,
+   "rugosidade": 0.45,
+   "semente": 54,
+   "pos": [
+    -48,
+    -0.07999999999999996,
+    36
+   ],
+   "rot": [
+    0,
+    188,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pedra_grande_4",
+   "tipo": "rocha",
+   "raio": 1.8,
+   "achatar": 0.62,
+   "rugosidade": 0.45,
+   "semente": 55,
+   "pos": [
+    -33,
+    -0.23999999999999994,
+    6
+   ],
+   "rot": [
+    0,
+    235,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pedra_grande_5",
+   "tipo": "rocha",
+   "raio": 2.2,
+   "achatar": 0.62,
+   "rugosidade": 0.45,
+   "semente": 56,
+   "pos": [
+    -64,
+    -0.15999999999999992,
+    18
+   ],
+   "rot": [
+    0,
+    282,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
    "nome": "grama",
    "tipo": "espalhar",
    "forma": "grama",
    "terreno": "terreno",
    "area": {
     "tamanho": [
-     150,
-     150
+     170,
+     170
     ]
    },
-   "quantidade": 52000,
+   "quantidade": 90000,
    "escala": [
     0.7,
-    1.4
+    1.2
    ],
    "semente": 12,
-   "ruido": 0.4,
+   "ruido": 0.3,
+   "altura": 0.5,
    "cores": [
-    "#4f5e33",
-    "#7a7546"
+    "#3d5a2a",
+    "#6e7a40"
    ],
    "excluir": [
     {
@@ -776,7 +1115,7 @@
       -42,
       20
      ],
-     "raio": 13,
+     "raio": 13.5,
      "borda": 0
     },
     {
@@ -804,23 +1143,41 @@
     {
      "centro": [
       0,
-      -55
+      -60
      ],
-     "raio": 13,
+     "raio": 22,
      "borda": 0
     },
     {
-     "centro": [
-      -50,
-      -30
+     "caminho": [
+      [
+       -26,
+       31
+      ],
+      [
+       -12,
+       32
+      ],
+      [
+       0,
+       33
+      ],
+      [
+       12,
+       31
+      ],
+      [
+       24,
+       34
+      ]
      ],
-     "raio": 6,
+     "largura": 3,
      "borda": 0
     }
    ]
   },
   {
-   "nome": "grama_margem",
+   "nome": "grama_alta",
    "tipo": "espalhar",
    "forma": "grama",
    "terreno": "terreno",
@@ -829,18 +1186,18 @@
      -42,
      20
     ],
-    "raio": 24
+    "raio": 30
    },
-   "quantidade": 14000,
+   "quantidade": 22000,
    "escala": [
     0.9,
-    1.7
+    1.4
    ],
    "semente": 19,
-   "altura": 0.7,
+   "altura": 0.75,
    "cores": [
-    "#3f5530",
-    "#6a7a40"
+    "#34502a",
+    "#5f7038"
    ],
    "excluir": [
     {
@@ -863,20 +1220,61 @@
      -42,
      20
     ],
-    "raio": 28
+    "raio": 32
    },
-   "quantidade": 2600,
+   "quantidade": 4200,
+   "escala": [
+    0.9,
+    1.5
+   ],
+   "semente": 23,
+   "ruido": 0.5,
+   "cores": [
+    "#7a4ad8",
+    "#a070f0"
+   ],
+   "excluir": [
+    {
+     "centro": [
+      -42,
+      20
+     ],
+     "raio": 15.5,
+     "borda": 0
+    }
+   ]
+  },
+  {
+   "nome": "flores_vermelhas",
+   "tipo": "espalhar",
+   "forma": "flor",
+   "terreno": "terreno",
+   "area": {
+    "tamanho": [
+     150,
+     150
+    ]
+   },
+   "quantidade": 3000,
    "escala": [
     0.8,
     1.3
    ],
-   "semente": 23,
-   "ruido": 0.55,
+   "semente": 24,
+   "ruido": 0.65,
    "cores": [
     "#c0303a",
     "#e06a4a"
    ],
    "excluir": [
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "raio": 19.5,
+     "borda": 0
+    },
     {
      "centro": [
       -42,
@@ -894,12 +1292,12 @@
    "terreno": "terreno",
    "area": {
     "centro": [
-     -25,
+     -28,
      -10
     ],
-    "raio": 16
+    "raio": 18
    },
-   "quantidade": 900,
+   "quantidade": 1400,
    "escala": [
     0.8,
     1.2
@@ -912,12 +1310,12 @@
    ]
   },
   {
-   "nome": "arvores",
+   "nome": "arvores_vermelhas",
    "tipo": "espalhar",
    "forma": "arvore",
    "especie": "folhosa",
    "esparsas": true,
-   "distancia_min": 7,
+   "distancia_min": 8,
    "terreno": "terreno",
    "area": {
     "tamanho": [
@@ -925,13 +1323,13 @@
      150
     ]
    },
-   "quantidade": 26,
-   "altura": 9,
+   "quantidade": 22,
+   "altura": 11,
    "variantes": 4,
    "semente": 41,
    "escala": [
-    0.8,
-    1.3
+    0.9,
+    1.4
    ],
    "cores_folha": [
     "#7a1f1c",
@@ -946,7 +1344,7 @@
       0,
       0
      ],
-     "raio": 28,
+     "raio": 27,
      "borda": 0
     },
     {
@@ -954,7 +1352,7 @@
       -42,
       20
      ],
-     "raio": 17,
+     "raio": 16.5,
      "borda": 0
     },
     {
@@ -972,25 +1370,19 @@
      "borda": 0
     },
     {
-     "caminho": [
-      [
-       0,
-       -18
-      ],
-      [
-       0,
-       -60
-      ]
+     "centro": [
+      0,
+      -58
      ],
-     "largura": 22,
+     "raio": 26,
      "borda": 0
     },
     {
      "centro": [
-      40,
-      -12
+      46,
+      -4
      ],
-     "raio": 12,
+     "raio": 20,
      "borda": 0
     },
     {
@@ -1008,6 +1400,214 @@
      ],
      "raio": 8,
      "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       -26,
+       31
+      ],
+      [
+       -12,
+       32
+      ],
+      [
+       0,
+       33
+      ],
+      [
+       12,
+       31
+      ],
+      [
+       24,
+       34
+      ]
+     ],
+     "largura": 5,
+     "borda": 0
+    }
+   ]
+  },
+  {
+   "nome": "arvores_verdes",
+   "tipo": "espalhar",
+   "forma": "arvore",
+   "especie": "folhosa",
+   "esparsas": true,
+   "distancia_min": 6,
+   "terreno": "terreno",
+   "area": {
+    "tamanho": [
+     200,
+     200
+    ]
+   },
+   "quantidade": 70,
+   "altura": 10,
+   "variantes": 4,
+   "semente": 57,
+   "escala": [
+    0.8,
+    1.5
+   ],
+   "cores_folha": [
+    "#2f4a26",
+    "#3e5a2c",
+    "#4a6630",
+    "#29401f",
+    "#56703a"
+   ],
+   "excluir": [
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "raio": 30,
+     "borda": 0
+    },
+    {
+     "centro": [
+      -42,
+      20
+     ],
+     "raio": 16.5,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       66
+      ],
+      [
+       0,
+       18
+      ]
+     ],
+     "largura": 8,
+     "borda": 0
+    },
+    {
+     "centro": [
+      0,
+      -58
+     ],
+     "raio": 28,
+     "borda": 0
+    },
+    {
+     "centro": [
+      46,
+      -4
+     ],
+     "raio": 20,
+     "borda": 0
+    },
+    {
+     "centro": [
+      40,
+      35
+     ],
+     "raio": 9,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       -26,
+       31
+      ],
+      [
+       -12,
+       32
+      ],
+      [
+       0,
+       33
+      ],
+      [
+       12,
+       31
+      ],
+      [
+       24,
+       34
+      ]
+     ],
+     "largura": 5,
+     "borda": 0
+    }
+   ]
+  },
+  {
+   "nome": "arbustos",
+   "tipo": "espalhar",
+   "forma": "arvore",
+   "especie": "folhosa",
+   "esparsas": true,
+   "distancia_min": 2.5,
+   "terreno": "terreno",
+   "area": {
+    "tamanho": [
+     160,
+     160
+    ]
+   },
+   "quantidade": 220,
+   "altura": 2.2,
+   "variantes": 3,
+   "semente": 63,
+   "escala": [
+    0.6,
+    1.2
+   ],
+   "cores_folha": [
+    "#2f4a26",
+    "#3e5a2c",
+    "#4a6630",
+    "#29401f",
+    "#56703a"
+   ],
+   "excluir": [
+    {
+     "centro": [
+      0,
+      0
+     ],
+     "raio": 19.5,
+     "borda": 0
+    },
+    {
+     "centro": [
+      -42,
+      20
+     ],
+     "raio": 15,
+     "borda": 0
+    },
+    {
+     "caminho": [
+      [
+       0,
+       66
+      ],
+      [
+       0,
+       18
+      ]
+     ],
+     "largura": 5,
+     "borda": 0
+    },
+    {
+     "centro": [
+      0,
+      -58
+     ],
+     "raio": 22,
+     "borda": 0
     }
    ]
   },
@@ -1019,20 +1619,20 @@
    "material": "pedra",
    "area": {
     "tamanho": [
-     150,
-     150
+     160,
+     160
     ]
    },
-   "quantidade": 160,
+   "quantidade": 320,
    "escala": [
     0.3,
-    1.4
+    1.8
    ],
    "semente": 31,
-   "ruido": 0.5,
+   "ruido": 0.45,
    "cores": [
-    "#8f8a82",
-    "#6f6a63"
+    "#7d786f",
+    "#5f5a53"
    ],
    "neve": 0,
    "excluir": [
@@ -1062,17 +1662,42 @@
    "material": "pedra",
    "area": {
     "centro": [
-     -25,
+     -30,
      -10
     ],
-    "raio": 14
+    "raio": 18
    },
-   "quantidade": 420,
+   "quantidade": 700,
    "escala": [
     0.15,
-    0.5
+    0.6
    ],
    "semente": 37,
+   "cores": [
+    "#c9c2b4",
+    "#8f8a82"
+   ],
+   "neve": 0
+  },
+  {
+   "nome": "entulho_portal",
+   "tipo": "espalhar",
+   "forma": "pedrinha",
+   "terreno": "terreno",
+   "material": "pedra",
+   "area": {
+    "centro": [
+     0,
+     -46
+    ],
+    "raio": 22
+   },
+   "quantidade": 500,
+   "escala": [
+    0.15,
+    0.7
+   ],
+   "semente": 39,
    "cores": [
     "#c9c2b4",
     "#8f8a82"

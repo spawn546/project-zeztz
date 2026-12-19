@@ -148,7 +148,7 @@ async function imagemTela({ escala = 1, marcar = true, viewportPng = null } = {}
   const vp = document.querySelector('canvas[aria-label^="Viewport"]');
   // o viewport só entra se estiver visível de fato (uma área pode cobri-lo com a própria tela)
   const cobre = (() => { if (!vp) return true; const r = vp.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t && t !== vp && !t.closest?.('.vp-sobreposicao'); })();
-  if (vp && viewportPng && !cobre) { const r = vp.getBoundingClientRect(); const vi = new Image(); vi.src = viewportPng; await vi.decode(); g.drawImage(vi, r.left, r.top, r.width, r.height); }
+  if (vp && viewportPng && !cobre) { const r = vp.getBoundingClientRect(); const vi = new Image(); vi.src = viewportPng; await vi.decode(); const k = Math.min(r.width / vi.width, r.height / vi.height), w = vi.width * k, hh = vi.height * k; g.fillStyle = '#000'; g.fillRect(r.left, r.top, r.width, r.height); g.drawImage(vi, r.left + (r.width - w) / 2, r.top + (r.height - hh) / 2, w, hh); } // encaixa sem esticar (câmera do shot é 9:16)
   // 3) marcas: caixa e número de cada referência (para apontar com interagir)
   if (marcar) {
     g.font = 'bold 10px monospace'; g.textBaseline = 'top';

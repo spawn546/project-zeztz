@@ -214,6 +214,15 @@ def assar_textura(malha, res=2048):
         centros = centros * 255.0
         rot = np.full(nf, -1)
         rot[vistas_f] = np.argmin(((fcor[vistas_f, None, :] - centros[None]) ** 2).sum(-1), 1)
+        # mediana (média de vermelho com branco dá rosa) e tons de destaque (saturados) não se espalham:
+        # luz vermelha em painel visto não vira traseira vermelha
+        for k in range(4):
+            if (rot == k).any():
+                centros[k] = np.median(fcor[rot == k], 0)
+        sat = (centros.max(1) - centros.min(1)) / np.maximum(centros.max(1), 1)
+        destaque = sat > 0.35
+        if destaque.all():
+            destaque[:] = False
         adj = trimesh.Trimesh(v2, f2, process=False).face_adjacency
         for _ in range(400):  # espalha rótulos pelas faces vizinhas até cobrir tudo
             falta = rot < 0
@@ -221,13 +230,14 @@ def assar_textura(malha, res=2048):
                 break
             votos = np.zeros((nf, 4))
             for x, y in ((0, 1), (1, 0)):
-                ok = rot[adj[:, y]] >= 0
+                ok = (rot[adj[:, y]] >= 0) & ~destaque[np.maximum(rot[adj[:, y]], 0)]
                 np.add.at(votos, (adj[ok, x], rot[adj[ok, y]]), 1)
             pega = falta & (votos.sum(1) > 0)
             if not pega.any():
                 break
             rot[pega] = votos[pega].argmax(1)
-        rot[rot < 0] = np.bincount(rot[rot >= 0], minlength=4).argmax()
+        cont = np.bincount(rot[rot >= 0], minlength=4).astype(float); cont[destaque] = -1
+        rot[rot < 0] = cont.argmax()
         # limpa salpicos só nas faces de pouca confiança
         for _ in range(4):
             votos = np.zeros((nf, 4)); votos[np.arange(nf), rot] += 1.5

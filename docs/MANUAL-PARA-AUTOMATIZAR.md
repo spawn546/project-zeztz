@@ -44,3 +44,11 @@ Atualizar sempre que um passo manual se repetir.
     Ideia: o Espelho devolver os últimos erros do console junto com o estado.
 17. **Recortar e reduzir a captura do Espelho com script** para ver só o viewport.
     Ideia: /api/espelho.png?so=viewport devolver só o quadro da câmera, no tamanho pedido.
+
+## 18. Recarregar, esperar a cena e capturar a câmera do shot
+- Hoje: script `ver.sh` no scratchpad. Ele recarrega pelo Espelho, consulta o estado até ter quadros, clica em "Câmera do shot" e recorta a imagem com PIL.
+- Ideia: `POST /api/espelho {"acao":"capturar_shot","quadro":N}` que já espera a cena e devolve só o quadro do shot, sem a interface em volta.
+
+## 19. Comparar a captura com a referência
+- Hoje: montagem lado a lado com PIL e julgamento meu, a olho.
+- Ideia: painel de referência no app (imagem fixa ao lado do viewport) e um árbitro que dá nota por item (composição, paleta, densidade, luz).

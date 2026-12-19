@@ -65,3 +65,12 @@ Body cam e tiros (SH08, SH11, SH16): usar filmagens reais de fuzis parecidos dis
 (estande, helmet cam) como referência de recuo, subida do cano, flash de boca, fumaça, ejeção de cápsulas e
 balanço da câmera presa ao corpo. Medir quadro a quadro (amplitude e tempo de volta do recuo, cadência) e
 copiar os números para a animação e para a câmera.
+
+## Truques de câmera para o cenário parecer maior e mais denso (arena v2, 2026-12-19)
+- Primeiro plano oclusor: pedra, grama alta ou tronco cortado pela borda do quadro, a menos de 3 m da lente. Dá a escala.
+- Camadas de profundidade: primeiro plano (pedra/água), meio (fortaleza, árvore), fundo (portal, agulha), silhuetas lá longe (6 prédios e torres em escala 2–2,8 a 90–140 m, apagados pela névoa).
+- Câmera baixa (1–2 m) com lente grande-angular (20–24 mm) olhando por cima da água: o reflexo dobra a densidade da imagem.
+- Perspectiva atmosférica: névoa roxa (#7a5a90, densidade 0,0024) clareia o que está longe e separa os planos.
+- Estruturas maiores que o quadro: agulha e feixe saem pelo topo, arcos do portal saem pelas laterais. O olho completa e imagina mais.
+- Céu como cenário: planeta, naves e feixe vermelho ocupam o terço de cima que no 9:16 seria vazio.
+- Para planos de ação: lente longa (85–135 mm) comprime o fundo e junta as estruturas.

@@ -1,0 +1,154 @@
+{
+ "id": "nave",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Nave de transporte distante, casco claro e luzes azuis",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "ceramica": {
+   "textura": "Metal016",
+   "repeticao_m": 2,
+   "cor": "#e8e4dc",
+   "metalico": 0.1,
+   "rugosidade": 0.5
+  },
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "azul": {
+   "cor": "#06101e",
+   "emissivo": "#3d7bff",
+   "intensidade_emissiva": 2.6,
+   "rugosidade": 0.3
+  },
+  "vermelho": {
+   "cor": "#2a0606",
+   "emissivo": "#ff2a1f",
+   "intensidade_emissiva": 3.2,
+   "rugosidade": 0.3
+  }
+ },
+ "passos": [
+  {
+   "nome": "casco",
+   "tipo": "capsula",
+   "raio": 2.2,
+   "comprimento": 16,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "escala": [
+    1,
+    1,
+    0.55
+   ],
+   "material": "ceramica"
+  },
+  {
+   "nome": "dorso",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    12,
+    1.4,
+    3
+   ],
+   "raio": 0.4,
+   "pos": [
+    -1,
+    1.5,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "asa",
+   "tipo": "caixa",
+   "tamanho": [
+    6,
+    0.3,
+    11
+   ],
+   "pos": [
+    -3,
+    -0.3,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "motor_1",
+   "tipo": "cilindro",
+   "raio": 0.9,
+   "altura": 0.3,
+   "pos": [
+    -10,
+    0,
+    1.4
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "motor_2",
+   "tipo": "cilindro",
+   "raio": 0.9,
+   "altura": 0.3,
+   "pos": [
+    -10,
+    0,
+    -1.4
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "luzes",
+   "tipo": "caixa",
+   "tamanho": [
+    10,
+    0.15,
+    0.1
+   ],
+   "pos": [
+    0,
+    0.3,
+    1.25
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "pisca",
+   "tipo": "esfera",
+   "raio": 0.3,
+   "pos": [
+    7.5,
+    0.6,
+    0
+   ],
+   "material": "vermelho"
+  }
+ ]
+}

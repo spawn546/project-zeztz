@@ -98,3 +98,8 @@ Rampa de velocidade em função da distância (v → 0 quando s → alvo) é um 
 ## #55 · 2026-12-19 · Gerador: traseira sem referência virava camuflagem
 - Problema (segunda vez): nos drones sem vista de costas, a cor do que não foi visto vinha do pixel visível mais próximo, e isso dava manchas. Os recortes de 130 px também pixelavam a textura.
 - Correção estrutural: paleta de 4 tons tirada só das faces vistas, rótulos espalhados pela malha a partir delas, e a cor lisa do tom entra na proporção da falta de confiança. Recortes menores que 768 px são ampliados antes de tudo.
+
+## #56 · 2026-12-19 · Espelho travava com a aba do navegador escondida
+- Problema: a carga da cena parava em "Catálogo de texturas" e a captura da câmera do shot passava do tempo limite, sem nenhum erro no console.
+- Causa: as duas coisas esperavam um requestAnimationFrame, e o navegador não dispara esse evento numa aba em segundo plano. O Espelho existe justamente para operar sem ninguém olhando a aba.
+- Correção: espera de quadro com limite de 100 ms (quadroOuTempo no render e quadro() na carga).

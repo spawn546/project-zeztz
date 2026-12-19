@@ -11,14 +11,14 @@
  "materiais": {
   "piso": {
    "textura": "Concrete048",
-   "repeticao_m": 4,
-   "cor": "#b9b4aa",
-   "rugosidade": 0.95
+   "repeticao_m": 3,
+   "cor": "#8f897f",
+   "rugosidade": 0.9
   },
   "pedra": {
-   "textura": "Concrete034",
-   "repeticao_m": 3,
-   "cor": "#d9d3c6",
+   "textura": "Rock030",
+   "repeticao_m": 2.2,
+   "cor": "#a89f93",
    "rugosidade": 1
   },
   "vermelho_fraco": {
@@ -215,6 +215,587 @@
     0
    ],
    "material": "vermelho_fraco"
+  },
+  {
+   "nome": "escada_0_0",
+   "tipo": "caixa",
+   "tamanho": [
+    8,
+    0.18,
+    0.7
+   ],
+   "pos": [
+    18.9,
+    0.42,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_0_1",
+   "tipo": "caixa",
+   "tamanho": [
+    8,
+    0.18,
+    0.7
+   ],
+   "pos": [
+    19.6,
+    0.26,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_0_2",
+   "tipo": "caixa",
+   "tamanho": [
+    8,
+    0.18,
+    0.7
+   ],
+   "pos": [
+    20.3,
+    0.1,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_1_0",
+   "tipo": "caixa",
+   "tamanho": [
+    8,
+    0.18,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.42,
+    18.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_1_1",
+   "tipo": "caixa",
+   "tamanho": [
+    8,
+    0.18,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.26,
+    19.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_1_2",
+   "tipo": "caixa",
+   "tamanho": [
+    8,
+    0.18,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.1,
+    20.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_2_0",
+   "tipo": "caixa",
+   "tamanho": [
+    8,
+    0.18,
+    0.7
+   ],
+   "pos": [
+    -18.9,
+    0.42,
+    0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_2_1",
+   "tipo": "caixa",
+   "tamanho": [
+    8,
+    0.18,
+    0.7
+   ],
+   "pos": [
+    -19.6,
+    0.26,
+    0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_2_2",
+   "tipo": "caixa",
+   "tamanho": [
+    8,
+    0.18,
+    0.7
+   ],
+   "pos": [
+    -20.3,
+    0.1,
+    0
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_3_0",
+   "tipo": "caixa",
+   "tamanho": [
+    8,
+    0.18,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.42,
+    -18.9
+   ],
+   "rot": [
+    0,
+    -180,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_3_1",
+   "tipo": "caixa",
+   "tamanho": [
+    8,
+    0.18,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.26,
+    -19.6
+   ],
+   "rot": [
+    0,
+    -180,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "escada_3_2",
+   "tipo": "caixa",
+   "tamanho": [
+    8,
+    0.18,
+    0.7
+   ],
+   "pos": [
+    0,
+    0.1,
+    -20.3
+   ],
+   "rot": [
+    0,
+    -180,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_0",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.4,
+    3.2,
+    1.4
+   ],
+   "raio": 0.08,
+   "pos": [
+    15.891,
+    2.1,
+    6.582
+   ],
+   "rot": [
+    0,
+    -22.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_0",
+   "tipo": "caixa",
+   "tamanho": [
+    1.42,
+    0.14,
+    1.42
+   ],
+   "pos": [
+    15.891,
+    3.2,
+    6.582
+   ],
+   "rot": [
+    0,
+    -22.5,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "pilar_1",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.4,
+    3.2,
+    1.4
+   ],
+   "raio": 0.08,
+   "pos": [
+    6.582,
+    2.1,
+    15.891
+   ],
+   "rot": [
+    0,
+    -67.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_1",
+   "tipo": "caixa",
+   "tamanho": [
+    1.42,
+    0.14,
+    1.42
+   ],
+   "pos": [
+    6.582,
+    3.2,
+    15.891
+   ],
+   "rot": [
+    0,
+    -67.5,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "pilar_2",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.4,
+    3.2,
+    1.4
+   ],
+   "raio": 0.08,
+   "pos": [
+    -6.582,
+    2.1,
+    15.891
+   ],
+   "rot": [
+    0,
+    -112.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_2",
+   "tipo": "caixa",
+   "tamanho": [
+    1.42,
+    0.14,
+    1.42
+   ],
+   "pos": [
+    -6.582,
+    3.2,
+    15.891
+   ],
+   "rot": [
+    0,
+    -112.5,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "pilar_3",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.4,
+    3.2,
+    1.4
+   ],
+   "raio": 0.08,
+   "pos": [
+    -15.891,
+    2.1,
+    6.582
+   ],
+   "rot": [
+    0,
+    -157.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_3",
+   "tipo": "caixa",
+   "tamanho": [
+    1.42,
+    0.14,
+    1.42
+   ],
+   "pos": [
+    -15.891,
+    3.2,
+    6.582
+   ],
+   "rot": [
+    0,
+    -157.5,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "pilar_4",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.4,
+    3.2,
+    1.4
+   ],
+   "raio": 0.08,
+   "pos": [
+    -15.891,
+    2.1,
+    -6.582
+   ],
+   "rot": [
+    0,
+    -202.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_4",
+   "tipo": "caixa",
+   "tamanho": [
+    1.42,
+    0.14,
+    1.42
+   ],
+   "pos": [
+    -15.891,
+    3.2,
+    -6.582
+   ],
+   "rot": [
+    0,
+    -202.5,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "pilar_5",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.4,
+    3.2,
+    1.4
+   ],
+   "raio": 0.08,
+   "pos": [
+    -6.582,
+    2.1,
+    -15.891
+   ],
+   "rot": [
+    0,
+    -247.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_5",
+   "tipo": "caixa",
+   "tamanho": [
+    1.42,
+    0.14,
+    1.42
+   ],
+   "pos": [
+    -6.582,
+    3.2,
+    -15.891
+   ],
+   "rot": [
+    0,
+    -247.5,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "pilar_6",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.4,
+    3.2,
+    1.4
+   ],
+   "raio": 0.08,
+   "pos": [
+    6.582,
+    2.1,
+    -15.891
+   ],
+   "rot": [
+    0,
+    -292.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_6",
+   "tipo": "caixa",
+   "tamanho": [
+    1.42,
+    0.14,
+    1.42
+   ],
+   "pos": [
+    6.582,
+    3.2,
+    -15.891
+   ],
+   "rot": [
+    0,
+    -292.5,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "pilar_7",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.4,
+    3.2,
+    1.4
+   ],
+   "raio": 0.08,
+   "pos": [
+    15.891,
+    2.1,
+    -6.582
+   ],
+   "rot": [
+    0,
+    -337.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_luz_7",
+   "tipo": "caixa",
+   "tamanho": [
+    1.42,
+    0.14,
+    1.42
+   ],
+   "pos": [
+    15.891,
+    3.2,
+    -6.582
+   ],
+   "rot": [
+    0,
+    -337.5,
+    0
+   ],
+   "material": "vermelho_fraco"
+  },
+  {
+   "nome": "anel_piso",
+   "tipo": "cilindro",
+   "raio": 11,
+   "altura": 0.04,
+   "segmentos": 96,
+   "pos": [
+    0,
+    0.51,
+    0
+   ],
+   "material": "pedra"
   }
  ]
 }

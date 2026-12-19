@@ -1,0 +1,283 @@
+{
+ "id": "portao_sul",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Entrada sul: dois pilares de portão com luz vermelha e azul, muretas, barricadas e caixas",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "pedra": {
+   "textura": "Rock030",
+   "repeticao_m": 2.2,
+   "cor": "#a89f93",
+   "rugosidade": 1
+  },
+  "grafite": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 1.5,
+   "cor": "#2a2c30",
+   "metalico": 0.6,
+   "rugosidade": 0.55
+  },
+  "vermelho": {
+   "cor": "#2a0606",
+   "emissivo": "#ff2a1f",
+   "intensidade_emissiva": 3.2,
+   "rugosidade": 0.3
+  },
+  "azul": {
+   "cor": "#06101e",
+   "emissivo": "#3d7bff",
+   "intensidade_emissiva": 2.6,
+   "rugosidade": 0.3
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#8a8e94",
+   "metalico": 0.8,
+   "rugosidade": 0.45
+  }
+ },
+ "passos": [
+  {
+   "nome": "pilar_o",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    3,
+    7,
+    3
+   ],
+   "raio": 0.1,
+   "pos": [
+    -6,
+    3.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "pilar_l",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    3,
+    7,
+    3
+   ],
+   "raio": 0.1,
+   "pos": [
+    6,
+    3.5,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "luz_o",
+   "tipo": "caixa",
+   "tamanho": [
+    0.3,
+    3,
+    0.06
+   ],
+   "pos": [
+    -6,
+    3.5,
+    -1.53
+   ],
+   "material": "vermelho"
+  },
+  {
+   "nome": "luz_l",
+   "tipo": "caixa",
+   "tamanho": [
+    0.3,
+    3,
+    0.06
+   ],
+   "pos": [
+    6,
+    3.5,
+    -1.53
+   ],
+   "material": "azul"
+  },
+  {
+   "nome": "mureta_o",
+   "tipo": "caixa",
+   "tamanho": [
+    12,
+    1.6,
+    1.2
+   ],
+   "pos": [
+    -13.5,
+    0.8,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "mureta_l",
+   "tipo": "caixa",
+   "tamanho": [
+    12,
+    1.6,
+    1.2
+   ],
+   "pos": [
+    13.5,
+    0.8,
+    0
+   ],
+   "material": "pedra"
+  },
+  {
+   "nome": "barricada_0",
+   "tipo": "caixa",
+   "tamanho": [
+    3,
+    1.1,
+    0.6
+   ],
+   "pos": [
+    -3.5,
+    0.55,
+    -6
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "barricada_1",
+   "tipo": "caixa",
+   "tamanho": [
+    3,
+    1.1,
+    0.6
+   ],
+   "pos": [
+    4,
+    0.55,
+    -9
+   ],
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "barricada_2",
+   "tipo": "caixa",
+   "tamanho": [
+    3,
+    1.1,
+    0.6
+   ],
+   "pos": [
+    -2,
+    0.55,
+    -13
+   ],
+   "rot": [
+    0,
+    75,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "caixa_0",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.1,
+    0.9,
+    0.9
+   ],
+   "raio": 0.04,
+   "pos": [
+    -8,
+    0.45,
+    -5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "caixa_1",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.1,
+    0.9,
+    0.9
+   ],
+   "raio": 0.04,
+   "pos": [
+    -8.9,
+    1.35,
+    -4.6
+   ],
+   "rot": [
+    0,
+    17,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "caixa_2",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.1,
+    0.9,
+    0.9
+   ],
+   "raio": 0.04,
+   "pos": [
+    8.5,
+    0.45,
+    -7
+   ],
+   "rot": [
+    0,
+    34,
+    0
+   ],
+   "material": "grafite"
+  },
+  {
+   "nome": "caixa_3",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    1.1,
+    0.9,
+    0.9
+   ],
+   "raio": 0.04,
+   "pos": [
+    9.2,
+    1.35,
+    -8.1
+   ],
+   "rot": [
+    0,
+    51,
+    0
+   ],
+   "material": "grafite"
+  }
+ ]
+}

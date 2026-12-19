@@ -1,0 +1,132 @@
+{
+ "id": "estandarte",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Estandarte vermelho com o H branco da HAZE, 7 m",
+ "som": {
+  "corpo": "objeto",
+  "material": "tecido"
+ },
+ "materiais": {
+  "estandarte": {
+   "textura": "Fabric048",
+   "repeticao_m": 1,
+   "cor": "#9a1414",
+   "rugosidade": 0.9
+  },
+  "branco_h": {
+   "cor": "#f2ede4",
+   "rugosidade": 0.7
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 1.5,
+   "cor": "#8a8e94",
+   "metalico": 0.8,
+   "rugosidade": 0.45
+  }
+ },
+ "passos": [
+  {
+   "nome": "barra",
+   "tipo": "cilindro",
+   "raio": 0.06,
+   "altura": 2.8,
+   "pos": [
+    0,
+    7,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "pano",
+   "tipo": "caixa",
+   "tamanho": [
+    2.4,
+    6.4,
+    0.04
+   ],
+   "pos": [
+    0,
+    3.8,
+    0
+   ],
+   "material": "estandarte"
+  },
+  {
+   "nome": "ponta",
+   "tipo": "cone",
+   "raio": 1.2,
+   "altura": 0.9,
+   "segmentos": 3,
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "escala": [
+    1,
+    1,
+    0.03
+   ],
+   "material": "estandarte"
+  },
+  {
+   "nome": "h_h1",
+   "tipo": "caixa",
+   "tamanho": [
+    0.30000000000000004,
+    1.5,
+    0.02
+   ],
+   "pos": [
+    -0.315,
+    5.2,
+    0.04
+   ],
+   "material": "branco_h"
+  },
+  {
+   "nome": "h_h2",
+   "tipo": "caixa",
+   "tamanho": [
+    0.30000000000000004,
+    1.5,
+    0.02
+   ],
+   "pos": [
+    0.315,
+    5.2,
+    0.04
+   ],
+   "material": "branco_h"
+  },
+  {
+   "nome": "h_h3",
+   "tipo": "caixa",
+   "tamanho": [
+    0.32999999999999985,
+    0.30000000000000004,
+    0.02
+   ],
+   "pos": [
+    0,
+    5.2,
+    0.04
+   ],
+   "material": "branco_h"
+  }
+ ]
+}

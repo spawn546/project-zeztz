@@ -10,9 +10,9 @@
  },
  "materiais": {
   "pedra": {
-   "textura": "Concrete034",
-   "repeticao_m": 3,
-   "cor": "#d9d3c6",
+   "textura": "Rock030",
+   "repeticao_m": 2.2,
+   "cor": "#a89f93",
    "rugosidade": 1
   },
   "grafite": {

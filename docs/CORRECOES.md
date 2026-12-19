@@ -104,3 +104,8 @@
 - [feito] 2026-12-19: buscar vídeos de referência de movimento, com filmagem real de fuzil disparando para os trechos de body cam (lista em referencias/movimento/VIDEOS.md; baixar só com aprovação).
 - [anotado] 2026-12-19: ver a interface pelo Espelho do app (/api/espelho), não pelas ferramentas do Chrome.
 - [feito] 2026-12-19: anotar tudo o que é feito à mão para buscar soluções depois: docs/MANUAL-PARA-AUTOMATIZAR.md (lista viva, atualizar a cada passo manual repetido).
+
+## 2026-12-19 · Cenário mais próximo da referência, com truques de câmera
+- Pedido: "trabalhe mais o cenário usando as referências ... use os truques de camera para o cenário parecer maior e mais denso".
+- Feito: arena v2 (23 peças). Portal norte com dois arcos partidos, anel, agulha e feixe vermelho; prédios monumentais com H azul; estandartes; aqueduto; colunata em L; fortaleza; ravina; pátio sul; planeta e naves no céu; silhuetas distantes; pedras de primeiro plano; 90k de grama, flores, 70 árvores verdes, 22 vermelhas e 220 arbustos. Luz de entardecer em contraluz e céu roxo. Câmera de teste na margem do lago. Truques anotados em PRODUCAO.md.
+- Status: em andamento (falta acabamento: vegetação nas ruínas, mais luzes pequenas, naves melhores).

@@ -1,0 +1,39 @@
+{
+ "id": "planeta",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Arco de planeta no céu do entardecer (fundo, emissivo fraco)",
+ "som": {
+  "corpo": "objeto",
+  "material": "pedra"
+ },
+ "materiais": {
+  "planeta": {
+   "cor": "#2a2040",
+   "emissivo": "#d9c8f0",
+   "intensidade_emissiva": 0.9,
+   "rugosidade": 1
+  }
+ },
+ "passos": [
+  {
+   "nome": "arco",
+   "tipo": "toro",
+   "raio": 520,
+   "espessura": 34,
+   "arco": 70,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "escala": [
+    1,
+    1,
+    0.08
+   ],
+   "material": "planeta"
+  }
+ ]
+}
