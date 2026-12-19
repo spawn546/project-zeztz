@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { tigre as tigreRef, ossosQuadrupede } from './personagens/tigre.mjs';
+import { runner as runnerRef } from './personagens/runner.mjs';
 
 const RAIZ = path.resolve(import.meta.dirname, '..', 'biblioteca');
 const r3 = (v) => v.map((x) => Math.round(x * 1000) / 1000);
@@ -390,5 +391,5 @@ function arma() {
 salvar('rigs/quadrupede', quadrupede);
 salvar('rigs/humanoide', humanoide);
 salvar('personagens/tigre', tigreRef());
-salvar('personagens/runner', runner());
+salvar('personagens/runner', runnerRef(humanoide));
 salvar('props/arma', arma());
