@@ -115,8 +115,8 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
   const peito = pos(cena, 'runner', 'peito');
   const pontoMira = peito.clone().addScaledVector(dirMira, 0.48).add(new THREE.Vector3(0, 0.02, 0)).addScaledVector(new THREE.Vector3(-dirMira.z, 0, dirMira.x), -0.12);
   procedurais.push(
-    { tipo: 'alcancar', alvo: 'runner', cadeia: 'braco_dir', ponto: pontoMira.toArray().map((v) => +v.toFixed(3)), de: qPega + 2, ate: N, entrada: 16 },
-    { tipo: 'prender', alvo: 'arma', em: 'runner.mao_dir', deslocamento: [0, -0.06, 0.02], mirar: 'tigre.peito', de: qPega + 1 },
+    { tipo: 'alcancar', alvo: 'runner', cadeia: 'braco_dir', mirar: 'tigre.peito', alcance: 0.48, lado: -0.12, altura: 0.02, de: qPega + 2, ate: N, entrada: 16 },
+    { tipo: 'prender', alvo: 'arma', em: 'runner.mao_dir', deslocamento: [0, -0.06, 0.02], mirar: 'tigre.peito', de: qPega + 1, entrada: 5, mirar_de: qPega + 6, mirar_entrada: 12 },
     { tipo: 'alcancar', alvo: 'runner', cadeia: 'braco_esq', objeto: 'arma', deslocamento: [0, -0.04, 0.3], de: qPronto - 6, ate: N, entrada: 12 },
   );
   await carregar(e, M);

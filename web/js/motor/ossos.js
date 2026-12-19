@@ -434,12 +434,25 @@ export function alcancar(p, q, inst, instancias) {
   if (!inst.ossos) return;
   const ent = p.entrada ?? 8;
   if (q < p.de || q > p.ate) return;
-  const peso = Math.min(1, (q - p.de) / ent, (p.ate - q) / ent) * (p.peso ?? 1);
+  // entrada e saída com aceleração suave (linear dava tranco no começo e no fim do gesto)
+  const peso = suave(clamp(Math.min(1, (q - p.de) / ent, (p.ate - q) / ent), 0, 1)) * (p.peso ?? 1);
   if (peso <= 0) return;
   const br = cadeiasDe(inst).bracos.find((b) => b.nome === p.cadeia) || cadeiasDe(inst).bracos[0];
   if (!br) return;
   let alvo;
-  if (p.objeto) {
+  if (p.mirar) {
+    // mirar: a mão vai a `alcance` m à frente do peito, na direção do alvo, só até onde o corpo
+    // está de frente para ele (alvo atrás: a mão fica à frente do corpo, nunca atravessa o tronco)
+    const pm = mundoDe(p.mirar, instancias); if (!pm) return;
+    inst.raiz.updateMatrixWorld(true);
+    const C = cadeiasDe(inst), peito = (inst.ossos.get('peito') || C.coluna?.at(-1) || inst.raiz).getWorldPosition(new THREE.Vector3());
+    const frente = new THREE.Vector3(0, 0, 1).applyQuaternion(inst.raiz.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize();
+    const dir = pm.clone().sub(peito); const dirH = dir.clone().setY(0).normalize();
+    const encarar = suave(clamp((frente.dot(dirH) - 0.15) / 0.55, 0, 1));
+    const d = frente.clone().lerp(dir.normalize(), encarar).normalize();
+    const lado = new THREE.Vector3(-frente.z, 0, frente.x);
+    alvo = peito.addScaledVector(d, p.alcance ?? 0.48).addScaledVector(lado, p.lado ?? 0).add(new THREE.Vector3(0, (p.altura ?? 0) - (1 - encarar) * 0.18, 0));
+  } else if (p.objeto) {
     const [n, os] = p.objeto.split('.');
     const o = instancias?.get(n);
     if (!o) return;
@@ -449,6 +462,16 @@ export function alcancar(p, q, inst, instancias) {
   } else alvo = new THREE.Vector3(...(p.ponto || [0, 1, 0]));
   inst.raiz.updateMatrixWorld(true);
   ik2(br.A, br.B, br.C, alvo, poloMundo(br, inst.receita?.altura || 1), peso);
+}
+
+/** "inst" | "inst.osso" | [x,y,z] → posição no mundo. */
+export function mundoDe(ref, instancias) {
+  if (Array.isArray(ref)) return new THREE.Vector3(...ref);
+  if (typeof ref !== 'string') return null;
+  const [n, os] = ref.split('.'); const i = instancias?.get(n); if (!i) return null;
+  const o = os ? i.ossos?.get(os) : i.raiz; if (!o) return null;
+  i.raiz.updateMatrixWorld(true);
+  return o.getWorldPosition(new THREE.Vector3());
 }
 
 // ------------------------------------------------------------------ limites de junta

@@ -1985,14 +1985,13 @@
       "tipo": "alcancar",
       "alvo": "runner",
       "cadeia": "braco_dir",
-      "ponto": [
-        -1.265,
-        1.566,
-        0.994
-      ],
       "de": 682,
       "ate": 1000,
-      "entrada": 16
+      "entrada": 16,
+      "mirar": "tigre.peito",
+      "alcance": 0.48,
+      "lado": -0.12,
+      "altura": 0.02
     },
     {
       "tipo": "prender",
@@ -2004,7 +2003,10 @@
         0.02
       ],
       "mirar": "tigre.peito",
-      "de": 681
+      "de": 681,
+      "entrada": 5,
+      "mirar_de": 686,
+      "mirar_entrada": 12
     },
     {
       "tipo": "alcancar",

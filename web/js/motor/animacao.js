@@ -1,7 +1,9 @@
 // Avaliação determinística do shot no quadro q: camadas Base → Procedural → Correções.
 // Mesmo quadro, mesmo resultado: o render final e o preview sempre batem.
 import * as THREE from 'three';
-import { marcha, alcancar, aplicarLimites, novaAvaliacao } from './ossos.js';
+import { marcha, alcancar, aplicarLimites, novaAvaliacao, mundoDe } from './ossos.js';
+
+const suaveP = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 
 const rad = THREE.MathUtils.degToRad;
 export const CAMADAS = ['base', 'procedural', 'correcoes'];
@@ -134,18 +136,28 @@ Object.assign(PROCEDURAIS, {
     dono.raiz.updateMatrixWorld(true);
     const pos = osso.localToWorld(new THREE.Vector3(...(p.deslocamento || [0, 0, 0])));
     const r = alvo.raiz;
-    r.position.copy(pos);
-    let mira = null;
-    if (Array.isArray(p.mirar)) mira = new THREE.Vector3(...p.mirar);
-    else if (typeof p.mirar === 'string') {
-      const [mn, mo] = p.mirar.split('.'); const mi = instancias.get(mn);
-      const mobj = mi && (mo ? mi.ossos?.get(mo) : mi.raiz);
-      if (mobj) { mi.raiz.updateMatrixWorld(true); mira = mobj.getWorldPosition(new THREE.Vector3()); }
+    const up = new THREE.Vector3(0, 1, 0), m = new THREE.Matrix4();
+    // empunhar: o objeto segue o antebraço (cano na linha do braço), como quem carrega a arma
+    let qMao;
+    if (p.rot) qMao = osso.getWorldQuaternion(new THREE.Quaternion()).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...p.rot.map(rad))));
+    else {
+      const cotovelo = (osso.parent?.isBone ? osso.parent : osso).getWorldPosition(new THREE.Vector3());
+      const linha = pos.clone().sub(cotovelo); if (linha.lengthSq() < 1e-6) linha.set(0, 0, 1);
+      qMao = new THREE.Quaternion().setFromRotationMatrix(m.lookAt(pos.clone().add(linha), pos, up));
     }
+    // mirar: só quando o alvo está à frente do corpo de quem segura (alvo atrás: o cano atravessaria o tronco)
+    let qFinal = qMao;
+    const mira = mundoDe(p.mirar, instancias);
     if (mira) {
-      const m = new THREE.Matrix4().lookAt(mira, pos, new THREE.Vector3(0, 1, 0));
-      r.quaternion.setFromRotationMatrix(m);
-    } else r.quaternion.copy(osso.getWorldQuaternion(new THREE.Quaternion())).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map(rad))));
+      const frente = new THREE.Vector3(0, 0, 1).applyQuaternion(dono.raiz.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize();
+      const dirH = mira.clone().sub(pos).setY(0).normalize();
+      const w = suaveP((frente.dot(dirH) - 0.2) / 0.5) * suaveP((q - (p.mirar_de ?? p.de ?? 0)) / (p.mirar_entrada ?? 10));
+      if (w > 0) qFinal = qMao.clone().slerp(new THREE.Quaternion().setFromRotationMatrix(m.lookAt(mira, pos, up)), w);
+    }
+    // pegar: sai da pose onde a base o deixou (na caixa) e vai para a mão em `entrada` quadros, sem estalo
+    const wPega = suaveP((q - (p.de ?? 0) + 1) / (p.entrada ?? 6));
+    if (wPega < 1) { r.position.lerp(pos, wPega); r.quaternion.slerp(qFinal, wPega); }
+    else { r.position.copy(pos); r.quaternion.copy(qFinal); }
     r.updateMatrixWorld(true);
   },
 
