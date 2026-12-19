@@ -4,6 +4,10 @@
   "versao": 1,
   "origem": "receita",
   "descricao": "Robô humanoide de teste do pipeline de ossos: carcaça rígida e juntas de borracha com vínculo suave (cotovelos, joelhos, cintura e pescoço).",
+  "som": {
+    "corpo": "robo",
+    "material": "metal"
+  },
   "altura": 1.8,
   "rig": {
     "template": "humanoide",

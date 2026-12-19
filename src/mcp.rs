@@ -70,7 +70,11 @@ fn ferramentas() -> Value {
             "objeto": { "type": "string", "description": "Nome do objeto para isolar ou enquadrar." },
             "motor": { "type": "string", "description": "raster ou path" }, "amostras": { "type": "integer" }
         }), &[]) },
-        { "name": "estudio_comando", "description": "Comando direto ao estúdio aberto: estado_cena, selecionar {objeto}, isolar {modo}, modo_visual {modo}, ir_quadro {quadro}, abrir {caminho}, validar {asset}, testar_rig {asset, pose}, renderizar_shot {preset}, exportar_glb {}, recarregar {}.", "inputSchema": obj(json!({ "nome": { "type": "string" }, "args": { "type": "object" } }), &["nome"]) }
+        { "name": "estudio_sons", "description": "Biblioteca de sons da aplicação (CC0, em sons/). Sem filtro devolve o resumo por grupo; com filtro devolve os sons (id, duração, tags). Use os ids no campo som de shot.sons.eventos.", "inputSchema": obj(json!({
+            "categoria": { "type": "string", "description": "passo, impacto, servo, whoosh, ambiente, roupa, objeto, motor, scifi, explosao, interface" },
+            "busca": { "type": "string", "description": "Texto em id ou tags, ex.: metal, robo, concreto, loop." }
+        }), &[]) },
+        { "name": "estudio_comando", "description": "Comando direto ao estúdio aberto: estado_cena, selecionar {objeto}, isolar {modo}, modo_visual {modo}, ir_quadro {quadro}, abrir {caminho}, validar {asset}, testar_rig {asset, pose}, camera {lente_mm, foco_m, abertura, dof, ver}, adicionar_luz {tipo, pos, alvo, cor, intensidade}, analisar_sons {}, aplicar_sons {sons}, renderizar_shot {passo, resolucao}, exportar_glb {}, recarregar {}. Siga a seção Som das instruções para analisar_sons e aplicar_sons.", "inputSchema": obj(json!({ "nome": { "type": "string" }, "args": { "type": "object" } }), &["nome"]) }
     ])
 }
 
@@ -115,6 +119,21 @@ fn chamar(nome: &str, a: &Value) -> Result<Value> {
             let png = capturar_png(a.clone())?;
             imagem(&png, "Quadro capturado do estúdio")
         }
+        "estudio_sons" => {
+            let cat = get("/api/sons")?;
+            let todos = cat["sons"].as_array().cloned().unwrap_or_default();
+            let (c, b) = (s("categoria"), s("busca").to_lowercase());
+            if c.is_empty() && b.is_empty() {
+                let mut grupos: std::collections::BTreeMap<String, (usize, Value)> = Default::default();
+                for x in &todos { let g = x["grupo"].as_str().unwrap_or("").to_string(); let e = grupos.entry(g).or_insert((0, x["tags"].clone())); e.0 += 1; }
+                texto(&json!({ "total": todos.len(), "grupos": grupos.into_iter().map(|(g, (n, t))| json!({ "grupo": g, "variacoes": n, "tags": t })).collect::<Vec<_>>() }))
+            } else {
+                let lista: Vec<Value> = todos.into_iter().filter(|x| (c.is_empty() || x["categoria"] == c.as_str())
+                    && (b.is_empty() || x["id"].as_str().unwrap_or("").contains(&b) || x["tags"].as_array().is_some_and(|t| t.iter().any(|y| y.as_str().is_some_and(|y| y.contains(&b))))))
+                    .map(|x| json!({ "id": x["id"], "duracao": x["duracao"], "tags": x["tags"] })).collect();
+                texto(&json!({ "sons": lista }))
+            }
+        }
         "estudio_comando" => {
             let r = comando(&s("nome"), a.get("args").cloned().unwrap_or(json!({})), 600)?;
             if let Some(b64) = r.get("png").and_then(|p| p.as_str()) {
@@ -142,7 +161,7 @@ pub fn rodar() -> Result<()> {
                 "protocolVersion": msg["params"]["protocolVersion"].as_str().unwrap_or("2025-06-18"),
                 "capabilities": { "tools": {} },
                 "serverInfo": { "name": "estudio", "version": env!("CARGO_PKG_VERSION") },
-                "instructions": "Estúdio 3D local. Leia os tickets abertos, marque 'aplicando', edite receitas/shots com estudio_escrever, confira com estudio_capturar e marque 'aguardando' para o usuário aprovar."
+                "instructions": include_str!("../docs/INSTRUCOES.md")
             } }),
             "ping" => json!({ "jsonrpc": "2.0", "id": id, "result": {} }),
             "tools/list" => json!({ "jsonrpc": "2.0", "id": id, "result": { "tools": ferramentas() } }),

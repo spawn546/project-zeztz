@@ -1,0 +1,4115 @@
+{
+ "versao": 1,
+ "gerado_em": "2026-12-19",
+ "sons": [
+  {
+   "id": "passo/carpete_01",
+   "arquivo": "biblioteca/passo/carpete_01.ogg",
+   "categoria": "passo",
+   "grupo": "passo/carpete",
+   "tags": [
+    "passo",
+    "macio",
+    "carpete",
+    "interno"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/carpete_02",
+   "arquivo": "biblioteca/passo/carpete_02.ogg",
+   "categoria": "passo",
+   "grupo": "passo/carpete",
+   "tags": [
+    "passo",
+    "macio",
+    "carpete",
+    "interno"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/carpete_03",
+   "arquivo": "biblioteca/passo/carpete_03.ogg",
+   "categoria": "passo",
+   "grupo": "passo/carpete",
+   "tags": [
+    "passo",
+    "macio",
+    "carpete",
+    "interno"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/carpete_04",
+   "arquivo": "biblioteca/passo/carpete_04.ogg",
+   "categoria": "passo",
+   "grupo": "passo/carpete",
+   "tags": [
+    "passo",
+    "macio",
+    "carpete",
+    "interno"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/carpete_05",
+   "arquivo": "biblioteca/passo/carpete_05.ogg",
+   "categoria": "passo",
+   "grupo": "passo/carpete",
+   "tags": [
+    "passo",
+    "macio",
+    "carpete",
+    "interno"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/concreto_01",
+   "arquivo": "biblioteca/passo/concreto_01.ogg",
+   "categoria": "passo",
+   "grupo": "passo/concreto",
+   "tags": [
+    "passo",
+    "duro",
+    "concreto",
+    "piso"
+   ],
+   "duracao": 0.11,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/concreto_02",
+   "arquivo": "biblioteca/passo/concreto_02.ogg",
+   "categoria": "passo",
+   "grupo": "passo/concreto",
+   "tags": [
+    "passo",
+    "duro",
+    "concreto",
+    "piso"
+   ],
+   "duracao": 0.11,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/concreto_03",
+   "arquivo": "biblioteca/passo/concreto_03.ogg",
+   "categoria": "passo",
+   "grupo": "passo/concreto",
+   "tags": [
+    "passo",
+    "duro",
+    "concreto",
+    "piso"
+   ],
+   "duracao": 0.11,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/concreto_04",
+   "arquivo": "biblioteca/passo/concreto_04.ogg",
+   "categoria": "passo",
+   "grupo": "passo/concreto",
+   "tags": [
+    "passo",
+    "duro",
+    "concreto",
+    "piso"
+   ],
+   "duracao": 0.11,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/concreto_05",
+   "arquivo": "biblioteca/passo/concreto_05.ogg",
+   "categoria": "passo",
+   "grupo": "passo/concreto",
+   "tags": [
+    "passo",
+    "duro",
+    "concreto",
+    "piso"
+   ],
+   "duracao": 0.11,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/grama_01",
+   "arquivo": "biblioteca/passo/grama_01.ogg",
+   "categoria": "passo",
+   "grupo": "passo/grama",
+   "tags": [
+    "passo",
+    "grama",
+    "externo"
+   ],
+   "duracao": 0.78,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/grama_02",
+   "arquivo": "biblioteca/passo/grama_02.ogg",
+   "categoria": "passo",
+   "grupo": "passo/grama",
+   "tags": [
+    "passo",
+    "grama",
+    "externo"
+   ],
+   "duracao": 0.67,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/grama_03",
+   "arquivo": "biblioteca/passo/grama_03.ogg",
+   "categoria": "passo",
+   "grupo": "passo/grama",
+   "tags": [
+    "passo",
+    "grama",
+    "externo"
+   ],
+   "duracao": 0.69,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/grama_04",
+   "arquivo": "biblioteca/passo/grama_04.ogg",
+   "categoria": "passo",
+   "grupo": "passo/grama",
+   "tags": [
+    "passo",
+    "grama",
+    "externo"
+   ],
+   "duracao": 0.67,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/grama_05",
+   "arquivo": "biblioteca/passo/grama_05.ogg",
+   "categoria": "passo",
+   "grupo": "passo/grama",
+   "tags": [
+    "passo",
+    "grama",
+    "externo"
+   ],
+   "duracao": 0.59,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/neve_01",
+   "arquivo": "biblioteca/passo/neve_01.ogg",
+   "categoria": "passo",
+   "grupo": "passo/neve",
+   "tags": [
+    "passo",
+    "neve",
+    "externo"
+   ],
+   "duracao": 0.37,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/neve_02",
+   "arquivo": "biblioteca/passo/neve_02.ogg",
+   "categoria": "passo",
+   "grupo": "passo/neve",
+   "tags": [
+    "passo",
+    "neve",
+    "externo"
+   ],
+   "duracao": 0.37,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/neve_03",
+   "arquivo": "biblioteca/passo/neve_03.ogg",
+   "categoria": "passo",
+   "grupo": "passo/neve",
+   "tags": [
+    "passo",
+    "neve",
+    "externo"
+   ],
+   "duracao": 0.37,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/neve_04",
+   "arquivo": "biblioteca/passo/neve_04.ogg",
+   "categoria": "passo",
+   "grupo": "passo/neve",
+   "tags": [
+    "passo",
+    "neve",
+    "externo"
+   ],
+   "duracao": 0.37,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/neve_05",
+   "arquivo": "biblioteca/passo/neve_05.ogg",
+   "categoria": "passo",
+   "grupo": "passo/neve",
+   "tags": [
+    "passo",
+    "neve",
+    "externo"
+   ],
+   "duracao": 0.37,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/madeira_01",
+   "arquivo": "biblioteca/passo/madeira_01.ogg",
+   "categoria": "passo",
+   "grupo": "passo/madeira",
+   "tags": [
+    "passo",
+    "madeira",
+    "assoalho"
+   ],
+   "duracao": 0.25,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/madeira_02",
+   "arquivo": "biblioteca/passo/madeira_02.ogg",
+   "categoria": "passo",
+   "grupo": "passo/madeira",
+   "tags": [
+    "passo",
+    "madeira",
+    "assoalho"
+   ],
+   "duracao": 0.25,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/madeira_03",
+   "arquivo": "biblioteca/passo/madeira_03.ogg",
+   "categoria": "passo",
+   "grupo": "passo/madeira",
+   "tags": [
+    "passo",
+    "madeira",
+    "assoalho"
+   ],
+   "duracao": 0.25,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/madeira_04",
+   "arquivo": "biblioteca/passo/madeira_04.ogg",
+   "categoria": "passo",
+   "grupo": "passo/madeira",
+   "tags": [
+    "passo",
+    "madeira",
+    "assoalho"
+   ],
+   "duracao": 0.25,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/madeira_05",
+   "arquivo": "biblioteca/passo/madeira_05.ogg",
+   "categoria": "passo",
+   "grupo": "passo/madeira",
+   "tags": [
+    "passo",
+    "madeira",
+    "assoalho"
+   ],
+   "duracao": 0.25,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/sino_01",
+   "arquivo": "biblioteca/impacto/sino_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/sino",
+   "tags": [
+    "impacto",
+    "metal",
+    "sino",
+    "ressonante"
+   ],
+   "duracao": 1.48,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/sino_02",
+   "arquivo": "biblioteca/impacto/sino_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/sino",
+   "tags": [
+    "impacto",
+    "metal",
+    "sino",
+    "ressonante"
+   ],
+   "duracao": 1.74,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/sino_03",
+   "arquivo": "biblioteca/impacto/sino_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/sino",
+   "tags": [
+    "impacto",
+    "metal",
+    "sino",
+    "ressonante"
+   ],
+   "duracao": 0.7,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/sino_04",
+   "arquivo": "biblioteca/impacto/sino_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/sino",
+   "tags": [
+    "impacto",
+    "metal",
+    "sino",
+    "ressonante"
+   ],
+   "duracao": 0.65,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/sino_05",
+   "arquivo": "biblioteca/impacto/sino_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/sino",
+   "tags": [
+    "impacto",
+    "metal",
+    "sino",
+    "ressonante"
+   ],
+   "duracao": 0.3,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/generico_leve_01",
+   "arquivo": "biblioteca/impacto/generico_leve_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/generico_leve",
+   "tags": [
+    "impacto",
+    "generico",
+    "leve"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/generico_leve_02",
+   "arquivo": "biblioteca/impacto/generico_leve_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/generico_leve",
+   "tags": [
+    "impacto",
+    "generico",
+    "leve"
+   ],
+   "duracao": 0.12,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/generico_leve_03",
+   "arquivo": "biblioteca/impacto/generico_leve_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/generico_leve",
+   "tags": [
+    "impacto",
+    "generico",
+    "leve"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/generico_leve_04",
+   "arquivo": "biblioteca/impacto/generico_leve_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/generico_leve",
+   "tags": [
+    "impacto",
+    "generico",
+    "leve"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/generico_leve_05",
+   "arquivo": "biblioteca/impacto/generico_leve_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/generico_leve",
+   "tags": [
+    "impacto",
+    "generico",
+    "leve"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_pesado_01",
+   "arquivo": "biblioteca/impacto/vidro_pesado_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_pesado",
+   "tags": [
+    "impacto",
+    "vidro",
+    "pesado"
+   ],
+   "duracao": 0.24,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_pesado_02",
+   "arquivo": "biblioteca/impacto/vidro_pesado_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_pesado",
+   "tags": [
+    "impacto",
+    "vidro",
+    "pesado"
+   ],
+   "duracao": 0.43,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_pesado_03",
+   "arquivo": "biblioteca/impacto/vidro_pesado_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_pesado",
+   "tags": [
+    "impacto",
+    "vidro",
+    "pesado"
+   ],
+   "duracao": 0.25,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_pesado_04",
+   "arquivo": "biblioteca/impacto/vidro_pesado_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_pesado",
+   "tags": [
+    "impacto",
+    "vidro",
+    "pesado"
+   ],
+   "duracao": 0.17,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_pesado_05",
+   "arquivo": "biblioteca/impacto/vidro_pesado_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_pesado",
+   "tags": [
+    "impacto",
+    "vidro",
+    "pesado"
+   ],
+   "duracao": 0.4,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_leve_01",
+   "arquivo": "biblioteca/impacto/vidro_leve_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_leve",
+   "tags": [
+    "impacto",
+    "vidro",
+    "leve"
+   ],
+   "duracao": 0.21,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_leve_02",
+   "arquivo": "biblioteca/impacto/vidro_leve_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_leve",
+   "tags": [
+    "impacto",
+    "vidro",
+    "leve"
+   ],
+   "duracao": 0.21,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_leve_03",
+   "arquivo": "biblioteca/impacto/vidro_leve_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_leve",
+   "tags": [
+    "impacto",
+    "vidro",
+    "leve"
+   ],
+   "duracao": 0.21,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_leve_04",
+   "arquivo": "biblioteca/impacto/vidro_leve_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_leve",
+   "tags": [
+    "impacto",
+    "vidro",
+    "leve"
+   ],
+   "duracao": 0.21,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_leve_05",
+   "arquivo": "biblioteca/impacto/vidro_leve_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_leve",
+   "tags": [
+    "impacto",
+    "vidro",
+    "leve"
+   ],
+   "duracao": 0.21,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_medio_01",
+   "arquivo": "biblioteca/impacto/vidro_medio_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_medio",
+   "tags": [
+    "impacto",
+    "vidro"
+   ],
+   "duracao": 0.54,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_medio_02",
+   "arquivo": "biblioteca/impacto/vidro_medio_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_medio",
+   "tags": [
+    "impacto",
+    "vidro"
+   ],
+   "duracao": 0.54,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_medio_03",
+   "arquivo": "biblioteca/impacto/vidro_medio_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_medio",
+   "tags": [
+    "impacto",
+    "vidro"
+   ],
+   "duracao": 0.54,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_medio_04",
+   "arquivo": "biblioteca/impacto/vidro_medio_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_medio",
+   "tags": [
+    "impacto",
+    "vidro"
+   ],
+   "duracao": 0.54,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/vidro_medio_05",
+   "arquivo": "biblioteca/impacto/vidro_medio_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/vidro_medio",
+   "tags": [
+    "impacto",
+    "vidro"
+   ],
+   "duracao": 0.54,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_pesado_01",
+   "arquivo": "biblioteca/impacto/metal_pesado_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_pesado",
+   "tags": [
+    "impacto",
+    "metal",
+    "pesado",
+    "robo",
+    "aterrissagem"
+   ],
+   "duracao": 0.17,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_pesado_02",
+   "arquivo": "biblioteca/impacto/metal_pesado_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_pesado",
+   "tags": [
+    "impacto",
+    "metal",
+    "pesado",
+    "robo",
+    "aterrissagem"
+   ],
+   "duracao": 0.36,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_pesado_03",
+   "arquivo": "biblioteca/impacto/metal_pesado_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_pesado",
+   "tags": [
+    "impacto",
+    "metal",
+    "pesado",
+    "robo",
+    "aterrissagem"
+   ],
+   "duracao": 0.12,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_pesado_04",
+   "arquivo": "biblioteca/impacto/metal_pesado_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_pesado",
+   "tags": [
+    "impacto",
+    "metal",
+    "pesado",
+    "robo",
+    "aterrissagem"
+   ],
+   "duracao": 0.21,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_pesado_05",
+   "arquivo": "biblioteca/impacto/metal_pesado_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_pesado",
+   "tags": [
+    "impacto",
+    "metal",
+    "pesado",
+    "robo",
+    "aterrissagem"
+   ],
+   "duracao": 0.13,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_leve_01",
+   "arquivo": "biblioteca/impacto/metal_leve_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_leve",
+   "tags": [
+    "impacto",
+    "metal",
+    "leve",
+    "robo"
+   ],
+   "duracao": 0.35,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_leve_02",
+   "arquivo": "biblioteca/impacto/metal_leve_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_leve",
+   "tags": [
+    "impacto",
+    "metal",
+    "leve",
+    "robo"
+   ],
+   "duracao": 0.25,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_leve_03",
+   "arquivo": "biblioteca/impacto/metal_leve_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_leve",
+   "tags": [
+    "impacto",
+    "metal",
+    "leve",
+    "robo"
+   ],
+   "duracao": 0.24,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_leve_04",
+   "arquivo": "biblioteca/impacto/metal_leve_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_leve",
+   "tags": [
+    "impacto",
+    "metal",
+    "leve",
+    "robo"
+   ],
+   "duracao": 0.48,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_leve_05",
+   "arquivo": "biblioteca/impacto/metal_leve_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_leve",
+   "tags": [
+    "impacto",
+    "metal",
+    "leve",
+    "robo"
+   ],
+   "duracao": 0.21,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_medio_01",
+   "arquivo": "biblioteca/impacto/metal_medio_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_medio",
+   "tags": [
+    "impacto",
+    "metal",
+    "medio",
+    "robo"
+   ],
+   "duracao": 0.27,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_medio_02",
+   "arquivo": "biblioteca/impacto/metal_medio_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_medio",
+   "tags": [
+    "impacto",
+    "metal",
+    "medio",
+    "robo"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_medio_03",
+   "arquivo": "biblioteca/impacto/metal_medio_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_medio",
+   "tags": [
+    "impacto",
+    "metal",
+    "medio",
+    "robo"
+   ],
+   "duracao": 0.12,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_medio_04",
+   "arquivo": "biblioteca/impacto/metal_medio_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_medio",
+   "tags": [
+    "impacto",
+    "metal",
+    "medio",
+    "robo"
+   ],
+   "duracao": 0.25,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/metal_medio_05",
+   "arquivo": "biblioteca/impacto/metal_medio_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/metal_medio",
+   "tags": [
+    "impacto",
+    "metal",
+    "medio",
+    "robo"
+   ],
+   "duracao": 0.11,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/picareta_01",
+   "arquivo": "biblioteca/impacto/picareta_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/picareta",
+   "tags": [
+    "impacto",
+    "pedra",
+    "metal"
+   ],
+   "duracao": 0.94,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/picareta_02",
+   "arquivo": "biblioteca/impacto/picareta_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/picareta",
+   "tags": [
+    "impacto",
+    "pedra",
+    "metal"
+   ],
+   "duracao": 0.87,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/picareta_03",
+   "arquivo": "biblioteca/impacto/picareta_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/picareta",
+   "tags": [
+    "impacto",
+    "pedra",
+    "metal"
+   ],
+   "duracao": 0.8,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/picareta_04",
+   "arquivo": "biblioteca/impacto/picareta_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/picareta",
+   "tags": [
+    "impacto",
+    "pedra",
+    "metal"
+   ],
+   "duracao": 0.99,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/picareta_05",
+   "arquivo": "biblioteca/impacto/picareta_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/picareta",
+   "tags": [
+    "impacto",
+    "pedra",
+    "metal"
+   ],
+   "duracao": 0.83,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/tabua_01",
+   "arquivo": "biblioteca/impacto/tabua_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/tabua",
+   "tags": [
+    "impacto",
+    "madeira"
+   ],
+   "duracao": 0.78,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/tabua_02",
+   "arquivo": "biblioteca/impacto/tabua_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/tabua",
+   "tags": [
+    "impacto",
+    "madeira"
+   ],
+   "duracao": 0.78,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/tabua_03",
+   "arquivo": "biblioteca/impacto/tabua_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/tabua",
+   "tags": [
+    "impacto",
+    "madeira"
+   ],
+   "duracao": 0.78,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/tabua_04",
+   "arquivo": "biblioteca/impacto/tabua_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/tabua",
+   "tags": [
+    "impacto",
+    "madeira"
+   ],
+   "duracao": 0.78,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/tabua_05",
+   "arquivo": "biblioteca/impacto/tabua_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/tabua",
+   "tags": [
+    "impacto",
+    "madeira"
+   ],
+   "duracao": 0.78,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_pesada_01",
+   "arquivo": "biblioteca/impacto/placa_pesada_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_pesada",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa",
+    "pesado"
+   ],
+   "duracao": 0.49,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_pesada_02",
+   "arquivo": "biblioteca/impacto/placa_pesada_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_pesada",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa",
+    "pesado"
+   ],
+   "duracao": 0.35,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_pesada_03",
+   "arquivo": "biblioteca/impacto/placa_pesada_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_pesada",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa",
+    "pesado"
+   ],
+   "duracao": 0.49,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_pesada_04",
+   "arquivo": "biblioteca/impacto/placa_pesada_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_pesada",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa",
+    "pesado"
+   ],
+   "duracao": 0.35,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_pesada_05",
+   "arquivo": "biblioteca/impacto/placa_pesada_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_pesada",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa",
+    "pesado"
+   ],
+   "duracao": 0.56,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_leve_01",
+   "arquivo": "biblioteca/impacto/placa_leve_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_leve",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa",
+    "leve"
+   ],
+   "duracao": 0.54,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_leve_02",
+   "arquivo": "biblioteca/impacto/placa_leve_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_leve",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa",
+    "leve"
+   ],
+   "duracao": 0.65,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_leve_03",
+   "arquivo": "biblioteca/impacto/placa_leve_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_leve",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa",
+    "leve"
+   ],
+   "duracao": 0.49,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_leve_04",
+   "arquivo": "biblioteca/impacto/placa_leve_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_leve",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa",
+    "leve"
+   ],
+   "duracao": 0.53,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_leve_05",
+   "arquivo": "biblioteca/impacto/placa_leve_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_leve",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa",
+    "leve"
+   ],
+   "duracao": 0.66,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_media_01",
+   "arquivo": "biblioteca/impacto/placa_media_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_media",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa"
+   ],
+   "duracao": 0.61,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_media_02",
+   "arquivo": "biblioteca/impacto/placa_media_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_media",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa"
+   ],
+   "duracao": 0.62,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_media_03",
+   "arquivo": "biblioteca/impacto/placa_media_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_media",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa"
+   ],
+   "duracao": 0.52,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_media_04",
+   "arquivo": "biblioteca/impacto/placa_media_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_media",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa"
+   ],
+   "duracao": 0.65,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/placa_media_05",
+   "arquivo": "biblioteca/impacto/placa_media_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/placa_media",
+   "tags": [
+    "impacto",
+    "metal",
+    "placa"
+   ],
+   "duracao": 0.53,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/soco_pesado_01",
+   "arquivo": "biblioteca/impacto/soco_pesado_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/soco_pesado",
+   "tags": [
+    "impacto",
+    "corpo",
+    "soco",
+    "pesado"
+   ],
+   "duracao": 0.65,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/soco_pesado_02",
+   "arquivo": "biblioteca/impacto/soco_pesado_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/soco_pesado",
+   "tags": [
+    "impacto",
+    "corpo",
+    "soco",
+    "pesado"
+   ],
+   "duracao": 0.54,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/soco_pesado_03",
+   "arquivo": "biblioteca/impacto/soco_pesado_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/soco_pesado",
+   "tags": [
+    "impacto",
+    "corpo",
+    "soco",
+    "pesado"
+   ],
+   "duracao": 0.46,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/soco_pesado_04",
+   "arquivo": "biblioteca/impacto/soco_pesado_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/soco_pesado",
+   "tags": [
+    "impacto",
+    "corpo",
+    "soco",
+    "pesado"
+   ],
+   "duracao": 0.47,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/soco_pesado_05",
+   "arquivo": "biblioteca/impacto/soco_pesado_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/soco_pesado",
+   "tags": [
+    "impacto",
+    "corpo",
+    "soco",
+    "pesado"
+   ],
+   "duracao": 0.54,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/soco_medio_01",
+   "arquivo": "biblioteca/impacto/soco_medio_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/soco_medio",
+   "tags": [
+    "impacto",
+    "corpo",
+    "soco"
+   ],
+   "duracao": 0.43,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/soco_medio_02",
+   "arquivo": "biblioteca/impacto/soco_medio_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/soco_medio",
+   "tags": [
+    "impacto",
+    "corpo",
+    "soco"
+   ],
+   "duracao": 0.4,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/soco_medio_03",
+   "arquivo": "biblioteca/impacto/soco_medio_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/soco_medio",
+   "tags": [
+    "impacto",
+    "corpo",
+    "soco"
+   ],
+   "duracao": 0.54,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/soco_medio_04",
+   "arquivo": "biblioteca/impacto/soco_medio_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/soco_medio",
+   "tags": [
+    "impacto",
+    "corpo",
+    "soco"
+   ],
+   "duracao": 0.46,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/soco_medio_05",
+   "arquivo": "biblioteca/impacto/soco_medio_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/soco_medio",
+   "tags": [
+    "impacto",
+    "corpo",
+    "soco"
+   ],
+   "duracao": 0.54,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/macio_pesado_01",
+   "arquivo": "biblioteca/impacto/macio_pesado_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/macio_pesado",
+   "tags": [
+    "impacto",
+    "macio",
+    "queda",
+    "pesado"
+   ],
+   "duracao": 0.51,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/macio_pesado_02",
+   "arquivo": "biblioteca/impacto/macio_pesado_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/macio_pesado",
+   "tags": [
+    "impacto",
+    "macio",
+    "queda",
+    "pesado"
+   ],
+   "duracao": 0.57,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/macio_pesado_03",
+   "arquivo": "biblioteca/impacto/macio_pesado_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/macio_pesado",
+   "tags": [
+    "impacto",
+    "macio",
+    "queda",
+    "pesado"
+   ],
+   "duracao": 0.57,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/macio_pesado_04",
+   "arquivo": "biblioteca/impacto/macio_pesado_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/macio_pesado",
+   "tags": [
+    "impacto",
+    "macio",
+    "queda",
+    "pesado"
+   ],
+   "duracao": 0.54,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/macio_pesado_05",
+   "arquivo": "biblioteca/impacto/macio_pesado_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/macio_pesado",
+   "tags": [
+    "impacto",
+    "macio",
+    "queda",
+    "pesado"
+   ],
+   "duracao": 0.5,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/macio_medio_01",
+   "arquivo": "biblioteca/impacto/macio_medio_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/macio_medio",
+   "tags": [
+    "impacto",
+    "macio",
+    "tecido",
+    "queda"
+   ],
+   "duracao": 0.12,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/macio_medio_02",
+   "arquivo": "biblioteca/impacto/macio_medio_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/macio_medio",
+   "tags": [
+    "impacto",
+    "macio",
+    "tecido",
+    "queda"
+   ],
+   "duracao": 0.18,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/macio_medio_03",
+   "arquivo": "biblioteca/impacto/macio_medio_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/macio_medio",
+   "tags": [
+    "impacto",
+    "macio",
+    "tecido",
+    "queda"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/macio_medio_04",
+   "arquivo": "biblioteca/impacto/macio_medio_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/macio_medio",
+   "tags": [
+    "impacto",
+    "macio",
+    "tecido",
+    "queda"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/macio_medio_05",
+   "arquivo": "biblioteca/impacto/macio_medio_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/macio_medio",
+   "tags": [
+    "impacto",
+    "macio",
+    "tecido",
+    "queda"
+   ],
+   "duracao": 0.15,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/lata_01",
+   "arquivo": "biblioteca/impacto/lata_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/lata",
+   "tags": [
+    "impacto",
+    "metal",
+    "lata",
+    "leve"
+   ],
+   "duracao": 0.16,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/lata_02",
+   "arquivo": "biblioteca/impacto/lata_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/lata",
+   "tags": [
+    "impacto",
+    "metal",
+    "lata",
+    "leve"
+   ],
+   "duracao": 0.17,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/lata_03",
+   "arquivo": "biblioteca/impacto/lata_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/lata",
+   "tags": [
+    "impacto",
+    "metal",
+    "lata",
+    "leve"
+   ],
+   "duracao": 0.13,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/lata_04",
+   "arquivo": "biblioteca/impacto/lata_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/lata",
+   "tags": [
+    "impacto",
+    "metal",
+    "lata",
+    "leve"
+   ],
+   "duracao": 0.21,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/lata_05",
+   "arquivo": "biblioteca/impacto/lata_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/lata",
+   "tags": [
+    "impacto",
+    "metal",
+    "lata",
+    "leve"
+   ],
+   "duracao": 0.18,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_pesada_01",
+   "arquivo": "biblioteca/impacto/madeira_pesada_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_pesada",
+   "tags": [
+    "impacto",
+    "madeira",
+    "pesado"
+   ],
+   "duracao": 0.31,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_pesada_02",
+   "arquivo": "biblioteca/impacto/madeira_pesada_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_pesada",
+   "tags": [
+    "impacto",
+    "madeira",
+    "pesado"
+   ],
+   "duracao": 0.31,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_pesada_03",
+   "arquivo": "biblioteca/impacto/madeira_pesada_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_pesada",
+   "tags": [
+    "impacto",
+    "madeira",
+    "pesado"
+   ],
+   "duracao": 0.31,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_pesada_04",
+   "arquivo": "biblioteca/impacto/madeira_pesada_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_pesada",
+   "tags": [
+    "impacto",
+    "madeira",
+    "pesado"
+   ],
+   "duracao": 0.31,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_pesada_05",
+   "arquivo": "biblioteca/impacto/madeira_pesada_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_pesada",
+   "tags": [
+    "impacto",
+    "madeira",
+    "pesado"
+   ],
+   "duracao": 0.31,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_leve_01",
+   "arquivo": "biblioteca/impacto/madeira_leve_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_leve",
+   "tags": [
+    "impacto",
+    "madeira",
+    "leve"
+   ],
+   "duracao": 0.27,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_leve_02",
+   "arquivo": "biblioteca/impacto/madeira_leve_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_leve",
+   "tags": [
+    "impacto",
+    "madeira",
+    "leve"
+   ],
+   "duracao": 0.27,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_leve_03",
+   "arquivo": "biblioteca/impacto/madeira_leve_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_leve",
+   "tags": [
+    "impacto",
+    "madeira",
+    "leve"
+   ],
+   "duracao": 0.27,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_leve_04",
+   "arquivo": "biblioteca/impacto/madeira_leve_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_leve",
+   "tags": [
+    "impacto",
+    "madeira",
+    "leve"
+   ],
+   "duracao": 0.27,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_leve_05",
+   "arquivo": "biblioteca/impacto/madeira_leve_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_leve",
+   "tags": [
+    "impacto",
+    "madeira",
+    "leve"
+   ],
+   "duracao": 0.27,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_media_01",
+   "arquivo": "biblioteca/impacto/madeira_media_01.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_media",
+   "tags": [
+    "impacto",
+    "madeira"
+   ],
+   "duracao": 0.33,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_media_02",
+   "arquivo": "biblioteca/impacto/madeira_media_02.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_media",
+   "tags": [
+    "impacto",
+    "madeira"
+   ],
+   "duracao": 0.33,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_media_03",
+   "arquivo": "biblioteca/impacto/madeira_media_03.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_media",
+   "tags": [
+    "impacto",
+    "madeira"
+   ],
+   "duracao": 0.33,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_media_04",
+   "arquivo": "biblioteca/impacto/madeira_media_04.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_media",
+   "tags": [
+    "impacto",
+    "madeira"
+   ],
+   "duracao": 0.33,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "impacto/madeira_media_05",
+   "arquivo": "biblioteca/impacto/madeira_media_05.ogg",
+   "categoria": "impacto",
+   "grupo": "impacto/madeira_media",
+   "tags": [
+    "impacto",
+    "madeira"
+   ],
+   "duracao": 0.33,
+   "origem": "Kenney Impact Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/computador_01",
+   "arquivo": "biblioteca/scifi/computador_01.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/computador",
+   "tags": [
+    "computador",
+    "dados",
+    "robo"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/computador_02",
+   "arquivo": "biblioteca/scifi/computador_02.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/computador",
+   "tags": [
+    "computador",
+    "dados",
+    "robo"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/computador_03",
+   "arquivo": "biblioteca/scifi/computador_03.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/computador",
+   "tags": [
+    "computador",
+    "dados",
+    "robo"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/computador_04",
+   "arquivo": "biblioteca/scifi/computador_04.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/computador",
+   "tags": [
+    "computador",
+    "dados",
+    "robo"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/porta_fecha_01",
+   "arquivo": "biblioteca/objeto/porta_fecha_01.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/porta_fecha",
+   "tags": [
+    "porta",
+    "fecha"
+   ],
+   "duracao": 0.53,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/porta_fecha_02",
+   "arquivo": "biblioteca/objeto/porta_fecha_02.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/porta_fecha",
+   "tags": [
+    "porta",
+    "fecha"
+   ],
+   "duracao": 0.53,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/porta_fecha_03",
+   "arquivo": "biblioteca/objeto/porta_fecha_03.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/porta_fecha",
+   "tags": [
+    "porta",
+    "fecha"
+   ],
+   "duracao": 0.53,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/porta_abre_01",
+   "arquivo": "biblioteca/objeto/porta_abre_01.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/porta_abre",
+   "tags": [
+    "porta",
+    "abre"
+   ],
+   "duracao": 0.53,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/porta_abre_02",
+   "arquivo": "biblioteca/objeto/porta_abre_02.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/porta_abre",
+   "tags": [
+    "porta",
+    "abre"
+   ],
+   "duracao": 0.53,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/porta_abre_03",
+   "arquivo": "biblioteca/objeto/porta_abre_03.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/porta_abre",
+   "tags": [
+    "porta",
+    "abre"
+   ],
+   "duracao": 0.53,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/circular_01",
+   "arquivo": "biblioteca/motor/circular_01.ogg",
+   "categoria": "motor",
+   "grupo": "motor/circular",
+   "tags": [
+    "motor",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/circular_02",
+   "arquivo": "biblioteca/motor/circular_02.ogg",
+   "categoria": "motor",
+   "grupo": "motor/circular",
+   "tags": [
+    "motor",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/circular_03",
+   "arquivo": "biblioteca/motor/circular_03.ogg",
+   "categoria": "motor",
+   "grupo": "motor/circular",
+   "tags": [
+    "motor",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/circular_04",
+   "arquivo": "biblioteca/motor/circular_04.ogg",
+   "categoria": "motor",
+   "grupo": "motor/circular",
+   "tags": [
+    "motor",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/circular_05",
+   "arquivo": "biblioteca/motor/circular_05.ogg",
+   "categoria": "motor",
+   "grupo": "motor/circular",
+   "tags": [
+    "motor",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "explosao/seca_01",
+   "arquivo": "biblioteca/explosao/seca_01.ogg",
+   "categoria": "explosao",
+   "grupo": "explosao/seca",
+   "tags": [
+    "explosao"
+   ],
+   "duracao": 0.78,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "explosao/seca_02",
+   "arquivo": "biblioteca/explosao/seca_02.ogg",
+   "categoria": "explosao",
+   "grupo": "explosao/seca",
+   "tags": [
+    "explosao"
+   ],
+   "duracao": 1.36,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "explosao/seca_03",
+   "arquivo": "biblioteca/explosao/seca_03.ogg",
+   "categoria": "explosao",
+   "grupo": "explosao/seca",
+   "tags": [
+    "explosao"
+   ],
+   "duracao": 1.26,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "explosao/seca_04",
+   "arquivo": "biblioteca/explosao/seca_04.ogg",
+   "categoria": "explosao",
+   "grupo": "explosao/seca",
+   "tags": [
+    "explosao"
+   ],
+   "duracao": 1.55,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "explosao/seca_05",
+   "arquivo": "biblioteca/explosao/seca_05.ogg",
+   "categoria": "explosao",
+   "grupo": "explosao/seca",
+   "tags": [
+    "explosao"
+   ],
+   "duracao": 1.98,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/campo_forca_01",
+   "arquivo": "biblioteca/scifi/campo_forca_01.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/campo_forca",
+   "tags": [
+    "energia",
+    "escudo"
+   ],
+   "duracao": 0.95,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/campo_forca_02",
+   "arquivo": "biblioteca/scifi/campo_forca_02.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/campo_forca",
+   "tags": [
+    "energia",
+    "escudo"
+   ],
+   "duracao": 0.95,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/campo_forca_03",
+   "arquivo": "biblioteca/scifi/campo_forca_03.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/campo_forca",
+   "tags": [
+    "energia",
+    "escudo"
+   ],
+   "duracao": 0.96,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/campo_forca_04",
+   "arquivo": "biblioteca/scifi/campo_forca_04.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/campo_forca",
+   "tags": [
+    "energia",
+    "escudo"
+   ],
+   "duracao": 0.96,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/campo_forca_05",
+   "arquivo": "biblioteca/scifi/campo_forca_05.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/campo_forca",
+   "tags": [
+    "energia",
+    "escudo"
+   ],
+   "duracao": 0.95,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_grande_01",
+   "arquivo": "biblioteca/scifi/laser_grande_01.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_grande",
+   "tags": [
+    "laser",
+    "tiro",
+    "pesado"
+   ],
+   "duracao": 0.68,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_grande_02",
+   "arquivo": "biblioteca/scifi/laser_grande_02.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_grande",
+   "tags": [
+    "laser",
+    "tiro",
+    "pesado"
+   ],
+   "duracao": 0.72,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_grande_03",
+   "arquivo": "biblioteca/scifi/laser_grande_03.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_grande",
+   "tags": [
+    "laser",
+    "tiro",
+    "pesado"
+   ],
+   "duracao": 0.74,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_grande_04",
+   "arquivo": "biblioteca/scifi/laser_grande_04.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_grande",
+   "tags": [
+    "laser",
+    "tiro",
+    "pesado"
+   ],
+   "duracao": 0.72,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_grande_05",
+   "arquivo": "biblioteca/scifi/laser_grande_05.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_grande",
+   "tags": [
+    "laser",
+    "tiro",
+    "pesado"
+   ],
+   "duracao": 0.69,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_retro_01",
+   "arquivo": "biblioteca/scifi/laser_retro_01.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_retro",
+   "tags": [
+    "laser",
+    "retro"
+   ],
+   "duracao": 0.24,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_retro_02",
+   "arquivo": "biblioteca/scifi/laser_retro_02.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_retro",
+   "tags": [
+    "laser",
+    "retro"
+   ],
+   "duracao": 0.24,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_retro_03",
+   "arquivo": "biblioteca/scifi/laser_retro_03.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_retro",
+   "tags": [
+    "laser",
+    "retro"
+   ],
+   "duracao": 0.26,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_retro_04",
+   "arquivo": "biblioteca/scifi/laser_retro_04.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_retro",
+   "tags": [
+    "laser",
+    "retro"
+   ],
+   "duracao": 0.25,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_retro_05",
+   "arquivo": "biblioteca/scifi/laser_retro_05.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_retro",
+   "tags": [
+    "laser",
+    "retro"
+   ],
+   "duracao": 0.28,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_pequeno_01",
+   "arquivo": "biblioteca/scifi/laser_pequeno_01.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_pequeno",
+   "tags": [
+    "laser",
+    "tiro"
+   ],
+   "duracao": 0.24,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_pequeno_02",
+   "arquivo": "biblioteca/scifi/laser_pequeno_02.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_pequeno",
+   "tags": [
+    "laser",
+    "tiro"
+   ],
+   "duracao": 0.25,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_pequeno_03",
+   "arquivo": "biblioteca/scifi/laser_pequeno_03.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_pequeno",
+   "tags": [
+    "laser",
+    "tiro"
+   ],
+   "duracao": 0.34,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_pequeno_04",
+   "arquivo": "biblioteca/scifi/laser_pequeno_04.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_pequeno",
+   "tags": [
+    "laser",
+    "tiro"
+   ],
+   "duracao": 0.3,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/laser_pequeno_05",
+   "arquivo": "biblioteca/scifi/laser_pequeno_05.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/laser_pequeno",
+   "tags": [
+    "laser",
+    "tiro"
+   ],
+   "duracao": 0.41,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "explosao/grave_01",
+   "arquivo": "biblioteca/explosao/grave_01.ogg",
+   "categoria": "explosao",
+   "grupo": "explosao/grave",
+   "tags": [
+    "explosao",
+    "grave"
+   ],
+   "duracao": 2,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "explosao/grave_02",
+   "arquivo": "biblioteca/explosao/grave_02.ogg",
+   "categoria": "explosao",
+   "grupo": "explosao/grave",
+   "tags": [
+    "explosao",
+    "grave"
+   ],
+   "duracao": 1,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_grande_01",
+   "arquivo": "biblioteca/motor/nave_grande_01.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_grande",
+   "tags": [
+    "motor",
+    "nave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_grande_02",
+   "arquivo": "biblioteca/motor/nave_grande_02.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_grande",
+   "tags": [
+    "motor",
+    "nave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_grande_03",
+   "arquivo": "biblioteca/motor/nave_grande_03.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_grande",
+   "tags": [
+    "motor",
+    "nave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_grande_04",
+   "arquivo": "biblioteca/motor/nave_grande_04.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_grande",
+   "tags": [
+    "motor",
+    "nave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_grande_05",
+   "arquivo": "biblioteca/motor/nave_grande_05.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_grande",
+   "tags": [
+    "motor",
+    "nave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_grave_01",
+   "arquivo": "biblioteca/motor/nave_grave_01.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_grave",
+   "tags": [
+    "motor",
+    "nave",
+    "grave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_grave_02",
+   "arquivo": "biblioteca/motor/nave_grave_02.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_grave",
+   "tags": [
+    "motor",
+    "nave",
+    "grave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_grave_03",
+   "arquivo": "biblioteca/motor/nave_grave_03.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_grave",
+   "tags": [
+    "motor",
+    "nave",
+    "grave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_grave_04",
+   "arquivo": "biblioteca/motor/nave_grave_04.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_grave",
+   "tags": [
+    "motor",
+    "nave",
+    "grave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_grave_05",
+   "arquivo": "biblioteca/motor/nave_grave_05.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_grave",
+   "tags": [
+    "motor",
+    "nave",
+    "grave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_pequena_01",
+   "arquivo": "biblioteca/motor/nave_pequena_01.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_pequena",
+   "tags": [
+    "motor",
+    "nave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_pequena_02",
+   "arquivo": "biblioteca/motor/nave_pequena_02.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_pequena",
+   "tags": [
+    "motor",
+    "nave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_pequena_03",
+   "arquivo": "biblioteca/motor/nave_pequena_03.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_pequena",
+   "tags": [
+    "motor",
+    "nave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_pequena_04",
+   "arquivo": "biblioteca/motor/nave_pequena_04.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_pequena",
+   "tags": [
+    "motor",
+    "nave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "motor/nave_pequena_05",
+   "arquivo": "biblioteca/motor/nave_pequena_05.ogg",
+   "categoria": "motor",
+   "grupo": "motor/nave_pequena",
+   "tags": [
+    "motor",
+    "nave",
+    "loop"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/propulsor_01",
+   "arquivo": "biblioteca/scifi/propulsor_01.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/propulsor",
+   "tags": [
+    "propulsor",
+    "jato"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/propulsor_02",
+   "arquivo": "biblioteca/scifi/propulsor_02.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/propulsor",
+   "tags": [
+    "propulsor",
+    "jato"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/propulsor_03",
+   "arquivo": "biblioteca/scifi/propulsor_03.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/propulsor",
+   "tags": [
+    "propulsor",
+    "jato"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/propulsor_04",
+   "arquivo": "biblioteca/scifi/propulsor_04.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/propulsor",
+   "tags": [
+    "propulsor",
+    "jato"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/propulsor_05",
+   "arquivo": "biblioteca/scifi/propulsor_05.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/propulsor",
+   "tags": [
+    "propulsor",
+    "jato"
+   ],
+   "duracao": 5,
+   "origem": "Kenney Sci-fi Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/livro_folhear_01",
+   "arquivo": "biblioteca/objeto/livro_folhear_01.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/livro_folhear",
+   "tags": [
+    "livro",
+    "papel"
+   ],
+   "duracao": 0.77,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/livro_folhear_02",
+   "arquivo": "biblioteca/objeto/livro_folhear_02.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/livro_folhear",
+   "tags": [
+    "livro",
+    "papel"
+   ],
+   "duracao": 0.43,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/livro_folhear_03",
+   "arquivo": "biblioteca/objeto/livro_folhear_03.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/livro_folhear",
+   "tags": [
+    "livro",
+    "papel"
+   ],
+   "duracao": 0.23,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/livro_pousar_01",
+   "arquivo": "biblioteca/objeto/livro_pousar_01.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/livro_pousar",
+   "tags": [
+    "livro",
+    "pousar"
+   ],
+   "duracao": 0.28,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/livro_pousar_02",
+   "arquivo": "biblioteca/objeto/livro_pousar_02.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/livro_pousar",
+   "tags": [
+    "livro",
+    "pousar"
+   ],
+   "duracao": 0.35,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/livro_pousar_03",
+   "arquivo": "biblioteca/objeto/livro_pousar_03.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/livro_pousar",
+   "tags": [
+    "livro",
+    "pousar"
+   ],
+   "duracao": 0.26,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "roupa/tecido_01",
+   "arquivo": "biblioteca/roupa/tecido_01.ogg",
+   "categoria": "roupa",
+   "grupo": "roupa/tecido",
+   "tags": [
+    "roupa",
+    "tecido",
+    "movimento"
+   ],
+   "duracao": 0.66,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "roupa/tecido_02",
+   "arquivo": "biblioteca/roupa/tecido_02.ogg",
+   "categoria": "roupa",
+   "grupo": "roupa/tecido",
+   "tags": [
+    "roupa",
+    "tecido",
+    "movimento"
+   ],
+   "duracao": 0.42,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "roupa/tecido_03",
+   "arquivo": "biblioteca/roupa/tecido_03.ogg",
+   "categoria": "roupa",
+   "grupo": "roupa/tecido",
+   "tags": [
+    "roupa",
+    "tecido",
+    "movimento"
+   ],
+   "duracao": 0.48,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "roupa/tecido_04",
+   "arquivo": "biblioteca/roupa/tecido_04.ogg",
+   "categoria": "roupa",
+   "grupo": "roupa/tecido",
+   "tags": [
+    "roupa",
+    "tecido",
+    "movimento"
+   ],
+   "duracao": 0.38,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "roupa/tecido_05",
+   "arquivo": "biblioteca/roupa/tecido_05.ogg",
+   "categoria": "roupa",
+   "grupo": "roupa/tecido",
+   "tags": [
+    "roupa",
+    "tecido",
+    "movimento"
+   ],
+   "duracao": 0.72,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "roupa/tecido_06",
+   "arquivo": "biblioteca/roupa/tecido_06.ogg",
+   "categoria": "roupa",
+   "grupo": "roupa/tecido",
+   "tags": [
+    "roupa",
+    "tecido",
+    "movimento"
+   ],
+   "duracao": 0.75,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/rangido_01",
+   "arquivo": "biblioteca/objeto/rangido_01.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/rangido",
+   "tags": [
+    "rangido",
+    "madeira"
+   ],
+   "duracao": 0.66,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/rangido_02",
+   "arquivo": "biblioteca/objeto/rangido_02.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/rangido",
+   "tags": [
+    "rangido",
+    "madeira"
+   ],
+   "duracao": 0.83,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/rangido_03",
+   "arquivo": "biblioteca/objeto/rangido_03.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/rangido",
+   "tags": [
+    "rangido",
+    "madeira"
+   ],
+   "duracao": 0.34,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/porta_fecha_04",
+   "arquivo": "biblioteca/objeto/porta_fecha_04.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/porta_fecha",
+   "tags": [
+    "porta",
+    "fecha"
+   ],
+   "duracao": 0.68,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/porta_fecha_05",
+   "arquivo": "biblioteca/objeto/porta_fecha_05.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/porta_fecha",
+   "tags": [
+    "porta",
+    "fecha"
+   ],
+   "duracao": 0.61,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/porta_fecha_06",
+   "arquivo": "biblioteca/objeto/porta_fecha_06.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/porta_fecha",
+   "tags": [
+    "porta",
+    "fecha"
+   ],
+   "duracao": 0.71,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/porta_fecha_07",
+   "arquivo": "biblioteca/objeto/porta_fecha_07.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/porta_fecha",
+   "tags": [
+    "porta",
+    "fecha"
+   ],
+   "duracao": 0.6,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/porta_abre_04",
+   "arquivo": "biblioteca/objeto/porta_abre_04.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/porta_abre",
+   "tags": [
+    "porta",
+    "abre"
+   ],
+   "duracao": 0.92,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/porta_abre_05",
+   "arquivo": "biblioteca/objeto/porta_abre_05.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/porta_abre",
+   "tags": [
+    "porta",
+    "abre"
+   ],
+   "duracao": 1.41,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/lamina_01",
+   "arquivo": "biblioteca/objeto/lamina_01.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/lamina",
+   "tags": [
+    "lamina",
+    "metal"
+   ],
+   "duracao": 0.4,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/lamina_02",
+   "arquivo": "biblioteca/objeto/lamina_02.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/lamina",
+   "tags": [
+    "lamina",
+    "metal"
+   ],
+   "duracao": 0.45,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/lamina_03",
+   "arquivo": "biblioteca/objeto/lamina_03.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/lamina",
+   "tags": [
+    "lamina",
+    "metal"
+   ],
+   "duracao": 0.48,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/generico_01",
+   "arquivo": "biblioteca/passo/generico_01.ogg",
+   "categoria": "passo",
+   "grupo": "passo/generico",
+   "tags": [
+    "passo",
+    "generico",
+    "terra"
+   ],
+   "duracao": 0.25,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/generico_02",
+   "arquivo": "biblioteca/passo/generico_02.ogg",
+   "categoria": "passo",
+   "grupo": "passo/generico",
+   "tags": [
+    "passo",
+    "generico",
+    "terra"
+   ],
+   "duracao": 0.28,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/generico_03",
+   "arquivo": "biblioteca/passo/generico_03.ogg",
+   "categoria": "passo",
+   "grupo": "passo/generico",
+   "tags": [
+    "passo",
+    "generico",
+    "terra"
+   ],
+   "duracao": 0.24,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/generico_04",
+   "arquivo": "biblioteca/passo/generico_04.ogg",
+   "categoria": "passo",
+   "grupo": "passo/generico",
+   "tags": [
+    "passo",
+    "generico",
+    "terra"
+   ],
+   "duracao": 0.27,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/generico_05",
+   "arquivo": "biblioteca/passo/generico_05.ogg",
+   "categoria": "passo",
+   "grupo": "passo/generico",
+   "tags": [
+    "passo",
+    "generico",
+    "terra"
+   ],
+   "duracao": 0.32,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/generico_06",
+   "arquivo": "biblioteca/passo/generico_06.ogg",
+   "categoria": "passo",
+   "grupo": "passo/generico",
+   "tags": [
+    "passo",
+    "generico",
+    "terra"
+   ],
+   "duracao": 0.28,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/generico_07",
+   "arquivo": "biblioteca/passo/generico_07.ogg",
+   "categoria": "passo",
+   "grupo": "passo/generico",
+   "tags": [
+    "passo",
+    "generico",
+    "terra"
+   ],
+   "duracao": 0.24,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/generico_08",
+   "arquivo": "biblioteca/passo/generico_08.ogg",
+   "categoria": "passo",
+   "grupo": "passo/generico",
+   "tags": [
+    "passo",
+    "generico",
+    "terra"
+   ],
+   "duracao": 0.26,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/generico_09",
+   "arquivo": "biblioteca/passo/generico_09.ogg",
+   "categoria": "passo",
+   "grupo": "passo/generico",
+   "tags": [
+    "passo",
+    "generico",
+    "terra"
+   ],
+   "duracao": 0.26,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "passo/generico_10",
+   "arquivo": "biblioteca/passo/generico_10.ogg",
+   "categoria": "passo",
+   "grupo": "passo/generico",
+   "tags": [
+    "passo",
+    "generico",
+    "terra"
+   ],
+   "duracao": 0.22,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/lamina_04",
+   "arquivo": "biblioteca/objeto/lamina_04.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/lamina",
+   "tags": [
+    "lamina",
+    "metal"
+   ],
+   "duracao": 0.6,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/lamina_05",
+   "arquivo": "biblioteca/objeto/lamina_05.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/lamina",
+   "tags": [
+    "lamina",
+    "metal"
+   ],
+   "duracao": 0.57,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/panela_01",
+   "arquivo": "biblioteca/objeto/panela_01.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/panela",
+   "tags": [
+    "metal",
+    "cozinha"
+   ],
+   "duracao": 1.46,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/panela_02",
+   "arquivo": "biblioteca/objeto/panela_02.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/panela",
+   "tags": [
+    "metal",
+    "cozinha"
+   ],
+   "duracao": 0.94,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/panela_03",
+   "arquivo": "biblioteca/objeto/panela_03.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/panela",
+   "tags": [
+    "metal",
+    "cozinha"
+   ],
+   "duracao": 0.91,
+   "origem": "Kenney RPG Audio",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/clique_01",
+   "arquivo": "biblioteca/interface/clique_01.ogg",
+   "categoria": "interface",
+   "grupo": "interface/clique",
+   "tags": [
+    "interface",
+    "clique",
+    "botao"
+   ],
+   "duracao": 0.1,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/clique_02",
+   "arquivo": "biblioteca/interface/clique_02.ogg",
+   "categoria": "interface",
+   "grupo": "interface/clique",
+   "tags": [
+    "interface",
+    "clique",
+    "botao"
+   ],
+   "duracao": 0.01,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/clique_03",
+   "arquivo": "biblioteca/interface/clique_03.ogg",
+   "categoria": "interface",
+   "grupo": "interface/clique",
+   "tags": [
+    "interface",
+    "clique",
+    "botao"
+   ],
+   "duracao": 0.01,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/clique_04",
+   "arquivo": "biblioteca/interface/clique_04.ogg",
+   "categoria": "interface",
+   "grupo": "interface/clique",
+   "tags": [
+    "interface",
+    "clique",
+    "botao"
+   ],
+   "duracao": 0.01,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/clique_05",
+   "arquivo": "biblioteca/interface/clique_05.ogg",
+   "categoria": "interface",
+   "grupo": "interface/clique",
+   "tags": [
+    "interface",
+    "clique",
+    "botao"
+   ],
+   "duracao": 0.01,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/confirma_01",
+   "arquivo": "biblioteca/interface/confirma_01.ogg",
+   "categoria": "interface",
+   "grupo": "interface/confirma",
+   "tags": [
+    "interface",
+    "ok"
+   ],
+   "duracao": 0.29,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/confirma_02",
+   "arquivo": "biblioteca/interface/confirma_02.ogg",
+   "categoria": "interface",
+   "grupo": "interface/confirma",
+   "tags": [
+    "interface",
+    "ok"
+   ],
+   "duracao": 0.54,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/confirma_03",
+   "arquivo": "biblioteca/interface/confirma_03.ogg",
+   "categoria": "interface",
+   "grupo": "interface/confirma",
+   "tags": [
+    "interface",
+    "ok"
+   ],
+   "duracao": 0.32,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/confirma_04",
+   "arquivo": "biblioteca/interface/confirma_04.ogg",
+   "categoria": "interface",
+   "grupo": "interface/confirma",
+   "tags": [
+    "interface",
+    "ok"
+   ],
+   "duracao": 0.49,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/erro_01",
+   "arquivo": "biblioteca/interface/erro_01.ogg",
+   "categoria": "interface",
+   "grupo": "interface/erro",
+   "tags": [
+    "interface",
+    "erro"
+   ],
+   "duracao": 0.16,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/erro_02",
+   "arquivo": "biblioteca/interface/erro_02.ogg",
+   "categoria": "interface",
+   "grupo": "interface/erro",
+   "tags": [
+    "interface",
+    "erro"
+   ],
+   "duracao": 0.16,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/erro_03",
+   "arquivo": "biblioteca/interface/erro_03.ogg",
+   "categoria": "interface",
+   "grupo": "interface/erro",
+   "tags": [
+    "interface",
+    "erro"
+   ],
+   "duracao": 0.53,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/erro_04",
+   "arquivo": "biblioteca/interface/erro_04.ogg",
+   "categoria": "interface",
+   "grupo": "interface/erro",
+   "tags": [
+    "interface",
+    "erro"
+   ],
+   "duracao": 0.1,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/erro_05",
+   "arquivo": "biblioteca/interface/erro_05.ogg",
+   "categoria": "interface",
+   "grupo": "interface/erro",
+   "tags": [
+    "interface",
+    "erro"
+   ],
+   "duracao": 0.5,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/erro_06",
+   "arquivo": "biblioteca/interface/erro_06.ogg",
+   "categoria": "interface",
+   "grupo": "interface/erro",
+   "tags": [
+    "interface",
+    "erro"
+   ],
+   "duracao": 0.5,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/erro_07",
+   "arquivo": "biblioteca/interface/erro_07.ogg",
+   "categoria": "interface",
+   "grupo": "interface/erro",
+   "tags": [
+    "interface",
+    "erro"
+   ],
+   "duracao": 0.19,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/erro_08",
+   "arquivo": "biblioteca/interface/erro_08.ogg",
+   "categoria": "interface",
+   "grupo": "interface/erro",
+   "tags": [
+    "interface",
+    "erro"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/vidro_01",
+   "arquivo": "biblioteca/objeto/vidro_01.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/vidro",
+   "tags": [
+    "vidro"
+   ],
+   "duracao": 0.28,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/vidro_02",
+   "arquivo": "biblioteca/objeto/vidro_02.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/vidro",
+   "tags": [
+    "vidro"
+   ],
+   "duracao": 0.13,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/vidro_03",
+   "arquivo": "biblioteca/objeto/vidro_03.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/vidro",
+   "tags": [
+    "vidro"
+   ],
+   "duracao": 0.12,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/vidro_04",
+   "arquivo": "biblioteca/objeto/vidro_04.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/vidro",
+   "tags": [
+    "vidro"
+   ],
+   "duracao": 0.69,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/vidro_05",
+   "arquivo": "biblioteca/objeto/vidro_05.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/vidro",
+   "tags": [
+    "vidro"
+   ],
+   "duracao": 0.11,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "objeto/vidro_06",
+   "arquivo": "biblioteca/objeto/vidro_06.ogg",
+   "categoria": "objeto",
+   "grupo": "objeto/vidro",
+   "tags": [
+    "vidro"
+   ],
+   "duracao": 0.11,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/glitch_01",
+   "arquivo": "biblioteca/scifi/glitch_01.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/glitch",
+   "tags": [
+    "glitch",
+    "digital",
+    "robo"
+   ],
+   "duracao": 0.02,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/glitch_02",
+   "arquivo": "biblioteca/scifi/glitch_02.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/glitch",
+   "tags": [
+    "glitch",
+    "digital",
+    "robo"
+   ],
+   "duracao": 0.03,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/glitch_03",
+   "arquivo": "biblioteca/scifi/glitch_03.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/glitch",
+   "tags": [
+    "glitch",
+    "digital",
+    "robo"
+   ],
+   "duracao": 0.01,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "scifi/glitch_04",
+   "arquivo": "biblioteca/scifi/glitch_04.ogg",
+   "categoria": "scifi",
+   "grupo": "scifi/glitch",
+   "tags": [
+    "glitch",
+    "digital",
+    "robo"
+   ],
+   "duracao": 0.02,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/seleciona_01",
+   "arquivo": "biblioteca/interface/seleciona_01.ogg",
+   "categoria": "interface",
+   "grupo": "interface/seleciona",
+   "tags": [
+    "interface"
+   ],
+   "duracao": 0.04,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/seleciona_02",
+   "arquivo": "biblioteca/interface/seleciona_02.ogg",
+   "categoria": "interface",
+   "grupo": "interface/seleciona",
+   "tags": [
+    "interface"
+   ],
+   "duracao": 0.04,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/seleciona_03",
+   "arquivo": "biblioteca/interface/seleciona_03.ogg",
+   "categoria": "interface",
+   "grupo": "interface/seleciona",
+   "tags": [
+    "interface"
+   ],
+   "duracao": 0.38,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/seleciona_04",
+   "arquivo": "biblioteca/interface/seleciona_04.ogg",
+   "categoria": "interface",
+   "grupo": "interface/seleciona",
+   "tags": [
+    "interface"
+   ],
+   "duracao": 0.38,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/seleciona_05",
+   "arquivo": "biblioteca/interface/seleciona_05.ogg",
+   "categoria": "interface",
+   "grupo": "interface/seleciona",
+   "tags": [
+    "interface"
+   ],
+   "duracao": 0.38,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/seleciona_06",
+   "arquivo": "biblioteca/interface/seleciona_06.ogg",
+   "categoria": "interface",
+   "grupo": "interface/seleciona",
+   "tags": [
+    "interface"
+   ],
+   "duracao": 1.94,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/seleciona_07",
+   "arquivo": "biblioteca/interface/seleciona_07.ogg",
+   "categoria": "interface",
+   "grupo": "interface/seleciona",
+   "tags": [
+    "interface"
+   ],
+   "duracao": 0.05,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/seleciona_08",
+   "arquivo": "biblioteca/interface/seleciona_08.ogg",
+   "categoria": "interface",
+   "grupo": "interface/seleciona",
+   "tags": [
+    "interface"
+   ],
+   "duracao": 0.05,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/interruptor_01",
+   "arquivo": "biblioteca/interface/interruptor_01.ogg",
+   "categoria": "interface",
+   "grupo": "interface/interruptor",
+   "tags": [
+    "interface",
+    "interruptor"
+   ],
+   "duracao": 0.62,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/interruptor_02",
+   "arquivo": "biblioteca/interface/interruptor_02.ogg",
+   "categoria": "interface",
+   "grupo": "interface/interruptor",
+   "tags": [
+    "interface",
+    "interruptor"
+   ],
+   "duracao": 0.61,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/interruptor_03",
+   "arquivo": "biblioteca/interface/interruptor_03.ogg",
+   "categoria": "interface",
+   "grupo": "interface/interruptor",
+   "tags": [
+    "interface",
+    "interruptor"
+   ],
+   "duracao": 0.5,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/interruptor_04",
+   "arquivo": "biblioteca/interface/interruptor_04.ogg",
+   "categoria": "interface",
+   "grupo": "interface/interruptor",
+   "tags": [
+    "interface",
+    "interruptor"
+   ],
+   "duracao": 0.5,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/interruptor_05",
+   "arquivo": "biblioteca/interface/interruptor_05.ogg",
+   "categoria": "interface",
+   "grupo": "interface/interruptor",
+   "tags": [
+    "interface",
+    "interruptor"
+   ],
+   "duracao": 0.61,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/interruptor_06",
+   "arquivo": "biblioteca/interface/interruptor_06.ogg",
+   "categoria": "interface",
+   "grupo": "interface/interruptor",
+   "tags": [
+    "interface",
+    "interruptor"
+   ],
+   "duracao": 0.61,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/interruptor_07",
+   "arquivo": "biblioteca/interface/interruptor_07.ogg",
+   "categoria": "interface",
+   "grupo": "interface/interruptor",
+   "tags": [
+    "interface",
+    "interruptor"
+   ],
+   "duracao": 0.61,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/tique_01",
+   "arquivo": "biblioteca/interface/tique_01.ogg",
+   "categoria": "interface",
+   "grupo": "interface/tique",
+   "tags": [
+    "interface",
+    "relogio"
+   ],
+   "duracao": 0.02,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/tique_02",
+   "arquivo": "biblioteca/interface/tique_02.ogg",
+   "categoria": "interface",
+   "grupo": "interface/tique",
+   "tags": [
+    "interface",
+    "relogio"
+   ],
+   "duracao": 0.02,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/tique_03",
+   "arquivo": "biblioteca/interface/tique_03.ogg",
+   "categoria": "interface",
+   "grupo": "interface/tique",
+   "tags": [
+    "interface",
+    "relogio"
+   ],
+   "duracao": 0.05,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/alterna_01",
+   "arquivo": "biblioteca/interface/alterna_01.ogg",
+   "categoria": "interface",
+   "grupo": "interface/alterna",
+   "tags": [
+    "interface"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/alterna_02",
+   "arquivo": "biblioteca/interface/alterna_02.ogg",
+   "categoria": "interface",
+   "grupo": "interface/alterna",
+   "tags": [
+    "interface"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/alterna_03",
+   "arquivo": "biblioteca/interface/alterna_03.ogg",
+   "categoria": "interface",
+   "grupo": "interface/alterna",
+   "tags": [
+    "interface"
+   ],
+   "duracao": 0.14,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "interface/alterna_04",
+   "arquivo": "biblioteca/interface/alterna_04.ogg",
+   "categoria": "interface",
+   "grupo": "interface/alterna",
+   "tags": [
+    "interface"
+   ],
+   "duracao": 0.07,
+   "origem": "Kenney Interface Sounds",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "servo/curto_01",
+   "arquivo": "biblioteca/servo/curto_01.ogg",
+   "categoria": "servo",
+   "grupo": "servo/curto",
+   "tags": [
+    "servo",
+    "robo",
+    "curto",
+    "junta"
+   ],
+   "duracao": 0.35,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "servo/curto_02",
+   "arquivo": "biblioteca/servo/curto_02.ogg",
+   "categoria": "servo",
+   "grupo": "servo/curto",
+   "tags": [
+    "servo",
+    "robo",
+    "curto",
+    "junta"
+   ],
+   "duracao": 0.3,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "servo/curto_03",
+   "arquivo": "biblioteca/servo/curto_03.ogg",
+   "categoria": "servo",
+   "grupo": "servo/curto",
+   "tags": [
+    "servo",
+    "robo",
+    "curto",
+    "junta"
+   ],
+   "duracao": 0.4,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "servo/medio_01",
+   "arquivo": "biblioteca/servo/medio_01.ogg",
+   "categoria": "servo",
+   "grupo": "servo/medio",
+   "tags": [
+    "servo",
+    "robo",
+    "medio",
+    "junta"
+   ],
+   "duracao": 0.8,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "servo/medio_02",
+   "arquivo": "biblioteca/servo/medio_02.ogg",
+   "categoria": "servo",
+   "grupo": "servo/medio",
+   "tags": [
+    "servo",
+    "robo",
+    "medio",
+    "junta"
+   ],
+   "duracao": 0.9,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "servo/longo_01",
+   "arquivo": "biblioteca/servo/longo_01.ogg",
+   "categoria": "servo",
+   "grupo": "servo/longo",
+   "tags": [
+    "servo",
+    "robo",
+    "longo",
+    "junta"
+   ],
+   "duracao": 1.6,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "servo/grave_01",
+   "arquivo": "biblioteca/servo/grave_01.ogg",
+   "categoria": "servo",
+   "grupo": "servo/grave",
+   "tags": [
+    "servo",
+    "robo",
+    "grave",
+    "quadril",
+    "pesado"
+   ],
+   "duracao": 0.9,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "servo/grave_02",
+   "arquivo": "biblioteca/servo/grave_02.ogg",
+   "categoria": "servo",
+   "grupo": "servo/grave",
+   "tags": [
+    "servo",
+    "robo",
+    "grave",
+    "pesado"
+   ],
+   "duracao": 0.6,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "whoosh/curto_01",
+   "arquivo": "biblioteca/whoosh/curto_01.ogg",
+   "categoria": "whoosh",
+   "grupo": "whoosh/curto",
+   "tags": [
+    "whoosh",
+    "movimento",
+    "rapido",
+    "braco"
+   ],
+   "duracao": 0.35,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "whoosh/curto_02",
+   "arquivo": "biblioteca/whoosh/curto_02.ogg",
+   "categoria": "whoosh",
+   "grupo": "whoosh/curto",
+   "tags": [
+    "whoosh",
+    "movimento",
+    "rapido"
+   ],
+   "duracao": 0.45,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "whoosh/medio_01",
+   "arquivo": "biblioteca/whoosh/medio_01.ogg",
+   "categoria": "whoosh",
+   "grupo": "whoosh/medio",
+   "tags": [
+    "whoosh",
+    "movimento",
+    "camera",
+    "transicao"
+   ],
+   "duracao": 0.7,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "whoosh/longo_01",
+   "arquivo": "biblioteca/whoosh/longo_01.ogg",
+   "categoria": "whoosh",
+   "grupo": "whoosh/longo",
+   "tags": [
+    "whoosh",
+    "camera",
+    "transicao"
+   ],
+   "duracao": 1.2,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "ambiente/sala_01",
+   "arquivo": "biblioteca/ambiente/sala_01.ogg",
+   "categoria": "ambiente",
+   "grupo": "ambiente/sala",
+   "tags": [
+    "ambiente",
+    "interno",
+    "silencioso",
+    "loop"
+   ],
+   "duracao": 20,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "ambiente/palco_01",
+   "arquivo": "biblioteca/ambiente/palco_01.ogg",
+   "categoria": "ambiente",
+   "grupo": "ambiente/palco",
+   "tags": [
+    "ambiente",
+    "interno",
+    "estudio",
+    "reverb",
+    "loop"
+   ],
+   "duracao": 20,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "ambiente/hangar_01",
+   "arquivo": "biblioteca/ambiente/hangar_01.ogg",
+   "categoria": "ambiente",
+   "grupo": "ambiente/hangar",
+   "tags": [
+    "ambiente",
+    "interno",
+    "grande",
+    "industrial",
+    "reverb",
+    "loop"
+   ],
+   "duracao": 20,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "ambiente/externo_vento_01",
+   "arquivo": "biblioteca/ambiente/externo_vento_01.ogg",
+   "categoria": "ambiente",
+   "grupo": "ambiente/externo_vento",
+   "tags": [
+    "ambiente",
+    "externo",
+    "vento",
+    "loop"
+   ],
+   "duracao": 20,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  },
+  {
+   "id": "ambiente/nave_zumbido_01",
+   "arquivo": "biblioteca/ambiente/nave_zumbido_01.ogg",
+   "categoria": "ambiente",
+   "grupo": "ambiente/nave_zumbido",
+   "tags": [
+    "ambiente",
+    "nave",
+    "zumbido",
+    "scifi",
+    "loop"
+   ],
+   "duracao": 20,
+   "origem": "Estúdio (sintetizado)",
+   "licenca": "CC0 1.0"
+  }
+ ]
+}

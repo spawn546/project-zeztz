@@ -3,6 +3,7 @@
 import { h, limpar, secao, aviso, campoSlider } from './comum.js';
 import { clonar } from '../estado.js';
 import { exportarGLB } from '../motor/exportar.js';
+import { sonsParaRender } from '../motor/sons.js';
 
 const RESOLUCOES = [[1280, 720, '720p'], [1920, 1080, '1080p'], [2560, 1440, '1440p'], [3840, 2160, '4K']];
 
@@ -116,14 +117,17 @@ export default {
         else desenharBaixo();
       }
       ctx.irQuadro(qAntes);
-      return { item, proximoN: n };
+      const fpsShot = estado.manifesto.fps || 24;
+      const sons = sonsParaRender(s.sons, await ctx.catalogoSons(), ini, fpsShot, (inicioN * passo) / fpsShot);
+      return { item, proximoN: n, sons };
     }
 
-    async function finalizar(item, nome, passo) {
+    async function finalizar(item, nome, passo, sons = []) {
       item.status = 'codificando'; desenharBaixo();
       const fps = Math.round((estado.manifesto.fps || 24) / passo);
       const au = nome.includes("_montagem_") ? estado.manifesto.audio_episodio : estado.shot?.audio;
-      const r = await api.finalizarRender(item.nome, { fps, formatos: cfg.formatos.length ? cfg.formatos : ['mp4'], nome, ...(au?.arquivo ? { audio: au.arquivo, audio_inicio: au.inicio_s || 0, audio_volume: au.volume ?? 1 } : {}) });
+      const r = await api.finalizarRender(item.nome, { fps, formatos: cfg.formatos.length ? cfg.formatos : ['mp4'], nome, sons, ...(au?.arquivo ? { audio: au.arquivo, audio_inicio: au.inicio_s || 0, audio_volume: au.volume ?? 1 } : {}) });
+      if (sons.length) escrever(`som: ${sons.length} eventos mixados`);
       if (au?.arquivo) escrever(`áudio: ${au.arquivo}`);
       item.saidas = r.saidas; item.status = 'pronto';
       r.saidas.forEach((x) => escrever(`pronto: ${x.arquivo}`));
@@ -138,14 +142,14 @@ export default {
         const ordem = estado.shots.filter((c) => marcados.has(c));
         if (montar) {
           const job = `${(shotsInfo[ordem[0]]?.episodio || 'EP')}_montagem_${Date.now().toString(36)}`;
-          let n = 0, ultimo;
-          for (const c of ordem) { const r = await renderizarShot({ caminho: c, job, inicioN: n }); n = r.proximoN; ultimo = r.item; ultimo.status = 'parcial'; }
+          let n = 0, ultimo; const sons = [];
+          for (const c of ordem) { const r = await renderizarShot({ caminho: c, job, inicioN: n }); n = r.proximoN; ultimo = r.item; ultimo.status = 'parcial'; sons.push(...r.sons); }
           ultimo.total = n; ultimo.feitos = n;
-          resultados.push(await finalizar(ultimo, job, cfg.passo));
+          resultados.push(await finalizar(ultimo, job, cfg.passo, sons));
         } else for (const c of ordem) {
-          const { item } = await renderizarShot({ caminho: c });
+          const { item, sons } = await renderizarShot({ caminho: c });
           const s = estado.shot;
-          resultados.push(await finalizar(item, `${s.episodio}_${s.id}`, cfg.passo));
+          resultados.push(await finalizar(item, `${s.episodio}_${s.id}`, cfg.passo, sons));
           if (cfg.glb) { const bin = await exportarGLB(ctx.cena, s, { fps: estado.manifesto.fps || 24 }); const g = await api.salvarBinario(`${s.episodio}_${s.id}.glb`, new Blob([bin])); ctx.irQuadro(estado.quadro); escrever(`GLB: ${g.arquivo}`); }
         }
         aviso('Render concluído: arquivos na pasta saidas do projeto');

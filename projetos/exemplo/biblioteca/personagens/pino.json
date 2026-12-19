@@ -4,35 +4,314 @@
   "versao": 2,
   "origem": "receita",
   "descricao": "Robô de manutenção do hangar. Estilizado, hard surface, visor é a assinatura.",
+  "som": {
+    "corpo": "robo",
+    "material": "metal"
+  },
   "altura": 1.2,
-  "rig": { "template": "humanoide", "modo": "rigido" },
+  "rig": {
+    "template": "humanoide",
+    "modo": "rigido"
+  },
   "materiais": {
-    "metal_pintado": { "cor": "#b9653a", "rugosidade": 0.48, "metalico": 0.2, "verniz": 0.3, "desgaste": 0.35 },
-    "metal_cinza": { "cor": "#8a8d93", "rugosidade": 0.32, "metalico": 0.9 },
-    "juntas": { "cor": "#2a2c31", "rugosidade": 0.7, "metalico": 0.1 },
-    "visor": { "cor": "#0b0c0e", "rugosidade": 0.08, "metalico": 0.0, "verniz": 1, "emissivo": "#ffb27a", "intensidade_emissiva": 3 }
+    "metal_pintado": {
+      "cor": "#b9653a",
+      "rugosidade": 0.48,
+      "metalico": 0.2,
+      "verniz": 0.3,
+      "desgaste": 0.35
+    },
+    "metal_cinza": {
+      "cor": "#8a8d93",
+      "rugosidade": 0.32,
+      "metalico": 0.9
+    },
+    "juntas": {
+      "cor": "#2a2c31",
+      "rugosidade": 0.7,
+      "metalico": 0.1
+    },
+    "visor": {
+      "cor": "#0b0c0e",
+      "rugosidade": 0.08,
+      "metalico": 0,
+      "verniz": 1,
+      "emissivo": "#ffb27a",
+      "intensidade_emissiva": 3
+    }
   },
   "passos": [
-    { "nome": "pelve", "tipo": "caixa_arredondada", "tamanho": [0.36, 0.16, 0.26], "raio": 0.05, "pos": [0, 0.62, 0], "material": "juntas", "osso": "quadril" },
-    { "nome": "tronco", "tipo": "caixa_arredondada", "tamanho": [0.46, 0.36, 0.3], "raio": 0.08, "pos": [0, 0.86, 0], "material": "metal_pintado", "osso": "peito" },
-    { "nome": "pescoco", "tipo": "cilindro", "raio": 0.05, "altura": 0.08, "pos": [0, 1.06, 0], "material": "juntas", "osso": "pescoco" },
-    { "nome": "cabeca", "tipo": "caixa_arredondada", "tamanho": [0.38, 0.28, 0.32], "raio": 0.11, "pos": [0, 1.19, 0], "material": "metal_pintado", "osso": "cabeca" },
-    { "nome": "recorte do visor", "tipo": "booleana", "alvo": "cabeca", "operacao": "subtrair", "forma": { "tipo": "caixa_arredondada", "tamanho": [0.29, 0.095, 0.14], "raio": 0.04, "pos": [0, 1.2, 0.16] } },
-    { "nome": "visor", "tipo": "caixa_arredondada", "tamanho": [0.27, 0.075, 0.06], "raio": 0.03, "pos": [0, 1.2, 0.12], "material": "visor", "osso": "cabeca" },
-    { "nome": "ombro_esq", "tipo": "esfera", "raio": 0.075, "pos": [0.27, 0.96, 0], "material": "juntas", "osso": "braco_esq" },
-    { "nome": "braco_esq", "tipo": "capsula", "raio": 0.055, "comprimento": 0.12, "pos": [0.27, 0.86, 0], "material": "metal_pintado", "osso": "braco_esq" },
-    { "nome": "antebraco_esq", "tipo": "capsula", "raio": 0.05, "comprimento": 0.12, "pos": [0.27, 0.68, 0], "material": "metal_pintado", "osso": "antebraco_esq" },
-    { "nome": "mao_esq", "tipo": "esfera", "raio": 0.06, "pos": [0.27, 0.56, 0], "material": "metal_cinza", "osso": "mao_esq" },
-    { "nome": "espelhar braços", "tipo": "espelho", "alvos": ["ombro_esq", "braco_esq", "antebraco_esq", "mao_esq"], "eixo": "x", "trocar": ["_esq", "_dir"] },
-    { "nome": "coxa_esq", "tipo": "capsula", "raio": 0.065, "comprimento": 0.13, "pos": [0.09, 0.45, 0], "material": "metal_cinza", "osso": "coxa_esq" },
-    { "nome": "canela_esq", "tipo": "capsula", "raio": 0.06, "comprimento": 0.13, "pos": [0.09, 0.2, 0], "material": "metal_pintado", "osso": "canela_esq" },
-    { "nome": "pe_esq", "tipo": "caixa_arredondada", "tamanho": [0.13, 0.07, 0.22], "raio": 0.03, "pos": [0.09, 0.035, 0.04], "material": "juntas", "osso": "pe_esq" },
-    { "nome": "espelhar pernas", "tipo": "espelho", "alvos": ["coxa_esq", "canela_esq", "pe_esq"], "eixo": "x", "trocar": ["_esq", "_dir"] },
-    { "nome": "cabo das costas", "tipo": "tubo", "pontos": [[0.12, 0.98, -0.15], [0, 0.82, -0.21], [-0.12, 0.7, -0.15]], "raio": 0.018, "material": "metal_cinza", "osso": "peito" }
+    {
+      "nome": "pelve",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.36,
+        0.16,
+        0.26
+      ],
+      "raio": 0.05,
+      "pos": [
+        0,
+        0.62,
+        0
+      ],
+      "material": "juntas",
+      "osso": "quadril"
+    },
+    {
+      "nome": "tronco",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.46,
+        0.36,
+        0.3
+      ],
+      "raio": 0.08,
+      "pos": [
+        0,
+        0.86,
+        0
+      ],
+      "material": "metal_pintado",
+      "osso": "peito"
+    },
+    {
+      "nome": "pescoco",
+      "tipo": "cilindro",
+      "raio": 0.05,
+      "altura": 0.08,
+      "pos": [
+        0,
+        1.06,
+        0
+      ],
+      "material": "juntas",
+      "osso": "pescoco"
+    },
+    {
+      "nome": "cabeca",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.38,
+        0.28,
+        0.32
+      ],
+      "raio": 0.11,
+      "pos": [
+        0,
+        1.19,
+        0
+      ],
+      "material": "metal_pintado",
+      "osso": "cabeca"
+    },
+    {
+      "nome": "recorte do visor",
+      "tipo": "booleana",
+      "alvo": "cabeca",
+      "operacao": "subtrair",
+      "forma": {
+        "tipo": "caixa_arredondada",
+        "tamanho": [
+          0.29,
+          0.095,
+          0.14
+        ],
+        "raio": 0.04,
+        "pos": [
+          0,
+          1.2,
+          0.16
+        ]
+      }
+    },
+    {
+      "nome": "visor",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.27,
+        0.075,
+        0.06
+      ],
+      "raio": 0.03,
+      "pos": [
+        0,
+        1.2,
+        0.12
+      ],
+      "material": "visor",
+      "osso": "cabeca"
+    },
+    {
+      "nome": "ombro_esq",
+      "tipo": "esfera",
+      "raio": 0.075,
+      "pos": [
+        0.27,
+        0.96,
+        0
+      ],
+      "material": "juntas",
+      "osso": "braco_esq"
+    },
+    {
+      "nome": "braco_esq",
+      "tipo": "capsula",
+      "raio": 0.055,
+      "comprimento": 0.12,
+      "pos": [
+        0.27,
+        0.86,
+        0
+      ],
+      "material": "metal_pintado",
+      "osso": "braco_esq"
+    },
+    {
+      "nome": "antebraco_esq",
+      "tipo": "capsula",
+      "raio": 0.05,
+      "comprimento": 0.12,
+      "pos": [
+        0.27,
+        0.68,
+        0
+      ],
+      "material": "metal_pintado",
+      "osso": "antebraco_esq"
+    },
+    {
+      "nome": "mao_esq",
+      "tipo": "esfera",
+      "raio": 0.06,
+      "pos": [
+        0.27,
+        0.56,
+        0
+      ],
+      "material": "metal_cinza",
+      "osso": "mao_esq"
+    },
+    {
+      "nome": "espelhar braços",
+      "tipo": "espelho",
+      "alvos": [
+        "ombro_esq",
+        "braco_esq",
+        "antebraco_esq",
+        "mao_esq"
+      ],
+      "eixo": "x",
+      "trocar": [
+        "_esq",
+        "_dir"
+      ]
+    },
+    {
+      "nome": "coxa_esq",
+      "tipo": "capsula",
+      "raio": 0.065,
+      "comprimento": 0.13,
+      "pos": [
+        0.09,
+        0.45,
+        0
+      ],
+      "material": "metal_cinza",
+      "osso": "coxa_esq"
+    },
+    {
+      "nome": "canela_esq",
+      "tipo": "capsula",
+      "raio": 0.06,
+      "comprimento": 0.13,
+      "pos": [
+        0.09,
+        0.2,
+        0
+      ],
+      "material": "metal_pintado",
+      "osso": "canela_esq"
+    },
+    {
+      "nome": "pe_esq",
+      "tipo": "caixa_arredondada",
+      "tamanho": [
+        0.13,
+        0.07,
+        0.22
+      ],
+      "raio": 0.03,
+      "pos": [
+        0.09,
+        0.035,
+        0.04
+      ],
+      "material": "juntas",
+      "osso": "pe_esq"
+    },
+    {
+      "nome": "espelhar pernas",
+      "tipo": "espelho",
+      "alvos": [
+        "coxa_esq",
+        "canela_esq",
+        "pe_esq"
+      ],
+      "eixo": "x",
+      "trocar": [
+        "_esq",
+        "_dir"
+      ]
+    },
+    {
+      "nome": "cabo das costas",
+      "tipo": "tubo",
+      "pontos": [
+        [
+          0.12,
+          0.98,
+          -0.15
+        ],
+        [
+          0,
+          0.82,
+          -0.21
+        ],
+        [
+          -0.12,
+          0.7,
+          -0.15
+        ]
+      ],
+      "raio": 0.018,
+      "material": "metal_cinza",
+      "osso": "peito"
+    }
   ],
   "expostos": [
-    { "passo": "tronco", "campo": "tamanho.0", "rotulo": "Largura do tronco", "min": 0.3, "max": 0.6, "unidade": "m" },
-    { "passo": "cabeca", "campo": "tamanho.1", "rotulo": "Altura da cabeça", "min": 0.2, "max": 0.4, "unidade": "m" },
-    { "material": "metal_pintado", "campo": "desgaste", "rotulo": "Desgaste geral", "min": 0, "max": 1 }
+    {
+      "passo": "tronco",
+      "campo": "tamanho.0",
+      "rotulo": "Largura do tronco",
+      "min": 0.3,
+      "max": 0.6,
+      "unidade": "m"
+    },
+    {
+      "passo": "cabeca",
+      "campo": "tamanho.1",
+      "rotulo": "Altura da cabeça",
+      "min": 0.2,
+      "max": 0.4,
+      "unidade": "m"
+    },
+    {
+      "material": "metal_pintado",
+      "campo": "desgaste",
+      "rotulo": "Desgaste geral",
+      "min": 0,
+      "max": 1
+    }
   ]
 }

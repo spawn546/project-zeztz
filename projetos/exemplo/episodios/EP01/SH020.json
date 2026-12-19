@@ -315,5 +315,399 @@
       "texto": "vira e corre"
     }
   ],
-  "overrides": []
+  "overrides": [],
+  "sons": {
+    "ambiente": [
+      {
+        "laco": true,
+        "motivo": "cama do cenário (palco)",
+        "q": 0,
+        "som": "ambiente/palco_01",
+        "volume": 0.35
+      }
+    ],
+    "editado": "Claude: tirei servo duplicado (263 perna, 235 tronco) e whoosh na aterrissagem; acrescentei computador antes do aceno",
+    "eventos": [
+      {
+        "motivo": "pe_esq toca o chão",
+        "pan": 0.07,
+        "q": 37,
+        "som": "passo/concreto_01",
+        "volume": 0.07
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": 0.07,
+        "q": 37,
+        "som": "impacto/metal_leve_01",
+        "volume": 0.03
+      },
+      {
+        "motivo": "pe_dir toca o chão",
+        "pan": 0.02,
+        "q": 40,
+        "som": "passo/concreto_02",
+        "volume": 0.08
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": 0.02,
+        "q": 40,
+        "som": "impacto/metal_leve_02",
+        "volume": 0.03
+      },
+      {
+        "motivo": "pe_dir toca o chão",
+        "pan": 0.03,
+        "q": 50,
+        "som": "passo/concreto_03",
+        "volume": 0.08
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": 0.03,
+        "q": 50,
+        "som": "impacto/metal_leve_03",
+        "volume": 0.03
+      },
+      {
+        "motivo": "pe_esq toca o chão",
+        "pan": 0.07,
+        "q": 53,
+        "som": "passo/concreto_04",
+        "volume": 0.08
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": 0.07,
+        "q": 53,
+        "som": "impacto/metal_leve_04",
+        "volume": 0.04
+      },
+      {
+        "motivo": "pe_esq toca o chão",
+        "pan": 0.07,
+        "q": 63,
+        "som": "passo/concreto_05",
+        "volume": 0.09
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": 0.07,
+        "q": 63,
+        "som": "impacto/metal_leve_05",
+        "volume": 0.04
+      },
+      {
+        "motivo": "pe_dir toca o chão",
+        "pan": 0.01,
+        "q": 66,
+        "som": "passo/concreto_01",
+        "volume": 0.09
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": 0.01,
+        "q": 66,
+        "som": "impacto/metal_leve_01",
+        "volume": 0.04
+      },
+      {
+        "motivo": "pe_dir toca o chão",
+        "pan": 0,
+        "q": 76,
+        "som": "passo/concreto_02",
+        "volume": 0.1
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": 0,
+        "q": 76,
+        "som": "impacto/metal_leve_02",
+        "volume": 0.04
+      },
+      {
+        "motivo": "pe_esq toca o chão",
+        "pan": 0.06,
+        "q": 79,
+        "som": "passo/concreto_03",
+        "volume": 0.1
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": 0.06,
+        "q": 79,
+        "som": "impacto/metal_leve_03",
+        "volume": 0.04
+      },
+      {
+        "motivo": "pe_esq toca o chão",
+        "pan": 0.05,
+        "q": 89,
+        "som": "passo/concreto_04",
+        "volume": 0.11
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": 0.05,
+        "q": 89,
+        "som": "impacto/metal_leve_04",
+        "volume": 0.05
+      },
+      {
+        "motivo": "pe_dir toca o chão",
+        "pan": -0.02,
+        "q": 92,
+        "som": "passo/concreto_05",
+        "volume": 0.11
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": -0.02,
+        "q": 92,
+        "som": "impacto/metal_leve_05",
+        "volume": 0.05
+      },
+      {
+        "motivo": "pe_dir toca o chão",
+        "pan": -0.03,
+        "q": 102,
+        "som": "passo/concreto_01",
+        "volume": 0.12
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": -0.03,
+        "q": 102,
+        "som": "impacto/metal_leve_01",
+        "volume": 0.05
+      },
+      {
+        "motivo": "pe_esq toca o chão",
+        "pan": 0.03,
+        "q": 105,
+        "som": "passo/concreto_02",
+        "volume": 0.12
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": 0.03,
+        "q": 105,
+        "som": "impacto/metal_leve_02",
+        "volume": 0.05
+      },
+      {
+        "motivo": "pe_esq toca o chão",
+        "pan": 0.03,
+        "q": 115,
+        "som": "passo/concreto_03",
+        "volume": 0.13
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": 0.03,
+        "q": 115,
+        "som": "impacto/metal_leve_03",
+        "volume": 0.06
+      },
+      {
+        "motivo": "Kovo registra quem vai cumprimentar (edição)",
+        "pan": -0.05,
+        "q": 126,
+        "som": "scifi/computador_01",
+        "volume": 0.12
+      },
+      {
+        "motivo": "servo cabeca (0.25s)",
+        "pan": -0.01,
+        "q": 129,
+        "som": "servo/curto_01",
+        "volume": 0.12
+      },
+      {
+        "motivo": "servo braco_dir (2s)",
+        "pan": -0.17,
+        "q": 129,
+        "som": "servo/longo_01",
+        "volume": 0.21
+      },
+      {
+        "motivo": "mao_dir corta o ar",
+        "pan": -0.26,
+        "q": 168,
+        "som": "whoosh/curto_01",
+        "volume": 0.21
+      },
+      {
+        "motivo": "servo cabeca (0.33s)",
+        "pan": 0,
+        "q": 169,
+        "som": "servo/curto_02",
+        "volume": 0.12
+      },
+      {
+        "motivo": "mao_dir corta o ar",
+        "pan": -0.11,
+        "q": 174,
+        "som": "whoosh/curto_02",
+        "volume": 0.17
+      },
+      {
+        "motivo": "servo perna_esq (0.5s)",
+        "pan": 0,
+        "q": 181,
+        "som": "servo/medio_01",
+        "volume": 0.25
+      },
+      {
+        "motivo": "servo perna_esq (1.92s)",
+        "pan": 0,
+        "q": 211,
+        "som": "servo/longo_01",
+        "volume": 0.24
+      },
+      {
+        "motivo": "servo braco_esq (1.29s)",
+        "pan": 0,
+        "q": 226,
+        "som": "servo/longo_01",
+        "volume": 0.25
+      },
+      {
+        "motivo": "servo tronco (0.13s)",
+        "pan": 0,
+        "q": 228,
+        "som": "servo/grave_01",
+        "volume": 0.12
+      },
+      {
+        "motivo": "mao_esq corta o ar",
+        "pan": 0.12,
+        "q": 234,
+        "som": "whoosh/curto_01",
+        "volume": 0.27
+      },
+      {
+        "motivo": "impulso do pulo",
+        "pan": 0,
+        "q": 239,
+        "som": "servo/grave_01",
+        "volume": 0.28
+      },
+      {
+        "motivo": "mao_esq corta o ar",
+        "pan": 0.11,
+        "q": 242,
+        "som": "whoosh/curto_02",
+        "volume": 0.26
+      },
+      {
+        "motivo": "pés voltam ao chão",
+        "pan": 0.04,
+        "q": 247,
+        "som": "passo/concreto_04",
+        "volume": 0.5
+      },
+      {
+        "motivo": "peso do corpo na aterrissagem",
+        "pan": 0.04,
+        "q": 247,
+        "som": "impacto/metal_pesado_01",
+        "volume": 0.84
+      },
+      {
+        "motivo": "servo tronco (0.29s)",
+        "pan": 0,
+        "q": 249,
+        "som": "servo/grave_02",
+        "volume": 0.15
+      },
+      {
+        "motivo": "servo braco_esq (2.08s)",
+        "pan": 0.01,
+        "q": 263,
+        "som": "servo/longo_01",
+        "volume": 0.23
+      },
+      {
+        "motivo": "pe_dir toca o chão",
+        "pan": -0.09,
+        "q": 276,
+        "som": "passo/concreto_05",
+        "volume": 0.45
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": -0.09,
+        "q": 276,
+        "som": "impacto/metal_leve_04",
+        "volume": 0.2
+      },
+      {
+        "motivo": "pe_esq toca o chão",
+        "pan": -0.13,
+        "q": 283,
+        "som": "passo/concreto_01",
+        "volume": 0.43
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": -0.13,
+        "q": 283,
+        "som": "impacto/metal_leve_05",
+        "volume": 0.19
+      },
+      {
+        "motivo": "pe_dir toca o chão",
+        "pan": -0.14,
+        "q": 290,
+        "som": "passo/concreto_02",
+        "volume": 0.44
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": -0.14,
+        "q": 290,
+        "som": "impacto/metal_leve_01",
+        "volume": 0.2
+      },
+      {
+        "motivo": "pe_esq toca o chão",
+        "pan": -0.11,
+        "q": 297,
+        "som": "passo/concreto_03",
+        "volume": 0.41
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": -0.11,
+        "q": 297,
+        "som": "impacto/metal_leve_02",
+        "volume": 0.18
+      },
+      {
+        "motivo": "pe_dir toca o chão",
+        "pan": 0.02,
+        "q": 304,
+        "som": "passo/concreto_04",
+        "volume": 0.41
+      },
+      {
+        "motivo": "camada metálica do pé de robô",
+        "pan": 0.02,
+        "q": 304,
+        "som": "impacto/metal_leve_03",
+        "volume": 0.18
+      },
+      {
+        "motivo": "servo tronco (0.25s)",
+        "pan": 0.03,
+        "q": 304,
+        "som": "servo/grave_01",
+        "volume": 0.11
+      }
+    ],
+    "gerado": "analisar_sons",
+    "versao": 1
+  }
 }

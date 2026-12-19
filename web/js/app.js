@@ -21,6 +21,7 @@ import Rig from './ui/area-rig.js';
 import Luz from './ui/area-luz.js';
 import Biblioteca from './ui/area-biblioteca.js';
 import Revisao from './ui/area-revisao.js';
+import { analisarSons, sugerirSons } from './motor/sons.js';
 import Render from './ui/area-render.js';
 
 const AREAS = [Animacao, Modelagem, Rig, Luz, Biblioteca, Revisao, Render];
@@ -345,6 +346,8 @@ function statusClaude() {
 }
 
 // ---------------- ponte de comandos (MCP → navegador) ----------------
+let _catalogoSons = null;
+async function catalogoSons() { return (_catalogoSons ||= await fetch("/api/sons").then((r) => r.json())); }
 const COMANDOS = {
   async estado_cena() {
     const inst = [...cena.instancias.values()].map((i) => ({ nome: i.nome, ref: i.ref, versao: i.receita.versao, partes: [...i.partes.keys()], ossos: i.ossos ? [...i.ossos.keys()] : [], pos: i.raiz.position.toArray() }));
@@ -396,6 +399,27 @@ const COMANDOS = {
     if (a.ver !== undefined) alternarCameraShot(!!a.ver);
     return { camera: n.camera, profundidade: cena.parametrosDof(n.camera) };
   },
+  /** Lê a animação do shot e devolve os eventos sonoros e a sugestão de sons (não grava). */
+  async analisar_sons(a = {}) {
+    const qAntes = estado.quadro;
+    const fps = estado.manifesto.fps || 24;
+    const an = analisarSons({ cena, shot: estado.shot, irQuadro: (q) => cena.irQuadro(q), fps });
+    irQuadro(qAntes);
+    const sugestao = sugerirSons(an, await catalogoSons());
+    const resumo = {}; an.eventos.forEach((e) => { resumo[e.tipo] = (resumo[e.tipo] || 0) + 1; });
+    return { shot: estado.shotCaminho, fps, quadros: an.quadros, contexto: an.contexto, resumo, eventos: a.completo === false ? undefined : an.eventos, sugestao, atual: estado.shot.sons || null };
+  },
+  /** Grava shot.sons: os sons passados (ids da biblioteca) ou, sem nada, a sugestão automática. */
+  async aplicar_sons(a = {}) {
+    const cat = await catalogoSons(); const ids = new Set(cat.sons.map((s) => s.id));
+    let sons = a.sons;
+    if (!sons) sons = (await COMANDOS.analisar_sons({ completo: false })).sugestao;
+    const invalidos = [...(sons.ambiente || []), ...(sons.eventos || [])].filter((e) => !ids.has(e.som)).map((e) => e.som);
+    if (invalidos.length) throw new Error('sons fora da biblioteca: ' + [...new Set(invalidos)].join(', '));
+    const n = clonar(estado.shot); n.sons = sons; estado.shot = n; cena.shot = n;
+    await salvar(estado.shotCaminho, n, `sons do shot (${(sons.eventos || []).length} eventos)`, 'claude');
+    return { ok: true, eventos: (sons.eventos || []).length, ambiente: (sons.ambiente || []).map((x) => x.som) };
+  },
   /** Adiciona uma luz ao shot: { tipo: ponto|spot|area|direcional, pos, alvo, cor, intensidade, nome }. */
   async adicionar_luz(a = {}) {
     const n = clonar(estado.shot); n.luzes_extras ||= [];
@@ -425,7 +449,7 @@ async function tratarComando(m) {
 const ctx = {
   estado, cena, motor, api, ouvir, emitir, salvar, desfazer, refazer, irQuadro, tocar, abrirShot, montarCena,
   definirOverride, preverOverride, reverterOverride, promoverOverride, lerOverride, definirMotor, alternarCameraShot, trocarArea,
-  atualizarBarra, gravarCamera, recarregarProjeto: async () => { await carregarProjeto(); await abrirShot(estado.shotCaminho); },
+  atualizarBarra, gravarCamera, catalogoSons, recarregarProjeto: async () => { await carregarProjeto(); await abrirShot(estado.shotCaminho); },
   async atualizarTickets() { estado.tickets = await api.tickets().catch(() => estado.tickets); statusClaude(); atualizarNotificacoes(ctx, estado.tickets); emitir('tickets'); },
   renderizarShot: null, // definido pela área Render
 };

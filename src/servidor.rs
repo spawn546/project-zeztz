@@ -69,6 +69,8 @@ pub async fn servir(porta: u16, projeto: &str) -> Result<()> {
         .route("/api/binario", post(salvar_binario))
         .route("/api/render/{job}/quadro/{n}", post(render_quadro))
         .route("/api/render/{job}/finalizar", post(render_finalizar))
+        .route("/api/sons", get(catalogo_sons))
+        .nest_service("/sons", ServeDir::new(raiz.join("sons")))
         .route("/api/comando", post(comando))
         .route("/api/comando/{id}/resposta", post(resposta_comando))
         .route("/ws", get(ws))
@@ -256,17 +258,89 @@ async fn render_quadro(State(e): State<E>, Rota((job, n)): Rota<(String, u32)>, 
 }
 
 #[derive(Deserialize)]
-struct Finalizar { fps: Option<u32>, formatos: Option<Vec<String>>, audio: Option<String>, audio_inicio: Option<f64>, audio_volume: Option<f64>, nome: Option<String> }
+struct Finalizar {
+    fps: Option<u32>, formatos: Option<Vec<String>>, nome: Option<String>,
+    audio: Option<String>, audio_inicio: Option<f64>, audio_volume: Option<f64>,
+    /// eventos sonoros da biblioteca da aplicação (sons/), já em segundos desde o início do vídeo
+    #[serde(default)] sons: Vec<SomEvento>,
+}
 
-/// Junta os PNGs do job com FFmpeg nos formatos pedidos (mp4, webm, prores).
+#[derive(Deserialize, Clone)]
+struct SomEvento {
+    arquivo: String,
+    t: f64,
+    #[serde(default = "um")] volume: f64,
+    /// -1 esquerda, 0 centro, 1 direita (lei de potência constante)
+    #[serde(default)] pan: f64,
+    /// cama em loop (ambiente, motor): toca de t até t+duracao (ou até o fim), com fades
+    #[serde(default)] laco: bool,
+    duracao: Option<f64>,
+}
+fn um() -> f64 { 1.0 }
+
+/// Monta a mixagem: trilha do shot + eventos da biblioteca. Devolve (args de entrada, filtro) ou None sem áudio.
+fn montar_mix(e: &Estado, f: &Finalizar, dur: f64) -> Option<(Vec<String>, String)> {
+    let base_sons = e.raiz.join("sons");
+    let mut args: Vec<String> = vec![];
+    let mut filtro = String::new();
+    let mut saidas: Vec<String> = vec![];
+    let mut k = 1; // entrada 0 é o vídeo
+    let fmt = "aformat=sample_rates=44100:channel_layouts=stereo";
+    if let Some(a) = f.audio.as_ref().and_then(|a| dentro(&e.projeto, a)).filter(|p| p.exists()) {
+        if let Some(ini) = f.audio_inicio.filter(|x| *x > 0.0) { args.extend(["-ss".into(), format!("{ini:.3}")]); }
+        args.extend(["-i".into(), a.display().to_string()]);
+        filtro += &format!("[{k}:a]{fmt},volume={:.3}[trilha];", f.audio_volume.unwrap_or(1.0));
+        saidas.push("[trilha]".into()); k += 1;
+    }
+    let ganhos = |pan: f64, vol: f64| { let a = (pan.clamp(-1.0, 1.0) + 1.0) * std::f64::consts::FRAC_PI_4; (vol * a.cos() * std::f64::consts::SQRT_2, vol * a.sin() * std::f64::consts::SQRT_2) };
+    // eventos curtos: uma entrada por arquivo, dividida com asplit
+    let mut grupos: Vec<(String, Vec<SomEvento>)> = vec![];
+    for ev in f.sons.iter().filter(|x| !x.laco && x.t < dur) {
+        match grupos.iter_mut().find(|(a, _)| *a == ev.arquivo) { Some((_, v)) => v.push(ev.clone()), None => grupos.push((ev.arquivo.clone(), vec![ev.clone()])) }
+    }
+    for (arq, evs) in &grupos {
+        let Some(p) = dentro(&base_sons, arq).filter(|p| p.exists()) else { continue };
+        args.extend(["-i".into(), p.display().to_string()]);
+        let rotulos: String = (0..evs.len()).map(|j| format!("[g{k}_{j}]")).collect();
+        filtro += &format!("[{k}:a]{fmt},asplit={}{rotulos};", evs.len());
+        for (j, ev) in evs.iter().enumerate() {
+            let ms = (ev.t.max(0.0) * 1000.0).round() as u64;
+            let (l, r) = ganhos(ev.pan, ev.volume);
+            filtro += &format!("[g{k}_{j}]adelay={ms}|{ms},pan=stereo|c0={l:.3}*c0|c1={r:.3}*c1[e{k}_{j}];");
+            saidas.push(format!("[e{k}_{j}]"));
+        }
+        k += 1;
+    }
+    // camas em loop
+    for ev in f.sons.iter().filter(|x| x.laco && x.t < dur) {
+        let Some(p) = dentro(&base_sons, &ev.arquivo).filter(|p| p.exists()) else { continue };
+        args.extend(["-stream_loop".into(), "-1".into(), "-i".into(), p.display().to_string()]);
+        let d = ev.duracao.unwrap_or(dur - ev.t).min(dur - ev.t).max(0.1);
+        let ms = (ev.t.max(0.0) * 1000.0).round() as u64;
+        let (l, r) = ganhos(ev.pan, ev.volume);
+        let fade = (d * 0.2).min(1.0);
+        filtro += &format!("[{k}:a]{fmt},atrim=0:{d:.3},afade=t=in:d={fade:.3},afade=t=out:st={:.3}:d={fade:.3},adelay={ms}|{ms},pan=stereo|c0={l:.3}*c0|c1={r:.3}*c1[l{k}];", d - fade);
+        saidas.push(format!("[l{k}]")); k += 1;
+    }
+    if saidas.is_empty() { return None; }
+    filtro += &format!("{}amix=inputs={}:normalize=0:duration=longest,apad=whole_dur={dur:.3},atrim=0:{dur:.3},alimiter=limit=0.89:level=false[mix]", saidas.join(""), saidas.len());
+    Some((args, filtro))
+}
+
+/// Junta os PNGs do job com FFmpeg nos formatos pedidos (mp4, webm, prores), com a mixagem de som.
 async fn render_finalizar(State(e): State<E>, Rota(job): Rota<String>, Json(f): Json<Finalizar>) -> Response {
     if !nome_seguro(&job) { return erro(StatusCode::BAD_REQUEST, "job inválido") }
     let pasta = e.projeto.join("saidas/render").join(&job);
-    let fps = f.fps.unwrap_or(24).to_string();
-    let nome = f.nome.filter(|n| nome_seguro(n)).unwrap_or_else(|| job.clone());
-    let audio = f.audio.and_then(|a| dentro(&e.projeto, &a)).filter(|p| p.exists());
+    let fpsn = f.fps.unwrap_or(24).max(1);
+    let fps = fpsn.to_string();
+    let nome = f.nome.clone().filter(|n| nome_seguro(n)).unwrap_or_else(|| job.clone());
+    let quadros = std::fs::read_dir(&pasta).map(|d| d.filter_map(|x| x.ok()).filter(|x| x.file_name().to_string_lossy().ends_with(".png")).count()).unwrap_or(0);
+    let dur = quadros as f64 / fpsn as f64;
+    let mix = montar_mix(&e, &f, dur);
+    let script = pasta.join("mix.txt");
+    if let Some((_, filtro)) = &mix { if let Err(x) = std::fs::write(&script, filtro) { return erro(StatusCode::INTERNAL_SERVER_ERROR, format!("não gravou a mixagem: {x}")); } }
     let mut saidas = vec![];
-    for fmt in f.formatos.unwrap_or_else(|| vec!["mp4".into()]) {
+    for fmt in f.formatos.clone().unwrap_or_else(|| vec!["mp4".into()]) {
         let (ext, codec): (&str, Vec<&str>) = match fmt.as_str() {
             "mp4" => ("mp4", vec!["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart"]),
             "webm" => ("webm", vec!["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "28", "-pix_fmt", "yuv420p"]),
@@ -276,13 +350,9 @@ async fn render_finalizar(State(e): State<E>, Rota(job): Rota<String>, Json(f): 
         let destino = e.projeto.join("saidas").join(format!("{nome}.{ext}"));
         let mut cmd = tokio::process::Command::new(&e.ffmpeg);
         cmd.arg("-y").arg("-framerate").arg(&fps).arg("-i").arg(pasta.join("q_%05d.png"));
-        if let Some(a) = &audio {
-            // trilha do shot: começa em audio_inicio s do arquivo, com volume, e completa com silêncio
-            // se for mais curta (o vídeo nunca é cortado pelo áudio)
-            if let Some(ini) = f.audio_inicio.filter(|x| *x > 0.0) { cmd.arg("-ss").arg(format!("{ini:.3}")); }
-            cmd.arg("-i").arg(a).arg("-map").arg("0:v").arg("-map").arg("1:a")
-                .arg("-af").arg(format!("volume={:.3},apad", f.audio_volume.unwrap_or(1.0)))
-                .arg("-c:a").arg(if ext == "webm" { "libopus" } else { "aac" }).arg("-b:a").arg("192k").arg("-shortest");
+        if let Some((entradas, _)) = &mix {
+            cmd.args(entradas).arg("-filter_complex_script").arg(&script).arg("-map").arg("0:v").arg("-map").arg("[mix]")
+                .arg("-c:a").arg(match ext { "webm" => "libopus", "mov" => "pcm_s16le", _ => "aac" }).arg("-b:a").arg("192k");
         }
         cmd.args(&codec).arg(&destino);
         match cmd.output().await {
@@ -291,7 +361,15 @@ async fn render_finalizar(State(e): State<E>, Rota(job): Rota<String>, Json(f): 
             Err(x) => return erro(StatusCode::INTERNAL_SERVER_ERROR, format!("ffmpeg não abriu: {x}")),
         }
     }
-    Json(json!({ "ok": true, "saidas": saidas })).into_response()
+    Json(json!({ "ok": true, "saidas": saidas, "sons": f.sons.len(), "duracao_s": dur })).into_response()
+}
+
+/// Catálogo da biblioteca de sons da aplicação (sons/catalogo.json).
+async fn catalogo_sons(State(e): State<E>) -> Response {
+    match tokio::fs::read(e.raiz.join("sons/catalogo.json")).await {
+        Ok(b) => ([("content-type", "application/json")], b).into_response(),
+        Err(_) => erro(StatusCode::NOT_FOUND, "biblioteca de sons não montada (rode ferramentas/montar-sons.mjs)"),
+    }
 }
 
 #[derive(Deserialize)]
