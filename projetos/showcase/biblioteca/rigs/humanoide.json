@@ -1,34 +1,375 @@
 {
-  "id": "humanoide",
-  "versao": 1,
-  "descricao": "Esqueleto humanoide de 20 ossos. Posições normalizadas para altura 1; o estúdio escala pela altura do asset. Lado esq = +X (o personagem olha para +Z).",
-  "ossos": [
-    { "nome": "quadril", "pai": null, "pos": [0, 0.5, 0] },
-    { "nome": "coluna", "pai": "quadril", "pos": [0, 0.6, 0] },
-    { "nome": "peito", "pai": "coluna", "pos": [0, 0.72, 0] },
-    { "nome": "pescoco", "pai": "peito", "pos": [0, 0.84, 0] },
-    { "nome": "cabeca", "pai": "pescoco", "pos": [0, 0.88, 0] },
-    { "nome": "ombro_esq", "pai": "peito", "pos": [0.1, 0.8, 0] },
-    { "nome": "braco_esq", "pai": "ombro_esq", "pos": [0.2, 0.79, 0] },
-    { "nome": "antebraco_esq", "pai": "braco_esq", "pos": [0.2, 0.63, 0] },
-    { "nome": "mao_esq", "pai": "antebraco_esq", "pos": [0.2, 0.49, 0] },
-    { "nome": "ombro_dir", "pai": "peito", "pos": [-0.1, 0.8, 0] },
-    { "nome": "braco_dir", "pai": "ombro_dir", "pos": [-0.2, 0.79, 0] },
-    { "nome": "antebraco_dir", "pai": "braco_dir", "pos": [-0.2, 0.63, 0] },
-    { "nome": "mao_dir", "pai": "antebraco_dir", "pos": [-0.2, 0.49, 0] },
-    { "nome": "coxa_esq", "pai": "quadril", "pos": [0.075, 0.48, 0] },
-    { "nome": "canela_esq", "pai": "coxa_esq", "pos": [0.075, 0.27, 0] },
-    { "nome": "pe_esq", "pai": "canela_esq", "pos": [0.075, 0.06, 0] },
-    { "nome": "coxa_dir", "pai": "quadril", "pos": [-0.075, 0.48, 0] },
-    { "nome": "canela_dir", "pai": "coxa_dir", "pos": [-0.075, 0.27, 0] },
-    { "nome": "pe_dir", "pai": "canela_dir", "pos": [-0.075, 0.06, 0] }
-  ],
-  "poses_teste": {
-    "Repouso": {},
-    "Braço 120°": { "braco_esq": [0, 0, 120], "braco_dir": [0, 0, -120] },
-    "Agachar": { "coxa_esq": [-100, 0, 0], "coxa_dir": [-100, 0, 0], "canela_esq": [110, 0, 0], "canela_dir": [110, 0, 0], "quadril": [0, 0, 0] },
-    "Torção": { "coluna": [0, 35, 0], "peito": [0, 30, 0] },
-    "Cotovelo 130°": { "antebraco_esq": [-130, 0, 0], "antebraco_dir": [-130, 0, 0] }
+ "id": "humanoide",
+ "versao": 2,
+ "descricao": "Esqueleto humanoide de 20 ossos. Posições normalizadas para altura 1; o estúdio escala pela altura do asset. Lado esq = +X (o personagem olha para +Z).",
+ "ossos": [
+  {
+   "nome": "quadril",
+   "pai": null,
+   "pos": [
+    0,
+    0.5,
+    0
+   ]
   },
-  "limites": { "perda_volume_max": 0.08 }
+  {
+   "nome": "coluna",
+   "pai": "quadril",
+   "pos": [
+    0,
+    0.6,
+    0
+   ]
+  },
+  {
+   "nome": "peito",
+   "pai": "coluna",
+   "pos": [
+    0,
+    0.72,
+    0
+   ]
+  },
+  {
+   "nome": "pescoco",
+   "pai": "peito",
+   "pos": [
+    0,
+    0.84,
+    0
+   ]
+  },
+  {
+   "nome": "cabeca",
+   "pai": "pescoco",
+   "pos": [
+    0,
+    0.88,
+    0
+   ]
+  },
+  {
+   "nome": "ombro_esq",
+   "pai": "peito",
+   "pos": [
+    0.1,
+    0.8,
+    0
+   ]
+  },
+  {
+   "nome": "braco_esq",
+   "pai": "ombro_esq",
+   "pos": [
+    0.2,
+    0.79,
+    0
+   ]
+  },
+  {
+   "nome": "antebraco_esq",
+   "pai": "braco_esq",
+   "pos": [
+    0.2,
+    0.63,
+    0
+   ]
+  },
+  {
+   "nome": "mao_esq",
+   "pai": "antebraco_esq",
+   "pos": [
+    0.2,
+    0.49,
+    0
+   ]
+  },
+  {
+   "nome": "ombro_dir",
+   "pai": "peito",
+   "pos": [
+    -0.1,
+    0.8,
+    0
+   ]
+  },
+  {
+   "nome": "braco_dir",
+   "pai": "ombro_dir",
+   "pos": [
+    -0.2,
+    0.79,
+    0
+   ]
+  },
+  {
+   "nome": "antebraco_dir",
+   "pai": "braco_dir",
+   "pos": [
+    -0.2,
+    0.63,
+    0
+   ]
+  },
+  {
+   "nome": "mao_dir",
+   "pai": "antebraco_dir",
+   "pos": [
+    -0.2,
+    0.49,
+    0
+   ]
+  },
+  {
+   "nome": "coxa_esq",
+   "pai": "quadril",
+   "pos": [
+    0.075,
+    0.48,
+    0
+   ]
+  },
+  {
+   "nome": "canela_esq",
+   "pai": "coxa_esq",
+   "pos": [
+    0.075,
+    0.27,
+    0
+   ]
+  },
+  {
+   "nome": "pe_esq",
+   "pai": "canela_esq",
+   "pos": [
+    0.075,
+    0.06,
+    0
+   ]
+  },
+  {
+   "nome": "coxa_dir",
+   "pai": "quadril",
+   "pos": [
+    -0.075,
+    0.48,
+    0
+   ]
+  },
+  {
+   "nome": "canela_dir",
+   "pai": "coxa_dir",
+   "pos": [
+    -0.075,
+    0.27,
+    0
+   ]
+  },
+  {
+   "nome": "pe_dir",
+   "pai": "canela_dir",
+   "pos": [
+    -0.075,
+    0.06,
+    0
+   ]
+  }
+ ],
+ "poses_teste": {
+  "Repouso": {},
+  "Braço 120°": {
+   "braco_esq": [
+    0,
+    0,
+    120
+   ],
+   "braco_dir": [
+    0,
+    0,
+    -120
+   ]
+  },
+  "Agachar": {
+   "coxa_esq": [
+    -100,
+    0,
+    0
+   ],
+   "coxa_dir": [
+    -100,
+    0,
+    0
+   ],
+   "canela_esq": [
+    110,
+    0,
+    0
+   ],
+   "canela_dir": [
+    110,
+    0,
+    0
+   ],
+   "quadril": [
+    0,
+    0,
+    0
+   ]
+  },
+  "Torção": {
+   "coluna": [
+    0,
+    35,
+    0
+   ],
+   "peito": [
+    0,
+    30,
+    0
+   ]
+  },
+  "Cotovelo 130°": {
+   "antebraco_esq": [
+    -130,
+    0,
+    0
+   ],
+   "antebraco_dir": [
+    -130,
+    0,
+    0
+   ]
+  }
+ },
+ "limites": {
+  "perda_volume_max": 0.08
+ },
+ "cadeias": {
+  "coluna": {
+   "papel": "coluna",
+   "ossos": [
+    "quadril",
+    "coluna",
+    "peito"
+   ]
+  },
+  "pescoco": {
+   "papel": "pescoco",
+   "ossos": [
+    "pescoco"
+   ]
+  },
+  "cabeca": {
+   "papel": "cabeca",
+   "ossos": [
+    "cabeca"
+   ]
+  },
+  "perna_esq": {
+   "papel": "perna",
+   "a": "coxa_esq",
+   "b": "canela_esq",
+   "c": "pe_esq",
+   "polo": [
+    0,
+    0,
+    1
+   ],
+   "marcha": "e",
+   "dobra_voo": 20
+  },
+  "perna_dir": {
+   "papel": "perna",
+   "a": "coxa_dir",
+   "b": "canela_dir",
+   "c": "pe_dir",
+   "polo": [
+    0,
+    0,
+    1
+   ],
+   "marcha": "d",
+   "dobra_voo": 20
+  },
+  "braco_esq": {
+   "papel": "braco",
+   "a": "braco_esq",
+   "b": "antebraco_esq",
+   "c": "mao_esq",
+   "polo": [
+    0,
+    -0.3,
+    -1
+   ]
+  },
+  "braco_dir": {
+   "papel": "braco",
+   "a": "braco_dir",
+   "b": "antebraco_dir",
+   "c": "mao_dir",
+   "polo": [
+    0,
+    -0.3,
+    -1
+   ]
+  }
+ },
+ "limites_juntas": {
+  "cabeca": {
+   "x": [
+    -40,
+    40
+   ],
+   "y": [
+    -70,
+    70
+   ],
+   "z": [
+    -25,
+    25
+   ]
+  },
+  "pescoco": {
+   "x": [
+    -30,
+    30
+   ],
+   "y": [
+    -40,
+    40
+   ],
+   "z": [
+    -20,
+    20
+   ]
+  },
+  "coluna": {
+   "x": [
+    -30,
+    45
+   ],
+   "y": [
+    -35,
+    35
+   ],
+   "z": [
+    -20,
+    20
+   ]
+  },
+  "peito": {
+   "x": [
+    -20,
+    30
+   ],
+   "y": [
+    -30,
+    30
+   ],
+   "z": [
+    -15,
+    15
+   ]
+  }
+ }
 }

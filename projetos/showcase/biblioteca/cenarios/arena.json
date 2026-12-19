@@ -38,7 +38,8 @@
     0
    ],
    "material": "concreto_piso",
-   "segmentos": 72
+   "segmentos": 72,
+   "chao": true
   },
   {
    "nome": "meio_fio_2",
@@ -51,7 +52,8 @@
     0
    ],
    "material": "concreto",
-   "segmentos": 72
+   "segmentos": 72,
+   "chao": true
   },
   {
    "nome": "almofada_3",

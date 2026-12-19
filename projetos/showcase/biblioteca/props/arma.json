@@ -1,0 +1,292 @@
+{
+ "id": "arma",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Arma de feixe sci-fi encontrada na arena: corpo industrial, bobinas no cano, célula de energia laranja. Comprimento 0,95 m, aponta para +Z; empunhadura na origem.",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {
+  "corpo": {
+   "textura": "PaintedMetal009",
+   "repeticao_m": 0.3,
+   "cor": "#3d4146",
+   "metalico": 0.5,
+   "rugosidade": 0.9
+  },
+  "metal": {
+   "textura": "Metal032",
+   "repeticao_m": 0.25,
+   "cor": "#8b8f95",
+   "metalico": 1,
+   "rugosidade": 0.6
+  },
+  "acento": {
+   "cor": "#c8652a",
+   "rugosidade": 0.5
+  },
+  "celula": {
+   "cor": "#2a0e00",
+   "emissivo": "#ff7a2a",
+   "intensidade_emissiva": 5
+  },
+  "bobina": {
+   "cor": "#b87333",
+   "metalico": 1,
+   "rugosidade": 0.35
+  },
+  "emissor": {
+   "cor": "#0a1820",
+   "emissivo": "#7fe0ff",
+   "intensidade_emissiva": 6
+  },
+  "borracha": {
+   "textura": "Rubber004",
+   "repeticao_m": 0.1,
+   "cor": "#1b1b1b"
+  }
+ },
+ "passos": [
+  {
+   "nome": "corpo",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.08,
+    0.13,
+    0.42
+   ],
+   "raio": 0.025,
+   "pos": [
+    0,
+    0.06,
+    0.12
+   ],
+   "material": "corpo"
+  },
+  {
+   "nome": "trilho",
+   "tipo": "caixa",
+   "tamanho": [
+    0.03,
+    0.02,
+    0.3
+   ],
+   "pos": [
+    0,
+    0.135,
+    0.12
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "mira",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.045,
+    0.05,
+    0.11
+   ],
+   "raio": 0.012,
+   "pos": [
+    0,
+    0.17,
+    0.08
+   ],
+   "material": "corpo"
+  },
+  {
+   "nome": "lente_mira",
+   "tipo": "cilindro",
+   "raio": 0.017,
+   "altura": 0.012,
+   "pos": [
+    0,
+    0.17,
+    0.137
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "emissor"
+  },
+  {
+   "nome": "cano",
+   "tipo": "cilindro",
+   "raio": 0.03,
+   "altura": 0.42,
+   "pos": [
+    0,
+    0.07,
+    0.52
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "bobina",
+   "tipo": "toro",
+   "raio": 0.042,
+   "espessura": 0.012,
+   "pos": [
+    0,
+    0.07,
+    0.4
+   ],
+   "material": "bobina"
+  },
+  {
+   "nome": "bobinas",
+   "tipo": "array",
+   "alvo": "bobina",
+   "quantidade": 5,
+   "deslocamento": [
+    0,
+    0,
+    0.055
+   ]
+  },
+  {
+   "nome": "boca",
+   "tipo": "cilindro",
+   "raio": 0.04,
+   "raio_topo": 0.034,
+   "altura": 0.06,
+   "pos": [
+    0,
+    0.07,
+    0.75
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "corpo"
+  },
+  {
+   "nome": "emissor",
+   "tipo": "cilindro",
+   "raio": 0.022,
+   "altura": 0.01,
+   "pos": [
+    0,
+    0.07,
+    0.781
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "emissor"
+  },
+  {
+   "nome": "celula",
+   "tipo": "cilindro",
+   "raio": 0.028,
+   "altura": 0.16,
+   "pos": [
+    0.055,
+    0.05,
+    0.1
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "material": "celula"
+  },
+  {
+   "nome": "faixa",
+   "tipo": "caixa",
+   "tamanho": [
+    0.082,
+    0.02,
+    0.08
+   ],
+   "pos": [
+    0,
+    0.03,
+    0.27
+   ],
+   "material": "acento"
+  },
+  {
+   "nome": "empunhadura",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.04,
+    0.13,
+    0.055
+   ],
+   "raio": 0.015,
+   "pos": [
+    0,
+    -0.05,
+    0
+   ],
+   "rot": [
+    -15,
+    0,
+    0
+   ],
+   "material": "borracha"
+  },
+  {
+   "nome": "guarda",
+   "tipo": "caixa",
+   "tamanho": [
+    0.02,
+    0.015,
+    0.09
+   ],
+   "pos": [
+    0,
+    -0.02,
+    0.05
+   ],
+   "material": "metal"
+  },
+  {
+   "nome": "punho_frente",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.035,
+    0.1,
+    0.045
+   ],
+   "raio": 0.012,
+   "pos": [
+    0,
+    -0.04,
+    0.3
+   ],
+   "material": "borracha"
+  },
+  {
+   "nome": "coronha",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.05,
+    0.11,
+    0.2
+   ],
+   "raio": 0.02,
+   "pos": [
+    0,
+    0.03,
+    -0.17
+   ],
+   "material": "corpo"
+  }
+ ]
+}

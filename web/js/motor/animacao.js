@@ -1,6 +1,7 @@
 // Avaliação determinística do shot no quadro q: camadas Base → Procedural → Correções.
 // Mesmo quadro, mesmo resultado: o render final e o preview sempre batem.
 import * as THREE from 'three';
+import { marcha, alcancar, aplicarLimites } from './ossos.js';
 
 const rad = THREE.MathUtils.degToRad;
 export const CAMADAS = ['base', 'procedural', 'correcoes'];
@@ -115,6 +116,11 @@ function descerComPesPlantados(alvo, descida, peso = 1) {
 const comprimentoPerna = (o) => (o.get('canela_esq')?.position.length() || 0.2) + (o.get('pe_esq')?.position.length() || 0.2);
 
 Object.assign(PROCEDURAIS, {
+  /** Locomoção genérica por papéis de cadeia (Módulo Ossos): caminho, andaduras, pés travados, mancar, molas. */
+  marcha,
+  /** IK de braço até um ponto ou objeto. */
+  alcancar,
+
   /** Corrida: ciclo curto, passada e braços maiores, tronco inclinado, fase aérea. */
   correr(p, q, alvo) {
     const peso = rampa(q, p.de, p.ate, p.entrada || 6);
@@ -188,6 +194,8 @@ Object.assign(PROCEDURAIS, {
 
 /** Parâmetros padrão de cada procedural (o editor da timeline usa para criar). */
 export const PADROES_PROCEDURAL = {
+  marcha: { caminho: [[0, 0], [0, 10]], velocidade: [[0, 0], [12, 1.5]], andaduras: [[0, 'passo']], transicao: 10 },
+  alcancar: { cadeia: 'braco_dir', ponto: [0.3, 1.2, 0.4], entrada: 8 },
   andar: { ciclo: 24, passada: 28, balanco: 18, quique: 0.02 },
   correr: { ciclo: 14, passada: 45, balanco: 40, inclinacao: 12, quique: 0.05 },
   pular: { altura: 0.4, agachar: 0.35 },
@@ -208,7 +216,7 @@ export function avaliarShot(shot, q, instancias, camera) {
   const mudo = (c) => shot.camadas?.[c]?.mudo;
   // 1) repouso
   for (const inst of instancias.values()) {
-    if (inst.ossos) { for (const b of inst.ossos.values()) b.rotation.set(0, 0, 0); const qd = inst.ossos.get('quadril'); if (qd) qd.position.y = inst.quadrilY; }
+    if (inst.ossos) for (const b of inst.ossos.values()) { b.rotation.set(0, 0, 0); if (b.userData.repouso) b.position.copy(b.userData.repouso); }
     if (inst.base) { inst.raiz.position.fromArray(inst.base.pos); inst.raiz.rotation.set(rad(inst.base.rot[0]), rad(inst.base.rot[1]), rad(inst.base.rot[2])); }
   }
   const aplicar = (tr) => {
@@ -235,10 +243,11 @@ export function avaliarShot(shot, q, instancias, camera) {
   if (!mudo('procedural')) for (const p of shot.procedurais || []) {
     if (p.mudo) continue;
     const inst = instancias.get(p.alvo);
-    if (inst && PROCEDURAIS[p.tipo]) PROCEDURAIS[p.tipo](p, q, inst);
+    if (inst && PROCEDURAIS[p.tipo]) PROCEDURAIS[p.tipo](p, q, inst, instancias);
   }
   // 4) correções (somam rotação nos ossos)
   if (!mudo('correcoes')) for (const t of shot.trilhas || []) if (t.camada === 'correcoes' && valida(t)) aplicar(t);
+  for (const inst of instancias.values()) if (inst.ossos) aplicarLimites(inst);
 }
 
 /** Insere ou substitui uma key num quadro. */

@@ -269,8 +269,8 @@ function arena() {
   const inc = (n, ref, copias) => p.push({ nome: n, tipo: 'incluir', ref, copias: copias.map((c) => ({ pos: r3(c.pos), rot: r3(c.rot || [0, 0, 0]) })) });
   const polar = (th, r, y = 0) => [Math.sin(rad(th)) * r, y, Math.cos(rad(th)) * r];
   // piso circular com almofada central e marcações pintadas
-  p.push(cil('piso', 23, 0.5, [0, 0.0, 0], 'concreto_piso', null, { segmentos: 72 }));
-  p.push(cil('meio_fio', 23.4, 0.35, [0, -0.05, 0], 'concreto', null, { segmentos: 72 }));
+  p.push(cil('piso', 23, 0.5, [0, 0.0, 0], 'concreto_piso', null, { segmentos: 72, chao: true }));
+  p.push(cil('meio_fio', 23.4, 0.35, [0, -0.05, 0], 'concreto', null, { segmentos: 72, chao: true }));
   p.push(cil('almofada', 7, 0.08, [0, 0.27, 0], 'concreto_piso', null, { segmentos: 64 }));
   for (const [rr, y] of [[6.2, 0.31], [3.4, 0.31]]) p.push({ nome: nome('marca'), tipo: 'toro', raio: rr, espessura: 0.09, pos: [0, y, 0], rot: [90, 0, 0], escala: [1, 1, 0.12], material: 'tinta' });
   for (const th of [70, 290, 180]) { const c = polar(th, 15, 0.27); p.push({ nome: nome('marca'), tipo: 'toro', raio: 2.4, espessura: 0.07, pos: c, rot: [90, 0, 0], escala: [1, 1, 0.12], material: 'tinta' }); }

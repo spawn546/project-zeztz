@@ -1,0 +1,307 @@
+{
+  "id": "SH000",
+  "episodio": "EP01",
+  "descricao": "Ensaio do Módulo Ossos: tigre espreita e dispara em galope pelo corredor; Runner corre mancando à frente. Serve para validar pés travados, andaduras, mancar e molas.",
+  "quadros": [
+    0,
+    192
+  ],
+  "portao": "layout",
+  "assets": [
+    {
+      "nome": "tundra",
+      "ref": "cenarios/tundra",
+      "versao": 3
+    },
+    {
+      "nome": "arena",
+      "ref": "cenarios/arena",
+      "versao": 1
+    },
+    {
+      "nome": "tigre",
+      "ref": "personagens/tigre",
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "nome": "runner",
+      "ref": "personagens/runner",
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "luz": {
+    "rig": "luzes/tempestade",
+    "modo": "realtime"
+  },
+  "render": {
+    "motor": "raster",
+    "preset": "Rascunho"
+  },
+  "camadas": {
+    "base": {
+      "mudo": false
+    },
+    "procedural": {
+      "mudo": false
+    },
+    "correcoes": {
+      "mudo": false
+    }
+  },
+  "camera": {
+    "lente_mm": 35,
+    "foco_m": 8,
+    "abertura": 4,
+    "dof": false
+  },
+  "ambiente": {
+    "ceu": {
+      "tipo": "tempestade",
+      "zenite": "#3d434b",
+      "horizonte": "#8a9096",
+      "nuvem_clara": "#b4bac0",
+      "nuvem_escura": "#2c3036",
+      "cobertura": 0.58,
+      "escala": 1,
+      "velocidade": 0.04,
+      "base": 90,
+      "topo": 900,
+      "densidade": 0.035,
+      "absorcao": 0.9,
+      "luz_sol": 0.9,
+      "sol": [
+        -0.4,
+        0.7,
+        -0.55
+      ]
+    },
+    "vento": {
+      "forca": 0.7,
+      "direcao": [
+        0.9,
+        0.35
+      ]
+    },
+    "nevoa": {
+      "densidade": 0.0005,
+      "cor": "#868d94"
+    }
+  },
+  "trilhas": [
+    {
+      "alvo": "camera",
+      "prop": "pos",
+      "camada": "base",
+      "keys": [
+        {
+          "q": 0,
+          "v": [
+            15,
+            3.2,
+            102
+          ]
+        },
+        {
+          "q": 60,
+          "v": [
+            16,
+            3.5,
+            88
+          ],
+          "i": "suave"
+        },
+        {
+          "q": 192,
+          "v": [
+            13,
+            6,
+            36
+          ],
+          "i": "suave"
+        }
+      ]
+    },
+    {
+      "alvo": "camera",
+      "prop": "alvo",
+      "camada": "base",
+      "keys": [
+        {
+          "q": 0,
+          "v": [
+            8,
+            1,
+            92
+          ]
+        },
+        {
+          "q": 60,
+          "v": [
+            7,
+            1.2,
+            84
+          ],
+          "i": "suave"
+        },
+        {
+          "q": 192,
+          "v": [
+            1,
+            1.2,
+            14
+          ],
+          "i": "suave"
+        }
+      ]
+    }
+  ],
+  "procedurais": [
+    {
+      "tipo": "marcha",
+      "alvo": "tigre",
+      "de": 0,
+      "ate": 192,
+      "caminho": [
+        [
+          9,
+          98
+        ],
+        [
+          8,
+          82
+        ],
+        [
+          6,
+          58
+        ],
+        [
+          2,
+          36
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          -6
+        ]
+      ],
+      "velocidade": [
+        [
+          0,
+          1.1
+        ],
+        [
+          54,
+          1.1
+        ],
+        [
+          72,
+          9.5
+        ]
+      ],
+      "andaduras": [
+        [
+          0,
+          "espreita"
+        ],
+        [
+          58,
+          "galope"
+        ]
+      ],
+      "transicao": 12,
+      "olhar": "runner",
+      "boca": [
+        [
+          0,
+          0
+        ],
+        [
+          56,
+          0
+        ],
+        [
+          62,
+          40
+        ],
+        [
+          74,
+          8
+        ]
+      ]
+    },
+    {
+      "tipo": "marcha",
+      "alvo": "runner",
+      "de": 0,
+      "ate": 192,
+      "caminho": [
+        [
+          7,
+          70
+        ],
+        [
+          6,
+          58
+        ],
+        [
+          2,
+          36
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          -1,
+          -12
+        ]
+      ],
+      "velocidade": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          4.6
+        ]
+      ],
+      "andaduras": [
+        [
+          0,
+          "correr"
+        ]
+      ],
+      "mancar": {
+        "cadeia": "perna_dir",
+        "intensidade": 0.6
+      }
+    }
+  ],
+  "marcadores": [],
+  "overrides": [],
+  "pos": {
+    "bloom": 0.25,
+    "contraste": 1.08,
+    "saturacao": 0.72,
+    "temperatura": -0.45,
+    "sombras": [
+      0,
+      0.01,
+      0.025
+    ],
+    "vinheta": 0.45,
+    "grao": 0.05
+  }
+}

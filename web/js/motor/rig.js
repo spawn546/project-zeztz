@@ -41,11 +41,13 @@ function criarOssos(lista, mundo) {
     const b = new THREE.Bone();
     b.name = d.nome;
     b.userData.extra = !!d.extra;
+    b.userData.papel = d.papel || null;
     const p = mundo.get(d.nome);
     const pai = d.pai && ossos.get(d.pai);
     if (pai) { b.position.copy(p).sub(mundo.get(d.pai)); pai.add(b); }
     else { b.position.copy(p); if (!raiz) raiz = b; else raiz.add(b); }
     ossos.set(d.nome, b);
+    b.userData.repouso = b.position.clone();
   }
   return { raiz, ossos };
 }

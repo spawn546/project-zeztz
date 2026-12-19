@@ -1,0 +1,2239 @@
+{
+ "id": "tigre",
+ "tipo": "personagem",
+ "versao": 1,
+ "origem": "receita",
+ "descricao": "Tigre biomecânico blindado (o caçador): placas de metal escuro com listras de ferrugem queimada, músculo exposto entre as placas, pistões nas pernas, costelas abertas com um núcleo aceso, olhos em fenda laranja.",
+ "som": {
+  "corpo": "criatura",
+  "material": "metal"
+ },
+ "altura": 1.15,
+ "rig": {
+  "template": "quadrupede",
+  "modo": "rigido"
+ },
+ "materiais": {
+  "blindagem": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 0.6,
+   "cor": "#4a4e55",
+   "metalico": 0.8,
+   "rugosidade": 0.9
+  },
+  "listrada": {
+   "listras": {
+    "cores": [
+     "#9a4a1c",
+     "#16181b"
+    ],
+    "largura_m": 0.07,
+    "angulo": 72
+   },
+   "textura": "Rust004",
+   "repeticao_m": 0.8,
+   "rugosidade": 0.8
+  },
+  "musculo": {
+   "textura": "Rubber004",
+   "repeticao_m": 0.4,
+   "cor": "#6b2a24",
+   "rugosidade": 0.55,
+   "verniz": 0.4
+  },
+  "estrutura": {
+   "textura": "Metal032",
+   "repeticao_m": 0.5,
+   "cor": "#5d6168",
+   "metalico": 0.9,
+   "rugosidade": 0.8
+  },
+  "pistao": {
+   "cor": "#c4c7cb",
+   "metalico": 1,
+   "rugosidade": 0.22
+  },
+  "cabo": {
+   "cor": "#1a1a1c",
+   "rugosidade": 0.7
+  },
+  "dente": {
+   "cor": "#d6cfc0",
+   "rugosidade": 0.35,
+   "metalico": 0.3
+  },
+  "olho": {
+   "cor": "#2a0a00",
+   "emissivo": "#ff5a14",
+   "intensidade_emissiva": 12
+  },
+  "nucleo": {
+   "cor": "#3a1000",
+   "emissivo": "#ff6a1e",
+   "intensidade_emissiva": 6
+  }
+ },
+ "passos": [
+  {
+   "nome": "pelve",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.5,
+    0.4,
+    0.52
+   ],
+   "raio": 0.12,
+   "pos": [
+    0,
+    1.092,
+    -0.845
+   ],
+   "material": "blindagem",
+   "osso": "pelvis"
+  },
+  {
+   "nome": "ventre_1",
+   "tipo": "capsula",
+   "pos": [
+    0,
+    1.045,
+    -0.283
+   ],
+   "rot": [
+    88.233,
+    0,
+    0
+   ],
+   "raio": 0.2,
+   "comprimento": 0.4434008536870233,
+   "material": "musculo",
+   "osso": "lombar"
+  },
+  {
+   "nome": "torso_2",
+   "tipo": "capsula",
+   "pos": [
+    0,
+    1.066,
+    0.307
+   ],
+   "rot": [
+    93.996,
+    0,
+    0
+   ],
+   "raio": 0.25,
+   "comprimento": 0.13855246456340609,
+   "material": "musculo",
+   "osso": "torax"
+  },
+  {
+   "nome": "placa_dorso_3",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.4,
+    0.07,
+    0.3
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    1.273,
+    -0.989
+   ],
+   "rot": [
+    -6,
+    0,
+    0
+   ],
+   "material": "listrada",
+   "osso": "pelvis"
+  },
+  {
+   "nome": "placa_dorso_4",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.42000000000000004,
+    0.07,
+    0.3
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    1.296,
+    -0.69
+   ],
+   "rot": [
+    -6,
+    0,
+    0
+   ],
+   "material": "listrada",
+   "osso": "pelvis"
+  },
+  {
+   "nome": "placa_dorso_5",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.44,
+    0.07,
+    0.3
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    1.319,
+    -0.414
+   ],
+   "rot": [
+    -6,
+    0,
+    0
+   ],
+   "material": "listrada",
+   "osso": "lombar"
+  },
+  {
+   "nome": "placa_dorso_6",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.46,
+    0.07,
+    0.3
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    1.331,
+    -0.138
+   ],
+   "rot": [
+    -6,
+    0,
+    0
+   ],
+   "material": "listrada",
+   "osso": "lombar"
+  },
+  {
+   "nome": "placa_dorso_7",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.44,
+    0.07,
+    0.3
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    1.342,
+    0.115
+   ],
+   "rot": [
+    -6,
+    0,
+    0
+   ],
+   "material": "listrada",
+   "osso": "torax"
+  },
+  {
+   "nome": "placa_dorso_8",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.42000000000000004,
+    0.07,
+    0.3
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    1.342,
+    0.345
+   ],
+   "rot": [
+    -6,
+    0,
+    0
+   ],
+   "material": "listrada",
+   "osso": "torax"
+  },
+  {
+   "nome": "placa_dorso_9",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.4,
+    0.07,
+    0.3
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    1.319,
+    0.575
+   ],
+   "rot": [
+    -6,
+    0,
+    0
+   ],
+   "material": "listrada",
+   "osso": "peito"
+  },
+  {
+   "nome": "costela_10",
+   "tipo": "toro",
+   "raio": 0.275,
+   "espessura": 0.024,
+   "pos": [
+    0,
+    1.07,
+    -0.057
+   ],
+   "escala": [
+    1,
+    0.92,
+    1
+   ],
+   "material": "estrutura",
+   "osso": "torax"
+  },
+  {
+   "nome": "costela_11",
+   "tipo": "toro",
+   "raio": 0.275,
+   "espessura": 0.024,
+   "pos": [
+    0,
+    1.07,
+    0.104
+   ],
+   "escala": [
+    1,
+    0.92,
+    1
+   ],
+   "material": "estrutura",
+   "osso": "torax"
+  },
+  {
+   "nome": "costela_12",
+   "tipo": "toro",
+   "raio": 0.275,
+   "espessura": 0.024,
+   "pos": [
+    0,
+    1.07,
+    0.265
+   ],
+   "escala": [
+    1,
+    0.92,
+    1
+   ],
+   "material": "estrutura",
+   "osso": "torax"
+  },
+  {
+   "nome": "costela_13",
+   "tipo": "toro",
+   "raio": 0.275,
+   "espessura": 0.024,
+   "pos": [
+    0,
+    1.07,
+    0.426
+   ],
+   "escala": [
+    1,
+    0.92,
+    1
+   ],
+   "material": "estrutura",
+   "osso": "torax"
+  },
+  {
+   "nome": "nucleo",
+   "tipo": "esfera",
+   "raio": 0.11,
+   "pos": [
+    0,
+    1.012,
+    0.253
+   ],
+   "material": "nucleo",
+   "osso": "torax"
+  },
+  {
+   "nome": "placa_ventre",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.3,
+    0.06,
+    0.7
+   ],
+   "raio": 0.03,
+   "pos": [
+    0,
+    0.828,
+    0.057
+   ],
+   "rot": [
+    4,
+    0,
+    0
+   ],
+   "material": "blindagem",
+   "osso": "torax"
+  },
+  {
+   "nome": "peitoral",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.5,
+    0.48,
+    0.36
+   ],
+   "raio": 0.12,
+   "pos": [
+    0,
+    1.044,
+    0.595
+   ],
+   "material": "blindagem",
+   "osso": "peito"
+  },
+  {
+   "nome": "quilha",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.16,
+    0.3,
+    0.3
+   ],
+   "raio": 0.06,
+   "pos": [
+    0,
+    0.804,
+    0.655
+   ],
+   "material": "listrada",
+   "osso": "peito"
+  },
+  {
+   "nome": "flanco_14",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.05,
+    0.3,
+    0.42
+   ],
+   "raio": 0.02,
+   "pos": [
+    0.27,
+    1.058,
+    0.184
+   ],
+   "rot": [
+    0,
+    0,
+    -10
+   ],
+   "material": "listrada",
+   "osso": "torax"
+  },
+  {
+   "nome": "flanco_15",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.05,
+    0.3,
+    0.42
+   ],
+   "raio": 0.02,
+   "pos": [
+    -0.27,
+    1.058,
+    0.184
+   ],
+   "rot": [
+    0,
+    0,
+    10
+   ],
+   "material": "listrada",
+   "osso": "torax"
+  },
+  {
+   "nome": "flanco_16",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.05,
+    0.3,
+    0.42
+   ],
+   "raio": 0.02,
+   "pos": [
+    0.27,
+    1.035,
+    -0.345
+   ],
+   "rot": [
+    0,
+    0,
+    -10
+   ],
+   "material": "listrada",
+   "osso": "lombar"
+  },
+  {
+   "nome": "flanco_17",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.05,
+    0.3,
+    0.42
+   ],
+   "raio": 0.02,
+   "pos": [
+    -0.27,
+    1.035,
+    -0.345
+   ],
+   "rot": [
+    0,
+    0,
+    10
+   ],
+   "material": "listrada",
+   "osso": "lombar"
+  },
+  {
+   "nome": "pescoco_carne_18",
+   "tipo": "capsula",
+   "pos": [
+    0,
+    1.217,
+    0.909
+   ],
+   "rot": [
+    74.339,
+    0,
+    0
+   ],
+   "raio": 0.15,
+   "comprimento": 0.3927178357744226,
+   "material": "musculo",
+   "osso": "pescoco1"
+  },
+  {
+   "nome": "anel_pescoco_19",
+   "tipo": "cilindro",
+   "pos": [
+    0,
+    1.213,
+    0.868
+   ],
+   "rot": [
+    75.964,
+    0,
+    0
+   ],
+   "raio": 0.19,
+   "raio_topo": 0.17,
+   "altura": 0.16492422502470647,
+   "segmentos": 20,
+   "material": "blindagem",
+   "osso": "pescoco1"
+  },
+  {
+   "nome": "anel_pescoco_20",
+   "tipo": "cilindro",
+   "pos": [
+    0,
+    1.285,
+    1.078
+   ],
+   "rot": [
+    75.964,
+    0,
+    0
+   ],
+   "raio": 0.17,
+   "raio_topo": 0.15,
+   "altura": 0.16492422502470658,
+   "segmentos": 20,
+   "material": "listrada",
+   "osso": "pescoco2"
+  },
+  {
+   "nome": "cranio",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.34,
+    0.25,
+    0.36
+   ],
+   "raio": 0.1,
+   "pos": [
+    0,
+    1.371,
+    1.322
+   ],
+   "material": "blindagem",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "focinho",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.22,
+    0.15,
+    0.26
+   ],
+   "raio": 0.06,
+   "pos": [
+    0,
+    1.321,
+    1.562
+   ],
+   "rot": [
+    8,
+    0,
+    0
+   ],
+   "material": "blindagem",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "nariz",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.1,
+    0.06,
+    0.06
+   ],
+   "raio": 0.02,
+   "pos": [
+    0,
+    1.361,
+    1.692
+   ],
+   "material": "estrutura",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "testa",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.3,
+    0.05,
+    0.3
+   ],
+   "raio": 0.02,
+   "pos": [
+    0,
+    1.501,
+    1.362
+   ],
+   "rot": [
+    -12,
+    0,
+    0
+   ],
+   "material": "listrada",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "olho_21",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.07,
+    0.022,
+    0.03
+   ],
+   "raio": 0.008,
+   "pos": [
+    0.115,
+    1.411,
+    1.512
+   ],
+   "rot": [
+    0,
+    25,
+    -14
+   ],
+   "material": "olho",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "sobrancelha_22",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.11,
+    0.035,
+    0.08
+   ],
+   "raio": 0.01,
+   "pos": [
+    0.11,
+    1.451,
+    1.512
+   ],
+   "rot": [
+    -20,
+    20,
+    -18
+   ],
+   "material": "blindagem",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "orelha_23",
+   "tipo": "cone",
+   "raio": 0.07,
+   "altura": 0.15,
+   "segmentos": 4,
+   "pos": [
+    0.13,
+    1.561,
+    1.222
+   ],
+   "rot": [
+    -25,
+    0,
+    -20
+   ],
+   "escala": [
+    1,
+    1,
+    0.45
+   ],
+   "material": "listrada",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "bochecha_24",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.05,
+    0.14,
+    0.2
+   ],
+   "raio": 0.02,
+   "pos": [
+    0.17,
+    1.311,
+    1.362
+   ],
+   "rot": [
+    0,
+    8,
+    8
+   ],
+   "material": "listrada",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "presa_25",
+   "tipo": "cone",
+   "raio": 0.018,
+   "altura": 0.11,
+   "pos": [
+    0.07,
+    1.211,
+    1.642
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "cabo_cabeca_26",
+   "tipo": "tubo",
+   "pontos": [
+    [
+     0.12,
+     1.271,
+     1.182
+    ],
+    [
+     0.14,
+     1.205,
+     1.058
+    ],
+    [
+     0.15,
+     1.093,
+     0.788
+    ]
+   ],
+   "raio": 0.022,
+   "material": "cabo",
+   "osso": "pescoco2"
+  },
+  {
+   "nome": "olho_27",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.07,
+    0.022,
+    0.03
+   ],
+   "raio": 0.008,
+   "pos": [
+    -0.115,
+    1.411,
+    1.512
+   ],
+   "rot": [
+    0,
+    -25,
+    14
+   ],
+   "material": "olho",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "sobrancelha_28",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.11,
+    0.035,
+    0.08
+   ],
+   "raio": 0.01,
+   "pos": [
+    -0.11,
+    1.451,
+    1.512
+   ],
+   "rot": [
+    -20,
+    -20,
+    18
+   ],
+   "material": "blindagem",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "orelha_29",
+   "tipo": "cone",
+   "raio": 0.07,
+   "altura": 0.15,
+   "segmentos": 4,
+   "pos": [
+    -0.13,
+    1.561,
+    1.222
+   ],
+   "rot": [
+    -25,
+    0,
+    20
+   ],
+   "escala": [
+    1,
+    1,
+    0.45
+   ],
+   "material": "listrada",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "bochecha_30",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.05,
+    0.14,
+    0.2
+   ],
+   "raio": 0.02,
+   "pos": [
+    -0.17,
+    1.311,
+    1.362
+   ],
+   "rot": [
+    0,
+    -8,
+    -8
+   ],
+   "material": "listrada",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "presa_31",
+   "tipo": "cone",
+   "raio": 0.018,
+   "altura": 0.11,
+   "pos": [
+    -0.07,
+    1.211,
+    1.642
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "cabo_cabeca_32",
+   "tipo": "tubo",
+   "pontos": [
+    [
+     -0.12,
+     1.271,
+     1.182
+    ],
+    [
+     -0.14,
+     1.205,
+     1.058
+    ],
+    [
+     -0.15,
+     1.093,
+     0.788
+    ]
+   ],
+   "raio": 0.022,
+   "material": "cabo",
+   "osso": "pescoco2"
+  },
+  {
+   "nome": "dente_33",
+   "tipo": "cone",
+   "raio": 0.012,
+   "altura": 0.04,
+   "pos": [
+    -0.07,
+    1.236,
+    1.652
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "dente_34",
+   "tipo": "cone",
+   "raio": 0.012,
+   "altura": 0.04,
+   "pos": [
+    -0.035,
+    1.236,
+    1.652
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "dente_35",
+   "tipo": "cone",
+   "raio": 0.012,
+   "altura": 0.04,
+   "pos": [
+    0,
+    1.236,
+    1.652
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "dente_36",
+   "tipo": "cone",
+   "raio": 0.012,
+   "altura": 0.04,
+   "pos": [
+    0.035,
+    1.236,
+    1.652
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "dente_37",
+   "tipo": "cone",
+   "raio": 0.012,
+   "altura": 0.04,
+   "pos": [
+    0.07,
+    1.236,
+    1.652
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "cabeca"
+  },
+  {
+   "nome": "mandibula",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.2,
+    0.06,
+    0.32
+   ],
+   "raio": 0.025,
+   "pos": [
+    0,
+    1.189,
+    1.511
+   ],
+   "rot": [
+    -4,
+    0,
+    0
+   ],
+   "material": "blindagem",
+   "osso": "mandibula"
+  },
+  {
+   "nome": "dente_inf_38",
+   "tipo": "cone",
+   "raio": 0.011,
+   "altura": 0.035,
+   "pos": [
+    -0.064,
+    1.231,
+    1.641
+   ],
+   "material": "dente",
+   "osso": "mandibula"
+  },
+  {
+   "nome": "dente_inf_39",
+   "tipo": "cone",
+   "raio": 0.011,
+   "altura": 0.035,
+   "pos": [
+    -0.032,
+    1.231,
+    1.641
+   ],
+   "material": "dente",
+   "osso": "mandibula"
+  },
+  {
+   "nome": "dente_inf_40",
+   "tipo": "cone",
+   "raio": 0.011,
+   "altura": 0.035,
+   "pos": [
+    0,
+    1.231,
+    1.641
+   ],
+   "material": "dente",
+   "osso": "mandibula"
+  },
+  {
+   "nome": "dente_inf_41",
+   "tipo": "cone",
+   "raio": 0.011,
+   "altura": 0.035,
+   "pos": [
+    0.032,
+    1.231,
+    1.641
+   ],
+   "material": "dente",
+   "osso": "mandibula"
+  },
+  {
+   "nome": "dente_inf_42",
+   "tipo": "cone",
+   "raio": 0.011,
+   "altura": 0.035,
+   "pos": [
+    0.064,
+    1.231,
+    1.641
+   ],
+   "material": "dente",
+   "osso": "mandibula"
+  },
+  {
+   "nome": "presa_inf_43",
+   "tipo": "cone",
+   "raio": 0.015,
+   "altura": 0.07,
+   "pos": [
+    0.07,
+    1.249,
+    1.611
+   ],
+   "material": "dente",
+   "osso": "mandibula"
+  },
+  {
+   "nome": "presa_inf_44",
+   "tipo": "cone",
+   "raio": 0.015,
+   "altura": 0.07,
+   "pos": [
+    -0.07,
+    1.249,
+    1.611
+   ],
+   "material": "dente",
+   "osso": "mandibula"
+  },
+  {
+   "nome": "cauda_seg_57",
+   "tipo": "cilindro",
+   "pos": [
+    0,
+    1.081,
+    -1.196
+   ],
+   "rot": [
+    -99.462,
+    0,
+    0
+   ],
+   "raio": 0.085,
+   "raio_topo": 0.07225000000000001,
+   "altura": 0.24980707639371788,
+   "segmentos": 14,
+   "material": "listrada",
+   "osso": "cauda1"
+  },
+  {
+   "nome": "cauda_junta_58",
+   "tipo": "esfera",
+   "raio": 0.068,
+   "pos": [
+    0,
+    1.058,
+    -1.3339999999999999
+   ],
+   "material": "musculo",
+   "osso": "cauda1"
+  },
+  {
+   "nome": "cauda_seg_59",
+   "tipo": "cilindro",
+   "pos": [
+    0,
+    1.012,
+    -1.472
+   ],
+   "rot": [
+    -108.435,
+    0,
+    0
+   ],
+   "raio": 0.07500000000000001,
+   "raio_topo": 0.06375,
+   "altura": 0.260929544735491,
+   "segmentos": 14,
+   "material": "blindagem",
+   "osso": "cauda2"
+  },
+  {
+   "nome": "cauda_junta_60",
+   "tipo": "esfera",
+   "raio": 0.06000000000000001,
+   "pos": [
+    0,
+    0.9659999999999999,
+    -1.6099999999999999
+   ],
+   "material": "musculo",
+   "osso": "cauda2"
+  },
+  {
+   "nome": "cauda_seg_61",
+   "tipo": "cilindro",
+   "pos": [
+    0,
+    0.908,
+    -1.736
+   ],
+   "rot": [
+    -114.444,
+    0,
+    0
+   ],
+   "raio": 0.065,
+   "raio_topo": 0.05525,
+   "altura": 0.24791005739267521,
+   "segmentos": 14,
+   "material": "listrada",
+   "osso": "cauda3"
+  },
+  {
+   "nome": "cauda_junta_62",
+   "tipo": "esfera",
+   "raio": 0.052000000000000005,
+   "pos": [
+    0,
+    0.851,
+    -1.863
+   ],
+   "material": "musculo",
+   "osso": "cauda3"
+  },
+  {
+   "nome": "cauda_seg_63",
+   "tipo": "cilindro",
+   "pos": [
+    0,
+    0.794,
+    -1.978
+   ],
+   "rot": [
+    -116.565,
+    0,
+    0
+   ],
+   "raio": 0.05500000000000001,
+   "raio_topo": 0.04675000000000001,
+   "altura": 0.22714781741247583,
+   "segmentos": 14,
+   "material": "blindagem",
+   "osso": "cauda4"
+  },
+  {
+   "nome": "cauda_junta_64",
+   "tipo": "esfera",
+   "raio": 0.04400000000000001,
+   "pos": [
+    0,
+    0.736,
+    -2.093
+   ],
+   "material": "musculo",
+   "osso": "cauda4"
+  },
+  {
+   "nome": "cauda_seg_65",
+   "tipo": "cilindro",
+   "pos": [
+    0,
+    0.69,
+    -2.196
+   ],
+   "rot": [
+    -113.962,
+    0,
+    0
+   ],
+   "raio": 0.045000000000000005,
+   "raio_topo": 0.038250000000000006,
+   "altura": 0.19652372944131025,
+   "segmentos": 14,
+   "material": "listrada",
+   "osso": "cauda5"
+  },
+  {
+   "nome": "cauda_junta_66",
+   "tipo": "esfera",
+   "raio": 0.036000000000000004,
+   "pos": [
+    0,
+    0.644,
+    -2.3
+   ],
+   "material": "musculo",
+   "osso": "cauda5"
+  },
+  {
+   "nome": "cauda_seg_67",
+   "tipo": "cilindro",
+   "pos": [
+    0,
+    0.609,
+    -2.392
+   ],
+   "rot": [
+    -110.556,
+    0,
+    0
+   ],
+   "raio": 0.035,
+   "raio_topo": 0.029750000000000002,
+   "altura": 0.16651208614230337,
+   "segmentos": 14,
+   "material": "blindagem",
+   "osso": "cauda6"
+  },
+  {
+   "nome": "cauda_junta_68",
+   "tipo": "esfera",
+   "raio": 0.028000000000000004,
+   "pos": [
+    0,
+    0.575,
+    -2.484
+   ],
+   "material": "musculo",
+   "osso": "cauda6"
+  },
+  {
+   "nome": "cauda_lamina_69",
+   "tipo": "cone",
+   "pos": [
+    0,
+    0.55,
+    -2.584
+   ],
+   "rot": [
+    -104.036,
+    0,
+    0
+   ],
+   "raio": 0.035,
+   "altura": 0.2061552812808832,
+   "segmentos": 16,
+   "material": "estrutura",
+   "osso": "cauda6"
+  },
+  {
+   "nome": "ombreira_esq",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.08,
+    0.4,
+    0.34
+   ],
+   "raio": 0.05,
+   "pos": [
+    0.278,
+    1.05,
+    0.633
+   ],
+   "rot": [
+    12,
+    0,
+    -6
+   ],
+   "material": "listrada",
+   "osso": "escapula_esq"
+  },
+  {
+   "nome": "ombreira_dir",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.08,
+    0.4,
+    0.34
+   ],
+   "raio": 0.05,
+   "pos": [
+    -0.278,
+    1.05,
+    0.633
+   ],
+   "rot": [
+    12,
+    0,
+    6
+   ],
+   "material": "listrada",
+   "osso": "escapula_dir"
+  },
+  {
+   "nome": "braco_carne_esq_45",
+   "tipo": "capsula",
+   "pos": [
+    0.259,
+    0.679,
+    0.592
+   ],
+   "rot": [
+    -162.898,
+    12.406,
+    -1.872
+   ],
+   "raio": 0.1,
+   "comprimento": 0.16037411116782513,
+   "material": "musculo",
+   "osso": "umero_esq"
+  },
+  {
+   "nome": "braco_carne_dir_45",
+   "tipo": "capsula",
+   "pos": [
+    -0.259,
+    0.679,
+    0.592
+   ],
+   "rot": [
+    -162.898,
+    -12.406,
+    1.872
+   ],
+   "raio": 0.1,
+   "comprimento": 0.16037411116782513,
+   "material": "musculo",
+   "osso": "umero_dir"
+  },
+  {
+   "nome": "braco_placa_esq_46",
+   "tipo": "caixa_arredondada",
+   "pos": [
+    0.339,
+    0.699,
+    0.612
+   ],
+   "rot": [
+    -158.164,
+    12.234,
+    -2.369
+   ],
+   "tamanho": [
+    0.05,
+    0.285,
+    0.17
+   ],
+   "raio": 0.02,
+   "material": "blindagem",
+   "osso": "umero_esq"
+  },
+  {
+   "nome": "braco_placa_dir_46",
+   "tipo": "caixa_arredondada",
+   "pos": [
+    -0.339,
+    0.699,
+    0.612
+   ],
+   "rot": [
+    -158.164,
+    -12.234,
+    2.369
+   ],
+   "tamanho": [
+    0.05,
+    0.285,
+    0.17
+   ],
+   "raio": 0.02,
+   "material": "blindagem",
+   "osso": "umero_dir"
+  },
+  {
+   "nome": "pistao_braco_esq_47",
+   "tipo": "cilindro",
+   "pos": [
+    0.259,
+    0.709,
+    0.682
+   ],
+   "rot": [
+    -158.849,
+    10.286,
+    -1.925
+   ],
+   "raio": 0.022,
+   "raio_topo": 0.022,
+   "altura": 0.347864197640401,
+   "segmentos": 20,
+   "material": "pistao",
+   "osso": "umero_esq"
+  },
+  {
+   "nome": "pistao_braco_dir_47",
+   "tipo": "cilindro",
+   "pos": [
+    -0.259,
+    0.709,
+    0.682
+   ],
+   "rot": [
+    -158.849,
+    -10.286,
+    1.925
+   ],
+   "raio": 0.022,
+   "raio_topo": 0.022,
+   "altura": 0.347864197640401,
+   "segmentos": 20,
+   "material": "pistao",
+   "osso": "umero_dir"
+  },
+  {
+   "nome": "antebraco_carne_esq_48",
+   "tipo": "capsula",
+   "pos": [
+    0.265,
+    0.328,
+    0.569
+   ],
+   "rot": [
+    170.838,
+    0,
+    0
+   ],
+   "raio": 0.075,
+   "comprimento": 0.2111073247664744,
+   "material": "musculo",
+   "osso": "radio_esq"
+  },
+  {
+   "nome": "antebraco_carne_dir_48",
+   "tipo": "capsula",
+   "pos": [
+    -0.265,
+    0.328,
+    0.569
+   ],
+   "rot": [
+    170.838,
+    0,
+    0
+   ],
+   "raio": 0.075,
+   "comprimento": 0.2111073247664744,
+   "material": "musculo",
+   "osso": "radio_dir"
+  },
+  {
+   "nome": "canela_placa_esq_49",
+   "tipo": "caixa_arredondada",
+   "pos": [
+    0.265,
+    0.338,
+    0.639
+   ],
+   "rot": [
+    169.025,
+    0,
+    0
+   ],
+   "tamanho": [
+    0.13,
+    0.302,
+    0.04
+   ],
+   "raio": 0.015,
+   "material": "listrada",
+   "osso": "radio_esq"
+  },
+  {
+   "nome": "canela_placa_dir_49",
+   "tipo": "caixa_arredondada",
+   "pos": [
+    -0.265,
+    0.338,
+    0.639
+   ],
+   "rot": [
+    169.025,
+    0,
+    0
+   ],
+   "tamanho": [
+    0.13,
+    0.302,
+    0.04
+   ],
+   "raio": 0.015,
+   "material": "listrada",
+   "osso": "radio_dir"
+  },
+  {
+   "nome": "cotovelo_esq",
+   "tipo": "esfera",
+   "raio": 0.07,
+   "pos": [
+    0.2645,
+    0.506,
+    0.5405
+   ],
+   "material": "estrutura",
+   "osso": "radio_esq"
+  },
+  {
+   "nome": "cotovelo_dir",
+   "tipo": "esfera",
+   "raio": 0.07,
+   "pos": [
+    -0.2645,
+    0.506,
+    0.5405
+   ],
+   "material": "estrutura",
+   "osso": "radio_dir"
+  },
+  {
+   "nome": "metacarpo_esq_50",
+   "tipo": "capsula",
+   "pos": [
+    0.265,
+    0.107,
+    0.642
+   ],
+   "rot": [
+    134.007,
+    0,
+    0
+   ],
+   "raio": 0.055,
+   "comprimento": 0.012347864713692452,
+   "material": "blindagem",
+   "osso": "carpo_esq"
+  },
+  {
+   "nome": "metacarpo_dir_50",
+   "tipo": "capsula",
+   "pos": [
+    -0.265,
+    0.107,
+    0.642
+   ],
+   "rot": [
+    134.007,
+    0,
+    0
+   ],
+   "raio": 0.055,
+   "comprimento": 0.012347864713692452,
+   "material": "blindagem",
+   "osso": "carpo_dir"
+  },
+  {
+   "nome": "pata_esq",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.17,
+    0.08,
+    0.2
+   ],
+   "raio": 0.035,
+   "pos": [
+    0.265,
+    0.045,
+    0.706
+   ],
+   "material": "blindagem",
+   "osso": "pata_esq"
+  },
+  {
+   "nome": "pata_dir",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.17,
+    0.08,
+    0.2
+   ],
+   "raio": 0.035,
+   "pos": [
+    -0.265,
+    0.045,
+    0.706
+   ],
+   "material": "blindagem",
+   "osso": "pata_dir"
+  },
+  {
+   "nome": "garra0_esq",
+   "tipo": "cone",
+   "raio": 0.014,
+   "altura": 0.07,
+   "pos": [
+    0.215,
+    0.029,
+    0.821
+   ],
+   "rot": [
+    100,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "pata_esq"
+  },
+  {
+   "nome": "garra0_dir",
+   "tipo": "cone",
+   "raio": 0.014,
+   "altura": 0.07,
+   "pos": [
+    -0.215,
+    0.029,
+    0.821
+   ],
+   "rot": [
+    100,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "pata_dir"
+  },
+  {
+   "nome": "garra1_esq",
+   "tipo": "cone",
+   "raio": 0.014,
+   "altura": 0.07,
+   "pos": [
+    0.265,
+    0.029,
+    0.821
+   ],
+   "rot": [
+    100,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "pata_esq"
+  },
+  {
+   "nome": "garra1_dir",
+   "tipo": "cone",
+   "raio": 0.014,
+   "altura": 0.07,
+   "pos": [
+    -0.265,
+    0.029,
+    0.821
+   ],
+   "rot": [
+    100,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "pata_dir"
+  },
+  {
+   "nome": "garra2_esq",
+   "tipo": "cone",
+   "raio": 0.014,
+   "altura": 0.07,
+   "pos": [
+    0.315,
+    0.029,
+    0.821
+   ],
+   "rot": [
+    100,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "pata_esq"
+  },
+  {
+   "nome": "garra2_dir",
+   "tipo": "cone",
+   "raio": 0.014,
+   "altura": 0.07,
+   "pos": [
+    -0.315,
+    0.029,
+    0.821
+   ],
+   "rot": [
+    100,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "pata_dir"
+  },
+  {
+   "nome": "anca_esq",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.1,
+    0.44,
+    0.5
+   ],
+   "raio": 0.08,
+   "pos": [
+    0.304,
+    0.918,
+    -0.775
+   ],
+   "rot": [
+    -25,
+    0,
+    -4
+   ],
+   "material": "listrada",
+   "osso": "femur_esq"
+  },
+  {
+   "nome": "anca_dir",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.1,
+    0.44,
+    0.5
+   ],
+   "raio": 0.08,
+   "pos": [
+    -0.304,
+    0.918,
+    -0.775
+   ],
+   "rot": [
+    -25,
+    0,
+    4
+   ],
+   "material": "listrada",
+   "osso": "femur_dir"
+  },
+  {
+   "nome": "coxa_carne_esq_51",
+   "tipo": "capsula",
+   "pos": [
+    0.236,
+    0.839,
+    -0.742
+   ],
+   "rot": [
+    150.657,
+    -5.641,
+    -1.478
+   ],
+   "raio": 0.13,
+   "comprimento": 0.18805747399189754,
+   "material": "musculo",
+   "osso": "femur_esq"
+  },
+  {
+   "nome": "coxa_carne_dir_51",
+   "tipo": "capsula",
+   "pos": [
+    -0.236,
+    0.839,
+    -0.742
+   ],
+   "rot": [
+    150.657,
+    5.641,
+    1.478
+   ],
+   "raio": 0.13,
+   "comprimento": 0.18805747399189754,
+   "material": "musculo",
+   "osso": "femur_dir"
+  },
+  {
+   "nome": "pistao_coxa_esq_52",
+   "tipo": "cilindro",
+   "pos": [
+    0.216,
+    0.819,
+    -0.852
+   ],
+   "rot": [
+    145.667,
+    -5.042,
+    -1.558
+   ],
+   "raio": 0.025,
+   "raio_topo": 0.025,
+   "altura": 0.42451796192858543,
+   "segmentos": 20,
+   "material": "pistao",
+   "osso": "femur_esq"
+  },
+  {
+   "nome": "pistao_coxa_dir_52",
+   "tipo": "cilindro",
+   "pos": [
+    -0.216,
+    0.819,
+    -0.852
+   ],
+   "rot": [
+    145.667,
+    5.042,
+    1.558
+   ],
+   "raio": 0.025,
+   "raio_topo": 0.025,
+   "altura": 0.42451796192858543,
+   "segmentos": 20,
+   "material": "pistao",
+   "osso": "femur_dir"
+  },
+  {
+   "nome": "joelho_esq",
+   "tipo": "esfera",
+   "raio": 0.075,
+   "pos": [
+    0.24149999999999996,
+    0.644,
+    -0.6325
+   ],
+   "material": "estrutura",
+   "osso": "tibia_esq"
+  },
+  {
+   "nome": "joelho_dir",
+   "tipo": "esfera",
+   "raio": 0.075,
+   "pos": [
+    -0.24149999999999996,
+    0.644,
+    -0.6325
+   ],
+   "material": "estrutura",
+   "osso": "tibia_dir"
+  },
+  {
+   "nome": "perna_carne_esq_53",
+   "tipo": "capsula",
+   "pos": [
+    0.241,
+    0.495,
+    -0.822
+   ],
+   "rot": [
+    -128.234,
+    0,
+    0
+   ],
+   "raio": 0.075,
+   "comprimento": 0.33313688536480024,
+   "material": "musculo",
+   "osso": "tibia_esq"
+  },
+  {
+   "nome": "perna_carne_dir_53",
+   "tipo": "capsula",
+   "pos": [
+    -0.241,
+    0.495,
+    -0.822
+   ],
+   "rot": [
+    -128.234,
+    0,
+    0
+   ],
+   "raio": 0.075,
+   "comprimento": 0.33313688536480024,
+   "material": "musculo",
+   "osso": "tibia_dir"
+  },
+  {
+   "nome": "perna_placa_esq_54",
+   "tipo": "caixa_arredondada",
+   "pos": [
+    0.302,
+    0.509,
+    -0.842
+   ],
+   "rot": [
+    -124.001,
+    0,
+    0
+   ],
+   "tamanho": [
+    0.04,
+    0.41,
+    0.14
+   ],
+   "raio": 0.015,
+   "material": "blindagem",
+   "osso": "tibia_esq"
+  },
+  {
+   "nome": "perna_placa_dir_54",
+   "tipo": "caixa_arredondada",
+   "pos": [
+    -0.302,
+    0.509,
+    -0.842
+   ],
+   "rot": [
+    -124.001,
+    0,
+    0
+   ],
+   "tamanho": [
+    0.04,
+    0.41,
+    0.14
+   ],
+   "raio": 0.015,
+   "material": "blindagem",
+   "osso": "tibia_dir"
+  },
+  {
+   "nome": "jarrete_esq",
+   "tipo": "esfera",
+   "raio": 0.06,
+   "pos": [
+    0.24149999999999996,
+    0.345,
+    -1.012
+   ],
+   "material": "estrutura",
+   "osso": "tarso_esq"
+  },
+  {
+   "nome": "jarrete_dir",
+   "tipo": "esfera",
+   "raio": 0.06,
+   "pos": [
+    -0.24149999999999996,
+    0.345,
+    -1.012
+   ],
+   "material": "estrutura",
+   "osso": "tarso_dir"
+  },
+  {
+   "nome": "metatarso_esq_55",
+   "tipo": "capsula",
+   "pos": [
+    0.241,
+    0.205,
+    -0.974
+   ],
+   "rot": [
+    165.03,
+    0,
+    0
+   ],
+   "raio": 0.05,
+   "comprimento": 0.19035366365864922,
+   "material": "blindagem",
+   "osso": "tarso_esq"
+  },
+  {
+   "nome": "metatarso_dir_55",
+   "tipo": "capsula",
+   "pos": [
+    -0.241,
+    0.205,
+    -0.974
+   ],
+   "rot": [
+    165.03,
+    0,
+    0
+   ],
+   "raio": 0.05,
+   "comprimento": 0.19035366365864922,
+   "material": "blindagem",
+   "osso": "tarso_dir"
+  },
+  {
+   "nome": "pistao_tarso_esq_56",
+   "tipo": "cilindro",
+   "pos": [
+    0.241,
+    0.235,
+    -1.019
+   ],
+   "rot": [
+    163.142,
+    0,
+    0
+   ],
+   "raio": 0.016,
+   "raio_topo": 0.016,
+   "altura": 0.2930959740426333,
+   "segmentos": 20,
+   "material": "pistao",
+   "osso": "tarso_esq"
+  },
+  {
+   "nome": "pistao_tarso_dir_56",
+   "tipo": "cilindro",
+   "pos": [
+    -0.241,
+    0.235,
+    -1.019
+   ],
+   "rot": [
+    163.142,
+    0,
+    0
+   ],
+   "raio": 0.016,
+   "raio_topo": 0.016,
+   "altura": 0.2930959740426333,
+   "segmentos": 20,
+   "material": "pistao",
+   "osso": "tarso_dir"
+  },
+  {
+   "nome": "pata_tras_esq",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.16,
+    0.075,
+    0.2
+   ],
+   "raio": 0.033,
+   "pos": [
+    0.241,
+    0.045,
+    -0.917
+   ],
+   "material": "blindagem",
+   "osso": "pata_tras_esq"
+  },
+  {
+   "nome": "pata_tras_dir",
+   "tipo": "caixa_arredondada",
+   "tamanho": [
+    0.16,
+    0.075,
+    0.2
+   ],
+   "raio": 0.033,
+   "pos": [
+    -0.241,
+    0.045,
+    -0.917
+   ],
+   "material": "blindagem",
+   "osso": "pata_tras_dir"
+  },
+  {
+   "nome": "garra_tras0_esq",
+   "tipo": "cone",
+   "raio": 0.013,
+   "altura": 0.06,
+   "pos": [
+    0.196,
+    0.029,
+    -0.812
+   ],
+   "rot": [
+    100,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "pata_tras_esq"
+  },
+  {
+   "nome": "garra_tras0_dir",
+   "tipo": "cone",
+   "raio": 0.013,
+   "altura": 0.06,
+   "pos": [
+    -0.196,
+    0.029,
+    -0.812
+   ],
+   "rot": [
+    100,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "pata_tras_dir"
+  },
+  {
+   "nome": "garra_tras1_esq",
+   "tipo": "cone",
+   "raio": 0.013,
+   "altura": 0.06,
+   "pos": [
+    0.241,
+    0.029,
+    -0.812
+   ],
+   "rot": [
+    100,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "pata_tras_esq"
+  },
+  {
+   "nome": "garra_tras1_dir",
+   "tipo": "cone",
+   "raio": 0.013,
+   "altura": 0.06,
+   "pos": [
+    -0.241,
+    0.029,
+    -0.812
+   ],
+   "rot": [
+    100,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "pata_tras_dir"
+  },
+  {
+   "nome": "garra_tras2_esq",
+   "tipo": "cone",
+   "raio": 0.013,
+   "altura": 0.06,
+   "pos": [
+    0.287,
+    0.029,
+    -0.812
+   ],
+   "rot": [
+    100,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "pata_tras_esq"
+  },
+  {
+   "nome": "garra_tras2_dir",
+   "tipo": "cone",
+   "raio": 0.013,
+   "altura": 0.06,
+   "pos": [
+    -0.287,
+    0.029,
+    -0.812
+   ],
+   "rot": [
+    100,
+    0,
+    0
+   ],
+   "material": "dente",
+   "osso": "pata_tras_dir"
+  }
+ ]
+}

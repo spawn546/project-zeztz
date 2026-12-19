@@ -9,6 +9,8 @@ import { pass, uniform } from 'three/tsl';
 import { dof } from 'three/addons/tsl/display/DepthOfFieldNode.js';
 import { montarRig, volumesRepouso, pesoDoOsso } from './rig.js';
 import { avaliarShot } from './animacao.js';
+import { definirContexto } from './ossos.js';
+import { alturaTerreno } from './natureza.js';
 import { U, criarCeu, criarChuva, aplicarAmbiente, valorNoQuadro, criarPipeline, criarUniformsPos, aplicarPos } from './atmosfera.js';
 
 const rad = THREE.MathUtils.degToRad;
@@ -262,6 +264,7 @@ export class Cena {
       this.cena.add(grupo);
       this.instancias.set(a.nome, inst);
     }
+    this.prepararChao();
     this.montarLuzes(luzes[shot.luz?.rig], shot.overrides || [], shot.luzes_extras || []);
     this.aplicarOverridesMateriais(shot.overrides || []);
     const cam = shot.camera || {};
@@ -274,6 +277,26 @@ export class Cena {
     this.aplicarVisual();
     this.sujo = true;
     return relatorio;
+  }
+
+  /** Função de chão para pés e patas: terreno pela fórmula exata, peças marcadas "chao" por raycast. */
+  prepararChao() {
+    this.cena.updateMatrixWorld(true);
+    const terrenos = [], pecas = [];
+    this.cena.traverse((m) => { if (m.userData?.chao) (m.userData.terrenoDef ? terrenos : pecas).push(m); });
+    const ray = new THREE.Raycaster(), v = new THREE.Vector3(), baixo = new THREE.Vector3(0, -1, 0), cache = new Map();
+    const solo = (x, z) => {
+      const k = `${Math.round(x * 20)},${Math.round(z * 20)}`;
+      if (cache.has(k)) return cache.get(k);
+      let h = -Infinity;
+      for (const t of terrenos) { t.worldToLocal(v.set(x, 0, z)); const y = alturaTerreno(t.userData.terrenoDef, v.x, v.z); h = Math.max(h, t.localToWorld(v.set(v.x, y, v.z)).y); }
+      if (pecas.length) { ray.set(v.set(x, 300, z), baixo); const hit = ray.intersectObjects(pecas, false)[0]; if (hit) h = Math.max(h, hit.point.y); }
+      if (h === -Infinity) h = 0;
+      if (cache.size > 200000) cache.clear();
+      cache.set(k, h); return h;
+    };
+    this.solo = solo;
+    definirContexto({ fps: this.fps || 24, solo });
   }
 
   /**
