@@ -107,6 +107,7 @@ export default {
       const m = motorForcado || s.render?.motor || 'raster';
       if (m === 'path' && s.render?.config) motor.aplicarConfig(s.render.config);
       const [ini, fim] = s.quadros;
+      if (m === 'raster') { ctx.irQuadro(ini); const ta = performance.now(); await motor.cena.aquecer?.(); escrever(`${s.id}: materiais compilados em ${((performance.now() - ta) / 1000).toFixed(1)} s`); }
       const nome = job || `${s.episodio}_${s.id}_${Date.now().toString(36)}`;
       const item = { nome, motor: m, total: Math.floor((fim - ini) / passo) + 1, feitos: 0, status: 'rendendo' };
       fila.push(item); desenharBaixo();
@@ -118,7 +119,7 @@ export default {
         if (cancelado()) throw new Error('cancelado por você');
         ctx.irQuadro(q);
         const tc = performance.now();
-        const blob = await motor.capturar({ largura: w, camera: 'shot', motor: m });
+        const blob = await motor.capturar({ largura: w, camera: 'shot', motor: m, manter: true });
         const te = performance.now();
         await api.enviarQuadro(nome, n++, blob);
         console.debug('[render]', s.id, q, 'captura', Math.round(te - tc), 'envio', Math.round(performance.now() - te));
@@ -180,6 +181,7 @@ export default {
         const ult = fila[fila.length - 1]; if (ult && ult.status !== 'pronto') ult.erro = e.message;
       } finally {
         ctx.cena.usarCameraShot = camAntes;
+        ctx.cena.capturando = false; ctx.cena.redimensionar(); ctx.cena.sujo = true;
         rodando = estado.renderRodando = false; estado.cancelarRender = false;
         removeEventListener('beforeunload', segurar);
         document.body.classList.remove('renderizando'); document.title = tituloAntes;

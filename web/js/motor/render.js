@@ -165,7 +165,7 @@ export class Motor {
    * Renderiza um quadro final em PNG (sem ajudantes) na resolução pedida.
    * No path tracing, acumula até as amostras ou o tempo do preset.
    */
-  async capturar({ largura = 1280, altura, camera = 'shot', ajudantes = false, motor } = {}) {
+  async capturar({ largura = 1280, altura, camera = 'shot', ajudantes = false, motor, manter = false } = {}) {
     const c = this.cena;
     const usar = motor || this.modo;
     const antes = { shot: c.usarCameraShot, w: c.canvas.width, h: c.canvas.height, pr: c.renderer.getPixelRatio() };
@@ -174,8 +174,10 @@ export class Motor {
     const asp = cam === c.cameraShot ? c.proporcao : c.canvas.clientWidth / c.canvas.clientHeight;
     altura = altura || Math.round(largura / asp);
     c.capturando = true;
-    c.renderer.setPixelRatio(1);
-    c.renderer.setSize(largura, altura, false);
+    // num job de render o tamanho fica fixo entre quadros (manter): redimensionar o canvas a cada
+    // quadro realoca todos os alvos do pós-processo e a GPU engasga a cada dezena de quadros
+    if (c.renderer.getPixelRatio() !== 1) c.renderer.setPixelRatio(1);
+    if (c.canvas.width !== largura || c.canvas.height !== altura) c.renderer.setSize(largura, altura, false);
     const aspAntes = cam.aspect; cam.aspect = largura / altura; cam.updateProjectionMatrix();
     let blob;
     try {
@@ -207,9 +209,10 @@ export class Motor {
         }
       }
     } finally {
+      c.capturando = false;
+      if (manter && usar !== 'path') { c.sujo = false; return blob; }
       cam.aspect = aspAntes; cam.updateProjectionMatrix();
       c.renderer.setPixelRatio(antes.pr);
-      c.capturando = false;
       c.usarCameraShot = antes.shot;
       c.redimensionar();
       if (this.tracer && this.modo === 'path') { this.aplicarConfig(); await this.tracer.setScene(c.cena, c.cameraAtiva); }

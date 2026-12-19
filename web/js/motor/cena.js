@@ -649,6 +649,24 @@ export class Cena {
     return v.z > 1 ? null : [(v.x + 1) / 2 * el.clientWidth, (1 - v.y) / 2 * el.clientHeight];
   }
 
+  /** Compila de uma vez os pipelines de tudo que pode aparecer no shot: sem isso cada material
+   *  compila na primeira vez que entra em quadro e o render trava minutos no meio do shot. */
+  async aquecer() {
+    const mexidos = [];
+    this.cena.traverse((o) => {
+      // luzes ficam como estão: mudar o conjunto de luzes recompila tudo de novo
+      if (o.isLight || o === this.ajudantes || o.parent === this.ajudantes) return;
+      mexidos.push([o, o.frustumCulled, o.visible]);
+      o.frustumCulled = false; o.visible = true;
+    });
+    try {
+      this.desenharRaster(false);
+      const gpu = this.renderer.backend?.device?.queue.onSubmittedWorkDone?.();
+      await Promise.race([gpu, new Promise((r) => setTimeout(r, 120000))]);
+    } finally { for (const [o, fc, v] of mexidos) { o.frustumCulled = fc; o.visible = v; } }
+    this.sujo = true;
+  }
+
   desenharRaster(ajudantes = true) {
     const r = this.renderer;
     r.autoClear = true;

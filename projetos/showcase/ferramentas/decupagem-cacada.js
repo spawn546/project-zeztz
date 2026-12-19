@@ -148,6 +148,7 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
   const chuva = { keys: [{ q: 0, v: 0 }, { q: qChuva, v: 0 }, { q: qChuva + 40, v: 0.45 }, { q: qRugido, v: 0.85 }, { q: qImpacto, v: 1 }, { q: N, v: 1 }] };
   const raios = [{ q: qPortico + 14, forca: 1.1 }, { q: qRugido + 12, forca: 1.4 }, { q: qImpacto + 46, forca: 0.9 }, { q: qImpacto + 92, forca: 1.2 }];
   const ceu = { tipo: 'tempestade', zenite: '#2f353d', horizonte: '#7c838b', nuvem_clara: '#a9b0b8', nuvem_escura: '#22262b', cobertura: 0.66, escala: 1, velocidade: 0.05, base: 85, topo: 900, densidade: 0.04, absorcao: 0.95, luz_sol: 0.75, sol: [-0.4, 0.7, -0.55] };
+  const ceuNoite = { ...ceu, zenite: '#161a20', horizonte: '#323840', nuvem_clara: '#5d6570', nuvem_escura: '#111418', luz_sol: 0.3 };
   const ambienteBase = { ceu, chuva, raios, vento: { forca: 0.8, direcao: [0.9, 0.35] }, nevoa: { densidade: 0.0009, cor: '#7d858d' } };
 
   // refletores da arena (6 postes, 2 luminárias cada): cones volumétricos fazem a chuva aparecer
@@ -310,11 +311,12 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
     const usaArena = (s.luzes_extras || []).some((l) => l.nome.startsWith('refletor'));
     const doc = {
       id: s.id, episodio: 'EP01', descricao: s.descricao, quadros: [s.q0, s.q1], portao: 'layout',
-      assets, luz: { rig: 'luzes/tempestade', modo: 'realtime' }, render: { motor: 'raster', preset: 'Raster Alto' },
+      assets, luz: { rig: usaArena ? 'luzes/tempestade_noite' : 'luzes/tempestade', modo: 'realtime' }, render: { motor: 'raster', preset: 'Raster Alto' },
       camadas: { base: { mudo: false }, procedural: { mudo: false }, correcoes: { mudo: false } },
-      camera: s.camera, ambiente: { ...ambienteBase, nevoa: usaArena ? { densidade: 0.0016, cor: '#6f7882' } : ambienteBase.nevoa },
+      // na arena a tempestade fecha o céu: o ambiente escurece para os refletores, neons e relâmpagos desenharem a cena
+      camera: s.camera, ambiente: usaArena ? { ...ambienteBase, ceu: ceuNoite, nevoa: { densidade: 0.0019, cor: '#262b31' } } : ambienteBase,
       trilhas: [...s.trilhas, ...correcoesTigre], procedurais, efeitos: s.efeitos || [], luzes_extras: s.luzes_extras || [],
-      sons: s.sons, marcadores: [], overrides: [], pos: graduacao(usaArena ? { bloom: 0.55, contraste: 1.18 } : {}),
+      sons: s.sons, marcadores: [], overrides: [], pos: graduacao(usaArena ? { bloom: 0.85, contraste: 1.24, saturacao: 0.85, sombras: [0, 0.01, 0.035], vinheta: 0.62 } : {}),
       gerado_por: 'ferramentas/decupagem-cacada.js',
     };
     saida.push(doc);

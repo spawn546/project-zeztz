@@ -1,0 +1,10 @@
+{
+  "id": "tempestade_noite",
+  "versao": 1,
+  "descricao": "Tempestade escurecendo: o céu quase não ilumina, quem desenha a cena são os refletores, neons e relâmpagos.",
+  "ambiente": { "ceu": "#3a4049", "horizonte": "#2a2f36", "chao": "#15171a", "intensidade": 0.32 },
+  "luzes": [
+    { "nome": "Sol encoberto", "tipo": "direcional", "pos": [-18, 30, -22], "alvo": [0, 0, 0], "cor": "#9fb0c4", "intensidade": 0.45, "sombra": true },
+    { "nome": "Céu (preenchimento)", "tipo": "area", "pos": [10, 14, 12], "alvo": [0, 1, 0], "cor": "#7f90a6", "intensidade": 0.35, "largura": 20, "altura": 20 }
+  ]
+}

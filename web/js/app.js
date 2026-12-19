@@ -232,7 +232,7 @@ function laco(t) {
       irQuadro(q);
     }
   }
-  motor.passo();
+  if (!estado.renderRodando) motor.passo(); // no render a captura desenha cada quadro; o laço só duplicaria o trabalho da GPU
   emitir('tique');
 }
 

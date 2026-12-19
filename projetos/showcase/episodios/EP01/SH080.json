@@ -66,7 +66,7 @@
     }
   ],
   "luz": {
-    "rig": "luzes/tempestade",
+    "rig": "luzes/tempestade_noite",
     "modo": "realtime"
   },
   "render": {
@@ -93,10 +93,10 @@
   "ambiente": {
     "ceu": {
       "tipo": "tempestade",
-      "zenite": "#2f353d",
-      "horizonte": "#7c838b",
-      "nuvem_clara": "#a9b0b8",
-      "nuvem_escura": "#22262b",
+      "zenite": "#161a20",
+      "horizonte": "#323840",
+      "nuvem_clara": "#5d6570",
+      "nuvem_escura": "#111418",
       "cobertura": 0.66,
       "escala": 1,
       "velocidade": 0.05,
@@ -104,7 +104,7 @@
       "topo": 900,
       "densidade": 0.04,
       "absorcao": 0.95,
-      "luz_sol": 0.75,
+      "luz_sol": 0.3,
       "sol": [
         -0.4,
         0.7,
@@ -165,8 +165,8 @@
       ]
     },
     "nevoa": {
-      "densidade": 0.0016,
-      "cor": "#6f7882"
+      "densidade": 0.0019,
+      "cor": "#262b31"
     }
   },
   "trilhas": [
@@ -2108,16 +2108,16 @@
   "marcadores": [],
   "overrides": [],
   "pos": {
-    "bloom": 0.55,
-    "contraste": 1.18,
-    "saturacao": 0.7,
+    "bloom": 0.85,
+    "contraste": 1.24,
+    "saturacao": 0.85,
     "temperatura": -0.5,
     "sombras": [
       0,
-      0.012,
-      0.03
+      0.01,
+      0.035
     ],
-    "vinheta": 0.5,
+    "vinheta": 0.62,
     "grao": 0.06
   },
   "gerado_por": "ferramentas/decupagem-cacada.js"
