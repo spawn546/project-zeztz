@@ -2,7 +2,7 @@
 // grama e pedras. Tudo determinístico por semente: a mesma receita gera o mesmo mundo sempre.
 //
 // Passos novos (receitas):
-//   { tipo: "terreno", tamanho: [w, d], resolucao: 256, altura: 2.5, escala: 0.03, semente: 1,
+//   { tipo: "terreno", tamanho: [w, d], resolucao: 256, altura: 2.5, frequencia: 0.03 (NÃO use "escala": escala o objeto), semente: 1,
 //     planos: [{ centro: [x, z], raio, borda, altura } | { caminho: [[x,z]...], largura, borda, altura }],
 //     cores: { grama, seca, terra, neve, rocha }, neve: 0..1 }
 //   { tipo: "montanhas", raio: [350, 650], altura: 180, picos: 9, semente, neve: 0.55 }
@@ -37,7 +37,7 @@ export function distZona(z, x, y) {
 
 /** Altura do terreno em (x, z), mundo local do cenário. */
 export function alturaTerreno(p, x, z) {
-  const s = p.semente ?? 1, e = p.escala ?? 0.03, A = p.altura ?? 2.5;
+  const s = p.semente ?? 1, e = p.frequencia ?? 0.03, A = p.altura ?? 2.5;
   let h = fbm(x * e + s * 17.3, s * 3.1, z * e - s * 9.7, 5) * A * 2;
   h += fbm(x * e * 4 + 5, s, z * e * 4 - 3, 3) * A * 0.25;
   for (const pl of p.planos || []) {

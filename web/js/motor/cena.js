@@ -95,6 +95,7 @@ export class Cena {
     this.controles = new OrbitControls(this.camera, this.canvas);
     this.controles.target.set(0, 0.9, 0);
     this.controles.enableDamping = true;
+    this.controles.maxDistance = 1500;
     this.controles.addEventListener('change', () => { this.sujo = true; this.aoMoverCamera?.(); });
     this.controles.addEventListener('end', () => { if (this.pilotando) this.aoSoltarPiloto?.(); });
 
@@ -564,10 +565,14 @@ export class Cena {
 
   enquadrar(o = this.objetoSelecionado()) {
     const b = new THREE.Box3();
-    if (o) b.setFromObject(o); else this.cena.traverseVisible((x) => { if (x.isMesh) b.expandByObject(x); });
+    // céu, chuva e fundos (serra, terreno gigante) não entram: enquadra a área de ação
+    const ignorar = (x) => { for (let p = x; p; p = p.parent) if (p.userData?.atmosfera || p.userData?.fundo) return true; return false; };
+    if (o) b.setFromObject(o); else this.cena.traverseVisible((x) => { if (x.isMesh && !ignorar(x)) b.expandByObject(x); });
+    if (!o && b.getSize(new THREE.Vector3()).length() > 300) { const c0 = b.getCenter(new THREE.Vector3()); b.setFromCenterAndSize(c0, new THREE.Vector3(60, 10, 60)); }
     if (b.isEmpty()) return;
     const c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() * 0.6;
     const dir = this.camera.position.clone().sub(this.controles.target).normalize();
+    if (!Number.isFinite(dir.y) || dir.y < 0.35) { dir.y = 0.35; dir.normalize(); } // nunca por baixo do chão
     this.controles.target.copy(c);
     this.camera.position.copy(c).addScaledVector(dir, Math.max(r / Math.tan(rad(this.camera.fov / 2)), 0.6));
     this.controles.update(); this.sujo = true;

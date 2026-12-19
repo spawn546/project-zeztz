@@ -36,7 +36,6 @@
       ],
       "resolucao": 320,
       "altura": 3.2,
-      "escala": 0.022,
       "semente": 4,
       "neve": 0.14,
       "planos": [
@@ -79,7 +78,8 @@
         "terra": "#4b443a",
         "neve": "#d3d8dc",
         "rocha": "#66655f"
-      }
+      },
+      "frequencia": 0.022
     },
     {
       "nome": "serra",

@@ -72,7 +72,7 @@ function malha(p, materiais, modoRig) {
   m.name = p.nome;
   aplicarTransformacao(m, p);
   m.castShadow = p.lado !== 'dentro'; m.receiveShadow = true;
-  m.userData = { passo: p.nome, material: p.material, osso: p.osso || null, tipo: p.tipo, vinculo: p.vinculo || null, ossos: p.ossos || null, rigidez: p.rigidez || null, preservar_volume: p.preservar_volume ?? null, inflar: p.inflar ?? null };
+  m.userData = { passo: p.nome, material: p.material, osso: p.osso || null, tipo: p.tipo, vinculo: p.vinculo || null, ossos: p.ossos || null, rigidez: p.rigidez || null, preservar_volume: p.preservar_volume ?? null, inflar: p.inflar ?? null, fundo: p.fundo ?? (p.tipo === 'montanhas' || p.tipo === 'terreno') };
   return m;
 }
 
