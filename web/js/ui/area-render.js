@@ -4,6 +4,7 @@ import { h, limpar, secao, aviso, campoSlider } from './comum.js';
 import { clonar } from '../estado.js';
 import { exportarGLB } from '../motor/exportar.js';
 import { sonsParaRender } from '../motor/sons.js';
+import { PRESETS, resolverVfx } from '../motor/vfx.js';
 
 const RESOLUCOES = [[1280, 720, '720p'], [1920, 1080, '1080p'], [2560, 1440, '1440p'], [3840, 2160, '4K']];
 
@@ -53,6 +54,48 @@ export default {
         au.arquivo && h('audio', { controls: true, src: `/api/arquivo?caminho=${encodeURIComponent(au.arquivo)}`, style: { width: '100%', height: '32px' } }));
     }
 
+    /** Módulo de VFX do shot aberto: último estágio antes do render (só pela câmera do shot). */
+    let lutsBiblioteca = null;
+    function secaoVfx() {
+      const s = estado.shot; if (!s) return null;
+      if (!lutsBiblioteca) { lutsBiblioteca = []; fetch('/luts/catalogo.json').then((r) => r.json()).then((j) => { lutsBiblioteca = j.luts; desenhar(); }).catch(() => {}); }
+      const lutsProjeto = estado.arquivos.filter((a) => /\.cube$/i.test(a));
+      const v = s.vfx, c = resolverVfx(v);
+      const gravar = async (muda, descricao = 'VFX') => {
+        const n = clonar(estado.shot);
+        n.vfx = muda === null ? undefined : { ...(n.vfx || {}), ...muda };
+        if (!n.vfx) delete n.vfx;
+        estado.shot = n; await ctx.salvar(estado.shotCaminho, n, descricao); ctx.cena.usarCameraShot = true; await ctx.montarCena(); desenhar();
+      };
+      const sl = (rotulo, campo, min, max, passo, dica, ler = (x) => x[campo], escrever = (x) => ({ [campo]: x })) => campoSlider({ rotulo, min, max, passo, valor: ler(c), dica, aoSoltar: (x) => gravar(escrever(x)) });
+      return secao('VFX do ' + s.id, h('span.etiqueta', { style: { color: 'var(--texto2)' }, dica: 'Só aparece pela câmera do shot e no render' }, v ? 'ligado' : 'desligado'),
+        h('label.lbl', 'Preset'),
+        h('select.campo', { 'aria-label': 'Preset de VFX', dica: 'Câmera corporal, drone, filme, VHS, térmica ou visão noturna. Os campos abaixo ajustam por cima do preset', onchange: (e) => (e.target.value ? gravar({ preset: e.target.value }, 'VFX: preset ' + e.target.value) : gravar(null, 'VFX desligado')) },
+          h('option', { value: '' }, 'sem VFX'), Object.keys(PRESETS).map((k) => h('option', { value: k, selected: v?.preset === k }, k.replace('_', ' ')))),
+        c && [
+          h('label.lbl', 'LUT'),
+          h('select.campo', { 'aria-label': 'LUT de cor', dica: 'Tabela de cor 3D (.cube). As da biblioteca ficam em web/luts; as do projeto, em qualquer pasta dele', onchange: (e) => gravar({ lut: e.target.value || null }, 'VFX: LUT') },
+            h('option', { value: '' }, 'nenhuma'), (lutsBiblioteca || []).map((l) => h('option', { value: l, selected: c.lut === l }, l.replace('_', ' '))), lutsProjeto.map((l) => h('option', { value: l, selected: c.lut === l }, l))),
+          sl('Força da LUT', 'lut_forca', 0, 1, 0.05, 'Mistura entre a cor graduada e a LUT'),
+          sl('Lente', 'lente', -0.3, 0.8, 0.01, 'Distorção de barril (positivo, lente grande-angular) ou almofada (negativo)'),
+          sl('Zoom', 'zoom', 1, 1.3, 0.01, 'Recorta as bordas que a lente e o tremor deixariam vazias'),
+          sl('Aberração', 'aberracao', 0, 0.02, 0.0005, 'Separação de vermelho e azul nas bordas'),
+          sl('Nitidez', 'nitidez', -1, 2, 0.05, 'Nitidez digital de câmera barata; negativo amacia'),
+          sl('Tremor', 'tremor', 0, 0.03, 0.0005, 'Câmera na mão: amplitude do balanço', (x) => x.tremor.amp, (x) => ({ tremor: { ...(estado.shot.vfx?.tremor || {}), amp: x } })),
+          sl('Ruído', 'ruido', 0, 0.25, 0.005, 'Ruído de sensor, mais forte no escuro'),
+          sl('Ruído de cor', 'ruido_cor', 0, 0.15, 0.005, 'Pontos coloridos do sensor'),
+          sl('Linhas', 'linhas', 0, 0.5, 0.01, 'Linhas de varredura (VHS, monitor)'),
+          sl('Exposição oscilando', 'bombeio', 0, 0.2, 0.005, 'Exposição automática procurando o ponto'),
+          sl('Vinheta', 'vinheta', 0, 1, 0.01, 'Escurece as bordas'),
+          sl('Barras', 'barras', 0, 0.2, 0.005, 'Faixas pretas de cinema'),
+          h('label.lbl', 'HUD'),
+          h('select.campo', { 'aria-label': 'HUD', dica: 'Interface do aparelho desenhada por cima da imagem', onchange: (e) => gravar({ hud: { ...(estado.shot.vfx?.hud || {}), tipo: e.target.value } }, 'VFX: HUD') },
+            ['nenhum', 'bodycam', 'drone'].map((k) => h('option', { value: k, selected: (c.hud?.tipo || 'nenhum') === k }, k))),
+          c.hud?.tipo !== 'nenhum' && h('input.campo', { 'aria-label': 'Texto do HUD', placeholder: 'texto extra no HUD', value: c.hud?.texto || '', dica: 'Linha de texto livre (identificação, missão, alvo)', onchange: (e) => gravar({ hud: { ...(estado.shot.vfx?.hud || {}), texto: e.target.value } }, 'VFX: texto do HUD') }),
+          c.hud?.tipo !== 'nenhum' && h('input.campo', { 'aria-label': 'Identificação no HUD', placeholder: 'identificação', value: c.hud?.unidade || '', dica: 'Nome da unidade ou do drone', onchange: (e) => gravar({ hud: { ...(estado.shot.vfx?.hud || {}), unidade: e.target.value } }, 'VFX: identificação') }),
+        ]);
+    }
+
     function desenhar() {
       const total = [...marcados].reduce((s, c) => s + duracao(shotsInfo[c]), 0);
       limpar(esq,
@@ -75,6 +118,7 @@ export default {
           h('label.linha', { dica: 'Exporta também a cena com a animação em GLB, para abrir em qualquer visualizador', style: { fontSize: '12px' } },
             h('input', { type: 'checkbox', checked: cfg.glb, onchange: (e) => { cfg.glb = e.target.checked; salvarCfg(); } }), 'Arquivo da animação (GLB)')),
         secaoAudio(),
+        secaoVfx(),
         secao('Renderizar', null,
           h('button.cta', { disabled: rodando || !marcados.size, dica: 'Um vídeo por shot marcado, na pasta saidas do projeto', onclick: () => rodarFila(false) }, rodando ? 'Renderizando…' : `Renderizar ${plural(marcados.size, 'shot', 'shots')}`),
           h('button.tb', { disabled: rodando || marcados.size < 2, dica: 'Junta os shots marcados, em ordem, num vídeo só', onclick: () => rodarFila(true) }, 'Montar episódio'),

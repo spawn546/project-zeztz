@@ -12,6 +12,7 @@ import { montarRig, volumesRepouso, pesoDoOsso } from './rig.js';
 import { avaliarShot } from './animacao.js';
 import { definirContexto } from './ossos.js';
 import { alturaTerreno } from './natureza.js';
+import { criarUniformsVfx, aplicarVfx, atualizarVfx } from './vfx.js';
 import { U, criarCeu, criarChuva, aplicarAmbiente, valorNoQuadro, criarPipeline, criarUniformsPos, aplicarPos } from './atmosfera.js';
 import { molharInstancia, criarRespingos, escolherLuzesChuva, umidadeNoQuadro } from './chuva.js';
 import { criarEfeitos, criarCone, atualizarCone, animarLuz } from './efeitos.js';
@@ -242,13 +243,14 @@ export class Cena {
 
   get dofLigado() { return !!this.shot?.camera?.dof && (this.usarCameraShot || this.pilotando); }
   /** pela câmera do shot o quadro passa pelo pós (DOF, bloom, cor, vinheta, grão) */
-  get posLigado() { return (this.usarCameraShot || this.pilotando) && (!!this.shot?.pos || this.dofLigado); }
+  get posLigado() { return (this.usarCameraShot || this.pilotando) && (!!this.shot?.pos || !!this.shot?.vfx || this.dofLigado); }
+  get vfxLigado() { return !!this.shot?.vfx && (this.usarCameraShot || this.pilotando); }
 
   pipelinePos(cam) {
     this.posU ||= criarUniformsPos();
     this.pipes ||= new Map();
-    const chave = cam.uuid + (this.dofLigado ? ':dof' : '');
-    if (!this.pipes.has(chave)) this.pipes.set(chave, criarPipeline(this.renderer, this.cena, cam, U, { ...this.posU, dof: this.dofLigado ? this.posU.dof : null }));
+    const chave = cam.uuid + (this.dofLigado ? ':dof' : '') + (this.vfxLigado ? ':vfx' : '');
+    if (!this.pipes.has(chave)) this.pipes.set(chave, criarPipeline(this.renderer, this.cena, cam, U, { ...this.posU, dof: this.dofLigado ? this.posU.dof : null, vfx: this.vfxLigado ? (this.vfxU ||= criarUniformsVfx()) : null }));
     if (this.dofLigado) { const d = this.parametrosDof(); this.posU.dof.foco.value = d.foco; this.posU.dof.faixa.value = d.faixa; this.posU.dof.bokeh.value = d.bokeh; }
     return this.pipes.get(chave);
   }
@@ -341,6 +343,7 @@ export class Cena {
     this.ceu.visible = !!amb.ceu; this.chuva.visible = amb.chuva != null;
     if (!this.ceu.parent) this.cena.add(this.ceu, this.chuva);
     this.posU ||= criarUniformsPos(); aplicarPos(this.posU, shot.pos);
+    if (shot.vfx) { this.vfxU ||= criarUniformsVfx(); aplicarVfx(this.vfxU, shot.vfx); } else if (this.vfxU) aplicarVfx(this.vfxU, null);
     this.aplicarVisual();
     this.sujo = true;
     this.lotesProntos = this.prepararLotes(shot);
@@ -875,6 +878,7 @@ export class Cena {
     if (this.posLigado) {
       // o loop é nosso (não setAnimationLoop): avança o quadro dos nós para o pass renderizar de novo
       r._nodes?.nodeFrame?.update();
+      if (this.vfxLigado && this.vfxU) { const tam = r.getDrawingBufferSize(new THREE.Vector2()); atualizarVfx(this.vfxU, { cam: this.cameraAtiva, tempo: U.tempo.value, largura: tam.x, altura: tam.y }); }
       this.pipelinePos(this.cameraAtiva).render();
     }
     else r.render(this.cena, this.cameraAtiva);

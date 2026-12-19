@@ -15,6 +15,7 @@ import {
 } from 'three/tsl';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { dof } from 'three/addons/tsl/display/DepthOfFieldNode.js';
+import { estagioVfx } from './vfx.js';
 
 /** Uniforms globais da atmosfera (um conjunto por cena). */
 /** Semente por pixel: coordenada inteira de tela + quadro, sem padrão linear (que vira riscos). */
@@ -224,7 +225,7 @@ export function criarPipeline(renderer, cena, cam, U, P) {
   const comBloom = cor.add(b.mul(P.bloom));
   const pipe = new THREE.RenderPipeline(renderer);
   pipe.outputColorTransform = false;
-  pipe.outputNode = Fn(() => {
+  const graduada = Fn(() => {
     const c0 = renderOutput(comBloom.mul(P.exposicao)).rgb; // tone mapping + sRGB
     // contraste em torno do cinza médio, saturação pela luminância, temperatura, sombras tingidas
     const c1 = c0.sub(0.5).mul(P.contraste).add(0.5);
@@ -236,6 +237,8 @@ export function criarPipeline(renderer, cena, cam, U, P) {
     const g = ruidoPixel(U, 2).sub(0.5).mul(P.grao);
     return vec4(clamp(c3.mul(vin).add(g), 0, 1), 1);
   })();
+  // módulo de VFX: só quando o shot pede (lente, LUT, tremor, ruído de sensor, HUD)
+  pipe.outputNode = P.vfx ? estagioVfx(graduada, P.vfx, U) : graduada;
   return pipe;
 }
 

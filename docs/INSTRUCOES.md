@@ -99,3 +99,11 @@ Sem esse campo, o estúdio deduz pelo id, pela descrição e pelos materiais. Se
   2. Mapeie os nomes em `ferramentas/montar-sons.mjs`.
   3. Rode `node montar-sons.mjs` de dentro de `ferramentas/`.
   4. Confira `sons/LICENCAS.md`.
+
+## VFX (módulo antes do render)
+Só use quando o usuário pedir um visual de câmera ou de filme. Fica em `shot.vfx` e roda depois da graduação de cor (`shot.pos`), só pela câmera do shot e no render.
+- `preset`: `bodycam` (câmera corporal: grande-angular, ruído, nitidez digital, exposição oscilando, HUD com REC e data), `drone` (HUD com mira, rumo, altitude), `filme`, `vhs`, `termico`, `visao_noturna`, `limpo`.
+- Campos que sobrepõem o preset: `lut` (nome da biblioteca em web/luts: bodycam, drone, filme_quente, noite_azul, vhs, bleach, termico, visao_noturna; ou caminho de um .cube do projeto), `lut_forca`, `lente` (barril +, almofada -), `zoom` (>= 1), `aberracao`, `nitidez` (-1 a 2), `tremor {amp, freq, rot}`, `ruido`, `ruido_cor`, `linhas`, `bombeio`, `vinheta`, `barras`, `flash`, `hud {tipo: bodycam|drone|nenhum, unidade, data, texto}`.
+- Tudo é guiado pelo tempo do shot: o mesmo quadro sai igual sempre. Trocar valores não recompila shader.
+- Exemplo: `"vfx": { "preset": "bodycam", "tremor": { "amp": 0.015 }, "hud": { "unidade": "UNIDADE 12" } }`.
+- Confira com estudio_capturar pela câmera do shot. Na interface fica em Render, seção VFX.
