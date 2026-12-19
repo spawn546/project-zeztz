@@ -391,3 +391,12 @@ kbd { font: 500 11px/1 var(--mono); padding: 3px 6px; border: 1px solid var(--bo
 .tl-seq-rot .tb { height: 24px; padding: 0 8px; font-size: 11px; }
 .tl-seq-rot .tb[aria-pressed="true"] { color: var(--sel); border-color: var(--sel); }
 .tl-seq canvas { flex: 1; min-width: 0; height: 100%; cursor: pointer; display: block; }
+
+/* tela de carregamento da cena (some quando os materiais estão compilados) */
+#carregando { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(8, 9, 11, 0.92); transition: opacity 0.35s; }
+#carregando.saindo { opacity: 0; pointer-events: none; }
+.carga-caixa { width: min(380px, 80%); display: grid; gap: 10px; }
+.carga-titulo { font-family: var(--titulo); font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto); }
+.carga-etapa { font-size: 12px; color: var(--texto2); min-height: 16px; }
+.carga-barra { height: 4px; background: var(--painel2); overflow: hidden; }
+.carga-barra i { display: block; height: 100%; width: 0; background: var(--cta); box-shadow: 0 0 8px var(--cta-brilho); transition: width 0.25s; }

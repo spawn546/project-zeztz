@@ -593,15 +593,58 @@ async function iniciar() {
     else if (m.tipo === 'comando') tratarComando(m);
   }, (on) => { estado.conectado = on; statusClaude(); });
 
-  await carregarCatalogoTexturas();
-  await carregarAlturas();
-  await carregarProjeto();
-  if (!estado.shots.length) { estadoVazio(); return; }
-  await abrirShot(estado.shotCaminho);
+  const boot = performance.now(), etapas = [];
+  const etapa = async (nome, rotulo, f) => {
+    carga.passo(rotulo); await quadro();
+    const t = performance.now(); const r = await f(); etapas.push([nome, Math.round(performance.now() - t)]); return r;
+  };
+  await etapa('texturas', 'Catálogo de texturas', carregarCatalogoTexturas);
+  await etapa('alturas', 'Mapas de relevo', carregarAlturas);
+  await etapa('projeto', 'Projeto e shots', carregarProjeto);
+  if (!estado.shots.length) { carga.fim(); estadoVazio(); return; }
+  await etapa('cena', 'Montando a cena', () => abrirShot(estado.shotCaminho));
+  await etapa('lotes', 'Juntando peças estáticas', () => cena.lotesProntos);
+  await etapa('imagens', 'Texturas da cena', () => esperarTexturas((f) => carga.passo(`Texturas da cena (${Math.round(f * 100)}%)`, f)));
+  await etapa('shaders', 'Compilando materiais na placa', () => cena.compilarAsync((f) => carga.passo(`Compilando materiais na placa (${Math.round(f * 100)}%)`, f)));
   trocarArea(new URLSearchParams(location.search).get('area') || localStorage.getItem('estudio.area') || 'animacao');
   statusClaude();
   requestAnimationFrame(laco);
+  carga.fim();
+  window.__boot = { total: Math.round(performance.now() - boot), ...Object.fromEntries(etapas) };
+  console.info('[boot]', JSON.stringify(window.__boot));
   if (primeiraVez() && !new URLSearchParams(location.search).has('semtour')) abrirTour('animacao', { intro: true });
+}
+
+const quadro = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+
+/** Tela de carregamento: etapa atual e barra; some quando a cena está pronta para o primeiro quadro. */
+const carga = (() => {
+  const el = document.getElementById('carregando');
+  const txt = el?.querySelector('.carga-etapa'), barra = el?.querySelector('.carga-barra i');
+  let n = 0; const total = 7;
+  return {
+    passo(rotulo, sub) {
+      if (!el) return;
+      if (sub == null) n++;
+      txt.textContent = rotulo;
+      barra.style.width = `${Math.min(100, ((n - 1 + (sub ?? 0)) / total) * 100)}%`;
+    },
+    fim() { if (!el) return; barra.style.width = '100%'; el.classList.add('saindo'); setTimeout(() => el.remove(), 400); },
+  };
+})();
+
+/** Espera as imagens das texturas da cena chegarem (com progresso), no máximo 60 s. */
+async function esperarTexturas(aoProgresso) {
+  const texs = new Set();
+  cena.cena.traverse((o) => { for (const m of [o.material].flat()) if (m) for (const v of Object.values(m)) if (v?.isTexture && !v.isRenderTargetTexture) texs.add(v); });
+  const lista = [...texs]; if (!lista.length) return;
+  const pronta = (t) => { const i = t.image || t.source?.data; return !!i && (i.complete !== false) && (i.width || i.naturalWidth || i.data); };
+  const limite = performance.now() + 60000;
+  while (performance.now() < limite) {
+    const k = lista.filter(pronta).length; aoProgresso(k / lista.length);
+    if (k === lista.length) return;
+    await new Promise((r) => setTimeout(r, 120));
+  }
 }
 
 /** Projeto sem shots: em vez de painéis em branco, explica o próximo passo. */
@@ -630,4 +673,4 @@ function abrirAtalhos() {
   camada.querySelector('button').focus();
 }
 
-iniciar().catch((e) => { console.error(e); const el = aviso('Falha ao iniciar: ' + e.message, 'erro', { fixo: true, acao: { rotulo: 'Tentar de novo', fazer: () => location.reload() } }); });
+iniciar().catch((e) => { console.error(e); carga.fim(); const el = aviso('Falha ao iniciar: ' + e.message, 'erro', { fixo: true, acao: { rotulo: 'Tentar de novo', fazer: () => location.reload() } }); });

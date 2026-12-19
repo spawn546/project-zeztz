@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { RectAreaLightTexturesLib } from 'three/addons/lights/RectAreaLightTexturesLib.js';
+import { DynamicLighting } from 'three/addons/lighting/DynamicLighting.js';
 import { construir } from './receitas.js';
 import { pass, uniform } from 'three/tsl';
 import { dof } from 'three/addons/tsl/display/DepthOfFieldNode.js';
@@ -112,6 +113,10 @@ export class Cena {
     } catch { /* sem adaptador: segue com o padrão */ }
     const r = new THREE.WebGPURenderer({ canvas: this.canvas, antialias: true, alpha: false, trackTimestamp: true, powerPreference: 'high-performance', requiredLimits });
     await r.init();
+    // luzes sem sombra entram em arrays com laço no shader: shaders bem menores (o Chrome compila
+    // cada um na placa em ~0,5 s com 16 luzes desenroladas) e mudar a quantidade de luzes não recompila.
+    // Desligável: localStorage zeztz.luzDinamica = 0
+    if (localStorage.getItem('zeztz.luzDinamica') !== '0') r.lighting = new DynamicLighting({ maxPointLights: 32, maxSpotLights: 32, maxDirectionalLights: 4 });
     r.toneMapping = THREE.AgXToneMapping;
     r.toneMappingExposure = 1;
     r.shadowMap.enabled = true;
@@ -785,6 +790,40 @@ export class Cena {
 
   /** Compila de uma vez os pipelines de tudo que pode aparecer no shot: sem isso cada material
    *  compila na primeira vez que entra em quadro e o render trava minutos no meio do shot. */
+  /**
+   * Compila todos os materiais da cena sem travar a página (pipelines assíncronos do WebGPU),
+   * com tudo visível e sem corte de câmera, para nenhum material compilar no meio da reprodução.
+   */
+  async compilarAsync(aoProgresso) {
+    await this.lotesProntos;
+    const mexidos = [];
+    this.cena.traverse((o) => {
+      if (o.isLight || o === this.ajudantes || o.parent === this.ajudantes) return;
+      mexidos.push([o, o.frustumCulled, o.visible]);
+      o.frustumCulled = false; o.visible = true;
+    });
+    // medição (window.__compilar): quantos programas e pipelines, e a maior trava da página
+    const b = this.renderer.backend, dev = b.device, med = { programas: 0, pipelines: 0, pipeMaisLento: 0, travaMax: 0 };
+    const fB = b.createNodeBuilder, fA = dev.createRenderPipelineAsync, fS = dev.createRenderPipeline;
+    b.createNodeBuilder = function (...a) { med.programas++; return fB.apply(this, a); };
+    dev.createRenderPipelineAsync = async function (...a) { med.pipelines++; const t = performance.now(); const x = await fA.apply(this, a); med.pipeMaisLento = Math.max(med.pipeMaisLento, performance.now() - t); return x; };
+    dev.createRenderPipeline = function (...a) { med.pipelines++; return fS.apply(this, a); };
+    let ultimo = performance.now(), rodando = true;
+    const tique = () => { const n = performance.now(); med.travaMax = Math.max(med.travaMax, n - ultimo); ultimo = n; if (rodando) requestAnimationFrame(tique); };
+    requestAnimationFrame(tique);
+    const t0 = performance.now();
+    try {
+      if (this.renderer.compileAsync) await this.renderer.compileAsync(this.cena, this.cameraAtiva, null, aoProgresso ? (e) => aoProgresso(e.total ? e.loaded / e.total : 0) : null);
+    } catch (e) { console.warn('compilarAsync', e); }
+    finally {
+      rodando = false; b.createNodeBuilder = fB; dev.createRenderPipelineAsync = fA; dev.createRenderPipeline = fS;
+      med.ms = Math.round(performance.now() - t0); med.travaMax = Math.round(med.travaMax); med.pipeMaisLento = Math.round(med.pipeMaisLento);
+      window.__compilar = med;
+      for (const [o, fc, v] of mexidos) { o.frustumCulled = fc; o.visible = v; }
+    }
+    this.sujo = true;
+  }
+
   async aquecer() {
     await this.lotesProntos;
     const mexidos = [];
