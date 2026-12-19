@@ -4,30 +4,260 @@
   "versao": 1,
   "origem": "receita",
   "descricao": "Tundra fria aberta: campo de grama com manchas secas e neve derretendo, pedras, montanhas nevadas ao fundo. Caminho de grama pisada até a arena no centro.",
-  "som": { "piso": "grama", "ambiente": "externo_vento" },
+  "som": {
+    "piso": "grama",
+    "ambiente": "externo_vento"
+  },
   "materiais": {
-    "chao": { "cor": "#ffffff", "rugosidade": 0.95, "metalico": 0 },
-    "serra": { "cor": "#ffffff", "rugosidade": 0.9, "metalico": 0 },
-    "pedra": { "cor": "#ffffff", "rugosidade": 0.85, "metalico": 0 }
+    "chao": {
+      "cor": "#ffffff",
+      "rugosidade": 0.95,
+      "metalico": 0
+    },
+    "serra": {
+      "cor": "#ffffff",
+      "rugosidade": 0.9,
+      "metalico": 0
+    },
+    "pedra": {
+      "cor": "#ffffff",
+      "rugosidade": 0.85,
+      "metalico": 0
+    }
   },
   "passos": [
-    { "nome": "terreno", "tipo": "terreno", "material": "chao", "tamanho": [420, 420], "resolucao": 320, "altura": 3.2, "escala": 0.022, "semente": 4, "neve": 0.28,
-      "planos": [
-        { "centro": [0, 0], "raio": 24, "borda": 14, "altura": 0 },
-        { "caminho": [[10, 82], [6, 58], [2, 36], [0, 18]], "largura": 7, "borda": 10, "altura": 0 }
+    {
+      "nome": "terreno",
+      "tipo": "terreno",
+      "material": "chao",
+      "tamanho": [
+        420,
+        420
       ],
-      "cores": { "grama": "#56603f", "seca": "#7a7353", "terra": "#4b443a", "neve": "#d3d8dc", "rocha": "#66655f" } },
-    { "nome": "serra", "tipo": "montanhas", "material": "serra", "raio": [380, 720], "altura": 210, "picos": 9, "semente": 5, "neve": 0.5 },
-    { "nome": "grama", "tipo": "espalhar", "forma": "grama", "terreno": "terreno", "area": { "centro": [0, 30], "tamanho": [150, 150] }, "quantidade": 42000,
-      "escala": [0.7, 1.35], "altura": 0.5, "semente": 11, "ruido": 0.35, "cores": ["#66733f", "#8e8656"],
-      "excluir": [{ "centro": [0, 0], "raio": 22.5 }] },
-    { "nome": "capim_alto", "tipo": "espalhar", "forma": "grama", "terreno": "terreno", "area": { "centro": [-11, 60], "raio": 16 }, "quantidade": 9000,
-      "escala": [1.1, 1.8], "altura": 0.85, "laminas": 9, "semente": 23, "cores": ["#5d683a", "#857d4d"],
-      "excluir": [{ "caminho": [[10, 82], [6, 58], [2, 36]], "largura": 4 }] },
-    { "nome": "pedras", "tipo": "espalhar", "forma": "rocha", "terreno": "terreno", "material": "pedra", "area": { "centro": [0, 0], "raio": 190 }, "quantidade": 140,
-      "escala": [0.6, 3.4], "semente": 31, "neve": 0.32,
-      "excluir": [{ "centro": [0, 0], "raio": 26 }, { "caminho": [[10, 82], [6, 58], [2, 36], [0, 18]], "largura": 12 }] },
-    { "nome": "pedrinhas", "tipo": "espalhar", "forma": "pedrinha", "terreno": "terreno", "material": "pedra", "area": { "centro": [0, 30], "tamanho": [120, 130] }, "quantidade": 900,
-      "escala": [0.06, 0.25], "semente": 37, "neve": 0.2, "excluir": [{ "centro": [0, 0], "raio": 21 }] }
+      "resolucao": 320,
+      "altura": 3.2,
+      "escala": 0.022,
+      "semente": 4,
+      "neve": 0.14,
+      "planos": [
+        {
+          "centro": [
+            0,
+            0
+          ],
+          "raio": 24,
+          "borda": 14,
+          "altura": 0
+        },
+        {
+          "caminho": [
+            [
+              10,
+              82
+            ],
+            [
+              6,
+              58
+            ],
+            [
+              2,
+              36
+            ],
+            [
+              0,
+              18
+            ]
+          ],
+          "largura": 7,
+          "borda": 10,
+          "altura": 0
+        }
+      ],
+      "cores": {
+        "grama": "#56603f",
+        "seca": "#7a7353",
+        "terra": "#4b443a",
+        "neve": "#d3d8dc",
+        "rocha": "#66655f"
+      }
+    },
+    {
+      "nome": "serra",
+      "tipo": "montanhas",
+      "material": "serra",
+      "raio": [
+        380,
+        720
+      ],
+      "altura": 210,
+      "picos": 9,
+      "semente": 5,
+      "neve": 0.45
+    },
+    {
+      "nome": "grama",
+      "tipo": "espalhar",
+      "forma": "grama",
+      "terreno": "terreno",
+      "area": {
+        "centro": [
+          0,
+          30
+        ],
+        "tamanho": [
+          150,
+          150
+        ]
+      },
+      "quantidade": 42000,
+      "escala": [
+        0.7,
+        1.35
+      ],
+      "altura": 0.5,
+      "semente": 11,
+      "ruido": 0.35,
+      "cores": [
+        "#66733f",
+        "#8e8656"
+      ],
+      "excluir": [
+        {
+          "centro": [
+            0,
+            0
+          ],
+          "raio": 22.5
+        }
+      ]
+    },
+    {
+      "nome": "capim_alto",
+      "tipo": "espalhar",
+      "forma": "grama",
+      "terreno": "terreno",
+      "area": {
+        "centro": [
+          -11,
+          60
+        ],
+        "raio": 16
+      },
+      "quantidade": 9000,
+      "escala": [
+        1.1,
+        1.8
+      ],
+      "altura": 0.85,
+      "laminas": 9,
+      "semente": 23,
+      "cores": [
+        "#5d683a",
+        "#857d4d"
+      ],
+      "excluir": [
+        {
+          "caminho": [
+            [
+              10,
+              82
+            ],
+            [
+              6,
+              58
+            ],
+            [
+              2,
+              36
+            ]
+          ],
+          "largura": 4
+        }
+      ]
+    },
+    {
+      "nome": "pedras",
+      "tipo": "espalhar",
+      "forma": "rocha",
+      "terreno": "terreno",
+      "material": "pedra",
+      "area": {
+        "centro": [
+          0,
+          0
+        ],
+        "raio": 190
+      },
+      "quantidade": 140,
+      "escala": [
+        0.6,
+        3.4
+      ],
+      "semente": 31,
+      "neve": 0.32,
+      "excluir": [
+        {
+          "centro": [
+            0,
+            0
+          ],
+          "raio": 26
+        },
+        {
+          "caminho": [
+            [
+              10,
+              82
+            ],
+            [
+              6,
+              58
+            ],
+            [
+              2,
+              36
+            ],
+            [
+              0,
+              18
+            ]
+          ],
+          "largura": 12
+        }
+      ]
+    },
+    {
+      "nome": "pedrinhas",
+      "tipo": "espalhar",
+      "forma": "pedrinha",
+      "terreno": "terreno",
+      "material": "pedra",
+      "area": {
+        "centro": [
+          0,
+          30
+        ],
+        "tamanho": [
+          120,
+          130
+        ]
+      },
+      "quantidade": 900,
+      "escala": [
+        0.06,
+        0.25
+      ],
+      "semente": 37,
+      "neve": 0.2,
+      "excluir": [
+        {
+          "centro": [
+            0,
+            0
+          ],
+          "raio": 21
+        }
+      ]
+    }
   ]
 }

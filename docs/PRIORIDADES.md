@@ -15,7 +15,7 @@ A ordem é a prioridade de implementação. O status é atualizado conforme o sh
 | 8 | Controles de animador básicos | Alças de IK com direção de joelho e cotovelo, troca FK/IK, limites de rotação por junta | pendente |
 | 9 | IK só de pernas | IK de braços e segurar objeto | em andamento (showcase: pegar a arma) |
 | 10 | Formato fixo 16:9 | Proporção do projeto (vertical 9:16, quadrado etc.) na câmera, moldura e render | em andamento (showcase) |
-| 11 | Céu liso | Céu procedural com nuvens carregadas em movimento (camadas); nuvens volumétricas reais ficam para o path tracing | em andamento (showcase) |
+| 11 | Céu liso | Nuvens volumétricas por raymarching no céu (camada 3D, sombra do sol, vento); falta: mais passos no render final para tirar o grão e nuvem iluminando a cena (sombra das nuvens no chão) | feito (refinar) |
 | 12 | Sem scatter | Grama e pedras instanciadas com vento, por área e densidade | em andamento (showcase) |
 | 13 | Sem partículas e VFX | Sistema de partículas: chuva, poeira, faíscas, fumaça; feixe de energia, flash, onda de choque, tremor de câmera | em andamento (showcase) |
 | 14 | Sem correção de cor | Grade de cor por shot (contraste, temperatura, saturação, vinheta, grão de filme) | em andamento (showcase) |
