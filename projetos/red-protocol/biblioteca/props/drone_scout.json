@@ -1,0 +1,34 @@
+{
+ "id": "drone_scout",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "gerado",
+ "descricao": "Scout: drone pequeno e rápido, visor vermelho, aletas laterais",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {},
+ "passos": [
+  {
+   "nome": "corpo",
+   "tipo": "importar",
+   "arquivo": "biblioteca/gerados/drone-scout/drone-scout.glb",
+   "pos": [
+    0,
+    -0.4,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "escala": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  }
+ ]
+}

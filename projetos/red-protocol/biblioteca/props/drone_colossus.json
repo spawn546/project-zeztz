@@ -1,0 +1,34 @@
+{
+ "id": "drone_colossus",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "gerado",
+ "descricao": "Colossus: drone grande, núcleo exposto",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {},
+ "passos": [
+  {
+   "nome": "corpo",
+   "tipo": "importar",
+   "arquivo": "biblioteca/gerados/drone-colossus/drone-colossus.glb",
+   "pos": [
+    0,
+    -1.7,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "escala": [
+    3.4,
+    3.4,
+    3.4
+   ]
+  }
+ ]
+}

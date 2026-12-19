@@ -193,7 +193,25 @@ export async function interagir(a = {}) {
   const acao = a.acao || (a.tecla ? 'tecla' : 'clicar');
   // recarregar a página (código do motor mudou): responde antes e recarrega logo depois
   if (acao === 'recarregar') { setTimeout(() => location.reload(), 150); return { acao, ok: true, aviso: 'recarregando; peça o espelho de novo em ~45 s' }; }
-  if (acao !== 'tecla' && acao !== 'recarregar' && !el) throw new Error(`referência ${a.ref} não existe mais: peça o espelho de novo`);
+  // rodar uma ferramenta do projeto (ferramentas/<nome>.js, que exporta gerar()) dentro do estúdio, sem navegador externo.
+  // Responde na hora; o andamento fica em 'ferramenta_estado' (decupagens levam minutos).
+  if (acao === 'ferramenta') {
+    const nome = String(a.valor || '').replace(/[^\w.-]/g, '');
+    if (!nome) throw new Error('diga o nome da ferramenta em valor (ex.: decupagem-red)');
+    const st = (window.__ferramenta = { nome, estado: 'rodando', log: [], inicio: Date.now() });
+    (async () => {
+      try {
+        const txt = await (await fetch('/api/arquivo?caminho=' + encodeURIComponent('ferramentas/' + nome + '.js'), { cache: 'no-store' })).text();
+        const m = await import(URL.createObjectURL(new Blob([txt], { type: 'text/javascript' })));
+        const r = await m.gerar({ THREE: await import('three'), estudio: window.__estudio, api: (await import('/js/api.js')).api, log: (x) => st.log.push(String(x)), ...(a.opcoes || {}) });
+        st.resultado = r && JSON.parse(JSON.stringify(r, (k, v) => (k === 'shots' ? undefined : v))); st.estado = 'pronto';
+      } catch (e) { st.estado = 'erro'; st.erro = e.stack || String(e); }
+      st.segundos = Math.round((Date.now() - st.inicio) / 1000);
+    })();
+    return { acao, ok: true, aviso: 'rodando; acompanhe com acao ferramenta_estado' };
+  }
+  if (acao === 'ferramenta_estado') return { acao, ok: true, ...(window.__ferramenta || { estado: 'nenhuma' }) };
+  if (acao !== 'tecla' && acao !== 'recarregar' && acao !== 'ferramenta' && acao !== 'ferramenta_estado' && !el) throw new Error(`referência ${a.ref} não existe mais: peça o espelho de novo`);
   if (el?.disabled) throw new Error(`${a.ref} está desligado`);
   const r = el?.getBoundingClientRect();
   switch (acao) {

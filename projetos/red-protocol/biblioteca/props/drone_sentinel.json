@@ -1,0 +1,34 @@
+{
+ "id": "drone_sentinel",
+ "tipo": "prop",
+ "versao": 1,
+ "origem": "gerado",
+ "descricao": "Sentinel: drone médio com núcleo vermelho e placas laterais",
+ "som": {
+  "corpo": "objeto",
+  "material": "metal"
+ },
+ "materiais": {},
+ "passos": [
+  {
+   "nome": "corpo",
+   "tipo": "importar",
+   "arquivo": "biblioteca/gerados/drone-sentinel/drone-sentinel.glb",
+   "pos": [
+    0,
+    -0.8,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "escala": [
+    1.6,
+    1.6,
+    1.6
+   ]
+  }
+ ]
+}

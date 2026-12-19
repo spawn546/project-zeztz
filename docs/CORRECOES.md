@@ -109,3 +109,16 @@
 - Pedido: "trabalhe mais o cenário usando as referências ... use os truques de camera para o cenário parecer maior e mais denso".
 - Feito: arena v2 (23 peças). Portal norte com dois arcos partidos, anel, agulha e feixe vermelho; prédios monumentais com H azul; estandartes; aqueduto; colunata em L; fortaleza; ravina; pátio sul; planeta e naves no céu; silhuetas distantes; pedras de primeiro plano; 90k de grama, flores, 70 árvores verdes, 22 vermelhas e 220 arbustos. Luz de entardecer em contraluz e céu roxo. Câmera de teste na margem do lago. Truques anotados em PRODUCAO.md.
 - Status: em andamento (falta acabamento: vegetação nas ruínas, mais luzes pequenas, naves melhores).
+
+## 2026-12-19 · Arena em blocos, pedra branca, começar a animar
+- Pedido: arena alta com rampa, caminho de pedra e subsolo; construções grandes, com fragmentos, luz e textura certa; construir por câmera em blocos e não como mundo aberto; "melhore apenas a arena e comece a animar"; textura de pedra branca igual à imagem enviada; "faça a arena e seus interiores separados para testar a abordagem por blocos".
+- Feito: textura PedraBranca01; blocos arena_exterior e arena_subsolo (gerar-arena-central.mjs) com episódio TESTE; integrados ao mapa. Esboço do minuto 1 em PRODUCAO.md; decupagem-red.js (SH010 a SH050).
+- Status: em andamento (animação do minuto 1).
+
+## 2026-12-19 · AO e sombras por modo de render
+- Pedido: ambient occlusion no raster; AO, sombra de contato e sombras no path tracing.
+- Status: pendente (depois da animação do primeiro trecho).
+
+## 2026-12-19 · Prompt "Refinamento visual e padronização da construção de cenários"
+- Pedido: depois do primeiro trecho animado, executar o prompt de 7 etapas. Primeiro ciclo: só diagnóstico, problemas, proposta por etapa, ordem e impactos; esperar aprovação antes de mudar qualquer coisa. Virar regra permanente só após aprovação do resultado final.
+- Status: pendente (depois da animação do primeiro trecho).
