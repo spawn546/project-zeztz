@@ -13,7 +13,8 @@ export function outliner(ctx, raiz, { mostrarPartes = true, mostrarOssos = true 
   const abertos = outliner.abertos ||= new Set([...cena.instancias.keys()].filter((n) => cena.instancias.get(n).receita.tipo === 'personagem'));
   const sel = estado.selecao;
   const eSel = (s) => sel && sel.tipo === s.tipo && sel.instancia === s.instancia && sel.parte === s.parte && sel.osso === s.osso && sel.nome === s.nome && sel.cadeia === s.cadeia && !!sel.polo === !!s.polo;
-  const no = (s, rotulo, tipo, nivel, extra) => h('button.no' + (eSel(s) ? '.sel' : ''), { style: { paddingLeft: 6 + nivel * 14 + 'px' }, onclick: () => cena.selecionar(s), dica: extra?.dica }, extra?.antes, h('span', rotulo), h('span.tipo', tipo));
+  const naMulti = (s) => s.tipo === 'parte' && !s.parte && cena.multi?.has(s.instancia);
+  const no = (s, rotulo, tipo, nivel, extra) => h('button.no' + (eSel(s) || naMulti(s) ? '.sel' : ''), { style: { paddingLeft: 6 + nivel * 14 + 'px' }, onclick: (e) => cena.selecionar(s, {}, e.ctrlKey || e.shiftKey || e.metaKey), dica: (extra?.dica ? extra.dica + ' · ' : '') + 'Ctrl ou Shift + clique soma à seleção; I isola a seleção' }, extra?.antes, h('span', rotulo), h('span.tipo', tipo));
   const itens = [];
   for (const inst of cena.instancias.values()) {
     const aberto = abertos.has(inst.nome);

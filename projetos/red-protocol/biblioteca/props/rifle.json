@@ -8,7 +8,16 @@
   "corpo": "objeto",
   "material": "metal"
  },
- "materiais": {},
+ "materiais": {
+  "polimero": {
+   "textura": "MetalPlates006",
+   "repeticao_m": 0.4,
+   "cor": "#2b2d31",
+   "metalico": 0.35,
+   "rugosidade": 0.55,
+   "relevo": 0.4
+  }
+ },
  "passos": [
   {
    "nome": "corpo",
@@ -28,7 +37,9 @@
     0.37,
     0.37,
     0.37
-   ]
+   ],
+   "material": "polimero",
+   "usar_cores": false
   }
  ]
 }

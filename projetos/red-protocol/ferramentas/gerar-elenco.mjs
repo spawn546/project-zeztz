@@ -12,7 +12,9 @@ const L = [
   prop('drone_sentinel', 'Sentinel: drone médio com núcleo vermelho e placas laterais', imp('drone-sentinel', 1.6, [0, -0.8, 0]), { corpo: 'objeto', material: 'metal' }),
   prop('drone_colossus', 'Colossus: drone grande, núcleo exposto', imp('drone-colossus', 3.4, [0, -1.7, 0]), { corpo: 'objeto', material: 'metal' }),
   // fuzil de 0,95 m; cano em +Z (o empunhar aponta +Z); origem no punho
-  prop('rifle', 'Advanced Kinetic Rifle: fuzil cinético preto e grafite, detalhes vermelhos', imp('rifle-cinetico', 0.37, [0, -0.17, 0.09], [0, -90, 0]), { corpo: 'objeto', material: 'metal' }),
+  // a textura assada do fuzil saiu manchada (camuflagem): polímero grafite uniforme até os materiais por parte
+  { ...prop('rifle', 'Advanced Kinetic Rifle: fuzil cinético preto e grafite, detalhes vermelhos', { ...imp('rifle-cinetico', 0.37, [0, -0.17, 0.09], [0, -90, 0]), material: 'polimero', usar_cores: false }, { corpo: 'objeto', material: 'metal' }),
+    materiais: { polimero: { textura: 'MetalPlates006', repeticao_m: 0.4, cor: '#2b2d31', metalico: 0.35, rugosidade: 0.55, relevo: 0.4 } } },
 ];
 for (const p of L) fs.writeFileSync(path.join(RAIZ, 'props', p.id + '.json'), JSON.stringify(p, null, 1));
 console.log(L.map((p) => p.id).join(', '));

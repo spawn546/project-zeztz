@@ -122,3 +122,13 @@
 ## 2026-12-19 · Prompt "Refinamento visual e padronização da construção de cenários"
 - Pedido: depois do primeiro trecho animado, executar o prompt de 7 etapas. Primeiro ciclo: só diagnóstico, problemas, proposta por etapa, ordem e impactos; esperar aprovação antes de mudar qualquer coisa. Virar regra permanente só após aprovação do resultado final.
 - Status: pendente (depois da animação do primeiro trecho).
+
+## 2026-12-19 · Fase 2 e diretriz mestre de criação de mundos
+- Pedido: guardar os prompts de cenário como regras futuras (fase 2: reestruturação espacial; diretriz mestre: auditoria da aplicação, documentos A a F e regras no sistema). Executar só depois do minuto 1 e da fase 1; a diretriz mestre "após finalizar tudo", em modo auditoria (nada muda antes da aprovação).
+- Feito: textos na íntegra em docs/regras-cenario/ com o índice.
+- Status: pendente (na fila).
+
+## 2026-12-19 · Minuto 1 refeito: VFX de drone, fuzil, câmera e malha
+- Pedido: "está ruim, refaça"; na pós, aplicar VFX e overlay para simular de verdade a câmera de um drone, com os overlays salvos na pasta do projeto; câmera colada demais quando ele ergue a arma; segura a arma completamente errado; ossos esticam a malha do tronco quando ergue os braços.
+- Feito: VFX aceita `overlay` (PNG do projeto) e HUD `drone_recon` com dados vivos (rumo, altitude, gimbal, distância, velocidades, REC); overlay gerado por ferramentas/gerar-overlays.py em vfx/overlays/ (drone-recon.png + overlays.json); SH010 e SH020 com VFX de drone. SH040 virou plano médio pelo lado da arma. Empunhar com `coronha`: coronha apoiada no ombro e cano na linha do alvo. Pesos importados: limpeza da axila (braço deixa de puxar peito e lateral). Fuzil com material grafite uniforme. SH010 tinha ficado de fora da montagem anterior (48 s).
+- Status: em andamento (conferindo pose e render).

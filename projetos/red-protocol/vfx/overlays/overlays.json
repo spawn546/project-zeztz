@@ -1,0 +1,28 @@
+{
+ "drone-recon.png": {
+  "descricao": "HUD de drone de reconhecimento (SH010, SH020): status, cantos, fita de rumo, réguas de altitude e gimbal, retícula, painel de telemetria. Dados vivos: hud.tipo drone_recon",
+  "tamanho": [
+   1080,
+   1920
+  ],
+  "layout": {
+   "margem": 0.06,
+   "fita_y": 0.095,
+   "fita_larg": 0.62,
+   "alt_x": 0.085,
+   "gimbal_x": 0.915,
+   "escala_y0": 0.36,
+   "escala_y1": 0.64,
+   "telemetria_y": 0.875,
+   "telemetria_cols": [
+    0.17,
+    0.39,
+    0.61,
+    0.83
+   ],
+   "rec_x": 0.8,
+   "rec_y": 0.035,
+   "tempo_x": 0.94
+  }
+ }
+}

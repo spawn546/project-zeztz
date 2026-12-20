@@ -366,6 +366,7 @@ function montarBarraViewport() {
     h('span.sep'), vis, iso,
     h('button.tb', { id: 'btn-camshot', dica: 'Olhar pela câmera do shot: lente, foco, abertura e profundidade de campo | C', onclick: () => alternarCameraShot() }, 'Câmera do shot'),
     h('button.tb', { dica: 'Enquadra a seleção, ou a cena toda | F', onclick: () => cena.enquadrar() }, 'Enquadrar'),
+    h('button.tb', { dica: 'Isola a seleção: um objeto ou vários (Ctrl/Shift + clique soma). De novo, volta a tudo | I', onclick: () => { const on = cena.alternarIsolado(); motor.mudou({ cena: true }); aviso(on ? 'Isolados: ' + [...cena.isolados].join(', ') : 'Mostrando tudo', 'info'); } }, 'Isolar'),
     h('span.sep'),
     h('button.tb', { id: 'btn-desfazer', 'aria-label': 'Desfazer', dica: 'Desfaz o último ajuste, seu ou de Claude | Ctrl+Z', onclick: desfazer }, '↶'),
     h('button.tb', { id: 'btn-refazer', 'aria-label': 'Refazer', dica: 'Refaz | Ctrl+Shift+Z', onclick: refazer }, '↷'),
@@ -471,7 +472,7 @@ const COMANDOS = {
     }
   },
   async selecionar(a) { const [inst, parte] = (a.objeto || '').split('/'); cena.selecionar(a.luz ? { tipo: 'luz', nome: a.luz } : a.osso ? { tipo: 'osso', instancia: inst, osso: a.osso } : inst ? { tipo: 'parte', instancia: inst, parte } : null); return { ok: true }; },
-  async isolar(a) { cena.definirIsolamento(a.modo); return { ok: true }; },
+  async isolar(a) { if (a.marcar) { cena.isolados = new Set(a.marcar); } cena.definirIsolamento(a.modo); return { ok: true }; },
   async modo_visual(a) { cena.definirModoVisual(a.modo); return { ok: true }; },
   async ir_quadro(a) { irQuadro(a.quadro); return { ok: true, quadro: estado.quadro }; },
   async abrir(a) { await abrirShot(a.caminho); return { ok: true }; },
@@ -598,6 +599,7 @@ function teclado(e) {
   else if (k === 'r') { cena.transform.setMode('rotate'); atualizarBarra(); }
   else if (k === 's') { cena.transform.setMode('scale'); atualizarBarra(); }
   else if (k === 'f') cena.enquadrar();
+  else if (k === 'i') { const on = cena.alternarIsolado(); motor.mudou({ cena: true }); aviso(on ? 'Isolados: ' + [...cena.isolados].join(', ') + ' (I volta a tudo)' : 'Mostrando tudo', 'info'); }
   else if (k === 'c') alternarCameraShot();
   else if (k === 't') Bandeja.alternar(ctx);
   else if (k === 'escape') { cena.selecionar(null); Bandeja.fechar(); }
@@ -729,7 +731,7 @@ function estadoVazio() {
 function abrirAtalhos() {
   const camada = $('#camada-tour');
   if (camada.querySelector('.atalhos')) { camada.replaceChildren(); return; }
-  const L = [['Espaço', 'tocar / pausar'], ['← →', 'quadro anterior / seguinte (Shift: 10)'], ['Home / End', 'início / fim do shot'], ['Ctrl + roda na timeline', 'zoom no cursor (duplo clique na régua volta ao shot inteiro)'], ['Shift + roda ou botão do meio', 'arrasta a timeline'], ['G R S', 'mover, girar, escalar'], ['F', 'enquadrar a seleção'], ['C', 'câmera do shot'], ['V', 'voar (WASD, Q/E desce e sobe)'], ['K', 'inserir key'], ['Shift+A', 'adicionar à cena'], ['T', 'pedir a Claude (bandeja)'], ['Delete', 'excluir a seleção'], ['Ctrl+Z / Ctrl+Y', 'desfazer / refazer'], ['F1', 'tour da área'], ['?', 'esta lista']];
+  const L = [['Espaço', 'tocar / pausar'], ['← →', 'quadro anterior / seguinte (Shift: 10)'], ['Home / End', 'início / fim do shot'], ['Ctrl + roda na timeline', 'zoom no cursor (duplo clique na régua volta ao shot inteiro)'], ['Shift + roda ou botão do meio', 'arrasta a timeline'], ['G R S', 'mover, girar, escalar'], ['F', 'enquadrar a seleção'], ['Ctrl/Shift + clique', 'soma objetos à seleção (outliner e viewport)'], ['I', 'isola a seleção (qualquer objeto ou grupo); de novo, volta a tudo'], ['C', 'câmera do shot'], ['V', 'voar (WASD, Q/E desce e sobe)'], ['K', 'inserir key'], ['Shift+A', 'adicionar à cena'], ['T', 'pedir a Claude (bandeja)'], ['Delete', 'excluir a seleção'], ['Ctrl+Z / Ctrl+Y', 'desfazer / refazer'], ['F1', 'tour da área'], ['?', 'esta lista']];
   const fechar = () => { camada.replaceChildren(); removeEventListener('keydown', esc, true); };
   const esc = (e) => { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); e.stopPropagation(); fechar(); } };
   addEventListener('keydown', esc, true);

@@ -13,7 +13,8 @@ const OP = [-3.2, 27.5];                  // onde o Operator espera (caminho de 
 const CAMINHO_OP = [OP, [-2.4, 25], [-0.9, 22.4], [0.2, 19.6], [0.3, 16.6], [0.1, 13.4]]; // até dentro da boca do subsolo
 const MIRA = [0.4, 1.7, 6];               // prontidão: cano para a arena
 const Q_ANDA = 1500;                       // começa a andar (SH050)
-const Q_ERGUE = 1215;                      // ergue o fuzil (SH040)
+const Q_ERGUE = 1215;
+const TORCER = -40;                      // ergue o fuzil (SH040)
 
 const rad = (g) => (g * Math.PI) / 180;
 const suave = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -75,10 +76,15 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
       andaduras: [[0, 'parado'], [Q_ANDA, 'andar']], transicao: 16, ajustes: { andar: { passada: 0.7, bracos: 4 } } },
     // brisa: respiro lento no peito; atenção: cabeça inclina para o lado do som (SH030)
     { tipo: 'respirar', alvo: 'operator', de: 0, ate: N },
-    { tipo: 'empunhar', alvo: 'rifle', dono: 'operator', de: 0, subir: 1, baixa: { inclinar: 38, cruzar: 26, baixo: 0.3, frente: 0.26 },
+    // postura de tiro medida na foto de referência (referencias/movimento/empunhadura-mira-perfil.webp):
+    // tronco inclinado à frente, ombro esquerdo adiantado, cabeça baixa com o rosto na coronha
+    { tipo: 'postura', alvo: 'operator', chaves: [[0, { curvar: 8, torcer: TORCER * 0.75 }], [Q_ERGUE, { curvar: 8, torcer: TORCER * 0.75 }],
+      [Q_ERGUE + 52, { curvar: 18, torcer: TORCER, cabeca: 24, rolar: 8 }], [N, { curvar: 18, torcer: TORCER, cabeca: 24, rolar: 8 }]] },
+    // coronha no ombro direito (0,38 m da coronha à empunhadura no rifle.json): baixa = cano 35° para baixo cruzando o corpo; mira = coronha no bolso do ombro
+    { tipo: 'empunhar', alvo: 'rifle', dono: 'operator', de: 0, subir: 1, coronha: 0.31, baixa: { inclinar: 35, cruzar: 22, baixo: 0.06, frente: 0.03, lado: -0.04 }, mira: { frente: 0.02, alto: -0.02, lado: -0.03 },
       mirar: MIRA, mirar_de: Q_ERGUE, mirar_entrada: 52 },
     { tipo: 'alcancar', alvo: 'operator', cadeia: 'braco_dir', objeto: 'rifle', deslocamento: [0, -0.03, 0], de: 0, ate: N, entrada: 1 },
-    { tipo: 'alcancar', alvo: 'operator', cadeia: 'braco_esq', objeto: 'rifle', deslocamento: [0, -0.02, 0.3], de: 0, ate: N, entrada: 1 },
+    { tipo: 'alcancar', alvo: 'operator', cadeia: 'braco_esq', objeto: 'rifle', deslocamento: [0, 0.02, 0.36], de: 0, ate: N, entrada: 1 },
   ];
   const cabecaAtencao = [{ alvo: 'operator.cabeca', prop: 'rot', camada: 'correcoes', keys: [
     { q: 0, v: [0, 0, 0] }, { q: 1030, v: [0, 0, 0] }, { q: 1052, v: [-4, 14, 9], i: 'saida' }, { q: 1110, v: [-4, 16, 10] }, { q: 1200, v: [0, 4, 2], i: 'suave' }, { q: N, v: [0, 0, 0], i: 'suave' }] }];
@@ -105,6 +111,8 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
 
   // ---------------------------------------------------------------- shots
   const shots = [];
+  // câmera de drone: graduação, lente, tremor de gimbal, ruído e o overlay salvo em vfx/overlays (gerar-overlays.py)
+  const VFX_DRONE = (q0) => ({ preset: 'drone', overlay: 'vfx/overlays/drone-recon.png', tremor: { amp: 0.003, freq: 0.7, rot: 0.3 }, ruido: 0.035, hud: { tipo: 'drone_recon', inicio_s: q0 / FPS } });
   const shot = (id, descricao, q0, q1, cfg) => shots.push({ id, descricao, q0, q1, ...cfg });
 
   // SH010 · ESTABLISHING: drone muito alto, descida lenta em arco; termina mirando o vão entre as ruínas
@@ -112,6 +120,7 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
   const alvo10 = new THREE.CatmullRomCurve3([V([0, 4, -20]), V([-2, 6, -10]), V([-3, 6, 4]), V([-3, 3, 18]), V([-3, 1.5, 26])], false, 'centripetal');
   shot('SH010', 'Establishing: drone alto descendo devagar sobre a arena; portal, ruínas, estrutura central, lago, vegetação e luzes; scouts como silhuetas; termina mirando o vão entre as ruínas', 0, 419, {
     camera: { lente_mm: 24, foco_m: 60, abertura: 8, dof: false },
+    vfx: VFX_DRONE(0),
     trilhas: acompanhar(0, 419, (q) => { const u = suave(q / 419) * 0.85 + (q / 419) * 0.15; return { pos: sobrevoo.getPointAt(u), alvo: alvo10.getPointAt(u) }; }, 6),
   });
 
@@ -138,17 +147,21 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
     }, 3),
   });
 
-  // SH040 · WEAPON REVEAL: macro percorrendo o fuzil; ele sobe da guarda baixa à prontidão e a câmera acompanha
-  shot('SH040', 'Macro do fuzil: percorre corpo, mira e detalhes vermelhos; o Operator ergue a arma com peso até a prontidão e a câmera sobe junto', 1110, 1469, {
-    camera: { lente_mm: 85, foco_m: 0.6, abertura: 2, dof: true },
+  // SH040 · WEAPON REVEAL (v2): plano médio em 3/4 de frente. Começa nas mãos e no fuzil na guarda baixa
+  // (1,5 m, nada encosta na lente) e abre para cintura-para-cima enquanto ele ergue a arma, sempre com o
+  // corpo, o fuzil e o rosto no quadro. A versão macro (85 mm a 0,4 m) não deixava ver nada.
+  shot('SH040', 'Weapon reveal: plano médio em 3/4; detalhe das mãos e do fuzil na guarda baixa, abre enquanto o Operator ergue a arma com peso até a prontidão', 1110, 1469, {
+    camera: { lente_mm: 40, foco_m: 2.2, abertura: 2.8, dof: true },
     trilhas: acompanhar(1110, 1469, (q) => {
-      const t = (q - 1110) / 359, a = A[q].arma, f = frente(q), lado = V([-f.z, 0, f.x]);
-      // desliza ao longo do fuzil (da coronha ao cano) pelo lado direito; depois recua para mostrar a pose de prontidão
-      const longo = -0.35 + suave(t / 0.55) * 0.75, recuo = suave((t - 0.62) / 0.38);
-      const p = a.clone().addScaledVector(lado, -(0.42 + recuo * 1.1)).addScaledVector(f, longo + recuo * 0.6).add(V([0, 0.06 + recuo * 0.25, 0]));
-      const alvo = a.clone().addScaledVector(f, longo * 0.6 + 0.15).lerp(A[q].peito, recuo * 0.5);
+      const t = (q - 1110) / 359, f = frente(q), lado = V([-f.z, 0, f.x]), peito = A[q].peito, arma = A[q].arma;
+      const abre = suave((t - 0.12) / 0.55), orb = suave(t) * 0.35;
+      const dist = 1.5 + abre * 1.45;
+      // lado direito (ombro da arma), de 3/4 de frente (72°) até quase perfil (100°): o cano nunca aponta para a lente
+      const th = 0.95 + orb * 0.8, dir = f.clone().multiplyScalar(Math.cos(th)).addScaledVector(lado, Math.sin(th)).normalize();
+      const p = peito.clone().addScaledVector(dir, dist).add(V([0, -0.25 + abre * 0.32, 0]));
+      const alvo = arma.clone().lerp(peito.clone().add(V([0, 0.12, 0])), 0.35 + abre * 0.55);
       return { pos: p, alvo };
-    }, 2),
+    }, 3),
   });
 
   // SH050 · MOVEMENT INTO THE ARENA: sobre o ombro direito; caminho de pedra até a boca do subsolo, passando sob o lintel
@@ -170,9 +183,22 @@ export async function gerar({ THREE, estudio, api, salvar = true, log = console.
       assets, luz: { rig: 'luzes/entardecer', modo: 'realtime' }, render: { motor: 'raster', preset: 'Raster Alto' },
       camadas: { base: { mudo: false }, procedural: { mudo: false }, correcoes: { mudo: false } },
       camera: s.camera, ambiente, trilhas: [...s.trilhas, ...dronesTrilhas, ...cabecaAtencao], procedurais,
-      efeitos: s.efeitos || [], luzes_extras: luzesArena, sons: s.sons || { eventos: [] }, marcadores: [], overrides: [], pos: { ...pos0, ...(s.pos || {}) },
+      ...(s.vfx ? { vfx: s.vfx } : {}), efeitos: s.efeitos || [], luzes_extras: luzesArena, sons: s.sons || { eventos: [] }, marcadores: [], overrides: [], pos: { ...pos0, ...(s.pos || {}) },
       gerado_por: 'ferramentas/decupagem-red.js',
     };
+    // fuzil editado à mão (assar-arma.js): mantém as chaves do usuário e o empunhar desligado
+    const antigo = await lerJson(`episodios/EP01/${s.id}.json`).catch(() => null);
+    if (antigo?.arma_manual) {
+      doc.arma_manual = true;
+      doc.trilhas = [...doc.trilhas.filter((t) => t.alvo !== 'rifle'), ...antigo.trilhas.filter((t) => t.alvo === 'rifle')];
+      doc.procedurais = doc.procedurais.map((p) => (p.tipo === 'empunhar' ? { ...p, mudo: true } : p));
+    }
+    if (antigo?.bracos_manuais) {
+      doc.bracos_manuais = true;
+      const meus = (t) => /^operator\.(ombro|braco|antebraco|mao)_/.test(t.alvo) && t.camada === 'base';
+      doc.trilhas = [...doc.trilhas.filter((t) => !meus(t)), ...antigo.trilhas.filter(meus)];
+      doc.procedurais = doc.procedurais.map((p) => (p.tipo === 'alcancar' ? { ...p, mudo: true } : p));
+    }
     saida.push(doc);
     if (salvar) await api.escrever(`episodios/EP01/${s.id}.json`, doc);
   }

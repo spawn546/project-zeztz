@@ -13,3 +13,8 @@ texturas/_zip/
 motores/
 projetos/*/fontes/
 __pycache__/
+
+# vídeos de referência de movimento (Pexels): grandes, baixados sob demanda; poses extraídas ficam no git
+projetos/*/referencias/movimento/videos/
+projetos/*/referencias/movimento/*.webp
+projetos/*/referencias/movimento/poses/mira-perfil-folha.jpg

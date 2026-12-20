@@ -86,6 +86,47 @@ function religarPesos(geo, juntas, indice, reserva) {
   geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(novo, 4));
 }
 
+/**
+ * Pesos importados (difusão de calor do Blender) costumam deixar o osso do braço puxando a lateral e o peito:
+ * ao erguer o braço, o tronco estica junto. Abaixo e por dentro da junta do ombro, o peso parcial do braço
+ * volta para o peito (ou para a coluna, mais embaixo). Vértices do próprio braço (peso quase todo do braço)
+ * não mudam. Desliga com rig.limpar_axila: false.
+ */
+function limparAxila(geo, indice, info) {
+  const si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight, pos = geo.attributes.position;
+  if (!sw) return;
+  const ss = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+  const lados = ['dir', 'esq'].map((l) => ({ braco: indice.get('braco_' + l), ombro: indice.get('ombro_' + l), J: info.seg.get('braco_' + l)?.a })).filter((l) => l.braco != null && l.J);
+  const peito = indice.get('peito'), coluna = indice.get('coluna') ?? peito;
+  if (peito == null || !lados.length) return;
+  const p = new THREE.Vector3();
+  for (let v = 0; v < si.count; v++) {
+    p.fromBufferAttribute(pos, v);
+    for (const L of lados) {
+      let wb = 0;
+      for (let j = 0; j < 4; j++) { const k = si.getComponent(v, j); if (k === L.braco || k === L.ombro) wb += sw.getComponent(v, j); }
+      if (wb <= 0.001 || wb > 0.9) continue;
+      // dentro (mais perto do centro que a junta) e abaixo da axila
+      const dentro = ss((Math.abs(L.J.x) + 0.015 - Math.abs(p.x)) / 0.05);
+      const abaixo = ss((L.J.y - 0.03 - p.y) / 0.08);
+      const f = Math.max(dentro * 0.85, abaixo) * (Math.sign(p.x) === Math.sign(L.J.x) || Math.abs(p.x) < 0.02 ? 1 : 0);
+      if (f <= 0) continue;
+      const destino = p.y < L.J.y - 0.25 ? coluna : peito;
+      let tirado = 0;
+      for (let j = 0; j < 4; j++) { const k = si.getComponent(v, j); if (k === L.braco) { const w = sw.getComponent(v, j); sw.setComponent(v, j, w * (1 - f)); tirado += w * f; } }
+      if (tirado <= 0) continue;
+      // põe no destino: no slot que já tem o destino, senão no de menor peso
+      let alvoJ = -1, menor = 2;
+      for (let j = 0; j < 4; j++) { if (si.getComponent(v, j) === destino) { alvoJ = j; break; } const w = sw.getComponent(v, j); if (w < menor) { menor = w; alvoJ = j; } }
+      if (si.getComponent(v, alvoJ) !== destino) { tirado += sw.getComponent(v, alvoJ) * 0; si.setComponent(v, alvoJ, destino); sw.setComponent(v, alvoJ, sw.getComponent(v, alvoJ) + tirado); }
+      else sw.setComponent(v, alvoJ, sw.getComponent(v, alvoJ) + tirado);
+      let t = 0; for (let j = 0; j < 4; j++) t += sw.getComponent(v, j);
+      for (let j = 0; j < 4; j++) sw.setComponent(v, j, sw.getComponent(v, j) / (t || 1));
+    }
+  }
+  sw.needsUpdate = si.needsUpdate = true;
+}
+
 /** Pesos automáticos por distância aos segmentos dos ossos vizinhos, mais as pinceladas. */
 function calcularPesos(geo, nomes, indice, info, ossoBase, candidatosExtra, pinceladas, rigidez = 4, meia = null) {
   const pos = geo.attributes.position, n = pos.count, B = nomes.length;
@@ -229,7 +270,7 @@ export function montarRig(grupo, partes, receita, template) {
     const os2 = m.userData.ossos || [];
     const aux = os2.length === 2 ? (auxiliares.get(os2[1])?.pai === os2[0] ? auxiliares.get(os2[1]) : auxiliares.get(os2[0])?.pai === os2[1] ? auxiliares.get(os2[0]) : null) : null;
     const meia = aux && m.userData.preservar_volume !== false ? { a: aux.pai, b: aux.osso.name, meio: aux.meio.name } : null;
-    if (m.userData.juntasImportadas && geo.attributes.skinIndex) religarPesos(geo, m.userData.juntasImportadas, indice, indice.get(nome));
+    if (m.userData.juntasImportadas && geo.attributes.skinIndex) { religarPesos(geo, m.userData.juntasImportadas, indice, indice.get(nome)); if (receita.rig?.limpar_axila !== false) limparAxila(geo, indice, info); }
     else calcularPesos(geo, nomes, indice, info, nome, m.userData.ossos, pinceladas, m.userData.rigidez || 4, meia);
     const sk = new THREE.SkinnedMesh(geo, m.material);
     sk.name = m.name;

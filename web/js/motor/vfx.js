@@ -10,7 +10,9 @@
 //   tremor: { amp, freq, rot (graus) }  câmera na mão, pelo tempo do shot (determinístico),
 //   ruido, ruido_cor, linhas (scanlines), bombeio (exposição automática oscilando),
 //   vinheta, barras (letterbox 0..0.2), flash (0..1),
-//   hud: { tipo: 'bodycam' | 'drone' | 'nenhum', unidade, data: 'AAAA-MM-DD HH:MM:SS', texto }
+//   hud: { tipo: 'bodycam' | 'drone' | 'drone_recon' (dados vivos alinhados ao overlay drone-recon.png) | 'nenhum', unidade, data: 'AAAA-MM-DD HH:MM:SS', texto },
+//   overlay: 'vfx/overlays/drone-recon.png'  imagem da pasta do projeto (PNG com alfa), esticada no quadro,
+//            desenhada por baixo dos dados vivos do HUD (rumo, altitude, tempo). Sem hud, aparece sozinha.
 // }
 // Qualquer campo sobrepõe o preset. O mesmo quadro sempre sai igual (tempo do shot, nunca relógio).
 import * as THREE from 'three';
@@ -63,8 +65,22 @@ export function aplicarVfx(V, vfx) {
   V.tremorAmp.value = c.tremor.amp; V.tremorFreq.value = c.tremor.freq; V.tremorRot.value = THREE.MathUtils.degToRad(c.tremor.rot);
   V.ruido.value = c.ruido; V.ruidoCor.value = c.ruido_cor; V.linhas.value = c.linhas; V.bombeio.value = c.bombeio;
   V.vinheta.value = c.vinheta; V.barras.value = c.barras; V.flash.value = c.flash;
-  V.hudForca.value = c.hud?.tipo && c.hud.tipo !== 'nenhum' ? 1 : 0; V._hud.chave = '';
+  V.hudForca.value = (c.hud?.tipo && c.hud.tipo !== 'nenhum') || c.overlay ? 1 : 0; V._hud.chave = '';
+  if (c.overlay) carregarOverlay(V, c.overlay);
   if (c.lut) carregarLut(V, c.lut);
+}
+
+/** Overlay do projeto (cacheado por caminho). Quando termina de carregar, o HUD redesenha. */
+const OVERLAYS = new Map();
+export function carregarOverlay(V, caminho) {
+  if (!OVERLAYS.has(caminho)) {
+    const img = new Image();
+    const pr = new Promise((ok) => { img.onload = () => ok(img); img.onerror = () => { console.warn('overlay não carregou', caminho); ok(null); }; });
+    img.src = '/api/arquivo?caminho=' + encodeURIComponent(caminho);
+    OVERLAYS.set(caminho, { img, pr });
+  }
+  const o = OVERLAYS.get(caminho); V._overlay = o; o.pr.then(() => { V._hud.chave = ''; });
+  return o.pr;
 }
 
 /** LUT da biblioteca (web/luts/nome.cube) ou do projeto (caminho com barra). Cacheada. */
@@ -150,13 +166,18 @@ export function atualizarVfx(V, { cam, tempo, largura, altura }) {
   const c = V._cfg; if (!c) return;
   if (largura && altura) { V.aspecto.value = largura / altura; V.texel.value.set(1 / largura, 1 / altura); }
   const hud = c.hud || {};
-  if (!hud.tipo || hud.tipo === 'nenhum') return;
+  const ov = c.overlay && V._overlay?.img?.complete && V._overlay.img.naturalWidth ? V._overlay.img : null;
+  if ((!hud.tipo || hud.tipo === 'nenhum') && !c.overlay) return;
   const { canvas, tex } = V._hud;
   const W = largura >= altura ? 1280 : 720, H = largura >= altura ? 720 : 1280;
   if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; tex.dispose(); }
   const dir = new THREE.Vector3(); cam.getWorldDirection(dir);
   const rumo = (Math.round(THREE.MathUtils.radToDeg(Math.atan2(dir.x, -dir.z)) + 360) % 360);
-  const info = { tipo: hud.tipo, seg: Math.floor(tempo), pisca: Math.floor(tempo * 2) % 2, rumo, alt: cam.position.y.toFixed(1), x: cam.position.x.toFixed(1), z: cam.position.z.toFixed(1), texto: hud.texto || '', W, H };
+  const pr = V._prev, dt = pr ? tempo - pr.t : 0;
+  let hs = V._vel?.hs ?? 0, vs = V._vel?.vs ?? 0;
+  if (pr && dt > 0 && dt < 0.25) { hs = Math.hypot(cam.position.x - pr.x, cam.position.z - pr.z) / dt; vs = (cam.position.y - pr.y) / dt; V._vel = { hs, vs }; }
+  V._prev = { t: tempo, x: cam.position.x, y: cam.position.y, z: cam.position.z };
+  const info = { hs: hs.toFixed(1), vs: vs.toFixed(1), d: Math.hypot(cam.position.x, cam.position.z).toFixed(0), tipo: hud.tipo, seg: Math.floor(tempo + (hud.inicio_s || 0)), pisca: Math.floor(tempo * 2) % 2, rumo, alt: cam.position.y.toFixed(1), x: cam.position.x.toFixed(1), z: cam.position.z.toFixed(1), texto: hud.texto || '', W, H, ov: ov ? c.overlay : '', pitch: Math.round(THREE.MathUtils.radToDeg(Math.asin(Math.max(-1, Math.min(1, dir.y))))) };
   const chave = JSON.stringify(info);
   if (chave === V._hud.chave) return;
   V._hud.chave = chave;
@@ -169,6 +190,7 @@ export function atualizarVfx(V, { cam, tempo, largura, altura }) {
     g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillText(s, x + 2 * u, y + 2 * u); g.fillStyle = cor; g.fillText(s, x, y);
   };
   const m = 40 * u;
+  if (ov) g.drawImage(ov, 0, 0, W, H);
   if (hud.tipo === 'bodycam') {
     if (info.pisca) { g.fillStyle = '#ff2a2a'; g.beginPath(); g.arc(W - m - 120 * u, m + 14 * u, 9 * u, 0, Math.PI * 2); g.fill(); }
     texto('REC', W - m, m, 'right', 28);
@@ -179,6 +201,33 @@ export function atualizarVfx(V, { cam, tempo, largura, altura }) {
     g.strokeStyle = 'rgba(240,244,246,0.85)'; g.lineWidth = 2 * u; g.strokeRect(m, m + 4 * u, 46 * u, 22 * u); g.fillStyle = 'rgba(240,244,246,0.85)';
     for (let i = 0; i < 3; i++) g.fillRect(m + (4 + i * 14) * u, m + 8 * u, 10 * u, 14 * u);
     g.fillRect(m + 46 * u, m + 10 * u, 4 * u, 10 * u);
+  } else if (hud.tipo === 'drone_recon') {
+    // posições iguais às do LAYOUT de projetos/*/ferramentas/gerar-overlays.py
+    const cor = 'rgba(214,245,255,0.95)', cx = W / 2;
+    g.strokeStyle = cor; g.lineWidth = 2 * u;
+    const fy = 0.095 * H, larg = 0.62 * W;
+    for (let a = -40; a <= 40; a += 5) {
+      const graus = (info.rumo + a + 360) % 360, x = cx + (a / 40) * larg / 2, alto = graus % 15 === 0 ? 14 : 7;
+      g.beginPath(); g.moveTo(x, fy + 32 * (H / 1920) * 1.5 - alto * u); g.lineTo(x, fy + 32 * (H / 1920) * 1.5); g.stroke();
+      if (graus % 30 === 0) texto(['N', '030', '060', 'E', '120', '150', 'S', '210', '240', 'W', '300', '330'][graus / 30], x, fy - 4 * u, 'center', 15, cor);
+    }
+    texto(String(info.rumo).padStart(3, '0'), cx, fy + 52 * (H / 1920) * 1.5, 'center', 18, cor);
+    // altitude e gimbal: marcador correndo nas réguas
+    const y0 = 0.36 * H, y1 = 0.64 * H;
+    const marca = (x, frac, lado, rot) => {
+      const y = y1 - (y1 - y0) * Math.max(0, Math.min(1, frac));
+      g.fillStyle = cor; g.beginPath(); g.moveTo(x + lado * 4 * u, y); g.lineTo(x + lado * 16 * u, y - 7 * u); g.lineTo(x + lado * 16 * u, y + 7 * u); g.closePath(); g.fill();
+      texto(rot, x + lado * 22 * u, y - 9 * u, lado > 0 ? 'left' : 'right', 16, cor);
+    };
+    marca(0.085 * W, info.alt / 120, 1, info.alt + 'm');
+    marca(0.915 * W, (info.pitch + 90) / 120, -1, info.pitch + '°');
+    // telemetria
+    const ty = 0.875 * H;
+    [info.alt + 'm', info.d + 'm', info.hs + 'm/s', info.vs + 'm/s'].forEach((v, i) => texto(v, [0.17, 0.39, 0.61, 0.83][i] * W, ty + 16 * (H / 1920) * 1.5, 'center', 17, cor));
+    // REC e tempo
+    if (info.pisca) { g.fillStyle = '#ff3b3b'; g.beginPath(); g.arc(0.80 * W, 0.035 * H + 7 * u, 6 * u, 0, Math.PI * 2); g.fill(); }
+    texto('REC ' + dois(info.seg / 3600) + ':' + dois((info.seg / 60) % 60) + ':' + dois(info.seg % 60), 0.94 * W, 0.035 * H - 2 * u, 'right', 15, cor);
+    if (info.texto) texto(info.texto, cx, 0.82 * H, 'center', 16, cor);
   } else if (hud.tipo === 'drone') {
     const cor = 'rgba(214,245,255,0.9)';
     g.strokeStyle = cor; g.lineWidth = 2.5 * u;

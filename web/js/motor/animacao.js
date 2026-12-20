@@ -163,7 +163,7 @@ Object.assign(PROCEDURAIS, {
 
   /**
    * Postura: curva o tronco para a frente e desce o quadril com os pés plantados, por chaves
-   * [[q, { curvar: graus, descer: metros, torcer: graus }]] com transição suave. Para pegar algo baixo,
+   * [[q, { curvar: graus, descer: metros, torcer: graus, cabeca: graus, rolar: graus }]] com transição suave. Para pegar algo baixo,
    * olhar no chão, recuperar o fôlego. Roda depois da marcha.
    */
   postura(p, q, alvo) {
@@ -177,6 +177,8 @@ Object.assign(PROCEDURAIS, {
     const add = somar(alvo.ossos, 1);
     // curvatura dividida pela coluna (lombar dobra mais que o peito), cabeça compensa metade
     add('coluna', curvar * 0.6, torcer * 0.5); add('peito', curvar * 0.4, torcer * 0.5); add('cabeca', -curvar * 0.25);
+    // cabeça: baixar (graus, + para baixo) e rolar (encostar o rosto na coronha)
+    if (v('cabeca') || v('rolar')) add('cabeca', v('cabeca'), -torcer * 0.4 * (v('cabeca') ? 1 : 0), v('rolar'));
     if (descer) descerComPesPlantados(alvo, descer);
   },
 
@@ -185,20 +187,25 @@ Object.assign(PROCEDURAIS, {
    * contrário). Fases: na caixa (pose da base) → sobe em arco em `subir` quadros até a guarda baixa
    * (cano à frente e para baixo, cruzando o corpo) → mira no alvo quando o corpo o encara.
    * p: { dono, de, subir, arco, baixa: { frente, baixo, lado, inclinar, cruzar }, mirar, mirar_de,
-   *      mirar_entrada, mira: { frente, alto, lado } }
+   *      mirar_entrada, mira: { frente, alto, lado }, coronha: metros da coronha até a origem (empunhadura) }
+   * Com `coronha`, as poses são montadas pela CORONHA apoiada no ombro (como se segura um fuzil de verdade):
+   * baixa/mira dão a posição da coronha relativa ao peito, e a empunhadura fica `coronha` metros à frente
+   * dela na linha do cano. Sem `coronha`, vale o modo antigo (posição da empunhadura).
    */
   empunhar(p, q, alvo, instancias) {
     if (q < (p.de ?? 0)) return;
     const dono = instancias?.get(p.dono); if (!dono) return;
     dono.raiz.updateMatrixWorld(true);
     const V = () => new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), m = new THREE.Matrix4();
-    const peito = (dono.ossos?.get('peito') || dono.raiz).getWorldPosition(V());
+    // com `coronha`, as posições partem da junta do ombro direito (acompanha o tronco girado na postura de tiro)
+    const peito = ((p.coronha && dono.ossos?.get(p.ombro || 'braco_dir')) || dono.ossos?.get('peito') || dono.raiz).getWorldPosition(V());
     const frente = new THREE.Vector3(0, 0, 1).applyQuaternion(dono.raiz.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize();
     const direita = new THREE.Vector3(-frente.z, 0, frente.x);
     // guarda baixa
     const b = { frente: 0.32, baixo: 0.26, lado: 0.07, inclinar: 32, cruzar: 18, ...(p.baixa || {}) };
-    const posB = peito.clone().addScaledVector(frente, b.frente).addScaledVector(up, -b.baixo).addScaledVector(direita, b.lado);
     const dirB = frente.clone().applyAxisAngle(up, rad(b.cruzar)).multiplyScalar(Math.cos(rad(b.inclinar))).addScaledVector(up, -Math.sin(rad(b.inclinar))).normalize();
+    const posB = peito.clone().addScaledVector(frente, b.frente).addScaledVector(up, -b.baixo).addScaledVector(direita, b.lado);
+    if (p.coronha) posB.addScaledVector(dirB, p.coronha);
     const quatB = new THREE.Quaternion().setFromRotationMatrix(m.lookAt(posB.clone().add(dirB), posB, up));
     let pos = posB, quat = quatB;
     // mira: sobe do quadril ao ombro quando o alvo está à frente do corpo
@@ -209,6 +216,7 @@ Object.assign(PROCEDURAIS, {
       const w = suaveP((frente.dot(dirH) - 0.25) / 0.5) * suaveP((q - (p.mirar_de ?? p.de)) / (p.mirar_entrada ?? 18));
       if (w > 0) {
         const posA = peito.clone().addScaledVector(up, a.alto).addScaledVector(direita, a.lado).addScaledVector(dirH, a.frente);
+        if (p.coronha) posA.addScaledVector(alvoM.clone().sub(posA).normalize(), p.coronha);
         const quatA = new THREE.Quaternion().setFromRotationMatrix(m.lookAt(alvoM, posA, up));
         pos = posB.clone().lerp(posA, w); quat = quatB.clone().slerp(quatA, w);
       }

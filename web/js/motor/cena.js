@@ -54,6 +54,7 @@ export const ISOLAMENTOS = [
   { id: 'personagem', nome: 'Só personagem', dica: 'Esconde cenário e props: só personagens e luzes' },
   { id: 'cenario', nome: 'Só cenário', dica: 'Esconde personagens: testa a luz do set vazio' },
   { id: 'objeto', nome: 'Só objeto', dica: 'Só o objeto selecionado' },
+  { id: 'escolhidos', nome: 'Só a seleção', dica: 'Só os objetos selecionados ao apertar I (Ctrl ou Shift + clique soma objetos). I de novo volta a tudo' },
   { id: 'luzes', nome: 'Só luzes', dica: 'Tudo em argila para ver só o desenho da luz' },
   { id: 'turntable', nome: 'Turntable', dica: 'Personagem girando: confere o modelo de todos os lados' },
 ];
@@ -91,6 +92,8 @@ export class Cena {
     this.luzes = new Map();
     this.modoVisual = 'sombreado';
     this.isolar = 'tudo';
+    this.isolados = new Set(); // instâncias isoladas (modo 'escolhidos')
+    this.multi = new Set();    // seleção múltipla: Ctrl ou Shift + clique soma/tira objetos (outliner e viewport)
     this.selecao = null;
     this.usarCameraShot = false;
     this.cameraShotDados = { pos: [3, 1.6, 3], alvo: [0, 1, 0] };
@@ -371,7 +374,7 @@ export class Cena {
   /** Lotes só no modo Sombreado com o shot inteiro: os outros modos trocam material por peça. */
   atualizarLotes() {
     const modo = this.isolar === 'luzes' ? 'argila' : this.modoVisual;
-    const ligado = this.lotesLigados && !this.lotesBloqueados && modo === 'sombreado' && this.isolar !== 'objeto' && !this.previa;
+    const ligado = this.lotesLigados && !this.lotesBloqueados && modo === 'sombreado' && this.isolar !== 'objeto' && this.isolar !== 'escolhidos' && !this.previa;
     for (const inst of this.instancias.values()) aplicarLotes(inst, ligado);
     this.sujo = true;
   }
@@ -715,6 +718,17 @@ export class Cena {
   // ---------- visual ----------
   definirModoVisual(m) { this.modoVisual = m; this.aplicarVisual(); }
   definirIsolamento(i) { this.isolar = i; this.aplicarVisual(); }
+  /** Nomes das instâncias selecionadas (a principal e as somadas com Ctrl/Shift). */
+  selecionados() { const n = new Set(this.multi); if (this.selecao?.instancia) n.add(this.selecao.instancia); return n; }
+  /** I: isola a seleção atual (qualquer objeto ou grupo). Com a seleção já isolada, volta a Tudo. */
+  alternarIsolado() {
+    const sel = this.selecionados();
+    const igual = this.isolar === 'escolhidos' && sel.size === this.isolados.size && [...sel].every((n) => this.isolados.has(n));
+    if (!sel.size || igual) { this.isolados = new Set(); this.isolar = 'tudo'; }
+    else { this.isolados = sel; this.isolar = 'escolhidos'; }
+    this.aplicarVisual(); this.aoMudarVisual?.();
+    return this.isolar === 'escolhidos';
+  }
 
   aplicarVisual() {
     const modo = this.isolar === 'luzes' ? 'argila' : this.modoVisual;
@@ -731,6 +745,7 @@ export class Cena {
       if (this.isolar === 'personagem' || this.isolar === 'turntable') vis = tipo === 'personagem';
       else if (this.isolar === 'cenario') vis = tipo !== 'personagem';
       else if (this.isolar === 'objeto') vis = !!sel && sel.instancia === inst.nome;
+      else if (this.isolar === 'escolhidos') vis = this.isolados.has(inst.nome);
       if (this.previa) vis = inst === this.previa;
       inst.raiz.visible = vis;
       inst.raiz.traverse((o) => {
@@ -789,10 +804,15 @@ export class Cena {
     let o = h.object, inst = null;
     while (o) { if (o.userData.instancia) { inst = o.userData.instancia; break; } o = o.parent; }
     const uv = h.uv ? [+h.uv.x.toFixed(3), +h.uv.y.toFixed(3)] : null;
-    this.selecionar({ tipo: 'parte', instancia: inst, parte: h.object.name, material: h.object.userData.material }, { ponto: h.point.toArray().map((v) => +v.toFixed(3)), uv, tela: [e.clientX - r.left, e.clientY - r.top] });
+    this.selecionar({ tipo: 'parte', instancia: inst, parte: h.object.name, material: h.object.userData.material }, { ponto: h.point.toArray().map((v) => +v.toFixed(3)), uv, tela: [e.clientX - r.left, e.clientY - r.top] }, e.ctrlKey || e.shiftKey || e.metaKey);
   }
 
-  selecionar(sel, extra = {}) {
+  selecionar(sel, extra = {}, somar = false) {
+    // Ctrl/Shift: soma ou tira da seleção múltipla; clique simples recomeça a seleção
+    if (somar && sel?.instancia && this.selecao?.instancia) {
+      if (this.multi.has(sel.instancia) || this.selecao.instancia === sel.instancia) { this.multi.delete(sel.instancia); if (this.selecao.instancia === sel.instancia) { const resto = [...this.multi]; sel = resto.length ? { tipo: 'parte', instancia: resto.at(-1) } : null; if (sel) this.multi.delete(sel.instancia); } }
+      else this.multi.add(this.selecao.instancia);
+    } else this.multi.clear();
     this.selecao = sel;
     this.transform.detach();
     if (sel?.tipo === 'luz') this.transform.attach(this.luzes.get(sel.nome).gizmo);
