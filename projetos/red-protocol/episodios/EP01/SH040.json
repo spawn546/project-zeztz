@@ -35986,9 +35986,9 @@
         {
           "q": 1110,
           "v": [
-            -3.0879,
-            1.1636,
-            27.2693
+            -3.088,
+            1.164,
+            27.269
           ],
           "i": "suave"
         },
@@ -38311,6 +38311,70 @@
             0,
             0,
             0
+          ],
+          "i": "suave"
+        }
+      ]
+    },
+    {
+      "alvo": "operator.mao_dir",
+      "prop": "rot",
+      "camada": "correcoes",
+      "keys": [
+        {
+          "q": 1110,
+          "v": [
+            -3.25,
+            -0.62,
+            0.83
+          ],
+          "i": "suave"
+        }
+      ]
+    },
+    {
+      "alvo": "operator.antebraco_dir",
+      "prop": "rot",
+      "camada": "correcoes",
+      "keys": [
+        {
+          "q": 1110,
+          "v": [
+            25.92,
+            38.75,
+            50.39
+          ],
+          "i": "suave"
+        }
+      ]
+    },
+    {
+      "alvo": "operator.peito",
+      "prop": "rot",
+      "camada": "correcoes",
+      "keys": [
+        {
+          "q": 1110,
+          "v": [
+            -0.71,
+            27.58,
+            -4.18
+          ],
+          "i": "suave"
+        }
+      ]
+    },
+    {
+      "alvo": "operator.braco_dir",
+      "prop": "rot",
+      "camada": "correcoes",
+      "keys": [
+        {
+          "q": 1110,
+          "v": [
+            -25.69,
+            -6.24,
+            -79.15
           ],
           "i": "suave"
         }

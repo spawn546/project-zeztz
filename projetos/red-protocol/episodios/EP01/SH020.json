@@ -37233,6 +37233,38 @@
           "i": "suave"
         }
       ]
+    },
+    {
+      "alvo": "operator.ombro_dir",
+      "prop": "rot",
+      "camada": "correcoes",
+      "keys": [
+        {
+          "q": 420,
+          "v": [
+            -0.36,
+            43.27,
+            -5.49
+          ],
+          "i": "suave"
+        }
+      ]
+    },
+    {
+      "alvo": "operator.braco_dir",
+      "prop": "rot",
+      "camada": "correcoes",
+      "keys": [
+        {
+          "q": 420,
+          "v": [
+            0.15,
+            30.22,
+            -3.46
+          ],
+          "i": "suave"
+        }
+      ]
     }
   ],
   "procedurais": [

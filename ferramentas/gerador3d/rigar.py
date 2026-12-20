@@ -1,6 +1,9 @@
 """Rig automático de personagem gerado (roda dentro do Blender portátil, sem interface).
 
-    blender -b --python rigar.py -- origem.glb destino.glb juntas.json template.json altura
+    blender -b --python rigar.py -- origem.glb destino.glb juntas.json template.json altura [juntas_medidas.json]
+
+Com juntas_medidas.json (saída de juntas_por_pose.py), as juntas vêm da detecção de pose na vista frontal
+e o passo 2 (fatias) é pulado. Chaves "osso__ponta" dão a cauda do osso (ponta dos dedos, topo da cabeça).
 
 1. Importa a malha (já texturizada) e escala para a altura em metros.
 2. Acha as juntas pela própria malha: fatias horizontais, agrupadas em X (braços, pernas, tronco).
@@ -25,6 +28,7 @@ def diga(**k):
 
 argv = sys.argv[sys.argv.index('--') + 1:]
 origem, destino, saida_juntas, caminho_template, altura = argv[0], argv[1], argv[2], argv[3], float(argv[4])
+medidas = json.load(open(argv[5], encoding='utf-8'))['juntas'] if len(argv) > 5 else None
 template = json.load(open(caminho_template, encoding='utf-8'))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -78,57 +82,73 @@ def grupos_x(pts, folga=0.018):
 tpl = {o['nome']: o for o in template['ossos']}
 J = {n: np.array(o['pos'], float) * H for n, o in tpl.items()}
 avisos = []
+PONTAS = {}
+if medidas:
+    for n, p in medidas.items():
+        if n.endswith('__ponta'):
+            PONTAS[n[:-7]] = np.array(p, float)
+        elif n in J:
+            J[n] = np.array(p, float)
+    falta = [n for n in J if n not in medidas]
+    if falta:
+        avisos.append('juntas pelo template (sem medida): ' + ', '.join(falta))
 
-# coluna: centro do tronco na profundidade
-for n in ('quadril', 'coluna', 'peito', 'pescoco', 'cabeca'):
-    f = fatia(J[n][1])
-    if len(f):
-        J[n][0] = 0.0
-        J[n][2] = float(np.median(f[:, 2]))
+# ---------------------------------------------------------------- detecção por fatias (sem medidas)
+def detectar_por_fatias():
+  global J
+  for n in ('quadril', 'coluna', 'peito', 'pescoco', 'cabeca'):
+      f = fatia(J[n][1])
+      if len(f):
+          J[n][0] = 0.0
+          J[n][2] = float(np.median(f[:, 2]))
 
-# pernas: dois grupos nas alturas do joelho e do tornozelo
-for lado, s in (('esq', 1), ('dir', -1)):
-    for osso, y in ((f'coxa_{lado}', J[f'coxa_{lado}'][1] - 0.06 * H), (f'canela_{lado}', J[f'canela_{lado}'][1]), (f'pe_{lado}', J[f'pe_{lado}'][1] + 0.03 * H)):
-        gs = [g for g in grupos_x(fatia(y)) if np.sign(g[:, 0].mean()) == s]
-        if gs:
-            g = max(gs, key=lambda g: abs(g[:, 0].mean()) if osso.startswith('pe') else len(g))
-            J[osso][0] = float(np.median(g[:, 0]))
-            J[osso][2] = float(np.median(g[:, 2])) if not osso.startswith('pe') else float(np.percentile(g[:, 2], 30))
-        else:
-            avisos.append(f'{osso}: sem grupo na fatia')
+  # pernas: dois grupos nas alturas do joelho e do tornozelo
+  for lado, s in (('esq', 1), ('dir', -1)):
+      for osso, y in ((f'coxa_{lado}', J[f'coxa_{lado}'][1] - 0.06 * H), (f'canela_{lado}', J[f'canela_{lado}'][1]), (f'pe_{lado}', J[f'pe_{lado}'][1] + 0.03 * H)):
+          gs = [g for g in grupos_x(fatia(y)) if np.sign(g[:, 0].mean()) == s]
+          if gs:
+              g = max(gs, key=lambda g: abs(g[:, 0].mean()) if osso.startswith('pe') else len(g))
+              J[osso][0] = float(np.median(g[:, 0]))
+              J[osso][2] = float(np.median(g[:, 2])) if not osso.startswith('pe') else float(np.percentile(g[:, 2], 30))
+          else:
+              avisos.append(f'{osso}: sem grupo na fatia')
 
-# braços: o trecho em que o braço está solto do tronco (3 grupos na fatia) dá o punho; o ombro sai
-# da borda do tronco; o cotovelo fica na reta ombro → punho (manga larga encosta no corpo)
-ys = np.arange(0.35 * H, 0.75 * H, 0.01 * H)
-for lado, s in (('esq', 1), ('dir', -1)):
-    soltos = []
-    for y in ys:
-        gs = [g for g in grupos_x(fatia(y)) if np.sign(g[:, 0].mean()) == s]
-        if len(gs) >= 2:
-            g = max(gs, key=lambda g: abs(g[:, 0].mean()))
-            soltos.append((y, g[:, 0].mean(), np.median(g[:, 2])))
-    yb = J[f'braco_{lado}'][1]
-    f = fatia(yb - 0.02 * H)
-    borda = np.percentile(np.abs(f[:, 0]), 97) if len(f) else 0.13 * H
-    J[f'braco_{lado}'] = np.array([s * (borda - 0.035 * H), yb, float(np.median(f[:, 2])) if len(f) else 0.0])
-    J[f'ombro_{lado}'] = np.array([s * 0.45 * abs(J[f'braco_{lado}'][0]), J[f'ombro_{lado}'][1], J[f'braco_{lado}'][2]])
-    if soltos:
-        y0 = soltos[0][0]  # ponta dos dedos
-        perto = [t for t in soltos if t[0] <= y0 + 0.07 * H]
-        punho = np.array([np.mean([t[1] for t in perto]), y0 + 0.055 * H, np.mean([t[2] for t in perto])])
-        J[f'mao_{lado}'] = punho
-    else:
-        avisos.append(f'braço {lado} colado ao corpo: punho pelo template')
-    ombro, punho = J[f'braco_{lado}'], J[f'mao_{lado}']
-    t = (ombro[1] - J[f'antebraco_{lado}'][1]) / max(ombro[1] - punho[1], 1e-6)
-    J[f'antebraco_{lado}'] = ombro + (punho - ombro) * t + [0, 0, -0.01 * H]  # cotovelo um pouco para trás
+  # braços: o trecho em que o braço está solto do tronco (3 grupos na fatia) dá o punho; o ombro sai
+  # da borda do tronco; o cotovelo fica na reta ombro → punho (manga larga encosta no corpo)
+  ys = np.arange(0.35 * H, 0.75 * H, 0.01 * H)
+  for lado, s in (('esq', 1), ('dir', -1)):
+      soltos = []
+      for y in ys:
+          gs = [g for g in grupos_x(fatia(y)) if np.sign(g[:, 0].mean()) == s]
+          if len(gs) >= 2:
+              g = max(gs, key=lambda g: abs(g[:, 0].mean()))
+              soltos.append((y, g[:, 0].mean(), np.median(g[:, 2])))
+      yb = J[f'braco_{lado}'][1]
+      f = fatia(yb - 0.02 * H)
+      borda = np.percentile(np.abs(f[:, 0]), 97) if len(f) else 0.13 * H
+      J[f'braco_{lado}'] = np.array([s * (borda - 0.035 * H), yb, float(np.median(f[:, 2])) if len(f) else 0.0])
+      J[f'ombro_{lado}'] = np.array([s * 0.45 * abs(J[f'braco_{lado}'][0]), J[f'ombro_{lado}'][1], J[f'braco_{lado}'][2]])
+      if soltos:
+          y0 = soltos[0][0]  # ponta dos dedos
+          perto = [t for t in soltos if t[0] <= y0 + 0.07 * H]
+          punho = np.array([np.mean([t[1] for t in perto]), y0 + 0.055 * H, np.mean([t[2] for t in perto])])
+          J[f'mao_{lado}'] = punho
+      else:
+          avisos.append(f'braço {lado} colado ao corpo: punho pelo template')
+      ombro, punho = J[f'braco_{lado}'], J[f'mao_{lado}']
+      t = (ombro[1] - J[f'antebraco_{lado}'][1]) / max(ombro[1] - punho[1], 1e-6)
+      J[f'antebraco_{lado}'] = ombro + (punho - ombro) * t + [0, 0, -0.01 * H]  # cotovelo um pouco para trás
 
-# personagem simétrico: média dos lados (as fatias têm ruído)
-for n in list(J):
-    if n.endswith('_esq'):
-        d = n[:-4] + '_dir'
-        x = (abs(J[n][0]) + abs(J[d][0])) / 2; y = (J[n][1] + J[d][1]) / 2; z = (J[n][2] + J[d][2]) / 2
-        J[n] = np.array([x, y, z]); J[d] = np.array([-x, y, z])
+  # personagem simétrico: média dos lados (as fatias têm ruído)
+  for n in list(J):
+      if n.endswith('_esq'):
+          d = n[:-4] + '_dir'
+          x = (abs(J[n][0]) + abs(J[d][0])) / 2; y = (J[n][1] + J[d][1]) / 2; z = (J[n][2] + J[d][2]) / 2
+          J[n] = np.array([x, y, z]); J[d] = np.array([-x, y, z])
+
+
+if not medidas:
+    detectar_por_fatias()
 
 # ---------------------------------------------------------------- esqueleto
 arm_d = bpy.data.armatures.new('esqueleto')
@@ -145,11 +165,13 @@ for o in template['ossos']:
     b = arm_d.edit_bones.new(o['nome'])
     cab = J[o['nome']]
     fs = filhos.get(o['nome'], [])
-    if o['nome'] == 'quadril':
+    if o['nome'] in PONTAS:
+        cauda = PONTAS[o['nome']]
+    elif o['nome'] == 'quadril':
         cauda = J['coluna']
     elif fs:
         # filho principal: o da mesma cadeia (para o peito, o pescoço)
-        prefer = [f for f in fs if f in ('coluna', 'peito', 'pescoco', 'cabeca')] or fs
+        prefer = [f for f in fs if f.split('_')[0] in ('coluna', 'coluna2', 'peito', 'pescoco', 'cabeca', 'dedos', 'artelho')] or fs
         cauda = J[prefer[0]] if len(fs) == 1 or prefer != fs else np.mean([J[f] for f in fs], 0)
     elif o['nome'] == 'cabeca':
         cauda = cab + [0, 0.12 * H / 1.8, 0]
