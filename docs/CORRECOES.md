@@ -132,3 +132,9 @@
 - Pedido: "está ruim, refaça"; na pós, aplicar VFX e overlay para simular de verdade a câmera de um drone, com os overlays salvos na pasta do projeto; câmera colada demais quando ele ergue a arma; segura a arma completamente errado; ossos esticam a malha do tronco quando ergue os braços.
 - Feito: VFX aceita `overlay` (PNG do projeto) e HUD `drone_recon` com dados vivos (rumo, altitude, gimbal, distância, velocidades, REC); overlay gerado por ferramentas/gerar-overlays.py em vfx/overlays/ (drone-recon.png + overlays.json); SH010 e SH020 com VFX de drone. SH040 virou plano médio pelo lado da arma. Empunhar com `coronha`: coronha apoiada no ombro e cano na linha do alvo. Pesos importados: limpeza da axila (braço deixa de puxar peito e lateral). Fuzil com material grafite uniforme. SH010 tinha ficado de fora da montagem anterior (48 s).
 - Status: em andamento (conferindo pose e render).
+
+## Esqueleto do operador refeito (2026-12-19)
+- Pedido: "refaça a estrutura de ossos... uma coluna não é uma linha, o osso do pulso termina na mão"; "os ossos estão estourando a malha".
+- Causa: juntas achadas por fatias da malha erravam o lugar (pulso 9 cm abaixo, nos dedos; cotovelo 7 cm baixo; quadril largo e baixo).
+- Feito: juntas por detecção de pose (MediaPipe) na vista frontal do modelo; template humanoide-completo com 26 ossos (coluna em 3 segmentos, clavícula, dedos, polegar, artelhos); validar_rig.py renderiza as poses de teste.
+- Pendente: pesos do tronco ainda vêm da difusão de calor numa malha com braço fundido ao casaco; o estiramento ao erguer os braços não sumiu. Status: em andamento.
