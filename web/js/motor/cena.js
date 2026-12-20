@@ -93,6 +93,7 @@ export class Cena {
     this.modoVisual = 'sombreado';
     this.isolar = 'tudo';
     this.isolados = new Set(); // instâncias isoladas (modo 'escolhidos')
+    this.ossosVisiveis = false; // botão Ossos: esqueleto dos personagens visível em qualquer modo
     this.multi = new Set();    // seleção múltipla: Ctrl ou Shift + clique soma/tira objetos (outliner e viewport)
     this.selecao = null;
     this.usarCameraShot = false;
@@ -461,7 +462,7 @@ export class Cena {
   atualizarJuntas() {
     for (const inst of this.instancias.values()) {
       if (!inst.juntas) continue;
-      inst.juntas.visible = (this.modoVisual === 'ossos' || this.modoVisual === 'pesos') && inst.raiz.visible;
+      inst.juntas.visible = (this.modoVisual === 'ossos' || this.modoVisual === 'pesos' || this.ossosVisiveis) && inst.raiz.visible;
       if (!inst.juntas.visible) continue;
       for (const j of inst.juntas.children) {
         inst.ossos.get(j.userData.junta).getWorldPosition(j.position);
@@ -718,6 +719,7 @@ export class Cena {
   // ---------- visual ----------
   definirModoVisual(m) { this.modoVisual = m; this.aplicarVisual(); }
   definirIsolamento(i) { this.isolar = i; this.aplicarVisual(); }
+  alternarOssos(v = !this.ossosVisiveis) { this.ossosVisiveis = v; this.aplicarVisual(); this.aoMudarVisual?.(); return v; }
   /** Nomes das instâncias selecionadas (a principal e as somadas com Ctrl/Shift). */
   selecionados() { const n = new Set(this.multi); if (this.selecao?.instancia) n.add(this.selecao.instancia); return n; }
   /** I: isola a seleção atual (qualquer objeto ou grupo). Com a seleção já isolada, volta a Tudo. */
@@ -725,8 +727,10 @@ export class Cena {
     const sel = this.selecionados();
     const igual = this.isolar === 'escolhidos' && sel.size === this.isolados.size && [...sel].every((n) => this.isolados.has(n));
     if (!sel.size || igual) { this.isolados = new Set(); this.isolar = 'tudo'; }
-    else { this.isolados = sel; this.isolar = 'escolhidos'; }
+    else { this.isolados = sel; this.isolar = 'escolhidos'; this.ossosVisiveis = true; }
     this.aplicarVisual(); this.aoMudarVisual?.();
+    // centraliza o grupo sem mexer em nada: cada objeto fica na posição real do mapa
+    if (this.isolar === 'escolhidos') this.enquadrar([...this.isolados].map((n) => this.instancias.get(n)?.raiz).filter(Boolean));
     return this.isolar === 'escolhidos';
   }
 
@@ -755,7 +759,15 @@ export class Cena {
         if (this.isolar === 'objeto' && sel?.parte && vis) o.visible = o.name === sel.parte || o.userData.osso == null;
         else o.visible = true;
       });
-      if (inst.esqueleto) inst.esqueleto.visible = (this.modoVisual === 'ossos' || this.modoVisual === 'pesos') && vis;
+      if (inst.esqueleto) inst.esqueleto.visible = (this.modoVisual === 'ossos' || this.modoVisual === 'pesos' || this.ossosVisiveis) && vis;
+    }
+    // isolar a seleção: fundo escuro liso (sem céu, névoa e chuva) para ler silhueta e esqueleto
+    if (this.isolar === 'escolhidos') {
+      if (!this._fundoSalvo) this._fundoSalvo = { bg: this.cena.background, nevoa: this.cena.fog?.density ?? 0, ceu: this.ceu.visible, chuva: this.chuva.visible };
+      this.cena.background = new THREE.Color(0x0c0e12); if (this.cena.fog) this.cena.fog.density = 0; this.ceu.visible = false; this.chuva.visible = false;
+    } else if (this._fundoSalvo) {
+      const f = this._fundoSalvo; this._fundoSalvo = null;
+      this.cena.background = f.bg; if (this.cena.fog) this.cena.fog.density = f.nevoa; this.ceu.visible = f.ceu; this.chuva.visible = f.chuva;
     }
     this.atualizarLotes();
     this.atualizarJuntas();
@@ -847,7 +859,7 @@ export class Cena {
     const b = new THREE.Box3();
     // céu, chuva e fundos (serra, terreno gigante) não entram: enquadra a área de ação
     const ignorar = (x) => { for (let p = x; p; p = p.parent) if (p.userData?.atmosfera || p.userData?.fundo) return true; return false; };
-    if (o) b.setFromObject(o); else this.cena.traverseVisible((x) => { if (x.isMesh && !ignorar(x)) b.expandByObject(x); });
+    if (Array.isArray(o)) o.forEach((x) => b.expandByObject(x)); else if (o) b.setFromObject(o); else this.cena.traverseVisible((x) => { if (x.isMesh && !ignorar(x)) b.expandByObject(x); });
     if (!o && b.getSize(new THREE.Vector3()).length() > 300) { const c0 = b.getCenter(new THREE.Vector3()); b.setFromCenterAndSize(c0, new THREE.Vector3(60, 10, 60)); }
     if (b.isEmpty()) return;
     const c = b.getCenter(new THREE.Vector3()), r = b.getSize(new THREE.Vector3()).length() * 0.6;

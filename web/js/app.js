@@ -367,6 +367,7 @@ function montarBarraViewport() {
     h('button.tb', { id: 'btn-camshot', dica: 'Olhar pela câmera do shot: lente, foco, abertura e profundidade de campo | C', onclick: () => alternarCameraShot() }, 'Câmera do shot'),
     h('button.tb', { dica: 'Enquadra a seleção, ou a cena toda | F', onclick: () => cena.enquadrar() }, 'Enquadrar'),
     h('button.tb', { dica: 'Isola a seleção: um objeto ou vários (Ctrl/Shift + clique soma). De novo, volta a tudo | I', onclick: () => { const on = cena.alternarIsolado(); motor.mudou({ cena: true }); aviso(on ? 'Isolados: ' + [...cena.isolados].join(', ') : 'Mostrando tudo', 'info'); } }, 'Isolar'),
+    h('button.tb#btn-ossos', { 'aria-pressed': 'false', dica: 'Mostra ou esconde o esqueleto dos personagens (as juntas viram alvos de clique para girar ossos) | O', onclick: () => { cena.alternarOssos(); motor.mudou({ cena: true }); } }, 'Ossos'),
     h('span.sep'),
     h('button.tb', { id: 'btn-desfazer', 'aria-label': 'Desfazer', dica: 'Desfaz o último ajuste, seu ou de Claude | Ctrl+Z', onclick: desfazer }, '↶'),
     h('button.tb', { id: 'btn-refazer', 'aria-label': 'Refazer', dica: 'Refaz | Ctrl+Shift+Z', onclick: refazer }, '↷'),
@@ -376,7 +377,7 @@ function montarBarraViewport() {
     h('button.tb', { id: 'btn-bandeja', dica: 'Pedir uma mudança a Claude sobre o ponto clicado: textura, forma, luz ou animação | T', onclick: () => Bandeja.alternar(ctx) }, 'Bandeja'));
   atualizarBarra();
   ouvir('ajustes', atualizarDesfazer); atualizarDesfazer();
-  cena.aoMudarVisual = () => { vis.value = cena.modoVisual; iso.value = cena.isolar; };
+  cena.aoMudarVisual = () => { vis.value = cena.modoVisual; iso.value = cena.isolar; $('#btn-ossos')?.setAttribute('aria-pressed', String(!!cena.ossosVisiveis)); };
 }
 
 function atualizarBarra() {
@@ -599,6 +600,7 @@ function teclado(e) {
   else if (k === 'r') { cena.transform.setMode('rotate'); atualizarBarra(); }
   else if (k === 's') { cena.transform.setMode('scale'); atualizarBarra(); }
   else if (k === 'f') cena.enquadrar();
+  else if (k === 'o') { cena.alternarOssos(); motor.mudou({ cena: true }); }
   else if (k === 'i') { const on = cena.alternarIsolado(); motor.mudou({ cena: true }); aviso(on ? 'Isolados: ' + [...cena.isolados].join(', ') + ' (I volta a tudo)' : 'Mostrando tudo', 'info'); }
   else if (k === 'c') alternarCameraShot();
   else if (k === 't') Bandeja.alternar(ctx);
@@ -731,7 +733,7 @@ function estadoVazio() {
 function abrirAtalhos() {
   const camada = $('#camada-tour');
   if (camada.querySelector('.atalhos')) { camada.replaceChildren(); return; }
-  const L = [['Espaço', 'tocar / pausar'], ['← →', 'quadro anterior / seguinte (Shift: 10)'], ['Home / End', 'início / fim do shot'], ['Ctrl + roda na timeline', 'zoom no cursor (duplo clique na régua volta ao shot inteiro)'], ['Shift + roda ou botão do meio', 'arrasta a timeline'], ['G R S', 'mover, girar, escalar'], ['F', 'enquadrar a seleção'], ['Ctrl/Shift + clique', 'soma objetos à seleção (outliner e viewport)'], ['I', 'isola a seleção (qualquer objeto ou grupo); de novo, volta a tudo'], ['C', 'câmera do shot'], ['V', 'voar (WASD, Q/E desce e sobe)'], ['K', 'inserir key'], ['Shift+A', 'adicionar à cena'], ['T', 'pedir a Claude (bandeja)'], ['Delete', 'excluir a seleção'], ['Ctrl+Z / Ctrl+Y', 'desfazer / refazer'], ['F1', 'tour da área'], ['?', 'esta lista']];
+  const L = [['Espaço', 'tocar / pausar'], ['← →', 'quadro anterior / seguinte (Shift: 10)'], ['Home / End', 'início / fim do shot'], ['Ctrl + roda na timeline', 'zoom no cursor (duplo clique na régua volta ao shot inteiro)'], ['Shift + roda ou botão do meio', 'arrasta a timeline'], ['G R S', 'mover, girar, escalar'], ['F', 'enquadrar a seleção'], ['Ctrl/Shift + clique', 'soma objetos à seleção (outliner e viewport)'], ['I', 'isola a seleção (qualquer objeto ou grupo); de novo, volta a tudo'], ['O', 'mostra / esconde os ossos'], ['C', 'câmera do shot'], ['V', 'voar (WASD, Q/E desce e sobe)'], ['K', 'inserir key'], ['Shift+A', 'adicionar à cena'], ['T', 'pedir a Claude (bandeja)'], ['Delete', 'excluir a seleção'], ['Ctrl+Z / Ctrl+Y', 'desfazer / refazer'], ['F1', 'tour da área'], ['?', 'esta lista']];
   const fechar = () => { camada.replaceChildren(); removeEventListener('keydown', esc, true); };
   const esc = (e) => { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); e.stopPropagation(); fechar(); } };
   addEventListener('keydown', esc, true);
